@@ -9,6 +9,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const RING_COLOR = Graphics.COLOR_RED;
     const RING_PEN_WIDTH = 6;
     const RING_EDGE_BLEED = 2;
+    const CLOCK_RING_CLEARANCE = 2;
     const MENU_ITEM_COUNT = 3;
     const ITEM_START_Y = 98;
     const ITEM_SPACING = 40;
@@ -205,14 +206,18 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         dc.drawText(textX, rowY, rowFont, label, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
-    function drawOuterRing(dc, width, height) as Void {
-        var centerX = width / 2;
-        var centerY = height / 2;
+    function getRingRadius(width, height) {
         var minDimension = width;
         if (height < minDimension) {
             minDimension = height;
         }
-        var ringRadius = (minDimension / 2) - (RING_PEN_WIDTH / 2) + RING_EDGE_BLEED;
+        return (minDimension / 2) - (RING_PEN_WIDTH / 2) + RING_EDGE_BLEED;
+    }
+
+    function drawOuterRing(dc, width, height) as Void {
+        var centerX = width / 2;
+        var centerY = height / 2;
+        var ringRadius = getRingRadius(width, height);
 
         dc.setColor(RING_COLOR, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(RING_PEN_WIDTH);
@@ -257,8 +262,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
 
         var app = Application.getApp() as UrbanFootballApp;
         if (app.isTimeOfDayVisible()) {
-            _clockRenderer.drawFooter(dc, width, height, System.getClockTime(),
-                System.getDeviceSettings().is24Hour, Graphics.COLOR_WHITE);
+            var timeText = _clockRenderer.formatClockTime(System.getClockTime(), System.getDeviceSettings().is24Hour);
+            var clockRadius = getRingRadius(width, height) - (RING_PEN_WIDTH / 2) - CLOCK_RING_CLEARANCE;
+            var clockTop = _clockRenderer.getTopInsideCircle(dc, height, clockRadius, timeText);
+            _clockRenderer.drawFooter(dc, width, clockTop, timeText, Graphics.COLOR_WHITE);
         }
 
         // Draw the ring last so it stays visually on top, like Garmin pause UI.

@@ -469,8 +469,8 @@ class UrbanFootballActivityView extends WatchUi.View {
 
         if (showTimeOfDay) {
             var clockColor = showPreStartScreen ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
-            _clockRenderer.drawFooter(dc, width, height, System.getClockTime(),
-                System.getDeviceSettings().is24Hour, clockColor);
+            var timeText = _clockRenderer.formatClockTime(System.getClockTime(), System.getDeviceSettings().is24Hour);
+            _clockRenderer.drawFooter(dc, width, clockTop, timeText, clockColor);
         }
 
         // Keep overlay and pre-start background together during start transition.
