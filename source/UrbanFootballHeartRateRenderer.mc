@@ -20,8 +20,21 @@ class UrbanFootballHeartRateRenderer {
     const HR_ZONE_5_END_DEG = 27;
 
     const HR_HEADER_DIVIDER_Y = 86;
+    const HR_TEXT_Y = 30;
+    const HEART_GLYPH_Y = 48;
+    const HEART_GLYPH_SIZE = 20;
 
     function initialize() {
+    }
+
+    // Lowest visible point of the header: the heart glyph or the HR digits, which sit on the baseline.
+    function getHeaderBottom() {
+        var textBottom = HR_TEXT_Y + Graphics.getFontAscent(Graphics.FONT_LARGE);
+        var heartBottom = HEART_GLYPH_Y + (HEART_GLYPH_SIZE / 2);
+        if (heartBottom > textBottom) {
+            return heartBottom;
+        }
+        return textBottom;
     }
 
     function getHeartRateValue(activityInfo) {
@@ -79,9 +92,9 @@ class UrbanFootballHeartRateRenderer {
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, cursorAngle + 1, cursorAngle - 1);
 
         dc.setPenWidth(1);
-        drawHeartGlyph(dc, centerX - 32, 48, 20, heartColor);
+        drawHeartGlyph(dc, centerX - 32, HEART_GLYPH_Y, HEART_GLYPH_SIZE, heartColor);
         dc.setColor(primaryTextColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX + 18, 30, Graphics.FONT_LARGE, hrText, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(centerX + 18, HR_TEXT_Y, Graphics.FONT_LARGE, hrText, Graphics.TEXT_JUSTIFY_CENTER);
 
         dc.setPenWidth(1);
     }
