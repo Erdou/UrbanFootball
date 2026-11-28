@@ -7,7 +7,7 @@ Le tableau de bord ultime pour vos matchs improvisés et vos parties à 5-a-side
 - **Tableau de score :** Appuyez à gauche (Équipe A) ou à droite (Équipe B) pour ajouter des buts.
 - **Chrono Gardien :** Appuyez sur la zone inférieure pour réinitialiser le chrono du gardien (avec vibration).
 - **Enregistrement d'activité :** Suit le GPS, la fréquence cardiaque et enregistre le match en tant qu'activité Football.
-- **Écran tactile uniquement :** Optimisé pour Fenix 7/8, Epix, Venu et les modèles tactiles Forerunner.
+- **Écran tactile ou boutons :** Appuyez sur l'écran ou utilisez les boutons physiques (l'écran tactile peut être désactivé dans les paramètres de l'application). Fonctionne aussi sur les Instinct 3 et Instinct E, sans écran tactile.
 
 ## Commandes
 

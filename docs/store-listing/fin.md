@@ -7,7 +7,7 @@ Paras kojelauta pelikerhojen ja 5-a-side otteluihisi.
 - **Tulostaulukko:** Napauta vasemmalle (Joukkue A) tai oikealle (Joukkue B) lisataksesi maaleja.
 - **Maalivahtitajastin:** Napauta ala-aluetta nollataksesi maalivahtitajastimen (varinalla).
 - **Suorituksen tallennus:** Seuraa GPS:aa, syketieto ja tallentaa ottelun jalkapallotoimintona.
-- **Vain kosketusnaytto:** Optimoitu Fenix 7/8, Epix, Venu ja Forerunner kosketusmalleille.
+- **Kosketusnäyttö tai painikkeet:** Napauta näyttöä tai käytä fyysisiä painikkeita (kosketusnäytön voi poistaa käytöstä sovelluksen asetuksista). Toimii myös pelkillä painikkeilla käytettävissä Instinct 3- ja Instinct E -kelloissa.
 
 ## Ohjaus
 

@@ -7,7 +7,7 @@ Najboljsa nadzorna plosca za vase rekreativne tekme in 5-a-side dvoboje.
 - **Semafor:** Tapnite levo (Ekipa A) ali desno (Ekipa B) za dodajanje golov.
 - **Casovnik vratarja:** Tapnite spodnje podrocje za ponastavitev casovnika vratarja (z vibriranjem).
 - **Snemanje aktivnosti:** Sledi GPS, srcni utrip in shrani tekmo kot nogometno aktivnost.
-- **Samo zaslon na dotik:** Optimizirano za Fenix 7/8, Epix, Venu in modele Forerunner z zaslonom na dotik.
+- **Zaslon na dotik ali gumbi:** Tapnite zaslon ali uporabite fizične gumbe (zaslon na dotik lahko onemogočite v nastavitvah aplikacije). Deluje tudi na urah Instinct 3 in Instinct E, ki imajo samo gumbe.
 
 ## Upravljanje
 

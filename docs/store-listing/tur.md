@@ -7,7 +7,7 @@ Halı saha maçlarınız ve 5-a-side karşılaşmalarınız için mükemmel kont
 - **Skor Tahtası:** Sol (Takım A) veya Sağ (Takım B) tarafa dokunarak gol ekleyin.
 - **Kaleci Sayacı:** Alt alana dokunarak kaleci sayacını sıfırlayın (titreşimli).
 - **Aktivite Kaydı:** GPS ve kalp atış hızını takip eder, maçı futbol aktivitesi olarak kaydeder.
-- **Yalnızca Dokunmatik Ekran:** Fenix 7/8, Epix, Venu ve dokunmatik Forerunner modelleri için optimize edilmiştir.
+- **Dokunmatik Ekran veya Düğmeler:** Ekrana dokunun veya fiziksel düğmeleri kullanın (dokunmatik ekran uygulama ayarlarından devre dışı bırakılabilir). Yalnızca düğmeli Instinct 3 ve Instinct E'de de çalışır.
 
 ## Kontroller
 

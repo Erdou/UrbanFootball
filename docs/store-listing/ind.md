@@ -7,7 +7,7 @@ Dasbor terbaik untuk permainan sepak bola kasual dan pertandingan 5-a-side Anda.
 - **Papan Skor:** Ketuk Kiri (Tim A) atau Kanan (Tim B) untuk menambah gol.
 - **Timer Penjaga Gawang:** Ketuk area bawah untuk mereset timer penjaga gawang (dengan getaran).
 - **Perekaman Aktivitas:** Melacak GPS, Detak Jantung, dan menyimpan pertandingan sebagai aktivitas Sepak Bola.
-- **Layar Sentuh Saja:** Dioptimalkan untuk Fenix 7/8, Epix, Venu, dan model sentuh Forerunner.
+- **Layar Sentuh atau Tombol:** Ketuk layar atau gunakan tombol fisik (layar sentuh dapat dinonaktifkan di pengaturan aplikasi). Juga berfungsi di Instinct 3 dan Instinct E yang hanya memiliki tombol.
 
 ## Kontrol
 

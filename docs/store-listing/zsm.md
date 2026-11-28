@@ -7,7 +7,7 @@ Papan pemuka terbaik untuk permainan bola sepak kasual dan perlawanan 5-a-side a
 - **Papan Skor:** Ketik Kiri (Pasukan A) atau Kanan (Pasukan B) untuk menambah gol.
 - **Pemasa Penjaga Gol:** Ketik kawasan bawah untuk menetapkan semula pemasa penjaga gol (dengan getaran).
 - **Rakaman Aktiviti:** Menjejak GPS, Kadar Denyutan Jantung dan menyimpan perlawanan sebagai aktiviti Bola Sepak.
-- **Skrin Sentuh Sahaja:** Dioptimumkan untuk Fenix 7/8, Epix, Venu dan model sentuh Forerunner.
+- **Skrin Sentuh atau Butang:** Ketik skrin atau gunakan butang fizikal (skrin sentuh boleh dinyahdayakan dalam tetapan aplikasi). Turut berfungsi pada Instinct 3 dan Instinct E yang hanya mempunyai butang.
 
 ## Kawalan
 

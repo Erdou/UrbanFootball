@@ -7,7 +7,7 @@ Parim juhtpaneel sinu vabaaja- ja 5-a-side mängudeks.
 - **Tulemustabel:** Puuduta vasakut (Meeskond A) voi paremat (Meeskond B), et lisada varat.
 - **Varavavahi taimer:** Puuduta alumist ala, et lahtestada varavavahi taimer (vibratsiooniga).
 - **Tegevuse salvestamine:** Jalgib GPS-i, pulssi ja salvestab matsi kui jalgpallitegevuse.
-- **Ainult puuteekraan:** Optimeeritud Fenix 7/8, Epix, Venu ja Forerunner puutemudelitele.
+- **Puuteekraan või nupud:** Puuduta ekraani või kasuta füüsilisi nuppe (puuteekraani saab rakenduse seadetes keelata). Töötab ka ainult nuppudega kelladel Instinct 3 ja Instinct E.
 
 ## Juhtimine
 
