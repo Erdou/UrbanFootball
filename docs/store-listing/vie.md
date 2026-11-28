@@ -7,7 +7,7 @@ Bảng điều khiển tối ưu cho các trận đấu phủi và 5-a-side.
 - **Bảng tỉ số:** Chạm trái (Đội A) hoặc phải (Đội B) để thêm bàn thắng.
 - **Bộ đếm thời gian thủ môn:** Chạm vùng phía dưới để đặt lại bộ đếm thời gian thủ môn (có rung).
 - **Ghi lại hoạt động:** Theo dõi GPS, nhịp tim và lưu trận đấu dưới dạng hoạt động bóng đá.
-- **Màn hình cảm ứng hoặc nút bấm:** Chạm vào màn hình hoặc dùng nút vật lý (có thể tắt màn hình cảm ứng trong cài đặt ứng dụng). Hoạt động cả trên Instinct 3 và Instinct E chỉ có nút bấm.
+- **Màn hình cảm ứng hoặc nút bấm:** Chạm vào màn hình hoặc dùng nút vật lý (có thể tắt cảm ứng trong cài đặt ứng dụng). Cũng hoạt động trên Instinct 3 và Instinct E, vốn chỉ có nút bấm.
 
 ## Điều khiển
 

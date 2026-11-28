@@ -7,7 +7,7 @@ Le tableau de bord ultime pour vos matchs improvisés et vos parties à 5-a-side
 - **Tableau de score :** Appuyez à gauche (Équipe A) ou à droite (Équipe B) pour ajouter des buts.
 - **Chrono Gardien :** Appuyez sur la zone inférieure pour réinitialiser le chrono du gardien (avec vibration).
 - **Enregistrement d'activité :** Suit le GPS, la fréquence cardiaque et enregistre le match en tant qu'activité Football.
-- **Écran tactile ou boutons :** Appuyez sur l'écran ou utilisez les boutons physiques (l'écran tactile peut être désactivé dans les paramètres de l'application). Fonctionne aussi sur les Instinct 3 et Instinct E, sans écran tactile.
+- **Écran tactile ou boutons :** Appuyez sur l'écran ou utilisez les boutons physiques (l'écran tactile peut être désactivé dans les paramètres de l'application). Fonctionne aussi sur les montres Instinct 3 et Instinct E, qui n'ont que des boutons.
 
 ## Commandes
 
