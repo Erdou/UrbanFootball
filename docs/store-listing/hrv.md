@@ -7,7 +7,7 @@ Najbolja nadzorna ploca za vase rekreativne utakmice i 5-a-side mецeve.
 - **Semafor:** Dodirnite lijevo (Tim A) ili desno (Tim B) za dodavanje golova.
 - **Mjerac vremena vratara:** Dodirnite donje podrucje za resetiranje mjeraca vremena vratara (s vibracijom).
 - **Snimanje aktivnosti:** Prati GPS, puls i sprema utakmicu kao nogometnu aktivnost.
-- **Samo zaslon na dodir:** Optimizirano za Fenix 7/8, Epix, Venu i Forerunner modele s zaslonom na dodir.
+- **Zaslon na dodir ili gumbi:** Dodirnite zaslon ili koristite fizičke gumbe (zaslon na dodir može se onemogućiti u postavkama aplikacije). Radi i na satovima Instinct 3 i Instinct E, koji imaju samo gumbe.
 
 ## Upravljanje
 

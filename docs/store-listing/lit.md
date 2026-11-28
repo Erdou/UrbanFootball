@@ -7,7 +7,7 @@ Geriausia prietaisu skydelis tavo draugiskoms ir 5-a-side rungtyneems.
 - **Rezultatu lenta:** Bakstelekite kaire (Komanda A) arba desine (Komanda B), kad prideetumete ivarti.
 - **Vartininko laikmatis:** Bakstelekite apatine zona, kad atstatytumete vartininko laikmati (su vibracija).
 - **Veiklos irasymas:** Seka GPS, sirdies ritma ir issaugo rungtynes kaip futbolo veikla.
-- **Tik jutiklinis ekranas:** Optimizuota Fenix 7/8, Epix, Venu ir Forerunner jutikliniams modeliams.
+- **Jutiklinis ekranas arba mygtukai:** Bakstelėkite ekraną arba naudokite fizinius mygtukus (jutiklinį ekraną galima išjungti programėlės nustatymuose). Veikia ir su tik mygtukais valdomais Instinct 3 bei Instinct E laikrodžiais.
 
 ## Valdymas
 

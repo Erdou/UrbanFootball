@@ -7,7 +7,7 @@ Panoul suprem pentru meciurile tale amicale și partidele de 5-a-side.
 - **Tablou de scor:** Atinge stânga (Echipa A) sau dreapta (Echipa B) pentru a adăuga goluri.
 - **Cronometru Portar:** Atinge zona inferioară pentru a reseta cronometrul portarului (cu vibrație).
 - **Înregistrare Activitate:** Urmărește GPS, frecvența cardiacă și salvează meciul ca activitate de Fotbal.
-- **Doar ecran tactil:** Optimizat pentru Fenix 7/8, Epix, Venu și modelele tactile Forerunner.
+- **Ecran tactil sau butoane:** Atinge ecranul sau folosește butoanele fizice (ecranul tactil poate fi dezactivat din setările aplicației). Funcționează și pe Instinct 3 și Instinct E, care au doar butoane.
 
 ## Comenzi
 

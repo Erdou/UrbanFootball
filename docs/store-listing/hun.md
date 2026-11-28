@@ -7,7 +7,7 @@ A legjobb muszerfalaz alkalmi es 5-a-side meccseidhez.
 - **Eredmenytabla:** Erintsd meg a bal oldalt (A csapat) vagy a jobb oldalt (B csapat) a golok hozzaadasahoz.
 - **Kapus idozito:** Erintsd meg az also teruletet a kapus idozito visszaallitasahoz (rezgessel).
 - **Tevekenyesg rogzitese:** Koveti a GPS-t, a pulzust, es elmenti a meccset focitevekenyegkent.
-- **Csak erintokepernyo:** Optimalizalva Fenix 7/8, Epix, Venu es Forerunner erintes modellek szamara.
+- **Érintőképernyő vagy gombok:** Érintsd meg a képernyőt, vagy használd a fizikai gombokat (az érintőképernyő letiltható az alkalmazás beállításaiban). A csak gombokkal vezérelhető Instinct 3 és Instinct E órákon is működik.
 
 ## Vezerles
 
