@@ -19,6 +19,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const VISIBLE_ITEM_COUNT = 3;
     // 260 px reference gaps used on scaled screens.
     const TIMER_TO_FIRST_ITEM_GAP = 22;
+    const TIGHT_TIMER_TO_FIRST_ITEM_GAP = 6;
     const ITEM_GAP = 3;
     const ITEM_ICON_X = 52;
     const ITEM_TEXT_X = 78;
@@ -35,6 +36,8 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     var _itemSpacing = ITEM_SPACING;
     var _visibleItemCount = VISIBLE_ITEM_COUNT;
     var _itemBottomLimit = null;
+    var _timerFont = Graphics.FONT_LARGE;
+    var _rowFont = Graphics.FONT_MEDIUM;
     var _resumeLabel = null;
     var _saveLabel = null;
     var _discardLabel = null;
@@ -269,10 +272,44 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         return Math.sqrt((radius * radius) - (dy * dy)).toNumber();
     }
 
+    function hasHiddenItems() {
+        return _visibleItemCount < MENU_ITEM_COUNT;
+    }
+
+    // Tries a timer font, row font and gap set; keeps it when all rows stay above the limit.
+    function tryLayout(height, timerFont, rowFont, tightGaps) {
+        var rowHeight = Graphics.getFontHeight(rowFont);
+        var timerBottom = _timerY + Graphics.getFontHeight(timerFont);
+        var itemStartY = timerBottom + UrbanFootballLayout.scaleY(TIGHT_TIMER_TO_FIRST_ITEM_GAP, height);
+        var itemSpacing = rowHeight + UrbanFootballLayout.scaleY(ITEM_GAP, height);
+        if (!tightGaps) {
+            itemStartY = UrbanFootballLayout.scaleY(ITEM_START_Y, height);
+            if (itemStartY < timerBottom + UrbanFootballLayout.scaleY(TIMER_TO_FIRST_ITEM_GAP, height)) {
+                itemStartY = timerBottom + UrbanFootballLayout.scaleY(TIMER_TO_FIRST_ITEM_GAP, height);
+            }
+            if (itemSpacing < UrbanFootballLayout.scaleY(ITEM_SPACING, height)) {
+                itemSpacing = UrbanFootballLayout.scaleY(ITEM_SPACING, height);
+            }
+        }
+
+        if ((itemStartY + (itemSpacing * (MENU_ITEM_COUNT - 1)) + rowHeight) > _itemBottomLimit) {
+            return false;
+        }
+        _timerFont = timerFont;
+        _rowFont = rowFont;
+        _itemStartY = itemStartY;
+        _itemSpacing = itemSpacing;
+        _visibleItemCount = MENU_ITEM_COUNT;
+        return true;
+    }
+
     // Places the timer and menu rows. Scaled screens keep the reference gaps around the real font
-    // heights and show only the rows whose icons stay inside the ring and above the clock; the
-    // remaining rows scroll into view like the reference list.
-    function updateLayout(width, height, rowHeight, clockTop) as Void {
+    // heights, as long as every row icon stays inside the ring and above the clock. Otherwise the
+    // gaps tighten, then the rows and the timer use smaller fonts. Only when nothing fits (very tall
+    // CJK fonts on small rectangular screens) do the last rows scroll into view.
+    function updateLayout(width, height, clockTop) as Void {
+        _timerFont = Graphics.FONT_LARGE;
+        _rowFont = Graphics.FONT_MEDIUM;
         if (!UrbanFootballLayout.isScaled(height)) {
             _timerTitleY = TIMER_TITLE_Y;
             _timerY = TIMER_Y;
@@ -291,24 +328,27 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             _timerY = minTimerY;
         }
 
-        _itemStartY = UrbanFootballLayout.scaleY(ITEM_START_Y, height);
-        var minItemStartY = _timerY + Graphics.getFontHeight(Graphics.FONT_LARGE) + UrbanFootballLayout.scaleY(TIMER_TO_FIRST_ITEM_GAP, height);
-        if (_itemStartY < minItemStartY) {
-            _itemStartY = minItemStartY;
-        }
-
-        _itemSpacing = UrbanFootballLayout.scaleY(ITEM_SPACING, height);
-        if (_itemSpacing < rowHeight + UrbanFootballLayout.scaleY(ITEM_GAP, height)) {
-            _itemSpacing = rowHeight + UrbanFootballLayout.scaleY(ITEM_GAP, height);
-        }
-
         var iconLeft = UrbanFootballLayout.scaleX(ITEM_ICON_X, width, height) - (UrbanFootballLayout.scaleX(ITEM_ICON_SIZE, width, height) / 2);
         _itemBottomLimit = UrbanFootballLayout.getCircleBottomAt(height, getRingInnerRadius(width, height), (width / 2) - iconLeft);
         if (clockTop != null && (clockTop - CLOCK_CLEARANCE) < _itemBottomLimit) {
             _itemBottomLimit = clockTop - CLOCK_CLEARANCE;
         }
 
-        _visibleItemCount = VISIBLE_ITEM_COUNT;
+        var timerFonts = [Graphics.FONT_LARGE, Graphics.FONT_LARGE, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM];
+        var rowFonts = [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_TINY];
+        for (var i = 0; i < timerFonts.size(); i += 1) {
+            if (tryLayout(height, timerFonts[i], rowFonts[i], false) || tryLayout(height, timerFonts[i], rowFonts[i], true)) {
+                return;
+            }
+        }
+
+        // Nothing fits: keep the smallest fonts and tight gaps, and scroll the remaining rows.
+        var rowHeight = Graphics.getFontHeight(Graphics.FONT_TINY);
+        _timerFont = Graphics.FONT_MEDIUM;
+        _rowFont = Graphics.FONT_TINY;
+        _itemStartY = _timerY + Graphics.getFontHeight(Graphics.FONT_MEDIUM) + UrbanFootballLayout.scaleY(TIGHT_TIMER_TO_FIRST_ITEM_GAP, height);
+        _itemSpacing = rowHeight + UrbanFootballLayout.scaleY(ITEM_GAP, height);
+        _visibleItemCount = MENU_ITEM_COUNT;
         while (_visibleItemCount > 1 && (_itemStartY + (_itemSpacing * (_visibleItemCount - 1)) + rowHeight) > _itemBottomLimit) {
             _visibleItemCount -= 1;
         }
@@ -329,9 +369,6 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         var width = dc.getWidth();
         var height = dc.getHeight();
         var centerX = width / 2;
-        var rowFont = Graphics.FONT_MEDIUM;
-        var rowHeight = dc.getFontHeight(rowFont);
-
         var app = Application.getApp() as UrbanFootballApp;
         var timeText = null;
         var clockTop = null;
@@ -341,7 +378,9 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             clockTop = _clockRenderer.getTopInsideCircle(dc, height, clockRadius, timeText);
         }
 
-        updateLayout(width, height, rowHeight, clockTop);
+        updateLayout(width, height, clockTop);
+        var rowFont = _rowFont;
+        var rowHeight = dc.getFontHeight(rowFont);
         var scrollOffset = getScrollOffset();
         var maxOffset = MENU_ITEM_COUNT - _visibleItemCount;
 
@@ -351,7 +390,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         var timerText = formatActivityTime();
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         UrbanFootballLayout.drawFittedText(dc, centerX, _timerTitleY, Graphics.FONT_XTINY, _timerTitle, width, height);
-        dc.drawText(centerX, _timerY, Graphics.FONT_LARGE, timerText, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(centerX, _timerY, _timerFont, timerText, Graphics.TEXT_JUSTIFY_CENTER);
 
         for (var i = 0; i < _visibleItemCount; i += 1) {
             var itemIndex = scrollOffset + i;
