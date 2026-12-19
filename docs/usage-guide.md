@@ -5,7 +5,7 @@
 When you launch the app, these configuration screens appear before the main activity screen:
 
 1. **Environment** — Choose **Outdoor** (GPS enabled) or **Indoor** (GPS off).
-2. **Match Timer** — Choose **No** (default) to keep the game time counting up, or **Yes** to count the match down. If enabled, pick the **total** match duration (1–99 minutes, default 90), then answer **Half-time**: **Yes** (default) splits it into two equal halves with a break, **No** plays it in one go. See [Match Timer](#match-timer).
+2. **Match Timer** — Choose **No** (default) to keep the game time counting up, or **Yes** to count the match down. If enabled, pick the **total** match duration (1–99 minutes, default 90), then answer **Half-time**: **Yes** (default) splits it into two equal halves and asks for the break length, **No** plays it in one go. See [Match Timer](#match-timer).
 3. **Goalie Timer** — Choose **Yes** to enable or **No** to disable. If enabled, pick a duration (1–99 minutes, default 7).
 
 Navigate these screens with the **UP/DOWN** buttons to move between options and **START** to confirm. You can also tap an option directly on the touchscreen. **BACK** returns to the previous screen.
@@ -91,7 +91,7 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 - Each running exclusion shows its remaining time in red under the team's score, soonest first. When two countdowns do not fit side by side, they are stacked; when there is no room for that either (Venu Sq 2), the soonest one is shown with the number of other running exclusions, for example `0:32 +1`.
 - Up to **2 exclusions per team** run at the same time. A third one is refused with a double short buzz.
 - When an exclusion ends, the watch gives **three long buzzes**. Exclusions ending at nearly the same time are announced one after the other, and goalie overtime pulses wait until the alert is over.
-- Exclusions pause with the activity (like the goalie timer) and resume when you resume it. Saving or discarding the activity clears them.
+- Exclusions pause with the activity (like the goalie timer) and resume when you resume it. With the match timer on, they also stop during the half-time break and after full time. Saving or discarding the activity clears them.
 - While the picker is open, **START does not pause**; press it again once the picker is closed.
 - Holding DOWN is not used: on fenix, epix and Forerunner watches it opens the watch's own music controls.
 - Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70, D2 Air X10): hold the bottom button (Score Adjust Mode, where available), press the top button, then tap the team's half; or hold the screen, then tap. Exclusions are not available there when the touchscreen is disabled.
@@ -103,16 +103,15 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 By default the game time counts up from kick-off, exactly as before. To count the match down instead, answer **Yes** to **Match timer** during setup:
 
 - **Match duration** is the total length of the match (default 90 minutes; the starting value can be changed with **Default match length** in the app settings).
-- **Half-time: Yes** splits it into two equal halves (90 → 2 × 45:00, 45 → 2 × 22:30) with a break in between. **No** plays a single period of the full length.
+- **Half-time: Yes** splits it into two equal halves (90 → 2 × 45:00, 45 → 2 × 22:30), then **Break duration** sets the half-time break: 15 minutes for a 90-minute match, in proportion otherwise (match length ÷ 6, rounded to the nearest minute: 60 → 10, 45 → 8, 30 → 5), at least 1 minute. **No** plays a single period of the full length.
 
-Your answers are kept while the app stays open (going back through setup shows them again) and reset to the defaults the next time it starts.
+Your answers are kept while the app stays open (going back through setup shows them again) and reset to the defaults the next time it starts. Changing the match duration brings the break back to its proportional value.
 
-Two more options live in Urban Football's app settings in Connect IQ (Garmin Connect app or Garmin Express):
+Two options live in Urban Football's app settings in Connect IQ (Garmin Connect app or Garmin Express):
 
 | Setting | Values | Default |
 |---|---|---|
 | **Default match length (min)** | 1–99 | 90 |
-| **Half-time break (min)** | 0–30 (0 = second half starts straight away) | 5 |
 | **Warning before period end (min, 0 = off)** | 0–10 | 2 |
 
 With the match timer on, the game time line counts down instead:
@@ -123,6 +122,8 @@ With the match timer on, the game time line counts down instead:
 - When the last period reaches zero the line shows **Full time**. The activity keeps recording and scores can still be changed until you pause and save.
 
 The match timer is independent of the goalie timer: resetting or reconfiguring the goalie timer never touches it. Pausing the activity pauses the match timer (half or break), and resuming continues it where it stopped. Settings changed during a match apply to the next match.
+
+Temporary exclusions stop counting during the half-time break and after full time: the rest of an exclusion is served at the start of the second half, as with temporary dismissals in the laws of the game.
 
 ### Match Alerts
 
