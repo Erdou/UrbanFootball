@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">罰下時長（分鐘）</string>
     <string id="exclusionPickerLabel">罰下</string>
     <string id="exclusionScoreAdjustHint">罰下: START</string>
+    <string id="matchListTitle">比賽列表</string>
+    <string id="newMatchConfirmTitle">新比賽？</string>
     <string id="settingGoaliePreAlertTitle">守門員提前提醒</string>
     <string id="settingGoaliePreAlertOff">關閉</string>
     <string id="settingGoaliePreAlert15s">15秒</string>

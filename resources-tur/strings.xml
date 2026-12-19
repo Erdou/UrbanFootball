@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">İhraç süresi (dk)</string>
     <string id="exclusionPickerLabel">İhraç</string>
     <string id="exclusionScoreAdjustHint">İhraç: START</string>
+    <string id="matchListTitle">Maçlar</string>
+    <string id="newMatchConfirmTitle">Yeni maç?</string>
     <string id="settingGoaliePreAlertTitle">Kaleci ön uyarısı</string>
     <string id="settingGoaliePreAlertOff">Kapalı</string>
     <string id="settingGoaliePreAlert15s">15 sn</string>

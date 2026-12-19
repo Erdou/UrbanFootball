@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Dauer der Zeitstrafe (min)</string>
     <string id="exclusionPickerLabel">Zeitstrafe</string>
     <string id="exclusionScoreAdjustHint">Zeitstrafe: START</string>
+    <string id="matchListTitle">Spiele</string>
+    <string id="newMatchConfirmTitle">Neues Spiel?</string>
     <string id="settingGoaliePreAlertTitle">Torwart-Vorwarnung</string>
     <string id="settingGoaliePreAlertOff">Aus</string>
     <string id="settingGoaliePreAlert15s">15 s</string>

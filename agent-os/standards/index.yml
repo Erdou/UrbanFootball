@@ -17,6 +17,8 @@ game-logic:
     description: One-shot double vibration before goalie time runs out, re-armed per cycle
   goalie-timer-state-machine:
     description: Clock-reference countdown that survives app suspend/resume
+  match-history-model:
+    description: Finished matches of the activity as pure data; New match closes a lap and restarts the match
   overtime-pulse-alert:
     description: Interval-deduped vibration pulses during goalie overtime
   save-discard-deferred-exit:

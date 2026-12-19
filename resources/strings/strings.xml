@@ -41,6 +41,8 @@
     <string id="settingExclusionDurationTitle">Exclusion duration (min)</string>
     <string id="exclusionPickerLabel">Exclusion</string>
     <string id="exclusionScoreAdjustHint">Exclusion: START</string>
+    <string id="matchListTitle">Matches</string>
+    <string id="newMatchConfirmTitle">New match?</string>
     <string id="settingGoaliePreAlertTitle">Goalie early warning</string>
     <string id="settingGoaliePreAlertOff">Off</string>
     <string id="settingGoaliePreAlert15s">15 s</string>

@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Длительность удаления (мин)</string>
     <string id="exclusionPickerLabel">Удаление</string>
     <string id="exclusionScoreAdjustHint">Удаление: START</string>
+    <string id="matchListTitle">Матчи</string>
+    <string id="newMatchConfirmTitle">Новый матч?</string>
     <string id="settingGoaliePreAlertTitle">Предупреждение вратарю</string>
     <string id="settingGoaliePreAlertOff">Выкл.</string>
     <string id="settingGoaliePreAlert15s">15 сек</string>

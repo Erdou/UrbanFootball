@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">משך הרחקה (דק)</string>
     <string id="exclusionPickerLabel">הרחקה</string>
     <string id="exclusionScoreAdjustHint">הרחקה: START</string>
+    <string id="matchListTitle">משחקים</string>
+    <string id="newMatchConfirmTitle">משחק חדש?</string>
     <string id="settingGoaliePreAlertTitle">התראה מוקדמת לשוער</string>
     <string id="settingGoaliePreAlertOff">כבוי</string>
     <string id="settingGoaliePreAlert15s">15 שנ׳</string>
