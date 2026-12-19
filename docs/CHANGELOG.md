@@ -9,6 +9,7 @@
 - **Several matches in one activity** — **Matches** in the pause menu lists the scores of the matches played in the activity and starts a new match after a confirmation: the score goes back to 0 – 0, the game time and the goalie timer restart, and the recording continues. Each match is saved as its own lap, with its left and right team score in the Garmin Connect laps; the activity summary adds up the goals of all matches. An activity with a single match keeps a single lap and the same summary score as before.
 - **Goalie early warning** — choose **15 s**, **30 s**, **1 min** or **2 min** under **Goalie early warning** in app settings to get one short double vibration before the goalie timer runs out, distinct from the overtime pulse. Off by default.
 - **Dark match screen** — set **Match screen theme** to **Dark** in app settings for a black background with light text during the match. **Light** stays the default and looks exactly as before; the time-of-day clock follows the chosen theme.
+- **More supported watches** — fēnix 9, fēnix 9 Pro and fēnix 9 Pro Solar, Enduro 4, Forerunner 70, 170 and 170 Music, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3) and MARQ Aviator (Gen 2).
 - **Goalie timer reset on conceded goal** — set **Reset goalie timer when my team concedes** in app settings to say which score is your team's; the goalie countdown then restarts by itself each time the other side scores. Undoing that goal within the 3-second window brings the previous countdown back. Off by default.
 
 ## [1.0.2] - 2026-04-06
