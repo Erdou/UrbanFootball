@@ -32,4 +32,10 @@
     <string id="sessionNameOutdoor">Urban Football Utomhus</string>
     <string id="settingDisableTouchscreenTitle">Inaktivera pekskärm</string>
     <string id="settingShowTimeOfDayTitle">Visa klockslag</string>
+    <string id="settingGoaliePreAlertTitle">Förvarning till målvakt</string>
+    <string id="settingGoaliePreAlertOff">Av</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

@@ -32,4 +32,10 @@
     <string id="sessionNameOutdoor">Urban Football خارجي</string>
     <string id="settingDisableTouchscreenTitle">تعطيل الشاشة اللمسية</string>
     <string id="settingShowTimeOfDayTitle">إظهار الوقت الحالي</string>
+    <string id="settingGoaliePreAlertTitle">تنبيه مسبق لمؤقت الحارس</string>
+    <string id="settingGoaliePreAlertOff">إيقاف</string>
+    <string id="settingGoaliePreAlert15s">15 ث</string>
+    <string id="settingGoaliePreAlert30s">30 ث</string>
+    <string id="settingGoaliePreAlert1min">1 د</string>
+    <string id="settingGoaliePreAlert2min">2 د</string>
 </strings>

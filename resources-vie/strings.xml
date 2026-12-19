@@ -32,4 +32,10 @@
     <string id="sessionNameOutdoor">Urban Football Ngoài trời</string>
     <string id="settingDisableTouchscreenTitle">Tắt màn hình cảm ứng</string>
     <string id="settingShowTimeOfDayTitle">Hiển thị giờ hiện tại</string>
+    <string id="settingGoaliePreAlertTitle">Cảnh báo sớm thủ môn</string>
+    <string id="settingGoaliePreAlertOff">Tắt</string>
+    <string id="settingGoaliePreAlert15s">15 giây</string>
+    <string id="settingGoaliePreAlert30s">30 giây</string>
+    <string id="settingGoaliePreAlert1min">1 phút</string>
+    <string id="settingGoaliePreAlert2min">2 phút</string>
 </strings>

@@ -32,4 +32,10 @@
     <string id="sessionNameOutdoor">Urban Football Exterior</string>
     <string id="settingDisableTouchscreenTitle">Desativar ecrã tátil</string>
     <string id="settingShowTimeOfDayTitle">Mostrar hora atual</string>
+    <string id="settingGoaliePreAlertTitle">Pré-alerta do goleiro</string>
+    <string id="settingGoaliePreAlertOff">Desligado</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

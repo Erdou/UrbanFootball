@@ -32,4 +32,10 @@
     <string id="sessionNameOutdoor">Urban Football Vonku</string>
     <string id="settingDisableTouchscreenTitle">Vypnúť dotykovú obrazovku</string>
     <string id="settingShowTimeOfDayTitle">Zobraziť aktuálny čas</string>
+    <string id="settingGoaliePreAlertTitle">Včasné upozornenie brankára</string>
+    <string id="settingGoaliePreAlertOff">Vypnuté</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

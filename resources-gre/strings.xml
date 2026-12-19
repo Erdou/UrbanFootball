@@ -32,4 +32,10 @@
     <string id="sessionNameOutdoor">Urban Football Εξωτερικό</string>
     <string id="settingDisableTouchscreenTitle">Απενεργοποίηση οθόνης αφής</string>
     <string id="settingShowTimeOfDayTitle">Εμφάνιση ώρας</string>
+    <string id="settingGoaliePreAlertTitle">Προειδοποίηση τερματοφύλακα</string>
+    <string id="settingGoaliePreAlertOff">Ανενεργή</string>
+    <string id="settingGoaliePreAlert15s">15 δ</string>
+    <string id="settingGoaliePreAlert30s">30 δ</string>
+    <string id="settingGoaliePreAlert1min">1 λ</string>
+    <string id="settingGoaliePreAlert2min">2 λ</string>
 </strings>

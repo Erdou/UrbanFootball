@@ -29,6 +29,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _goalieSettingsReturnToMain = false;
     var _touchscreenDisabled = false;
     var _timeOfDayVisible = false;
+    var _goaliePreAlertSeconds = 0;
 
     function initialize() {
         AppBase.initialize();
@@ -56,6 +57,13 @@ class UrbanFootballApp extends Application.AppBase {
         } catch (ex) {
             _timeOfDayVisible = false;
         }
+
+        try {
+            var preAlert = Application.Properties.getValue("goaliePreAlertSeconds");
+            _goaliePreAlertSeconds = ((preAlert instanceof Toybox.Lang.Number) && preAlert > 0) ? preAlert : 0;
+        } catch (ex) {
+            _goaliePreAlertSeconds = 0;
+        }
     }
 
     function onSettingsChanged() as Void {
@@ -69,6 +77,10 @@ class UrbanFootballApp extends Application.AppBase {
 
     function isTouchscreenDisabled() {
         return _touchscreenDisabled;
+    }
+
+    function getGoaliePreAlertSeconds() {
+        return _goaliePreAlertSeconds;
     }
 
     function onStop(state) {

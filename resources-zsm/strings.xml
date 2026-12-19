@@ -32,4 +32,10 @@
     <string id="sessionNameOutdoor">Urban Football Luar</string>
     <string id="settingDisableTouchscreenTitle">Nyahdayakan skrin sentuh</string>
     <string id="settingShowTimeOfDayTitle">Paparkan waktu semasa</string>
+    <string id="settingGoaliePreAlertTitle">Amaran awal penjaga gol</string>
+    <string id="settingGoaliePreAlertOff">Mati</string>
+    <string id="settingGoaliePreAlert15s">15 saat</string>
+    <string id="settingGoaliePreAlert30s">30 saat</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

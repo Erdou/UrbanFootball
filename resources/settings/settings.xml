@@ -7,4 +7,14 @@
              title="@Strings.settingShowTimeOfDayTitle">
         <settingConfig type="boolean" />
     </setting>
+    <setting propertyKey="@Properties.goaliePreAlertSeconds"
+             title="@Strings.settingGoaliePreAlertTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.settingGoaliePreAlertOff</listEntry>
+            <listEntry value="15">@Strings.settingGoaliePreAlert15s</listEntry>
+            <listEntry value="30">@Strings.settingGoaliePreAlert30s</listEntry>
+            <listEntry value="60">@Strings.settingGoaliePreAlert1min</listEntry>
+            <listEntry value="120">@Strings.settingGoaliePreAlert2min</listEntry>
+        </settingConfig>
+    </setting>
 </settings>

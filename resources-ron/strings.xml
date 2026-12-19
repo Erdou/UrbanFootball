@@ -32,4 +32,10 @@
     <string id="sessionNameOutdoor">Urban Football Exterior</string>
     <string id="settingDisableTouchscreenTitle">Dezactivați ecranul tactil</string>
     <string id="settingShowTimeOfDayTitle">Afișează ora curentă</string>
+    <string id="settingGoaliePreAlertTitle">Pre-alertă portar</string>
+    <string id="settingGoaliePreAlertOff">Dezactivat</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

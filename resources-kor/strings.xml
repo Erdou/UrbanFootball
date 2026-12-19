@@ -32,4 +32,10 @@
     <string id="sessionNameOutdoor">Urban Football 실외</string>
     <string id="settingDisableTouchscreenTitle">터치스크린 비활성화</string>
     <string id="settingShowTimeOfDayTitle">현재 시간 표시</string>
+    <string id="settingGoaliePreAlertTitle">골키퍼 사전 알림</string>
+    <string id="settingGoaliePreAlertOff">끄기</string>
+    <string id="settingGoaliePreAlert15s">15초</string>
+    <string id="settingGoaliePreAlert30s">30초</string>
+    <string id="settingGoaliePreAlert1min">1분</string>
+    <string id="settingGoaliePreAlert2min">2분</string>
 </strings>

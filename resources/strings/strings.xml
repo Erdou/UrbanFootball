@@ -34,4 +34,10 @@
     <string id="sessionNameOutdoor">Urban Football Ext</string>
     <string id="settingDisableTouchscreenTitle">Disable touchscreen</string>
     <string id="settingShowTimeOfDayTitle">Show time of day</string>
+    <string id="settingGoaliePreAlertTitle">Goalie early warning</string>
+    <string id="settingGoaliePreAlertOff">Off</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

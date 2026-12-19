@@ -4,6 +4,7 @@
 
 ### Added
 - **Optional time-of-day clock** — enable **Show time of day** in app settings to see the watch's local time before kickoff, during the match, and while paused. Disabled by default; respects the watch's 12/24-hour setting.
+- **Goalie early warning** — choose **15 s**, **30 s**, **1 min** or **2 min** under **Goalie early warning** in app settings to get one short double vibration before the goalie timer runs out, distinct from the overtime pulse. Off by default.
 
 ## [1.0.2] - 2026-04-06
 

@@ -32,4 +32,10 @@
     <string id="sessionNameOutdoor">Urban Football Buiten</string>
     <string id="settingDisableTouchscreenTitle">Touchscreen uitschakelen</string>
     <string id="settingShowTimeOfDayTitle">Tijdstip weergeven</string>
+    <string id="settingGoaliePreAlertTitle">Vroege waarschuwing keeper</string>
+    <string id="settingGoaliePreAlertOff">Uit</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

@@ -1,4 +1,5 @@
 <properties>
     <property id="disableTouchscreen" type="boolean">false</property>
     <property id="showTimeOfDay" type="boolean">false</property>
+    <property id="goaliePreAlertSeconds" type="number">0</property>
 </properties>
