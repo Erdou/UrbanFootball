@@ -74,8 +74,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         var maxOffset = MENU_ITEM_COUNT - _visibleItemCount;
         var closestIndex = 0;
         var closestDistance = 9999;
+        // Compare with row centres so a tap lands on the row drawn under the finger.
+        var halfRowHeight = Graphics.getFontHeight(_rowFont) / 2;
         for (var i = 0; i < _visibleItemCount; i += 1) {
-            var rowY = _itemStartY + (i * _itemSpacing);
+            var rowY = _itemStartY + (i * _itemSpacing) + halfRowHeight;
             var distance = y - rowY;
             if (distance < 0) {
                 distance = -distance;
@@ -87,7 +89,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         }
 
         if (scrollOffset < maxOffset) {
-            var peekY = _itemStartY + (_visibleItemCount * _itemSpacing);
+            var peekY = _itemStartY + (_visibleItemCount * _itemSpacing) + halfRowHeight;
             var peekDistance = y - peekY;
             if (peekDistance < 0) {
                 peekDistance = -peekDistance;

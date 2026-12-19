@@ -45,7 +45,8 @@ class UrbanFootballEnvironmentView extends WatchUi.View {
 
     function selectFromTap(y) as Void {
         var layout = getLayout(System.getDeviceSettings().screenHeight) as Lang.Array;
-        var midpoint = layout[2] + (layout[3] / 2);
+        // Halfway between the two row centres, so a tap lands on the row drawn under the finger.
+        var midpoint = layout[2] + (layout[3] / 2) + (Graphics.getFontHeight(layout[4]) / 2);
         if (y < midpoint) {
             _selectedIndex = 0;
         } else {

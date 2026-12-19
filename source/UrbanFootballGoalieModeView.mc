@@ -73,12 +73,14 @@ class UrbanFootballGoalieModeView extends WatchUi.View {
         var layout = getLayout(System.getDeviceSettings().screenHeight) as Lang.Array;
         var firstOptionY = layout[2];
         var rowSpacing = layout[3];
+        var halfRowHeight = Graphics.getFontHeight(layout[4]) / 2;
         var optionCount = getOptionCount();
 
+        // Closest row centre, so a tap lands on the row drawn under the finger.
         var closestIndex = 0;
         var closestDistance = 9999;
         for (var i = 0; i < optionCount; i += 1) {
-            var rowY = firstOptionY + (rowSpacing * i);
+            var rowY = firstOptionY + (rowSpacing * i) + halfRowHeight;
             var distance = y - rowY;
             if (distance < 0) {
                 distance = -distance;
