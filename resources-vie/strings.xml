@@ -34,4 +34,8 @@
     <string id="settingShowTimeOfDayTitle">Hiển thị giờ hiện tại</string>
     <string id="fitScoreLeftLabel">Tỷ số đội bên trái</string>
     <string id="fitScoreRightLabel">Tỷ số đội bên phải</string>
+    <string id="settingEnableExclusionsTitle">Truất quyền tạm thời</string>
+    <string id="settingExclusionDurationTitle">Thời gian truất quyền (phút)</string>
+    <string id="exclusionPickerLabel">Truất quyền</string>
+    <string id="exclusionScoreAdjustHint">Truất quyền: START</string>
 </strings>
