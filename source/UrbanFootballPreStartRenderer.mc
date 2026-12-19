@@ -5,14 +5,57 @@ class UrbanFootballPreStartRenderer {
     const PRESTART_BG_COLOR = Graphics.COLOR_BLACK;
     const READY_INDICATOR_START_DEG = 40;
     const READY_INDICATOR_END_DEG = 22;
+    const READY_INDICATOR_PEN_WIDTH = 6;
+    const READY_INDICATOR_INSET = 8;
     const OVERLAY_RING_PEN_WIDTH = 6;
+    const ICON_TOP_OFFSET = 60;
+    const ICON_TITLE_GAP = 12;
+    const TITLE_OFFSET = 8;
+    const GOALIE_OFFSET = 44;
+    const CLOCK_CLEARANCE = 4;
 
     function initialize() {
     }
 
-    function drawScreen(dc, width, height, footIcon, title, goalieTimerEnabled, goalieTimeText, showReadyIndicator) as Void {
+    // clockTop is null when the time of day is hidden.
+    function drawScreen(dc, width, height, footIcon, title, goalieTimerEnabled, goalieTimeText, showReadyIndicator, clockTop) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
+        var titleY = centerY + TITLE_OFFSET;
+        var goalieY = centerY + GOALIE_OFFSET;
+        var iconY = centerY - ICON_TOP_OFFSET;
+
+        if (UrbanFootballLayout.isScaled(height)) {
+            titleY = centerY + UrbanFootballLayout.scaleY(TITLE_OFFSET, height);
+            // The reference lets the goalie line start where the title line ends.
+            goalieY = centerY + UrbanFootballLayout.scaleY(GOALIE_OFFSET, height);
+            var titleBottom = titleY + dc.getFontHeight(Graphics.FONT_MEDIUM) - UrbanFootballLayout.scaleY(1, height);
+            if (goalieY < titleBottom) {
+                goalieY = titleBottom;
+            }
+
+            var iconHeight = 0;
+            if (footIcon != null) {
+                iconHeight = footIcon.getHeight();
+            }
+            iconY = titleY - UrbanFootballLayout.scaleY(ICON_TITLE_GAP, height) - iconHeight;
+
+            if (clockTop != null) {
+                var lowest = titleY + dc.getFontHeight(Graphics.FONT_MEDIUM);
+                if (goalieTimerEnabled) {
+                    lowest = goalieY + dc.getFontHeight(Graphics.FONT_SMALL);
+                }
+                var lift = lowest + CLOCK_CLEARANCE - clockTop;
+                if (lift > iconY) {
+                    lift = iconY;
+                }
+                if (lift > 0) {
+                    iconY -= lift;
+                    titleY -= lift;
+                    goalieY -= lift;
+                }
+            }
+        }
 
         dc.setColor(PRESTART_BG_COLOR, PRESTART_BG_COLOR);
         dc.clear();
@@ -20,17 +63,14 @@ class UrbanFootballPreStartRenderer {
 
         if (footIcon != null) {
             var iconX = centerX - (footIcon.getWidth() / 2);
-            var iconY = centerY - 60;
             dc.drawBitmap(iconX, iconY, footIcon);
         }
 
-        var titleY = centerY + 8;
-        dc.drawText(centerX, titleY, Graphics.FONT_MEDIUM, title, Graphics.TEXT_JUSTIFY_CENTER);
+        UrbanFootballLayout.drawFittedText(dc, centerX, titleY, Graphics.FONT_MEDIUM, title, width, height);
 
         if (goalieTimerEnabled) {
-            var goalieY = centerY + 44;
             dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(centerX, goalieY, Graphics.FONT_SMALL, goalieTimeText, Graphics.TEXT_JUSTIFY_CENTER);
+            UrbanFootballLayout.drawFittedText(dc, centerX, goalieY, Graphics.FONT_SMALL, goalieTimeText, width, height);
         }
 
         if (showReadyIndicator) {
@@ -41,11 +81,11 @@ class UrbanFootballPreStartRenderer {
     function drawReadyToStartIndicator(dc, width, height) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
-        var outerRadius = (height / 2) - 8;
+        var outerRadius = (height / 2) - UrbanFootballLayout.scaleX(READY_INDICATOR_INSET, width, height);
 
         // Arc is intentionally placed near the physical START button area.
         dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(6);
+        dc.setPenWidth(UrbanFootballLayout.scaleX(READY_INDICATOR_PEN_WIDTH, width, height));
         dc.drawArc(centerX, centerY, outerRadius, Graphics.ARC_CLOCKWISE, READY_INDICATOR_START_DEG, READY_INDICATOR_END_DEG);
         dc.setPenWidth(1);
     }
@@ -57,13 +97,14 @@ class UrbanFootballPreStartRenderer {
         if (height < minDimension) {
             minDimension = height;
         }
-        var ringRadius = (minDimension / 2) - (OVERLAY_RING_PEN_WIDTH / 2);
-        var playHalfHeight = 36;
-        var playLeftX = centerX - 24;
-        var playRightX = centerX + 34;
+        var penWidth = UrbanFootballLayout.scaleX(OVERLAY_RING_PEN_WIDTH, width, height);
+        var ringRadius = (minDimension / 2) - (penWidth / 2);
+        var playHalfHeight = UrbanFootballLayout.scaleX(36, width, height);
+        var playLeftX = centerX - UrbanFootballLayout.scaleX(24, width, height);
+        var playRightX = centerX + UrbanFootballLayout.scaleX(34, width, height);
 
         dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(OVERLAY_RING_PEN_WIDTH);
+        dc.setPenWidth(penWidth);
         dc.drawCircle(centerX, centerY, ringRadius);
         dc.setPenWidth(1);
 
