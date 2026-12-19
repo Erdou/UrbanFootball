@@ -56,3 +56,7 @@ with local, uncommitted patches; every run started a fresh simulator.
 The `pr9-exclusions-7bd78a3-new-command-*` sheets show PR #9 after the command change (hold UP for Score Adjust, START opens
 the picker, UP/DOWN picks the team) and the "Exclusion: START" hint, including the Estonian strings forced on fenix7pro,
 fenix7s and instincte45mm to check the longest hint.
+
+`pr-recent-watches/`: material for the branch `claude/add-recent-watches` (new products in the manifest). `devinfo-output.jsonl`,
+`devices-touch-keys.jsonl` and `alldevs-output.txt` are raw read-only dumps of the Connect IQ device files (the single device set
+installed here, shipped with the SDK 9.3.0 container image; the SDK 9.3.1 archive carries no device files).

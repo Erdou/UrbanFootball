@@ -1,0 +1,180 @@
+approachs50|Approach® S50|390x390|amoled|5.1.0|True
+approachs60|Approach® S60|240x240|mip|2.4.9|True
+approachs62|Approach® S62|260x260|mip|3.0.12|True
+approachs7042mm|Approach® S70 42mm|390x390|amoled|5.1.0|True
+approachs7047mm|Approach® S70 47mm|454x454|amoled|5.1.0|True
+approachs7243mm|Approach® S72 43mm|416x416|amoled|6.0.3|True
+approachs7247mm|Approach® S72 47mm|454x454|amoled|6.0.3|True
+d2air|D2™ Air|390x390|amoled|3.2.1|True
+d2airx10|D2™ Air X10|416x416|amoled|5.0.0|True
+d2bravo|D2™ Bravo|218x218|mip|1.4.4|True
+d2bravo_titanium|D2™ Bravo Titanium|218x218|mip|1.4.4|True
+d2charlie|D2™ Charlie|240x240|mip|3.0.0|True
+d2delta|D2™ Delta|240x240|mip|3.1.8|True
+d2deltapx|D2™ Delta PX|240x240|mip|3.1.8|True
+d2deltas|D2™ Delta S|240x240|mip|3.1.8|True
+d2mach1|D2™ Mach 1|416x416|amoled|5.2.0|True
+d2mach2|D2™ Mach 2|454x454|amoled|6.0.3|True
+d2mach2pro|D2™ Mach 2 Pro|454x454|amoled|6.0.3|True
+descentg1|Descent™ G1 / G1 Solar|176x176|mip|3.4.0|True
+descentg2|Descent™ G2|390x390|amoled|5.1.0|True
+descentmk1|Descent™ Mk1|240x240|mip|3.1.9|True
+descentmk2|Descent™ Mk2 / Mk2i|280x280|mip|3.4.5|True
+descentmk2s|Descent™ Mk2 S|240x240|mip|3.4.5|True
+descentmk343mm|Descent™ Mk3 43mm / Mk3i 43mm|390x390|amoled|5.1.0|True
+descentmk351mm|Descent™ Mk3i 51mm|454x454|amoled|5.1.0|True
+edge1030|Edge® 1030|282x470|lcd|3.3.1|True
+edge1030bontrager|Edge® 1030 / Bontrager|282x470|lcd|3.3.1|True
+edge1030plus|Edge® 1030 Plus|282x470|lcd|3.3.6|True
+edge1040|Edge® 1040 / 1040 Solar|282x470|lcd|6.0.0|True
+edge1050|Edge® 1050|480x800|lcd|6.0.3|True
+edge1060|Edge® 1060|480x800|lcd|6.0.3|True
+edge130|Edge® 130|230x303|lcd|3.1.8|False
+edge130plus|Edge® 130 Plus|230x303|lcd|3.2.5|False
+edge520plus|Edge® 520 Plus|200x265|lcd|3.1.3|True
+edge530|Edge® 530|246x322|lcd|3.3.6|True
+edge540|Edge® 540 / 540 Solar|246x322|lcd|6.0.0|True
+edge550|Edge® 550|420x600|lcd|6.0.3|True
+edge820|Edge® 820 / Explore|200x265|lcd|3.1.3|True
+edge830|Edge® 830|246x322|lcd|3.3.6|True
+edge840|Edge® 840 / 840 Solar|246x322|lcd|6.0.0|True
+edge850|Edge® 850|420x600|lcd|6.0.3|True
+edge_1000|Edge® 1000 / Explore|240x400|lcd|2.4.2|True
+edge_520|Edge® 520|200x265|lcd|2.4.4|True
+edgeexplore|Edge® Explore|240x400|lcd|3.1.3|True
+edgeexplore2|Edge® Explore 2|240x400|lcd|5.1.0|True
+edgeexplore3|Edge® Explore 3|360x640|lcd|6.0.3|True
+edgeexplore3plus|Edge® Explore 3 Plus|360x640|lcd|6.0.3|True
+edgemtb|Edge® MTB|240x320|lcd|6.0.3|True
+enduro|Enduro™|280x280|mip|3.4.2|True
+enduro3|Enduro™ 3|280x280|mip|6.0.3|True
+enduro4|Enduro™ 4|280x280|mip|6.0.3|True
+epix|epix™|205x148|mip|1.2.1|True
+epix2|epix™ (Gen 2) / quatix® 7 Sapphire|416x416|amoled|5.2.0|True
+epix2pro42mm|epix™ Pro (Gen 2) 42mm|390x390|amoled|5.2.0|True
+epix2pro47mm|epix™ Pro (Gen 2) 47mm / quatix® 7 Pro|416x416|amoled|5.2.0|True
+epix2pro51mm|epix™ Pro (Gen 2) 51mm / D2™ Mach 1 Pro / tactix® 7 – AMOLED Edition|454x454|amoled|5.2.0|True
+etrextouch|eTrex® Touch|240x400|lcd|5.1.1|True
+fenix3|fēnix® 3 / tactix® Bravo / quatix® 3|218x218|mip|1.4.4|True
+fenix3_hr|fēnix® 3 HR|218x218|mip|1.4.4|True
+fenix5|fēnix® 5 / quatix® 5|240x240|mip|3.1.6|True
+fenix5plus|fēnix® 5 Plus|240x240|mip|3.3.3|True
+fenix5s|fēnix® 5S|218x218|mip|3.1.6|True
+fenix5splus|fēnix® 5S Plus|240x240|mip|3.3.3|True
+fenix5x|fēnix® 5X / tactix® Charlie|240x240|mip|3.1.6|True
+fenix5xplus|fēnix® 5X Plus|240x240|mip|3.3.3|True
+fenix6|fēnix® 6 / 6 Solar / 6 Dual Power|260x260|mip|3.4.5|True
+fenix6pro|fēnix® 6 Pro / 6 Sapphire / 6 Pro Solar / 6 Pro Dual Power / quatix® 6|260x260|mip|3.4.5|True
+fenix6s|fēnix® 6S / 6S Solar / 6S Dual Power|240x240|mip|3.4.5|True
+fenix6spro|fēnix® 6S Pro / 6S Sapphire / 6S Pro Solar / 6S Pro Dual Power|240x240|mip|3.4.5|True
+fenix6xpro|fēnix® 6X Pro / 6X Sapphire / 6X Pro Solar / tactix® Delta Sapphire / Delta Solar / Delta Solar - Ballistics Edition / quatix® 6X / 6X Solar / 6X Dual Power|280x280|mip|3.4.5|True
+fenix7|fēnix® 7 / quatix® 7|260x260|mip|5.2.0|True
+fenix7pro|fēnix® 7 Pro|260x260|mip|5.2.0|True
+fenix7pronowifi|fēnix® 7 Pro - Solar Edition (no Wi-Fi)|260x260|mip|5.2.0|True
+fenix7s|fēnix® 7S|240x240|mip|5.2.0|True
+fenix7spro|fēnix® 7S Pro|240x240|mip|5.2.0|True
+fenix7x|fēnix® 7X / tactix® 7 / quatix® 7X Solar / Enduro™ 2|280x280|mip|5.2.0|True
+fenix7xpro|fēnix® 7X Pro|280x280|mip|5.2.0|True
+fenix7xpronowifi|fēnix® 7X Pro - Solar Edition (no Wi-Fi)|280x280|mip|5.2.0|True
+fenix843mm|fēnix® 8 43mm|416x416|amoled|6.0.3|True
+fenix847mm|fēnix® 8 47mm / 51mm / tactix® 8 47mm / 51mm / quatix® 8 47mm / 51mm|454x454|amoled|6.0.3|True
+fenix8pro47mm|fēnix® 8 Pro 47mm / 51mm / MicroLED / quatix® 8 Pro 47mm / 51mm|454x454|amoled|6.0.3|True
+fenix8solar47mm|fēnix® 8 Solar 47mm|260x260|mip|6.0.3|True
+fenix8solar51mm|fēnix® 8 Solar 51mm / tactix® 8 Solar 51mm|280x280|mip|6.0.3|True
+fenix943mm|fēnix® 9 43mm|416x416|amoled|6.0.3|True
+fenix947mm|fēnix® 9 47mm / 51mm|454x454|amoled|6.0.3|True
+fenix9pro43mm|fēnix® 9 Pro 43mm|416x416|amoled|6.0.3|True
+fenix9pro47mm|fēnix® 9 Pro 47mm|454x454|amoled|6.0.3|True
+fenix9pro51mm|fēnix® 9 Pro 51mm|466x466|amoled|6.0.3|True
+fenix9prosolar47mm|fēnix® 9 Pro Solar 47mm|260x260|mip|6.0.3|True
+fenix9prosolar51mm|fēnix® 9 Pro Solar 51mm|280x280|mip|6.0.3|True
+fenixchronos|fēnix® Chronos|218x218|mip|3.1.6|True
+fenixe|fēnix® E|416x416|amoled|6.0.3|True
+fr165|Forerunner® 165|390x390|amoled|5.2.0|True
+fr165m|Forerunner® 165 Music|390x390|amoled|5.2.0|True
+fr170|Forerunner® 170|390x390|amoled|6.0.3|True
+fr170m|Forerunner® 170 Music|390x390|amoled|6.0.3|True
+fr230|Forerunner® 230|215x180|mip|1.4.4|True
+fr235|Forerunner® 235|215x180|mip|1.4.5|True
+fr245|Forerunner® 245|240x240|mip|3.3.6|True
+fr245m|Forerunner® 245 Music|240x240|mip|3.3.6|True
+fr255|Forerunner® 255|260x260|mip|5.2.0|True
+fr255m|Forerunner® 255 Music|260x260|mip|5.2.0|True
+fr255s|Forerunner® 255s|218x218|mip|5.2.0|True
+fr255sm|Forerunner® 255s Music|218x218|mip|5.2.0|True
+fr265|Forerunner® 265|416x416|amoled|5.2.0|True
+fr265s|Forerunner® 265s|360x360|amoled|5.2.0|True
+fr45|Forerunner® 45|208x208|mip|1.4.5|False
+fr55|Forerunner® 55|208x208|mip|3.4.6|True
+fr57042mm|Forerunner® 570 42mm|390x390|amoled|6.0.3|True
+fr57047mm|Forerunner® 570 47mm|454x454|amoled|6.0.3|True
+fr630|Forerunner® 630|215x180|mip|1.4.4|True
+fr645|Forerunner® 645|240x240|mip|3.1.8|True
+fr645m|Forerunner® 645 Music|240x240|mip|3.2.3|True
+fr70|Forerunner® 70|390x390|amoled|6.0.3|True
+fr735xt|Forerunner® 735xt|215x180|mip|2.4.5|True
+fr745|Forerunner® 745|240x240|mip|3.3.6|True
+fr920xt|Forerunner® 920XT|205x148|mip|1.4.4|True
+fr935|Forerunner® 935|240x240|mip|3.1.6|True
+fr945|Forerunner® 945|240x240|mip|3.3.6|True
+fr945lte|Forerunner® 945 LTE|240x240|mip|3.4.3|True
+fr955|Forerunner® 955 / Solar|260x260|mip|5.2.0|True
+fr965|Forerunner® 965|454x454|amoled|5.2.0|True
+fr970|Forerunner® 970|454x454|amoled|6.0.3|True
+garminswim2|Garmin Swim™ 2|208x208|mip|1.4.5|False
+gpsmap66|GPSMAP® 66s / 66i / 66sr / 66st|240x400|lcd|3.1.9|True
+gpsmap67|GPSMAP® 67 / 67i|240x400|lcd|3.2.8|True
+gpsmap86|GPSMAP® 86s / 86sc / 86i / 86sci|240x400|lcd|3.0.8|True
+gpsmaph1|GPSMAP® H1 / H1i Plus|282x470|lcd|5.0.0|True
+instinct2|Instinct® 2 / Solar / Dual Power / dēzl Edition|176x176|mip|3.4.2|True
+instinct2s|Instinct® 2S / Solar / Dual Power|163x156|mip|3.4.2|True
+instinct2x|Instinct® 2X Solar|176x176|mip|3.4.3|True
+instinct3amoled45mm|Instinct® 3 AMOLED 45mm|390x390|amoled|6.0.2|True
+instinct3amoled50mm|Instinct® 3 AMOLED 50mm|416x416|amoled|6.0.2|True
+instinct3solar45mm|Instinct® 3 Solar / Solar Tactical 45mm / 50mm|176x176|mip|6.0.2|True
+instinctcrossover|Instinct® Crossover|176x176|mip|3.4.2|True
+instinctcrossoveramoled|Instinct® Crossover AMOLED|390x390|amoled|6.0.2|True
+instincte40mm|Instinct® E 40mm|166x166|mip|6.0.2|True
+instincte45mm|Instinct® E 45mm|176x176|mip|6.0.2|True
+legacyherocaptainmarvel|Captain Marvel|218x218|mip|3.3.6|True
+legacyherofirstavenger|First Avenger|260x260|mip|3.3.6|True
+legacysagadarthvader|Darth Vader™|260x260|mip|3.3.6|True
+legacysagarey|Rey™|218x218|mip|3.3.6|True
+marq2|MARQ® (Gen 2) Athlete / Adventurer / Captain / Golfer / Carbon Edition / Commander - Carbon Edition|390x390|amoled|5.2.0|True
+marq2aviator|MARQ® (Gen 2) Aviator|390x390|amoled|5.2.0|True
+marq3|MARQ® (Gen 3) Athlete / Adventurer / Aviator / Commander / Golfer / Diver|454x454|amoled|6.0.3|True
+marqadventurer|MARQ® Adventurer|240x240|mip|3.4.5|True
+marqathlete|MARQ® Athlete|240x240|mip|3.4.5|True
+marqaviator|MARQ® Aviator|240x240|mip|3.4.5|True
+marqcaptain|MARQ® Captain / MARQ® Captain: American Magic Edition|240x240|mip|3.4.5|True
+marqcommander|MARQ® Commander|240x240|mip|3.4.5|True
+marqdriver|MARQ® Driver|240x240|mip|3.4.5|True
+marqexpedition|MARQ® Expedition|240x240|mip|3.4.5|True
+marqgolfer|MARQ® Golfer|240x240|mip|3.4.5|True
+montana7xx|Montana® 7 Series|480x800|lcd|3.2.5|True
+oregon7xx|Oregon® 7 Series|240x400|lcd|3.0.8|True
+rino7xx|Rino® 7 Series|240x400|lcd|3.0.8|True
+venu|Venu®|390x390|amoled|3.3.6|True
+venu2|Venu® 2|416x416|amoled|5.0.0|True
+venu2plus|Venu® 2 Plus|416x416|amoled|5.0.0|True
+venu2s|Venu® 2S|360x360|amoled|5.0.0|True
+venu3|Venu® 3|454x454|amoled|5.2.0|True
+venu3s|Venu® 3S|390x390|amoled|5.2.0|True
+venu441mm|Venu® 4 41mm|390x390|amoled|6.0.3|True
+venu445mm|Venu® 4 45mm / D2™ Air X15|454x454|amoled|6.0.3|True
+venud|Venu® Mercedes-Benz® Collection|390x390|amoled|3.3.6|True
+venusq|Venu® Sq|240x240|lcd|3.3.6|True
+venusq2|Venu® Sq 2|320x360|amoled|5.0.0|True
+venusq2m|Venu® Sq 2 Music|320x360|amoled|5.0.0|True
+venusqm|Venu® Sq. Music Edition|240x240|lcd|3.3.6|True
+venux1|Venu® X1|448x486|amoled|6.0.3|True
+vivoactive|vívoactive®|205x148|mip|1.4.2|True
+vivoactive3|vívoactive® 3|240x240|mip|3.1.9|True
+vivoactive3d|vívoactive® 3 Mercedes-Benz® Collection|240x240|mip|3.0.0|True
+vivoactive3m|vívoactive® 3 Music|240x240|mip|3.2.0|True
+vivoactive3mlte|vívoactive® 3 Music LTE|240x240|mip|3.1.6|True
+vivoactive4|vívoactive® 4|260x260|mip|3.3.6|True
+vivoactive4s|vívoactive® 4S|218x218|mip|3.3.6|True
+vivoactive5|vívoactive® 5|390x390|amoled|5.2.0|True
+vivoactive6|vívoactive® 6|390x390|amoled|6.0.3|True
+vivoactive_hr|vívoactive® HR|148x205|mip|2.4.2|True
