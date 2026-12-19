@@ -1,40 +1,42 @@
 ---
 name: Responsive Layout
-description: Two-tier layout with height < 280 breakpoint for small Garmin screens
+description: Fixed pixel layout up to 280 px, scaled and font-aware layout on taller screens
 type: standard
 ---
 
 # Responsive Layout
 
-Use conditional positioning methods to adapt layouts across screen sizes. Currently a two-tier system based on screen height. Breakpoint was tested on Fenix 7 Pro — may need adjustment when testing on other devices.
+Two regimes, decided by screen height through `UrbanFootballLayout.isScaled(height)`:
+
+- **Fixed (height ≤ 280)**: the hand-tuned pixel layout validated on fenix 7 devices. It keeps a two-tier split at `height < 280`. Any change here must leave these screens pixel-identical unless the change is intended.
+- **Scaled (height > 280)**: positions, gaps, icon sizes and stroke widths come from the 260 px reference values (the `height < 280` tier) scaled to the screen, then make room for the real font heights.
 
 ## Pattern
 
 ```monkeyc
 function getTitleY(height) {
+    if (UrbanFootballLayout.isScaled(height)) {
+        return UrbanFootballLayout.scaleY(20, height);
+    }
     if (height < 280) { return 20; }
     return 24;
 }
 
-function getFirstOptionY(height) {
-    if (height < 280) { return 82; }
-    return 94;
-}
-
-// In onUpdate:
-function onUpdate(dc) {
-    var height = dc.getHeight();
-    dc.drawText(width/2, getTitleY(height), font, title, Graphics.TEXT_JUSTIFY_CENTER);
-}
+// In onUpdate (scaled screens):
+var dividerY = UrbanFootballLayout.scaleY(60, height);
+var minDividerY = titleY + dc.getFontHeight(Graphics.FONT_MEDIUM) + UrbanFootballLayout.scaleY(3, height);
+if (dividerY < minDividerY) { dividerY = minDividerY; }
 ```
 
 ## Rules
 
-- Use `height < 280` as the small-screen breakpoint (subject to revision after multi-device testing)
-- Create named positioning methods (`getTitleY`, `getDividerY`, etc.) instead of inline conditionals
-- Pass `height` (and `width` when needed) to positioning methods
-- Keep both tiers' values close — small adjustments (4-12px), not wholesale redesigns
+- `UrbanFootballLayout.scaleY(value, height)` for vertical positions and gaps, `scaleX(value, width, height)` for horizontal positions, icon sizes and pen widths. Both return `value` unchanged on fixed screens.
+- On scaled screens, place each line below the previous one using `dc.getFontHeight` (or `Graphics.getFontHeight` when no `dc` is available, e.g. in tap handlers) so taller fonts (CJK, AMOLED devices) push lines down instead of overlapping.
+- When a stack does not fit, tighten gaps first, then use a smaller font or fewer visible rows; never let lines overlap.
+- Draw static single-line labels with `UrbanFootballLayout.drawFittedText` so long translations step down a font size instead of being cut by the round edge (scaled screens only).
+- Tap handlers must use the same layout functions as `onUpdate` (or the layout cached by the last `onUpdate`).
+- Create named positioning methods (`getTitleY`, `getLayout`, etc.) instead of inline conditionals.
 
 ## Note
 
-This breakpoint is based on Fenix 7 Pro testing only. When expanding device testing, additional breakpoints or a continuous scaling approach may be needed.
+Screens shorter than 240 px (Instinct, 166–176 px, monochrome) also fall in the fixed regime, which was not designed for them.
