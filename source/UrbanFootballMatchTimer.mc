@@ -120,6 +120,24 @@ class UrbanFootballMatchTimer {
         return (remainingMs + 999) / 1000;
     }
 
+    // Time played in the match, half-time breaks excluded: the periods already played plus the
+    // current one. During a break or after full time it stays 1 ms short of the end of the period
+    // just played, so it still reads as that period's last minute. 0 before kick-off.
+    function getPlayedMs(nowMs) {
+        if (_phase == UrbanFootballMatch.PHASE_PRE_MATCH || _periodIndex < 1) {
+            return 0;
+        }
+
+        var playedInPeriod = _periodMs - 1;
+        if (_phase == UrbanFootballMatch.PHASE_PLAYING) {
+            var elapsedMs = getPhaseElapsedMs(nowMs);
+            if (elapsedMs < playedInPeriod) {
+                playedInPeriod = elapsedMs;
+            }
+        }
+        return ((_periodIndex - 1) * _periodMs) + playedInPeriod;
+    }
+
     // Starts period 1 with the clock running.
     function kickOff(nowMs) as Lang.Array<Lang.Array<Lang.Number> > {
         var events = [] as Lang.Array<Lang.Array<Lang.Number> >;

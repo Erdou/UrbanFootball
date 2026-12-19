@@ -521,7 +521,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     // the current game time, decreases remove that side's latest goal.
     function recordScoreChange(isLeft, change) as Void {
         if (change > 0) {
-            var gameTimeMs = getCurrentGameTimeMs(Activity.getActivityInfo());
+            var gameTimeMs = getGoalGameTimeMs(Activity.getActivityInfo());
             for (var i = 0; i < change; i += 1) {
                 goalTimeline.addGoal(isLeft, gameTimeMs);
             }
@@ -530,6 +530,16 @@ class UrbanFootballActivityView extends WatchUi.View {
                 goalTimeline.removeLatestGoal(isLeft);
             }
         }
+    }
+
+    // Game time stamped on a goal. With the match timer it is the time played in the match,
+    // half-time break excluded, so a goal 1:30 into the second half of 2 x 45 reads 47'.
+    // A goal entered during the break or after full time takes the last minute of that period.
+    function getGoalGameTimeMs(activityInfo) {
+        if (_matchTimer.isPeriodMode()) {
+            return _matchTimer.getPlayedMs(System.getTimer());
+        }
+        return getCurrentGameTimeMs(activityInfo);
     }
 
     function setRecordingSession(newSession) as Void {
