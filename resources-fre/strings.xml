@@ -48,4 +48,7 @@
     <string id="settingGoaliePreAlert30s">30 s</string>
     <string id="settingGoaliePreAlert1min">1 min</string>
     <string id="settingGoaliePreAlert2min">2 min</string>
+    <string id="settingMatchThemeTitle">Thème de l’écran de match</string>
+    <string id="settingMatchThemeLight">Clair</string>
+    <string id="settingMatchThemeDark">Sombre</string>
 </strings>

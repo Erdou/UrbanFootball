@@ -48,4 +48,7 @@
     <string id="settingGoaliePreAlert30s">30 giây</string>
     <string id="settingGoaliePreAlert1min">1 phút</string>
     <string id="settingGoaliePreAlert2min">2 phút</string>
+    <string id="settingMatchThemeTitle">Giao diện màn hình trận đấu</string>
+    <string id="settingMatchThemeLight">Sáng</string>
+    <string id="settingMatchThemeDark">Tối</string>
 </strings>

@@ -48,4 +48,7 @@
     <string id="settingGoaliePreAlert30s">30 sn</string>
     <string id="settingGoaliePreAlert1min">1 dk</string>
     <string id="settingGoaliePreAlert2min">2 dk</string>
+    <string id="settingMatchThemeTitle">Maç ekranı teması</string>
+    <string id="settingMatchThemeLight">Açık</string>
+    <string id="settingMatchThemeDark">Koyu</string>
 </strings>

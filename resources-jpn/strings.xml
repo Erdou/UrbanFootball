@@ -48,4 +48,7 @@
     <string id="settingGoaliePreAlert30s">30秒</string>
     <string id="settingGoaliePreAlert1min">1分</string>
     <string id="settingGoaliePreAlert2min">2分</string>
+    <string id="settingMatchThemeTitle">試合画面のテーマ</string>
+    <string id="settingMatchThemeLight">ライト</string>
+    <string id="settingMatchThemeDark">ダーク</string>
 </strings>
