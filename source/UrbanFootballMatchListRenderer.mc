@@ -22,6 +22,7 @@ class UrbanFootballMatchListRenderer {
     const PLUS_ICON_SIZE = 22;
     const PLUS_ICON_STROKE = 4;
     const ACTION_ICON_TAP_RADIUS = 30;
+    const ACTION_ICON_CLEARANCE = 8;
 
     const TITLE_FONT = Graphics.FONT_XTINY;
     const ROW_FONT = Graphics.FONT_SMALL;
@@ -74,6 +75,20 @@ class UrbanFootballMatchListRenderer {
         var scoreWidth = dc.getTextWidthInPixels(WIDEST_SCORE, ROW_FONT);
         var rowWidth = markerSize + markerGap + numberWidth + columnGap + scoreWidth;
         var rowLeft = centerX - (rowWidth / 2);
+        if (showNewMatchAction) {
+            // Rows move left rather than run into the "+" icon (narrow screens, two-digit scores).
+            var maxRowRight = getActionIconCenterX(width)
+                - (UrbanFootballLayout.scaleX(PLUS_ICON_SIZE, width, height) / 2)
+                - UrbanFootballLayout.scaleX(ACTION_ICON_CLEARANCE, width, height);
+            if (rowLeft + rowWidth > maxRowRight) {
+                rowLeft = maxRowRight - rowWidth;
+            }
+        }
+        // Farthest row point from the centre, to keep rows inside the round edge.
+        var rowReach = centerX - rowLeft;
+        if (rowLeft + rowWidth - centerX > rowReach) {
+            rowReach = rowLeft + rowWidth - centerX;
+        }
         var markerX = rowLeft + (markerSize / 2);
         var numberRightX = rowLeft + markerSize + markerGap + numberWidth;
         var scoreCenterX = numberRightX + columnGap + (scoreWidth / 2);
@@ -85,7 +100,7 @@ class UrbanFootballMatchListRenderer {
         if (UrbanFootballLayout.isRoundScreen()) {
             // Rows stay where the round edge leaves room for the whole row.
             var radius = (width / 2) - UrbanFootballLayout.scaleX(EDGE_MARGIN, width, height);
-            rowsBottom = UrbanFootballLayout.getCircleBottomAt(height, radius, rowWidth / 2);
+            rowsBottom = UrbanFootballLayout.getCircleBottomAt(height, radius, rowReach);
             var rowsTopLimit = height - rowsBottom;
             if (rowsTop < rowsTopLimit) {
                 rowsTop = rowsTopLimit;
