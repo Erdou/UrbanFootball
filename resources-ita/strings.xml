@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Mostra l’ora</string>
     <string id="fitScoreLeftLabel">Punteggio squadra di sinistra</string>
     <string id="fitScoreRightLabel">Punteggio squadra di destra</string>
+    <string id="settingEnableExclusionsTitle">Esclusioni temporanee</string>
+    <string id="settingExclusionDurationTitle">Durata esclusione (min)</string>
+    <string id="exclusionPickerLabel">Esclusione</string>
+    <string id="exclusionScoreAdjustHint">Esclusione: START</string>
     <string id="settingGoalieResetOnConcedeTitle">Azzera il timer portiere quando la mia squadra subisce gol</string>
     <string id="settingGoalieResetOnConcedeOff">Disattivato</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">La mia squadra: punteggio a sinistra</string>

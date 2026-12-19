@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Mostrar hora atual</string>
     <string id="fitScoreLeftLabel">Placar do time da esquerda</string>
     <string id="fitScoreRightLabel">Placar do time da direita</string>
+    <string id="settingEnableExclusionsTitle">Exclusões temporárias</string>
+    <string id="settingExclusionDurationTitle">Duração da exclusão (min)</string>
+    <string id="exclusionPickerLabel">Exclusão</string>
+    <string id="exclusionScoreAdjustHint">Exclusão: START</string>
     <string id="settingGoalieResetOnConcedeTitle">Reiniciar o cronômetro do goleiro quando meu time sofrer gol</string>
     <string id="settingGoalieResetOnConcedeOff">Desativado</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Meu time: placar da esquerda</string>

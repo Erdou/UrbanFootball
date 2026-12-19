@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Εμφάνιση ώρας</string>
     <string id="fitScoreLeftLabel">Σκορ αριστερής ομάδας</string>
     <string id="fitScoreRightLabel">Σκορ δεξιάς ομάδας</string>
+    <string id="settingEnableExclusionsTitle">Προσωρινές αποβολές</string>
+    <string id="settingExclusionDurationTitle">Διάρκεια αποβολής (λ)</string>
+    <string id="exclusionPickerLabel">Αποβολή</string>
+    <string id="exclusionScoreAdjustHint">Αποβολή: START</string>
     <string id="settingGoalieResetOnConcedeTitle">Μηδενισμός χρονομέτρου τερματοφύλακα όταν η ομάδα μου δέχεται γκολ</string>
     <string id="settingGoalieResetOnConcedeOff">Ανενεργό</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Η ομάδα μου: σκορ αριστερά</string>

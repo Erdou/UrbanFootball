@@ -8,6 +8,8 @@ using Toybox.WatchUi;
 class UrbanFootballApp extends Application.AppBase {
 
     const DISCARD_EXIT_DELAY_MS = 2000;
+    const EXCLUSION_DEFAULT_MINUTES = 2;
+    const EXCLUSION_MAX_MINUTES = 20;
     // Values of the goalieResetOnConcede setting: which score is the wearer's team.
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
@@ -33,6 +35,8 @@ class UrbanFootballApp extends Application.AppBase {
     var _goalieSettingsReturnToMain = false;
     var _touchscreenDisabled = false;
     var _timeOfDayVisible = false;
+    var _exclusionsEnabled = false;
+    var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     var _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
 
     function initialize() {
@@ -63,6 +67,29 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         try {
+            var exclusions = Application.Properties.getValue("enableExclusions");
+            _exclusionsEnabled = (exclusions instanceof Toybox.Lang.Boolean) && exclusions;
+        } catch (ex) {
+            _exclusionsEnabled = false;
+        }
+
+        _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
+        try {
+            var minutes = Application.Properties.getValue("exclusionDurationMinutes");
+            if (minutes instanceof Toybox.Lang.Number) {
+                if (minutes < 1) {
+                    _exclusionDurationMinutes = 1;
+                } else if (minutes > EXCLUSION_MAX_MINUTES) {
+                    _exclusionDurationMinutes = EXCLUSION_MAX_MINUTES;
+                } else {
+                    _exclusionDurationMinutes = minutes;
+                }
+            }
+        } catch (ex) {
+            _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
+        }
+
+        try {
             var resetOnConcede = Application.Properties.getValue("goalieResetOnConcede");
             if ((resetOnConcede instanceof Toybox.Lang.Number)
                 && resetOnConcede >= GOALIE_RESET_ON_CONCEDE_OFF
@@ -78,7 +105,19 @@ class UrbanFootballApp extends Application.AppBase {
 
     function onSettingsChanged() as Void {
         loadSettings();
+        if (!_exclusionsEnabled && _mainView != null) {
+            // Turning the feature off mid-match drops running exclusions and their alerts.
+            _mainView.clearExclusions();
+        }
         WatchUi.requestUpdate();
+    }
+
+    function areExclusionsEnabled() {
+        return _exclusionsEnabled;
+    }
+
+    function getExclusionDurationMs() {
+        return _exclusionDurationMinutes * 60000;
     }
 
     function isTimeOfDayVisible() {
@@ -302,6 +341,7 @@ class UrbanFootballApp extends Application.AppBase {
             }
 
             _mainView.clearRecordingSession();
+            _mainView.clearExclusions();
         }
 
         if (_savedView == null || _savedDelegate == null) {
@@ -335,6 +375,7 @@ class UrbanFootballApp extends Application.AppBase {
             }
 
             _mainView.clearRecordingSession();
+            _mainView.clearExclusions();
         }
 
         if (_discardedView == null || _discardedDelegate == null) {
@@ -369,6 +410,7 @@ class UrbanFootballApp extends Application.AppBase {
         }
         _mainView.isRecording = true;
         _mainView.resumeGoalieTimer();
+        _mainView.syncExclusionClock();
         _mainView.triggerStartAnimation();
         _mainDelegate.playStartFeedback();
 

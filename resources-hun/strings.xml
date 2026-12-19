@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Pontos idő megjelenítése</string>
     <string id="fitScoreLeftLabel">Bal oldali csapat eredménye</string>
     <string id="fitScoreRightLabel">Jobb oldali csapat eredménye</string>
+    <string id="settingEnableExclusionsTitle">Ideiglenes kiállítások</string>
+    <string id="settingExclusionDurationTitle">Kiállítás hossza (perc)</string>
+    <string id="exclusionPickerLabel">Kiállítás</string>
+    <string id="exclusionScoreAdjustHint">Kiállítás: START</string>
     <string id="settingGoalieResetOnConcedeTitle">Kapus időzítő nullázása, ha a csapatom gólt kap</string>
     <string id="settingGoalieResetOnConcedeOff">Ki</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Csapatom: bal oldali eredmény</string>

@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">แสดงเวลาปัจจุบัน</string>
     <string id="fitScoreLeftLabel">คะแนนทีมซ้าย</string>
     <string id="fitScoreRightLabel">คะแนนทีมขวา</string>
+    <string id="settingEnableExclusionsTitle">การพักการเล่นชั่วคราว</string>
+    <string id="settingExclusionDurationTitle">ระยะเวลาพักการเล่น (นาที)</string>
+    <string id="exclusionPickerLabel">พักการเล่น</string>
+    <string id="exclusionScoreAdjustHint">พักการเล่น: START</string>
     <string id="settingGoalieResetOnConcedeTitle">รีเซ็ตตัวจับเวลาผู้รักษาประตูเมื่อทีมของฉันเสียประตู</string>
     <string id="settingGoalieResetOnConcedeOff">ปิด</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">ทีมของฉัน: คะแนนฝั่งซ้าย</string>

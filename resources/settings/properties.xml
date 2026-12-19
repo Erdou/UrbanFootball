@@ -1,5 +1,7 @@
 <properties>
     <property id="disableTouchscreen" type="boolean">false</property>
     <property id="showTimeOfDay" type="boolean">false</property>
+    <property id="enableExclusions" type="boolean">false</property>
+    <property id="exclusionDurationMinutes" type="number">2</property>
     <property id="goalieResetOnConcede" type="number">0</property>
 </properties>

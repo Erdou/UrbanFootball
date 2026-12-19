@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Näita kellaaega</string>
     <string id="fitScoreLeftLabel">Vasaku meeskonna skoor</string>
     <string id="fitScoreRightLabel">Parema meeskonna skoor</string>
+    <string id="settingEnableExclusionsTitle">Ajutised eemaldamised</string>
+    <string id="settingExclusionDurationTitle">Eemaldamise kestus (min)</string>
+    <string id="exclusionPickerLabel">Eemaldamine</string>
+    <string id="exclusionScoreAdjustHint">Eemaldamine: START</string>
     <string id="settingGoalieResetOnConcedeTitle">Lähtesta väravavahi taimer, kui mu meeskond laseb värava sisse</string>
     <string id="settingGoalieResetOnConcedeOff">Väljas</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Minu meeskond: vasak skoor</string>
