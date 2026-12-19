@@ -7,7 +7,7 @@ Het ultieme dashboard voor je potjes en 5-a-side wedstrijden.
 - **Scorebord:** Tik links (Team A) of rechts (Team B) om doelpunten toe te voegen.
 - **Keeper-timer:** Tik op het onderste gedeelte om de keeper-timer te resetten (met trilsignaal).
 - **Activiteitsregistratie:** Volgt GPS, hartslag en slaat de wedstrijd op als voetbalactiviteit.
-- **Alleen touchscreen:** Geoptimaliseerd voor Fenix 7/8, Epix, Venu en Forerunner touch-modellen.
+- **Touchscreen of knoppen:** Tik op het scherm of gebruik de fysieke knoppen (het touchscreen kan worden uitgeschakeld in de app-instellingen). Werkt ook op Instinct 3 en Instinct E, die alleen knoppen hebben.
 
 ## Bediening
 

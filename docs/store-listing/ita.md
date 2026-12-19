@@ -7,7 +7,7 @@ Il pannello definitivo per le tue partite improvvisate e i match a 5-a-side.
 - **Tabellone:** Tocca a sinistra (Squadra A) o a destra (Squadra B) per aggiungere gol.
 - **Timer Portiere:** Tocca la zona inferiore per reimpostare il timer del portiere (con vibrazione).
 - **Registrazione Attività:** Traccia GPS, frequenza cardiaca e salva la partita come attività Calcio.
-- **Solo touchscreen:** Ottimizzato per Fenix 7/8, Epix, Venu e modelli touch Forerunner.
+- **Touchscreen o pulsanti:** Tocca lo schermo o usa i pulsanti fisici (il touchscreen può essere disattivato nelle impostazioni dell'app). Funziona anche su Instinct 3 e Instinct E, dotati solo di pulsanti.
 
 ## Comandi
 

@@ -7,7 +7,7 @@ Najlepszy panel do twoich meczow towarzyskich i gier 5-a-side.
 - **Tablica wynikow:** Dotknij lewej strony (Druzyna A) lub prawej (Druzyna B), aby dodac gola.
 - **Timer bramkarza:** Dotknij dolnej czesci ekranu, aby zresetowac timer bramkarza (z wibracja).
 - **Nagrywanie aktywnosci:** Sledzi GPS, tetno i zapisuje mecz jako aktywnosc pilkarska.
-- **Tylko ekran dotykowy:** Zoptymalizowany dla Fenix 7/8, Epix, Venu i dotykowych modeli Forerunner.
+- **Ekran dotykowy lub przyciski:** Dotknij ekranu lub użyj przycisków fizycznych (ekran dotykowy można wyłączyć w ustawieniach aplikacji). Działa też na zegarkach Instinct 3 i Instinct E, które mają tylko przyciski.
 
 ## Sterowanie
 

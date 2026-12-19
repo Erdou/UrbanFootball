@@ -7,7 +7,7 @@ The ultimate dashboard for your pickup games and 5-a-side matches.
 - **Scoreboard:** Tap Left (Team A) or Right (Team B) to add goals.
 - **Goalie Timer:** Tap the bottom area to reset the goalkeeper timer (with vibration).
 - **Activity Recording:** Tracks GPS, Heart Rate, and saves the match as a Football activity.
-- **Touchscreen Only:** Optimized for Fenix 7/8, Epix, Venu, and Forerunner touch models.
+- **Touchscreen or Buttons:** Tap the screen or use the physical buttons (the touchscreen can be disabled in the app settings). Works on button-only Instinct 3 and Instinct E.
 
 ## Controls
 

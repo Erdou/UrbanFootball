@@ -7,7 +7,7 @@ Det ultimative dashboard til dine amatorkampe og 5-a-side kampe.
 - **Resultattavle:** Tryk venstre (Hold A) eller hojre (Hold B) for at tilfoeje mal.
 - **Malvogter-timer:** Tryk pa det nederste omrade for at nulstille malvogter-timeren (med vibration).
 - **Aktivitetsregistrering:** Sporer GPS, puls og gemmer kampen som en fodboldaktivitet.
-- **Kun touchscreen:** Optimeret til Fenix 7/8, Epix, Venu og Forerunner touch-modeller.
+- **Touchscreen eller knapper:** Tryk på skærmen eller brug de fysiske knapper (touchscreenen kan deaktiveres i appens indstillinger). Fungerer også på Instinct 3 og Instinct E, som kun har knapper.
 
 ## Betjening
 

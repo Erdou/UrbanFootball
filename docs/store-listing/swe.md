@@ -7,7 +7,7 @@ Den ultimata instrumentpanelen for dina knackematcher och 5-a-side matcher.
 - **Resultattavla:** Tryck vanster (Lag A) eller hoger (Lag B) for att lagga till mal.
 - **Malvaktstimer:** Tryck pa det nedre omradet for att aterstalla malvaktstimern (med vibration).
 - **Aktivitetsinspelning:** Sparar GPS, puls och sparar matchen som en fotbollsaktivitet.
-- **Endast pekskarm:** Optimerad for Fenix 7/8, Epix, Venu och Forerunner pekskarmsmodeller.
+- **Pekskärm eller knappar:** Tryck på skärmen eller använd de fysiska knapparna (pekskärmen kan inaktiveras i appens inställningar). Fungerar även på Instinct 3 och Instinct E, som bara har knappar.
 
 ## Kontroller
 

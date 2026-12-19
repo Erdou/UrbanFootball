@@ -7,7 +7,7 @@ Das ultimative Dashboard fuer deine Bolzplatz- und 5-a-side-Spiele.
 - **Anzeigetafel:** Tippe links (Team A) oder rechts (Team B), um Tore hinzuzufuegen.
 - **Torwart-Timer:** Tippe auf den unteren Bereich, um den Torwart-Timer zurueckzusetzen (mit Vibration).
 - **Aktivitaetsaufzeichnung:** Erfasst GPS, Herzfrequenz und speichert das Spiel als Fussball-Aktivitaet.
-- **Nur Touchscreen:** Optimiert fuer Fenix 7/8, Epix, Venu und Forerunner Touch-Modelle.
+- **Touchscreen oder Tasten:** Tippe auf den Bildschirm oder nutze die physischen Tasten (der Touchscreen kann in den App-Einstellungen deaktiviert werden). Funktioniert auch auf Instinct 3 und Instinct E ohne Touchscreen.
 
 ## Steuerung
 
