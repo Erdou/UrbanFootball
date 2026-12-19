@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Duur tijdstraf (min)</string>
     <string id="exclusionPickerLabel">Tijdstraf</string>
     <string id="exclusionScoreAdjustHint">Tijdstraf: START</string>
+    <string id="matchListTitle">Wedstrijden</string>
+    <string id="newMatchConfirmTitle">Nieuwe wedstrijd?</string>
     <string id="settingGoalieResetOnConcedeTitle">Keepertimer resetten als mijn team een doelpunt tegenkrijgt</string>
     <string id="settingGoalieResetOnConcedeOff">Uit</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mijn team: linkerscore</string>

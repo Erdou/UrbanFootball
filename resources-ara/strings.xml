@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">مدة الإيقاف (د)</string>
     <string id="exclusionPickerLabel">إيقاف</string>
     <string id="exclusionScoreAdjustHint">إيقاف: START</string>
+    <string id="matchListTitle">المباريات</string>
+    <string id="newMatchConfirmTitle">مباراة جديدة؟</string>
     <string id="settingGoalieResetOnConcedeTitle">إعادة ضبط مؤقت الحارس عندما يستقبل فريقي هدفًا</string>
     <string id="settingGoalieResetOnConcedeOff">إيقاف</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">فريقي: النتيجة اليسرى</string>

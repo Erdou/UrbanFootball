@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Trajanje izključitve (min)</string>
     <string id="exclusionPickerLabel">Izključitev</string>
     <string id="exclusionScoreAdjustHint">Izključitev: START</string>
+    <string id="matchListTitle">Tekme</string>
+    <string id="newMatchConfirmTitle">Nova tekma?</string>
     <string id="settingGoalieResetOnConcedeTitle">Ponastavi časovnik vratarja, ko moja ekipa prejme gol</string>
     <string id="settingGoalieResetOnConcedeOff">Izklopljeno</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Moja ekipa: rezultat levo</string>

@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Durasi pengusiran (mnt)</string>
     <string id="exclusionPickerLabel">Pengusiran</string>
     <string id="exclusionScoreAdjustHint">Pengusiran: START</string>
+    <string id="matchListTitle">Pertandingan</string>
+    <string id="newMatchConfirmTitle">Pertandingan baru?</string>
     <string id="settingGoalieResetOnConcedeTitle">Atur ulang timer kiper saat tim saya kebobolan</string>
     <string id="settingGoalieResetOnConcedeOff">Nonaktif</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Tim saya: skor kiri</string>

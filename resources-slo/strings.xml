@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Dĺžka vylúčenia (min)</string>
     <string id="exclusionPickerLabel">Vylúčenie</string>
     <string id="exclusionScoreAdjustHint">Vylúčenie: START</string>
+    <string id="matchListTitle">Zápasy</string>
+    <string id="newMatchConfirmTitle">Nový zápas?</string>
     <string id="settingGoalieResetOnConcedeTitle">Vynulovať časovač brankára, keď môj tím inkasuje gól</string>
     <string id="settingGoalieResetOnConcedeOff">Vypnuté</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Môj tím: skóre vľavo</string>

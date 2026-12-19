@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">İhraç süresi (dk)</string>
     <string id="exclusionPickerLabel">İhraç</string>
     <string id="exclusionScoreAdjustHint">İhraç: START</string>
+    <string id="matchListTitle">Maçlar</string>
+    <string id="newMatchConfirmTitle">Yeni maç?</string>
     <string id="settingGoalieResetOnConcedeTitle">Takımım gol yediğinde kaleci zamanlayıcısını sıfırla</string>
     <string id="settingGoalieResetOnConcedeOff">Kapalı</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Takımım: soldaki skor</string>

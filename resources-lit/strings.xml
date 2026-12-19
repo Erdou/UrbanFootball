@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Pašalinimo trukmė (min)</string>
     <string id="exclusionPickerLabel">Pašalinimas</string>
     <string id="exclusionScoreAdjustHint">Pašalinimas: START</string>
+    <string id="matchListTitle">Rungtynės</string>
+    <string id="newMatchConfirmTitle">Naujos rungtynės?</string>
     <string id="settingGoalieResetOnConcedeTitle">Iš naujo paleisti vartininko laikmatį, kai mano komanda praleidžia įvartį</string>
     <string id="settingGoalieResetOnConcedeOff">Išjungta</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mano komanda: kairysis rezultatas</string>

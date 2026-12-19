@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">משך הרחקה (דק)</string>
     <string id="exclusionPickerLabel">הרחקה</string>
     <string id="exclusionScoreAdjustHint">הרחקה: START</string>
+    <string id="matchListTitle">משחקים</string>
+    <string id="newMatchConfirmTitle">משחק חדש?</string>
     <string id="settingGoalieResetOnConcedeTitle">איפוס טיימר השוער כשהקבוצה שלי סופגת שער</string>
     <string id="settingGoalieResetOnConcedeOff">כבוי</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">הקבוצה שלי: התוצאה משמאל</string>

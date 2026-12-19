@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Dauer der Zeitstrafe (min)</string>
     <string id="exclusionPickerLabel">Zeitstrafe</string>
     <string id="exclusionScoreAdjustHint">Zeitstrafe: START</string>
+    <string id="matchListTitle">Spiele</string>
+    <string id="newMatchConfirmTitle">Neues Spiel?</string>
     <string id="settingGoalieResetOnConcedeTitle">Torwart-Timer zurücksetzen, wenn mein Team ein Tor kassiert</string>
     <string id="settingGoalieResetOnConcedeOff">Aus</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mein Team: Tore links</string>

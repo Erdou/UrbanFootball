@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Thời gian truất quyền (phút)</string>
     <string id="exclusionPickerLabel">Truất quyền</string>
     <string id="exclusionScoreAdjustHint">Truất quyền: START</string>
+    <string id="matchListTitle">Các trận đấu</string>
+    <string id="newMatchConfirmTitle">Trận đấu mới?</string>
     <string id="settingGoalieResetOnConcedeTitle">Đặt lại hẹn giờ thủ môn khi đội tôi bị thủng lưới</string>
     <string id="settingGoalieResetOnConcedeOff">Tắt</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Đội tôi: tỉ số bên trái</string>

@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Eemaldamise kestus (min)</string>
     <string id="exclusionPickerLabel">Eemaldamine</string>
     <string id="exclusionScoreAdjustHint">Eemaldamine: START</string>
+    <string id="matchListTitle">Mängud</string>
+    <string id="newMatchConfirmTitle">Uus mäng?</string>
     <string id="settingGoalieResetOnConcedeTitle">Lähtesta väravavahi taimer, kui mu meeskond laseb värava sisse</string>
     <string id="settingGoalieResetOnConcedeOff">Väljas</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Minu meeskond: vasak skoor</string>

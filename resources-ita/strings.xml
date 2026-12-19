@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Durata esclusione (min)</string>
     <string id="exclusionPickerLabel">Esclusione</string>
     <string id="exclusionScoreAdjustHint">Esclusione: START</string>
+    <string id="matchListTitle">Partite</string>
+    <string id="newMatchConfirmTitle">Nuova partita?</string>
     <string id="settingGoalieResetOnConcedeTitle">Azzera il timer portiere quando la mia squadra subisce gol</string>
     <string id="settingGoalieResetOnConcedeOff">Disattivato</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">La mia squadra: punteggio a sinistra</string>

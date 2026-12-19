@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Durée d’exclusion (min)</string>
     <string id="exclusionPickerLabel">Exclusion</string>
     <string id="exclusionScoreAdjustHint">Exclusion : START</string>
+    <string id="matchListTitle">Matchs</string>
+    <string id="newMatchConfirmTitle">Nouveau match ?</string>
     <string id="settingGoalieResetOnConcedeTitle">Relancer le chrono gardien quand mon équipe encaisse un but</string>
     <string id="settingGoalieResetOnConcedeOff">Désactivé</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mon équipe : score de gauche</string>

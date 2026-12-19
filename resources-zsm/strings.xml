@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Tempoh penyingkiran (min)</string>
     <string id="exclusionPickerLabel">Penyingkiran</string>
     <string id="exclusionScoreAdjustHint">Penyingkiran: START</string>
+    <string id="matchListTitle">Perlawanan</string>
+    <string id="newMatchConfirmTitle">Perlawanan baharu?</string>
     <string id="settingGoalieResetOnConcedeTitle">Set semula pemasa penjaga gol apabila pasukan saya dibolosi</string>
     <string id="settingGoalieResetOnConcedeOff">Mati</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Pasukan saya: skor kiri</string>

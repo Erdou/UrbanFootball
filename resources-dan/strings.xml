@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Udvisningens længde (min)</string>
     <string id="exclusionPickerLabel">Udvisning</string>
     <string id="exclusionScoreAdjustHint">Udvisning: START</string>
+    <string id="matchListTitle">Kampe</string>
+    <string id="newMatchConfirmTitle">Ny kamp?</string>
     <string id="settingGoalieResetOnConcedeTitle">Nulstil målmandstimer, når mit hold får et mål imod</string>
     <string id="settingGoalieResetOnConcedeOff">Fra</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mit hold: venstre score</string>
