@@ -44,6 +44,9 @@ played in a fresh simulator. `three_matches`, `single_branch`, `discard_two`, `l
 at native size. `wide-scores.png` was built from be2bcc0 with the score forced to 99-99 (widest match list row) on fenix7pro,
 fenix7s, fr265, venusq2 and vivoactive5: first row before a new match, second row after. In `three_matches` and
 `discard_two` the last capture shows the simulator launcher because the app has already closed after Save/Discard.
+The `*-eb6c46b.png` sheets were built from eb6c46b, after the branch merged master 885893f (PR #9 exclusions):
+`excl_new_match` (exclusions enabled, 1 min, forced by the local patch) shows that starting a new match clears a running
+exclusion; `three_matches` and `single_branch` are the same scripts as above, replayed as a regression check.
 
 `after-master-6706fa4/`: contact sheets from the re-runs made after `master` reached 6706fa4 (PR #8 and PR #10 merged). Each
 file name carries the PR and the branch head it was built from: PR #5 dark theme (01a55a8: heart-rate zones in dark and light,
