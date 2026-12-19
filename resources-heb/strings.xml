@@ -36,4 +36,8 @@
     <string id="settingShowTimeOfDayTitle">הצגת השעה</string>
     <string id="fitScoreLeftLabel">תוצאת הקבוצה השמאלית</string>
     <string id="fitScoreRightLabel">תוצאת הקבוצה הימנית</string>
+    <string id="settingEnableExclusionsTitle">הרחקות זמניות</string>
+    <string id="settingExclusionDurationTitle">משך הרחקה (דק)</string>
+    <string id="exclusionPickerLabel">הרחקה</string>
+    <string id="exclusionScoreAdjustHint">הרחקה: START</string>
 </strings>

@@ -5,6 +5,7 @@
 ### Added
 - **Optional time-of-day clock** — enable **Show time of day** in app settings to see the watch's local time before kickoff, during the match, and while paused. Disabled by default; respects the watch's 12/24-hour setting.
 - **Final score in Garmin Connect** — saving a match now records the left and right team scores in the activity, where they appear in the activity summary on Garmin Connect. Score undo and Score Adjust Mode corrections are included; discarded activities record nothing. The app now requests the FIT contributor permission.
+- **Optional temporary exclusions** — enable **Temporary exclusions** in app settings to time sin-bin exclusions: hold UP (Score Adjust Mode), press START, then UP (left team) or DOWN (right team). Duration is configurable (1–20 min, default 2), up to 2 exclusions per team run at once, each countdown is shown under the team's score, and three long buzzes mark the end of each one. Disabled by default.
 - **Goal timeline** — every goal is stamped with the game time and the scoring side. Open **Goals** from the pause menu to review the goals by minute (13'), with the running score after each goal. Undone goals and goals removed in Score Adjust Mode disappear from it.
 
 ## [1.0.2] - 2026-04-06

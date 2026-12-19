@@ -36,4 +36,8 @@
     <string id="settingShowTimeOfDayTitle">Mostrar hora actual</string>
     <string id="fitScoreLeftLabel">Marcador del equipo izquierdo</string>
     <string id="fitScoreRightLabel">Marcador del equipo derecho</string>
+    <string id="settingEnableExclusionsTitle">Exclusiones temporales</string>
+    <string id="settingExclusionDurationTitle">Duración de la exclusión (min)</string>
+    <string id="exclusionPickerLabel">Exclusión</string>
+    <string id="exclusionScoreAdjustHint">Exclusión: START</string>
 </strings>

@@ -36,4 +36,8 @@
     <string id="settingShowTimeOfDayTitle">Tijdstip weergeven</string>
     <string id="fitScoreLeftLabel">Score linkerteam</string>
     <string id="fitScoreRightLabel">Score rechterteam</string>
+    <string id="settingEnableExclusionsTitle">Tijdstraffen</string>
+    <string id="settingExclusionDurationTitle">Duur tijdstraf (min)</string>
+    <string id="exclusionPickerLabel">Tijdstraf</string>
+    <string id="exclusionScoreAdjustHint">Tijdstraf: START</string>
 </strings>

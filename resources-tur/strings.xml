@@ -36,4 +36,8 @@
     <string id="settingShowTimeOfDayTitle">Günün saatini göster</string>
     <string id="fitScoreLeftLabel">Sol takımın skoru</string>
     <string id="fitScoreRightLabel">Sağ takımın skoru</string>
+    <string id="settingEnableExclusionsTitle">Geçici ihraçlar</string>
+    <string id="settingExclusionDurationTitle">İhraç süresi (dk)</string>
+    <string id="exclusionPickerLabel">İhraç</string>
+    <string id="exclusionScoreAdjustHint">İhraç: START</string>
 </strings>
