@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">İhraç: START</string>
     <string id="matchListTitle">Maçlar</string>
     <string id="newMatchConfirmTitle">Yeni maç?</string>
+    <string id="settingGoaliePreAlertTitle">Kaleci ön uyarısı</string>
+    <string id="settingGoaliePreAlertOff">Kapalı</string>
+    <string id="settingGoaliePreAlert15s">15 sn</string>
+    <string id="settingGoaliePreAlert30s">30 sn</string>
+    <string id="settingGoaliePreAlert1min">1 dk</string>
+    <string id="settingGoaliePreAlert2min">2 dk</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Devre</string>

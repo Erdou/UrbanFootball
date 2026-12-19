@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Eliminare: START</string>
     <string id="matchListTitle">Meciuri</string>
     <string id="newMatchConfirmTitle">Meci nou?</string>
+    <string id="settingGoaliePreAlertTitle">Pre-alertă portar</string>
+    <string id="settingGoaliePreAlertOff">Dezactivat</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Repriză</string>

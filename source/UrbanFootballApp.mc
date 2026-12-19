@@ -35,6 +35,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _timeOfDayVisible = false;
     var _exclusionsEnabled = false;
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
+    var _goaliePreAlertSeconds = 0;
     // Match timer: chosen on the watch before the goalie timer, off by default (count-up game time).
     // The duration screen starts from the Garmin Connect default and the break screen from a share of
     // the match length; the warning before a period ends comes from settings.
@@ -94,6 +95,13 @@ class UrbanFootballApp extends Application.AppBase {
             }
         } catch (ex) {
             _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
+        }
+
+        try {
+            var preAlert = Application.Properties.getValue("goaliePreAlertSeconds");
+            _goaliePreAlertSeconds = ((preAlert instanceof Toybox.Lang.Number) && preAlert > 0) ? preAlert : 0;
+        } catch (ex) {
+            _goaliePreAlertSeconds = 0;
         }
 
         _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 99);
@@ -240,6 +248,10 @@ class UrbanFootballApp extends Application.AppBase {
 
     function isTouchscreenDisabled() {
         return _touchscreenDisabled;
+    }
+
+    function getGoaliePreAlertSeconds() {
+        return _goaliePreAlertSeconds;
     }
 
     function onStop(state) {

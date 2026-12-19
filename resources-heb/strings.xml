@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">הרחקה: START</string>
     <string id="matchListTitle">משחקים</string>
     <string id="newMatchConfirmTitle">משחק חדש?</string>
+    <string id="settingGoaliePreAlertTitle">התראה מוקדמת לשוער</string>
+    <string id="settingGoaliePreAlertOff">כבוי</string>
+    <string id="settingGoaliePreAlert15s">15 שנ׳</string>
+    <string id="settingGoaliePreAlert30s">30 שנ׳</string>
+    <string id="settingGoaliePreAlert1min">1 דק</string>
+    <string id="settingGoaliePreAlert2min">2 דק</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">פרק</string>
