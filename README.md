@@ -22,6 +22,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Overtime pulse vibration alerts when goalie time is exceeded
 - Pre-start screen and start transition overlay
 - Optional time-of-day clock on the pre-start, live match, and pause screens (off by default; follows the watch's 12/24-hour format)
+- Goal timeline: every goal is stamped with the game time (undo and score corrections included) and listed by minute, with the running score, from the pause menu (**Goals**)
 
 ## Quick Start
 1. Install prerequisites: Java, Garmin Connect IQ SDK, developer key.
@@ -56,6 +57,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `START` or `ENTER`: start/stop activity recording
 - `ESC` short press: reset goalie timer
 - `ESC` long press: open goalie timer configuration
+- Pause menu → **Goals**: goal timeline (`UP`/`DOWN` or swipe to scroll, `BACK` to return)
 
 ## Project Structure
 - `source/`: app logic (`UrbanFootballApp`, views, delegates, renderers)

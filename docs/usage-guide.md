@@ -26,7 +26,7 @@ The clock follows the watch's 12/24-hour setting and keeps updating while the ma
 | Start recording | Press **START** (center button) |
 | Pause recording | Press **START** again while recording |
 
-On pause, a menu appears with three options: **Resume**, **Save**, or **Discard**. Use UP/DOWN to navigate and START to confirm, or tap an option.
+On pause, a menu appears with four options: **Resume**, **Save**, **Discard**, and **Goals** (the [goal timeline](#goal-timeline), below Discard — press UP once from Resume to reach it). Use UP/DOWN to navigate and START to confirm, or tap an option.
 
 ### Scoring
 
@@ -74,6 +74,32 @@ For correcting scores downward:
 
 ---
 
+## Goal Timeline
+
+Every goal is stamped with the **game time** (the same clock as the "Game" line on the match screen, pauses excluded) and the side that scored.
+
+To review it, pause the activity and choose **Goals** in the pause menu:
+
+```
+       GOALS
+   6'  1 - 0
+       1 - 1  10'
+  16'  2 - 1
+```
+
+- One row per goal, oldest first. The **centre column** is the score after that goal; the **minute** sits on the side that scored (left team on the left, as on the match screen), and the scorer's number is brighter.
+- Minutes follow the football convention: the minute being played, so a goal at **12:03** on the game clock is shown as **13'**.
+- Scroll with **UP/DOWN** or by **swiping up/down**: each step moves one page and keeps the last row of the previous page on screen. A bar on the right edge shows where you are in a long list.
+- Press **BACK** or **START** (or swipe right) to go back to the pause menu.
+
+The timeline always matches the score:
+
+- A goal undone within the 3-second window disappears.
+- **Score Adjust Mode** removes the **most recent** goal of the selected side.
+- A goal added later as a correction (a normal +1 after the undo window) is stamped with the time it was entered.
+
+---
+
 ## Goalie Timer
 
 The goalie timer counts down from the configured duration while recording.
@@ -98,6 +124,8 @@ All five physical buttons on the watch:
 | **DOWN** (bottom-left) | +1 right score | — |
 | **BACK** (bottom-right) | Reset goalie timer | Open goalie timer config |
 | **BACK** in pause menu | Resume activity | — |
+| **UP/DOWN** in goal timeline | Scroll one page | — |
+| **BACK/START** in goal timeline | Back to pause menu | — |
 
 ---
 
@@ -108,6 +136,7 @@ After pausing, the pause menu offers:
 - **Resume** — Continue recording.
 - **Save** — Save the activity session to Garmin. A confirmation screen appears; press START to confirm.
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
+- **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
 
