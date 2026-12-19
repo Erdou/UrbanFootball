@@ -134,3 +134,16 @@ Checks made after #15 (16 recent watches, 71 products) reached master.
 "pause + clock" column (time of day forced locally, never committed). MIP sheet at x2 (fenix 9 Pro Solar 47mm, Enduro 4; last
 column is master 19d892d's pause menu, where the fourth row is cut by the ring), AMOLED sheet at x1 (fenix 9 Pro 51mm,
 fenix 9 43mm, Forerunner 70, Approach S72 43mm driven by taps only). Every run started a fresh simulator.
+
+## after-master-a1b296f
+
+Checks made after #11 (goal timeline) reached master.
+`pr6-warm-up-question-097b543-*.png`: PR #6 (warm-up phase, head 097b543) with the Connect IQ setting replaced by an on-watch
+"Warm-up?" question (last setup question, No preselected); branch as is, no patch, a fresh simulator per run.
+`-fenix7pro`: Yes path with pause, kick-off by BACK and save; BACK from the question; goalie settings opened during the warm-up;
+goal timeline ("No goals" during a 68 s warm-up, then a goal 5 s after kick-off shown as 1').
+`-no-path-same-as-master`: the usual walk with the question answered No on fenix7pro and fr965; every other screen is
+pixel-identical to master a1b296f. `-fr965-venu2-instinct`: Yes path on fr965, taps and a right swipe on venu2, Instinct 3 Solar
+45mm (setup titles cross the subscreen ring, as the existing titles do).
+`-title-languages-fenix7pro`: goalie question (existing title) and warm-up question (new title) with the default strings replaced
+locally by eight languages (never committed): on this 260 px screen several titles are cut by the round edge.
