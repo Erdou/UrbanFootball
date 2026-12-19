@@ -40,4 +40,10 @@
     <string id="exclusionScoreAdjustHint">Pengusiran: START</string>
     <string id="matchListTitle">Pertandingan</string>
     <string id="newMatchConfirmTitle">Pertandingan baru?</string>
+    <string id="settingGoaliePreAlertTitle">Peringatan awal kiper</string>
+    <string id="settingGoaliePreAlertOff">Mati</string>
+    <string id="settingGoaliePreAlert15s">15 dtk</string>
+    <string id="settingGoaliePreAlert30s">30 dtk</string>
+    <string id="settingGoaliePreAlert1min">1 mnt</string>
+    <string id="settingGoaliePreAlert2min">2 mnt</string>
 </strings>
