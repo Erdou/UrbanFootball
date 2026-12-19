@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Utomhus</string>
     <string id="settingDisableTouchscreenTitle">Inaktivera pekskärm</string>
     <string id="settingShowTimeOfDayTitle">Visa klockslag</string>
+    <string id="settingMatchThemeTitle">Tema för matchskärm</string>
+    <string id="settingMatchThemeLight">Ljust</string>
+    <string id="settingMatchThemeDark">Mörkt</string>
 </strings>

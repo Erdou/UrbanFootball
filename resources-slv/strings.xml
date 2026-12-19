@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Zunaj</string>
     <string id="settingDisableTouchscreenTitle">Onemogoči zaslon na dotik</string>
     <string id="settingShowTimeOfDayTitle">Prikaži trenutni čas</string>
+    <string id="settingMatchThemeTitle">Tema zaslona tekme</string>
+    <string id="settingMatchThemeLight">Svetla</string>
+    <string id="settingMatchThemeDark">Temna</string>
 </strings>

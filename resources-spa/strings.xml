@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Exterior</string>
     <string id="settingDisableTouchscreenTitle">Desactivar pantalla táctil</string>
     <string id="settingShowTimeOfDayTitle">Mostrar hora actual</string>
+    <string id="settingMatchThemeTitle">Tema de la pantalla de partido</string>
+    <string id="settingMatchThemeLight">Claro</string>
+    <string id="settingMatchThemeDark">Oscuro</string>
 </strings>

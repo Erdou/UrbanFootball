@@ -7,4 +7,11 @@
              title="@Strings.settingShowTimeOfDayTitle">
         <settingConfig type="boolean" />
     </setting>
+    <setting propertyKey="@Properties.matchTheme"
+             title="@Strings.settingMatchThemeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.settingMatchThemeLight</listEntry>
+            <listEntry value="1">@Strings.settingMatchThemeDark</listEntry>
+        </settingConfig>
+    </setting>
 </settings>

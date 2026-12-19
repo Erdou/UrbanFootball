@@ -22,6 +22,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Overtime pulse vibration alerts when goalie time is exceeded
 - Pre-start screen and start transition overlay
 - Optional time-of-day clock on the pre-start, live match, and pause screens (off by default; follows the watch's 12/24-hour format)
+- Light or dark theme for the live match screen (light by default)
 
 ## Quick Start
 1. Install prerequisites: Java, Garmin Connect IQ SDK, developer key.

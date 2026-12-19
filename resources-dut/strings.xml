@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Buiten</string>
     <string id="settingDisableTouchscreenTitle">Touchscreen uitschakelen</string>
     <string id="settingShowTimeOfDayTitle">Tijdstip weergeven</string>
+    <string id="settingMatchThemeTitle">Thema van wedstrijdscherm</string>
+    <string id="settingMatchThemeLight">Licht</string>
+    <string id="settingMatchThemeDark">Donker</string>
 </strings>

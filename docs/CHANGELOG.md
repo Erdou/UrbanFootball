@@ -4,6 +4,7 @@
 
 ### Added
 - **Optional time-of-day clock** — enable **Show time of day** in app settings to see the watch's local time before kickoff, during the match, and while paused. Disabled by default; respects the watch's 12/24-hour setting.
+- **Dark match screen** — set **Match screen theme** to **Dark** in app settings for a black background with light text during the match. **Light** stays the default and looks exactly as before; the time-of-day clock follows the chosen theme.
 
 ## [1.0.2] - 2026-04-06
 

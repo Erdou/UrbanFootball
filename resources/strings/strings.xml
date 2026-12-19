@@ -34,4 +34,7 @@
     <string id="sessionNameOutdoor">Urban Football Ext</string>
     <string id="settingDisableTouchscreenTitle">Disable touchscreen</string>
     <string id="settingShowTimeOfDayTitle">Show time of day</string>
+    <string id="settingMatchThemeTitle">Match screen theme</string>
+    <string id="settingMatchThemeLight">Light</string>
+    <string id="settingMatchThemeDark">Dark</string>
 </strings>

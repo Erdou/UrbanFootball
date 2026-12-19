@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Venku</string>
     <string id="settingDisableTouchscreenTitle">Vypnout dotykový displej</string>
     <string id="settingShowTimeOfDayTitle">Zobrazit aktuální čas</string>
+    <string id="settingMatchThemeTitle">Motiv obrazovky zápasu</string>
+    <string id="settingMatchThemeLight">Světlý</string>
+    <string id="settingMatchThemeDark">Tmavý</string>
 </strings>

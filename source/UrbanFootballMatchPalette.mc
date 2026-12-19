@@ -1,12 +1,19 @@
 using Toybox.Graphics;
 
-// Every color drawn on the live match screen.
+// Values stored by the "matchTheme" app setting.
+enum {
+    MATCH_THEME_LIGHT = 0,
+    MATCH_THEME_DARK = 1
+}
+
+// Every color drawn on the live match screen, for one theme.
 // Renderers read colors from here instead of hard-coding them, so a new theme
 // (or per-team colors) only has to supply a different set of values.
 class UrbanFootballMatchPalette {
 
     const SCORE_ADJUST_ORANGE = 0xFF8C00;
 
+    var theme;
     var background;
     // Scores, heart rate value and heart rate gauge cursor.
     var primaryText;
@@ -31,7 +38,10 @@ class UrbanFootballMatchPalette {
     var pausedDot;
     var pauseOverlay;
 
-    function initialize() {
+    function initialize(themeId) {
+        theme = (themeId == MATCH_THEME_DARK) ? MATCH_THEME_DARK : MATCH_THEME_LIGHT;
+
+        // Colors shared by both themes.
         scoreAdjust = SCORE_ADJUST_ORANGE;
         goalie = Graphics.COLOR_YELLOW;
         goalieOvertime = Graphics.COLOR_RED;
@@ -42,12 +52,24 @@ class UrbanFootballMatchPalette {
         heartRateZone3 = Graphics.COLOR_GREEN;
         heartRateZone4 = Graphics.COLOR_ORANGE;
         heartRateZone5 = Graphics.COLOR_RED;
-        background = Graphics.COLOR_WHITE;
-        primaryText = Graphics.COLOR_BLACK;
-        secondaryText = Graphics.COLOR_DK_GRAY;
-        scoreUndo = Graphics.COLOR_DK_GRAY;
-        heartRateZone1 = Graphics.COLOR_LT_GRAY;
-        heartRateRestGlyph = Graphics.COLOR_DK_GRAY;
-        timeOfDay = Graphics.COLOR_BLACK;
+
+        if (theme == MATCH_THEME_DARK) {
+            // Neutral tones mirror the light theme so muted elements stay muted.
+            background = Graphics.COLOR_BLACK;
+            primaryText = Graphics.COLOR_WHITE;
+            secondaryText = Graphics.COLOR_LT_GRAY;
+            scoreUndo = Graphics.COLOR_LT_GRAY;
+            heartRateZone1 = Graphics.COLOR_DK_GRAY;
+            heartRateRestGlyph = Graphics.COLOR_LT_GRAY;
+            timeOfDay = Graphics.COLOR_WHITE;
+        } else {
+            background = Graphics.COLOR_WHITE;
+            primaryText = Graphics.COLOR_BLACK;
+            secondaryText = Graphics.COLOR_DK_GRAY;
+            scoreUndo = Graphics.COLOR_DK_GRAY;
+            heartRateZone1 = Graphics.COLOR_LT_GRAY;
+            heartRateRestGlyph = Graphics.COLOR_DK_GRAY;
+            timeOfDay = Graphics.COLOR_BLACK;
+        }
     }
 }

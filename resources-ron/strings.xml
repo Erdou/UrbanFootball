@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Exterior</string>
     <string id="settingDisableTouchscreenTitle">Dezactivați ecranul tactil</string>
     <string id="settingShowTimeOfDayTitle">Afișează ora curentă</string>
+    <string id="settingMatchThemeTitle">Tema ecranului de meci</string>
+    <string id="settingMatchThemeLight">Luminoasă</string>
+    <string id="settingMatchThemeDark">Întunecată</string>
 </strings>

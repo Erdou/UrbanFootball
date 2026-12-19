@@ -50,7 +50,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _preStartRenderer;
     var _mainScreenRenderer;
     var _clockRenderer;
-    var _matchPalette;
+    var _matchPalette = null;
 
     function initialize() {
         View.initialize();
@@ -66,7 +66,6 @@ class UrbanFootballActivityView extends WatchUi.View {
         _preStartRenderer = new UrbanFootballPreStartRenderer();
         _mainScreenRenderer = new UrbanFootballMainScreenRenderer();
         _clockRenderer = new UrbanFootballClockRenderer();
-        _matchPalette = new UrbanFootballMatchPalette();
 
         _refreshTimer = new Timer.Timer();
         _refreshTimer.start(method(:onTimerTick), 1000, true);
@@ -419,6 +418,14 @@ class UrbanFootballActivityView extends WatchUi.View {
         return PAUSE_ANIMATION_DURATION_MS;
     }
 
+    // Rebuilt only when the theme setting changes.
+    function getMatchPalette(theme) {
+        if (_matchPalette == null || _matchPalette.theme != theme) {
+            _matchPalette = new UrbanFootballMatchPalette(theme);
+        }
+        return _matchPalette;
+    }
+
     function onLayout(dc) {
     }
 
@@ -432,7 +439,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         var height = dc.getHeight();
         var app = Application.getApp() as UrbanFootballApp;
         var showTimeOfDay = app.isTimeOfDayVisible();
-        var palette = _matchPalette;
+        var palette = getMatchPalette(app.getMatchTheme());
         var clockTop = showTimeOfDay ? _clockRenderer.getTop(dc, height) : null;
         var remainingSeconds = getGoalieRemainingSeconds();
         var goalieTimeText = formatGoalieTime(remainingSeconds);
@@ -472,7 +479,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
 
         if (showTimeOfDay) {
-            // The pre-start screen is always dark; the match screen uses its palette.
+            // The pre-start screen is always dark; the match screen follows the theme.
             var clockColor = showPreStartScreen ? Graphics.COLOR_WHITE : palette.timeOfDay;
             var timeText = _clockRenderer.formatClockTime(System.getClockTime(), System.getDeviceSettings().is24Hour);
             _clockRenderer.drawFooter(dc, width, clockTop, timeText, clockColor);

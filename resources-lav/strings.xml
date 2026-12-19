@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Ārā</string>
     <string id="settingDisableTouchscreenTitle">Atspējot skārienekrānu</string>
     <string id="settingShowTimeOfDayTitle">Rādīt pašreizējo laiku</string>
+    <string id="settingMatchThemeTitle">Spēles ekrāna motīvs</string>
+    <string id="settingMatchThemeLight">Gaišs</string>
+    <string id="settingMatchThemeDark">Tumšs</string>
 </strings>

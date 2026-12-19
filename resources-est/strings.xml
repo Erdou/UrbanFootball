@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Väljas</string>
     <string id="settingDisableTouchscreenTitle">Keela puuteekraan</string>
     <string id="settingShowTimeOfDayTitle">Näita kellaaega</string>
+    <string id="settingMatchThemeTitle">Mänguekraani teema</string>
+    <string id="settingMatchThemeLight">Hele</string>
+    <string id="settingMatchThemeDark">Tume</string>
 </strings>

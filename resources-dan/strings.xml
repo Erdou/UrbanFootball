@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Udendørs</string>
     <string id="settingDisableTouchscreenTitle">Deaktiver touchscreen</string>
     <string id="settingShowTimeOfDayTitle">Vis klokkeslæt</string>
+    <string id="settingMatchThemeTitle">Tema for kampskærm</string>
+    <string id="settingMatchThemeLight">Lys</string>
+    <string id="settingMatchThemeDark">Mørk</string>
 </strings>

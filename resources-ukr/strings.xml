@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Надворі</string>
     <string id="settingDisableTouchscreenTitle">Вимкнути сенсорний екран</string>
     <string id="settingShowTimeOfDayTitle">Показувати поточний час</string>
+    <string id="settingMatchThemeTitle">Тема екрана матчу</string>
+    <string id="settingMatchThemeLight">Світла</string>
+    <string id="settingMatchThemeDark">Темна</string>
 </strings>

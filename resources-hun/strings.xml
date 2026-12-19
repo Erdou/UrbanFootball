@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Kültér</string>
     <string id="settingDisableTouchscreenTitle">Érintőképernyő letiltása</string>
     <string id="settingShowTimeOfDayTitle">Pontos idő megjelenítése</string>
+    <string id="settingMatchThemeTitle">Mérkőzésképernyő témája</string>
+    <string id="settingMatchThemeLight">Világos</string>
+    <string id="settingMatchThemeDark">Sötét</string>
 </strings>

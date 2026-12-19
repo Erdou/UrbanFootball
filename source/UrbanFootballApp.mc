@@ -29,6 +29,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _goalieSettingsReturnToMain = false;
     var _touchscreenDisabled = false;
     var _timeOfDayVisible = false;
+    var _matchTheme = MATCH_THEME_LIGHT;
 
     function initialize() {
         AppBase.initialize();
@@ -56,6 +57,13 @@ class UrbanFootballApp extends Application.AppBase {
         } catch (ex) {
             _timeOfDayVisible = false;
         }
+
+        try {
+            var theme = Application.Properties.getValue("matchTheme");
+            _matchTheme = (theme == MATCH_THEME_DARK) ? MATCH_THEME_DARK : MATCH_THEME_LIGHT;
+        } catch (ex) {
+            _matchTheme = MATCH_THEME_LIGHT;
+        }
     }
 
     function onSettingsChanged() as Void {
@@ -69,6 +77,10 @@ class UrbanFootballApp extends Application.AppBase {
 
     function isTouchscreenDisabled() {
         return _touchscreenDisabled;
+    }
+
+    function getMatchTheme() {
+        return _matchTheme;
     }
 
     function onStop(state) {

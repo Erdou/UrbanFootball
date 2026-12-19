@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football 屋外</string>
     <string id="settingDisableTouchscreenTitle">タッチスクリーンを無効にする</string>
     <string id="settingShowTimeOfDayTitle">現在時刻を表示</string>
+    <string id="settingMatchThemeTitle">試合画面のテーマ</string>
+    <string id="settingMatchThemeLight">ライト</string>
+    <string id="settingMatchThemeDark">ダーク</string>
 </strings>
