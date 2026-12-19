@@ -55,53 +55,50 @@ class UrbanFootballTeamPanelRenderer {
             bottom = scoreBaseline + 1;
         }
 
-        // Above splitY the panels stay inside the gauge ring, below it they reach the screen edge.
-        var shape = {
-            :splitY => heartRateRenderer.getGaugeBottom(width, height) + headerClearance,
-            :innerRadius => heartRateRenderer.getGaugeInnerRadius(width, height) - headerClearance,
-            :outerRadius => UrbanFootballLayout.isRoundScreen() ? (width / 2) : null,
-            :edge => UrbanFootballLayout.scaleX(EDGE_WIDTH, width, height)
-        };
+        // Above splitY the panels stay inside the gauge ring, below it they reach the screen edge
+        // (outerRadius is null on rectangular screens).
+        var splitY = heartRateRenderer.getGaugeBottom(width, height) + headerClearance;
+        var innerRadius = heartRateRenderer.getGaugeInnerRadius(width, height) - headerClearance;
+        var outerRadius = UrbanFootballLayout.isRoundScreen() ? (width / 2) : null;
+        var edge = UrbanFootballLayout.scaleX(EDGE_WIDTH, width, height);
 
         var innerX = (iconWidth / 2) + UrbanFootballLayout.scaleX(ICON_CLEARANCE, width, height);
         var centerX = width / 2;
         if (leftColor != TEAM_COLOR_NONE) {
-            drawPanel(dc, palette, leftColor, leftFilled, 0, centerX - innerX, top, bottom, shape);
+            drawPanel(dc, palette, leftColor, leftFilled, 0, centerX - innerX, top, bottom, splitY, innerRadius, outerRadius, edge);
         }
         if (rightColor != TEAM_COLOR_NONE) {
-            drawPanel(dc, palette, rightColor, rightFilled, centerX + innerX, width, top, bottom, shape);
+            drawPanel(dc, palette, rightColor, rightFilled, centerX + innerX, width, top, bottom, splitY, innerRadius, outerRadius, edge);
         }
     }
 
-    function drawPanel(dc, palette, colorId, filled, left, right, top, bottom, shape) as Void {
+    function drawPanel(dc, palette, colorId, filled, left, right, top, bottom, splitY, innerRadius, outerRadius, edge) as Void {
         var fill = filled ? palette.getTeamFill(colorId) : palette.background;
         if (filled && !palette.isTeamPanelOutlined(colorId)) {
-            fillShape(dc, fill, left, right, top, bottom, shape, 0);
+            fillShape(dc, fill, left, right, top, bottom, splitY, innerRadius, outerRadius);
             return;
         }
 
-        fillShape(dc, palette.getTeamEdge(colorId), left, right, top, bottom, shape, 0);
-        var edge = shape[:edge];
-        fillShape(dc, fill, left + edge, right - edge, top + edge, bottom - edge, shape, edge);
+        fillShape(dc, palette.getTeamEdge(colorId), left, right, top, bottom, splitY, innerRadius, outerRadius);
+        var insetOuterRadius = (outerRadius != null) ? outerRadius - edge : null;
+        fillShape(dc, fill, left + edge, right - edge, top + edge, bottom - edge, splitY, innerRadius - edge, insetOuterRadius);
     }
 
-    // Fills the rectangle cut by the gauge ring above splitY and by the round screen edge below it,
-    // both circles shrunk by inset (the edge width when filling the inside of an edged panel).
-    function fillShape(dc, color, left, right, top, bottom, shape, inset) as Void {
+    // Fills the rectangle cut by the innerRadius circle above splitY (clear of the heart rate gauge)
+    // and by the outerRadius circle below it (the round screen edge; null keeps the rectangle).
+    function fillShape(dc, color, left, right, top, bottom, splitY, innerRadius, outerRadius) as Void {
         if (right <= left || bottom <= top) {
             return;
         }
 
         var centerX = dc.getWidth() / 2;
         var centerY = dc.getHeight() / 2;
-        var splitY = shape[:splitY];
-        var outerRadius = shape[:outerRadius];
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
 
         if (top < splitY) {
             var partBottom = (splitY < bottom) ? splitY : bottom;
             dc.setClip(left, top, right - left, partBottom - top);
-            dc.fillCircle(centerX, centerY, shape[:innerRadius] - inset);
+            dc.fillCircle(centerX, centerY, innerRadius);
             dc.clearClip();
         }
         if (bottom > splitY) {
@@ -110,7 +107,7 @@ class UrbanFootballTeamPanelRenderer {
                 dc.fillRectangle(left, partTop, right - left, bottom - partTop);
             } else {
                 dc.setClip(left, partTop, right - left, bottom - partTop);
-                dc.fillCircle(centerX, centerY, outerRadius - inset);
+                dc.fillCircle(centerX, centerY, outerRadius);
                 dc.clearClip();
             }
         }

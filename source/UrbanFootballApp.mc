@@ -38,7 +38,8 @@ class UrbanFootballApp extends Application.AppBase {
     var _goaliePreAlertSeconds = 0;
     var _matchTheme = MATCH_THEME_LIGHT;
     // TEAM_COLOR_* of team 0 (left at kick-off) and team 1 (right at kick-off).
-    var _teamColors = [TEAM_COLOR_NONE, TEAM_COLOR_NONE];
+    var _team0Color = TEAM_COLOR_NONE;
+    var _team1Color = TEAM_COLOR_NONE;
 
     function initialize() {
         AppBase.initialize();
@@ -104,7 +105,8 @@ class UrbanFootballApp extends Application.AppBase {
             _matchTheme = MATCH_THEME_LIGHT;
         }
 
-        _teamColors = [loadTeamColor("leftTeamColor"), loadTeamColor("rightTeamColor")];
+        _team0Color = loadTeamColor("leftTeamColor");
+        _team1Color = loadTeamColor("rightTeamColor");
     }
 
     // Monochrome watches ignore the setting: they cannot show the colors.
@@ -158,7 +160,7 @@ class UrbanFootballApp extends Application.AppBase {
 
     // TEAM_COLOR_* chosen for a team (0 = left at kick-off, 1 = right at kick-off).
     function getTeamColor(team) {
-        return _teamColors[team];
+        return (team == 0) ? _team0Color : _team1Color;
     }
 
     function onStop(state) {

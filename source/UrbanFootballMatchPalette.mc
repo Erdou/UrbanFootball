@@ -1,3 +1,4 @@
+import Toybox.Lang;
 using Toybox.Graphics;
 using Toybox.Math;
 
@@ -85,8 +86,8 @@ class UrbanFootballMatchPalette {
     var pauseOverlay;
     // Per TEAM_COLOR_*: score digits drawn on the team panel, and the panel edge color
     // (the fill itself, or secondaryText when the fill is too close to the background).
-    var _teamTexts;
-    var _teamEdges;
+    var _teamTexts as Array<Number or Null>;
+    var _teamEdges as Array<Number or Null>;
 
     function initialize(themeId) {
         theme = (themeId == MATCH_THEME_DARK) ? MATCH_THEME_DARK : MATCH_THEME_LIGHT;
@@ -126,8 +127,8 @@ class UrbanFootballMatchPalette {
             timeOfDay = Graphics.COLOR_BLACK;
         }
 
-        _teamTexts = new [TEAM_COLOR_COUNT];
-        _teamEdges = new [TEAM_COLOR_COUNT];
+        _teamTexts = new [TEAM_COLOR_COUNT] as Array<Number or Null>;
+        _teamEdges = new [TEAM_COLOR_COUNT] as Array<Number or Null>;
         for (var i = 1; i < TEAM_COLOR_COUNT; i += 1) {
             var fill = TEAM_COLOR_FILLS[i];
             var onBlack = getContrastRatio(fill, Graphics.COLOR_BLACK);
