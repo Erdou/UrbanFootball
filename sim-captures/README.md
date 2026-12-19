@@ -44,3 +44,9 @@ played in a fresh simulator. `three_matches`, `single_branch`, `discard_two`, `l
 at native size. `wide-scores.png` was built from be2bcc0 with the score forced to 99-99 (widest match list row) on fenix7pro,
 fenix7s, fr265, venusq2 and vivoactive5: first row before a new match, second row after. In `three_matches` and
 `discard_two` the last capture shows the simulator launcher because the app has already closed after Save/Discard.
+
+`after-master-6706fa4/`: contact sheets from the re-runs made after `master` reached 6706fa4 (PR #8 and PR #10 merged). Each
+file name carries the PR and the branch head it was built from: PR #5 dark theme (01a55a8: heart-rate zones in dark and light,
+dark theme on fr965, fenix7pro, venu2, venusq2), PR #6 warm-up (9c38d3f), PR #9 exclusions (6e2a5f9, still with the long-press
+DOWN command, which the real fenix 7 Pro reserves for music controls), PR #11 goal timeline (158fca8). Settings were forced
+with local, uncommitted patches; every run started a fresh simulator.
