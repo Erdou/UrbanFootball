@@ -23,6 +23,8 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     var _downButtonDownAt = null;
     var _downButtonLastPressAt = null;
     var _holdOpenedExclusionPicker = false;
+    var _consumeBackReleasePressedAt = null;
+    var _exclusionPickerClosedByBackAt = null;
     var _ignoreTapsUntil = null;
     var _backButtonDownAt = null;
     var _lastLeftLongPressAt = -LONG_PRESS_DEDUPE_MS;
@@ -441,6 +443,16 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (key == WatchUi.KEY_ESC) {
+            if (_consumeBackReleasePressedAt != null) {
+                // onBack already closed the exclusion picker for this very press.
+                var sameBackPress = (_consumeBackReleasePressedAt == _backButtonDownAt);
+                _consumeBackReleasePressedAt = null;
+                if (sameBackPress) {
+                    _backButtonDownAt = null;
+                    return true;
+                }
+            }
+
             if (_view.isScoreAdjustModeActive()) {
                 _view.clearScoreAdjustMode();
                 WatchUi.requestUpdate();
@@ -449,6 +461,8 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
 
             if (_view.isExclusionPickerActive()) {
                 _backButtonDownAt = null;
+                // An onBack for the same press may still follow; it must not reset the goalie timer.
+                _exclusionPickerClosedByBackAt = now;
                 cancelExclusionPicker();
                 return true;
             }
@@ -489,8 +503,18 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (_view.isExclusionPickerActive()) {
+            // onBack can arrive before the key release: swallow that release so it does not reset the goalie timer.
+            _consumeBackReleasePressedAt = _backButtonDownAt;
             cancelExclusionPicker();
             return true;
+        }
+
+        if (_exclusionPickerClosedByBackAt != null) {
+            var closedSameBackPress = (System.getTimer() - _exclusionPickerClosedByBackAt) < BACK_RESET_DEDUPE_MS;
+            _exclusionPickerClosedByBackAt = null;
+            if (closedSameBackPress) {
+                return true;
+            }
         }
 
         handleBackReset();
