@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Visa klockslag</string>
     <string id="fitScoreLeftLabel">Vänster lags resultat</string>
     <string id="fitScoreRightLabel">Höger lags resultat</string>
+    <string id="settingEnableExclusionsTitle">Tillfälliga utvisningar</string>
+    <string id="settingExclusionDurationTitle">Utvisningstid (min)</string>
+    <string id="exclusionPickerLabel">Utvisning</string>
+    <string id="exclusionScoreAdjustHint">Utvisning: START</string>
     <string id="settingGoaliePreAlertTitle">Förvarning till målvakt</string>
     <string id="settingGoaliePreAlertOff">Av</string>
     <string id="settingGoaliePreAlert15s">15 s</string>

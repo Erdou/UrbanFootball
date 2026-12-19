@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">현재 시간 표시</string>
     <string id="fitScoreLeftLabel">왼쪽 팀 점수</string>
     <string id="fitScoreRightLabel">오른쪽 팀 점수</string>
+    <string id="settingEnableExclusionsTitle">일시 퇴장</string>
+    <string id="settingExclusionDurationTitle">일시 퇴장 시간(분)</string>
+    <string id="exclusionPickerLabel">퇴장</string>
+    <string id="exclusionScoreAdjustHint">퇴장: START</string>
     <string id="settingGoaliePreAlertTitle">골키퍼 사전 알림</string>
     <string id="settingGoaliePreAlertOff">끄기</string>
     <string id="settingGoaliePreAlert15s">15초</string>
