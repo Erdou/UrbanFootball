@@ -31,3 +31,7 @@ fr165, fr265s, venu2, venu2s, vivoactive5, venux1, venusq2). Crops use one fixed
 pixel by pixel. On touch-only watches the pause menu rows are located on the screenshot before tapping them, and an extra
 `15b-pause-nogoalie` capture exists for the branch. `overview-large-screens-clock-on.png` shows seven key screens on the nine
 large watches.
+
+Crop note: every per-screen image was re-cropped with the exact display origin (x = json x + 1, y = json y + 26, checked on the
+rectangular venusq2). Earlier pushes were 5 px too far left. Only a few composite `overview*.png` / `sheet.png` files under the
+PR folders still come from the old crop; the per-screen images are the reference.
