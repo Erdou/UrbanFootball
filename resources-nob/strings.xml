@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Utendørs</string>
     <string id="settingDisableTouchscreenTitle">Deaktiver berøringsskjerm</string>
     <string id="settingShowTimeOfDayTitle">Vis klokkeslett</string>
+    <string id="fitScoreLeftLabel">Resultat for venstre lag</string>
+    <string id="fitScoreRightLabel">Resultat for høyre lag</string>
     <string id="settingEnableExclusionsTitle">Midlertidige utvisninger</string>
     <string id="settingExclusionDurationTitle">Utvisningstid (min)</string>
     <string id="exclusionPickerLabel">Utvisning</string>

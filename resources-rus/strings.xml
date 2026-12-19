@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Снаружи</string>
     <string id="settingDisableTouchscreenTitle">Отключить сенсорный экран</string>
     <string id="settingShowTimeOfDayTitle">Показывать текущее время</string>
+    <string id="fitScoreLeftLabel">Счёт левой команды</string>
+    <string id="fitScoreRightLabel">Счёт правой команды</string>
     <string id="settingEnableExclusionsTitle">Временные удаления</string>
     <string id="settingExclusionDurationTitle">Длительность удаления (мин)</string>
     <string id="exclusionPickerLabel">Удаление</string>

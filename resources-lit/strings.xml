@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Lauke</string>
     <string id="settingDisableTouchscreenTitle">Išjungti jutiklinį ekraną</string>
     <string id="settingShowTimeOfDayTitle">Rodyti dabartinį laiką</string>
+    <string id="fitScoreLeftLabel">Kairės komandos rezultatas</string>
+    <string id="fitScoreRightLabel">Dešinės komandos rezultatas</string>
     <string id="settingEnableExclusionsTitle">Laikini pašalinimai</string>
     <string id="settingExclusionDurationTitle">Pašalinimo trukmė (min)</string>
     <string id="exclusionPickerLabel">Pašalinimas</string>
