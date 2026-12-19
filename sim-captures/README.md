@@ -16,3 +16,11 @@ Screens, in capture order: 01 Type, 02 Goalie timer, 03 Goalie duration, 04 pre-
 Notes: the simulator runs in English with the 12-hour format and no heart rate ("--"). Touch-only watches (venu2, venusq2,
 venux1) have no UP/DOWN buttons, so screens 08, 09 and 13 are missing for them. On the Instinct models the red circle is the
 simulator's outline of the round sub-display, not something the app draws.
+
+Each run now starts a fresh simulator, because the simulator keeps the app's stored settings between launches. The first
+`clock-off` set pushed here was captured with a stale `showTimeOfDay=true` and has been replaced.
+
+Other folders:
+- `pr4-goalie-pre-alert/clean-default-off/fenix7pro`: branch `claude/goalie-pre-alert` as is, same 19 screens (pixel-identical to `master-630e095/clock-off/fenix7pro`).
+- `pr7-goalie-rotation/pr7-b1-*`: branch `claude/goalie-rotation-on-goal` with its local debug patch (setting forced to "left", 20 s goalie cycle);
+  `pr7-cmp-b0` (branch as is) and `pr7-cmp-master` use the same scripted run and are pixel-identical.
