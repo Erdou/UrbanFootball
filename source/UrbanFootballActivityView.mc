@@ -464,7 +464,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         var showPreStartScreen = !activityStarted || isStartAnimationActive();
 
         if (showPreStartScreen) {
-            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, !activityStarted);
+            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, !activityStarted, clockTop);
         } else {
             var activityInfo = Activity.getActivityInfo();
             var hrValue = _heartRateRenderer.getHeartRateValue(activityInfo);

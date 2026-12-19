@@ -14,6 +14,10 @@ class UrbanFootballGoalieDurationView extends WatchUi.View {
     const ACTION_INDICATOR_PEN_WIDTH = 6;
     const CONFIRM_INDICATOR_START_DEG = 40;
     const CONFIRM_INDICATOR_END_DEG = 22;
+    const CONTROL_OFFSET_X = 78;
+    const VALUE_CONTROL_GAP = 6;
+    const CONFIRM_INDICATOR_INSET = 8;
+    const CHECK_PEN_WIDTH = 4;
 
     var _minutes = 7;
     var _title = null;
@@ -52,15 +56,22 @@ class UrbanFootballGoalieDurationView extends WatchUi.View {
         }
     }
 
-    function getMinusCenterX(width) {
-        return (width / 2) - 78;
+    function getControlOffsetX(width, height) {
+        return UrbanFootballLayout.scaleX(CONTROL_OFFSET_X, width, height);
     }
 
-    function getPlusCenterX(width) {
-        return (width / 2) + 78;
+    function getMinusCenterX(width, height) {
+        return (width / 2) - getControlOffsetX(width, height);
+    }
+
+    function getPlusCenterX(width, height) {
+        return (width / 2) + getControlOffsetX(width, height);
     }
 
     function getTitleY(height) {
+        if (UrbanFootballLayout.isScaled(height)) {
+            return UrbanFootballLayout.scaleY(96, height);
+        }
         if (height < 280) {
             return 96;
         }
@@ -68,6 +79,9 @@ class UrbanFootballGoalieDurationView extends WatchUi.View {
     }
 
     function getValueCenterY(height) {
+        if (UrbanFootballLayout.isScaled(height)) {
+            return (height / 2) + UrbanFootballLayout.scaleY(44, height);
+        }
         if (height < 280) {
             return (height / 2) + 44;
         }
@@ -78,49 +92,50 @@ class UrbanFootballGoalieDurationView extends WatchUi.View {
         return getValueCenterY(height);
     }
 
-    function getConfirmIconCenterX(width) {
-        return (width - (width / 6)) - 6;
+    function getConfirmIconCenterX(width, height) {
+        return (width - (width / 6)) - UrbanFootballLayout.scaleX(6, width, height);
     }
 
     function getConfirmIconCenterY(height) {
-        return (height / 5) + 22;
+        return (height / 5) + UrbanFootballLayout.scaleY(22, height);
+    }
+
+    function isWithin(x, y, centerX, centerY, halfWidth, halfHeight) {
+        return (x >= (centerX - halfWidth) && x <= (centerX + halfWidth) && y >= (centerY - halfHeight) && y <= (centerY + halfHeight));
     }
 
     function isTapOnMinus(x, y, width, height) {
-        var centerX = getMinusCenterX(width);
-        var centerY = getControlCenterY(height);
-        return (x >= (centerX - CONTROL_HIT_RADIUS) && x <= (centerX + CONTROL_HIT_RADIUS) && y >= (centerY - CONTROL_HIT_RADIUS) && y <= (centerY + CONTROL_HIT_RADIUS));
+        var radius = UrbanFootballLayout.scaleX(CONTROL_HIT_RADIUS, width, height);
+        return isWithin(x, y, getMinusCenterX(width, height), getControlCenterY(height), radius, radius);
     }
 
     function isTapOnPlus(x, y, width, height) {
-        var centerX = getPlusCenterX(width);
-        var centerY = getControlCenterY(height);
-        return (x >= (centerX - CONTROL_HIT_RADIUS) && x <= (centerX + CONTROL_HIT_RADIUS) && y >= (centerY - CONTROL_HIT_RADIUS) && y <= (centerY + CONTROL_HIT_RADIUS));
+        var radius = UrbanFootballLayout.scaleX(CONTROL_HIT_RADIUS, width, height);
+        return isWithin(x, y, getPlusCenterX(width, height), getControlCenterY(height), radius, radius);
     }
 
     function isTapOnValue(x, y, width, height) {
-        var centerX = width / 2;
-        var centerY = getValueCenterY(height);
-        return (x >= (centerX - VALUE_TAP_HALF_WIDTH) && x <= (centerX + VALUE_TAP_HALF_WIDTH) && y >= (centerY - VALUE_TAP_HALF_HEIGHT) && y <= (centerY + VALUE_TAP_HALF_HEIGHT));
+        var halfWidth = UrbanFootballLayout.scaleX(VALUE_TAP_HALF_WIDTH, width, height);
+        var halfHeight = UrbanFootballLayout.scaleY(VALUE_TAP_HALF_HEIGHT, height);
+        return isWithin(x, y, width / 2, getValueCenterY(height), halfWidth, halfHeight);
     }
 
     function isTapOnConfirm(x, y, width, height) {
-        var centerX = getConfirmIconCenterX(width);
-        var centerY = getConfirmIconCenterY(height);
-        return (x >= (centerX - CONFIRM_ICON_TAP_RADIUS) && x <= (centerX + CONFIRM_ICON_TAP_RADIUS) && y >= (centerY - CONFIRM_ICON_TAP_RADIUS) && y <= (centerY + CONFIRM_ICON_TAP_RADIUS));
+        var radius = UrbanFootballLayout.scaleX(CONFIRM_ICON_TAP_RADIUS, width, height);
+        return isWithin(x, y, getConfirmIconCenterX(width, height), getConfirmIconCenterY(height), radius, radius);
     }
 
-    function drawMinus(dc, centerX, centerY) as Void {
-        var half = CONTROL_SIZE / 2;
-        var halfThickness = CONTROL_THICKNESS / 2;
-        dc.fillRectangle(centerX - half, centerY - halfThickness, CONTROL_SIZE, CONTROL_THICKNESS);
+    function drawMinus(dc, centerX, centerY, size, thickness) as Void {
+        var half = size / 2;
+        var halfThickness = thickness / 2;
+        dc.fillRectangle(centerX - half, centerY - halfThickness, size, thickness);
     }
 
-    function drawPlus(dc, centerX, centerY) as Void {
-        var half = CONTROL_SIZE / 2;
-        var halfThickness = CONTROL_THICKNESS / 2;
-        dc.fillRectangle(centerX - half, centerY - halfThickness, CONTROL_SIZE, CONTROL_THICKNESS);
-        dc.fillRectangle(centerX - halfThickness, centerY - half, CONTROL_THICKNESS, CONTROL_SIZE);
+    function drawPlus(dc, centerX, centerY, size, thickness) as Void {
+        var half = size / 2;
+        var halfThickness = thickness / 2;
+        dc.fillRectangle(centerX - half, centerY - halfThickness, size, thickness);
+        dc.fillRectangle(centerX - halfThickness, centerY - half, thickness, size);
     }
 
     function drawConfirmIndicatorArc(dc, width, height) as Void {
@@ -130,19 +145,23 @@ class UrbanFootballGoalieDurationView extends WatchUi.View {
         if (height < minDimension) {
             minDimension = height;
         }
-        var outerRadius = (minDimension / 2) - 8;
+        var outerRadius = (minDimension / 2) - UrbanFootballLayout.scaleX(CONFIRM_INDICATOR_INSET, width, height);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(ACTION_INDICATOR_PEN_WIDTH);
+        dc.setPenWidth(UrbanFootballLayout.scaleX(ACTION_INDICATOR_PEN_WIDTH, width, height));
         dc.drawArc(centerX, centerY, outerRadius, Graphics.ARC_CLOCKWISE, CONFIRM_INDICATOR_START_DEG, CONFIRM_INDICATOR_END_DEG);
         dc.setPenWidth(1);
     }
 
-    function drawCheckIcon(dc, centerX, centerY) as Void {
+    function drawCheckIcon(dc, centerX, centerY, width, height) as Void {
+        var s2 = UrbanFootballLayout.scaleX(2, width, height);
+        var s4 = UrbanFootballLayout.scaleX(4, width, height);
+        var s10 = UrbanFootballLayout.scaleX(10, width, height);
+        var s12 = UrbanFootballLayout.scaleX(12, width, height);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(4);
-        dc.drawLine(centerX - 10, centerY + 2, centerX - 2, centerY + 10);
-        dc.drawLine(centerX - 2, centerY + 10, centerX + 12, centerY - 4);
+        dc.setPenWidth(UrbanFootballLayout.scaleX(CHECK_PEN_WIDTH, width, height));
+        dc.drawLine(centerX - s10, centerY + s2, centerX - s2, centerY + s10);
+        dc.drawLine(centerX - s2, centerY + s10, centerX + s12, centerY - s4);
         dc.setPenWidth(1);
     }
 
@@ -161,7 +180,12 @@ class UrbanFootballGoalieDurationView extends WatchUi.View {
         var width = dc.getWidth();
         var height = dc.getHeight();
         var centerX = width / 2;
-        var valueFont = Graphics.FONT_LARGE;
+        var controlSize = UrbanFootballLayout.scaleX(CONTROL_SIZE, width, height);
+        var controlThickness = UrbanFootballLayout.scaleX(CONTROL_THICKNESS, width, height);
+        var minuteText = getDurationText();
+        // Keep the value clear of the - and + controls on each side.
+        var valueMaxWidth = 2 * (getControlOffsetX(width, height) - (controlSize / 2) - UrbanFootballLayout.scaleX(VALUE_CONTROL_GAP, width, height));
+        var valueFont = UrbanFootballLayout.fitFont(dc, minuteText, Graphics.FONT_LARGE, valueMaxWidth, height);
         var valueTopY = getValueCenterY(height) - (dc.getFontHeight(valueFont) / 2);
         var controlY = getControlCenterY(height);
 
@@ -169,16 +193,15 @@ class UrbanFootballGoalieDurationView extends WatchUi.View {
         dc.clear();
 
         drawConfirmIndicatorArc(dc, width, height);
-        drawCheckIcon(dc, getConfirmIconCenterX(width), getConfirmIconCenterY(height));
+        drawCheckIcon(dc, getConfirmIconCenterX(width, height), getConfirmIconCenterY(height), width, height);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, getTitleY(height), Graphics.FONT_MEDIUM, _title, Graphics.TEXT_JUSTIFY_CENTER);
+        UrbanFootballLayout.drawFittedText(dc, centerX, getTitleY(height), Graphics.FONT_MEDIUM, _title, width, height);
 
-        var minuteText = getDurationText();
         dc.drawText(centerX, valueTopY, valueFont, minuteText, Graphics.TEXT_JUSTIFY_CENTER);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        drawMinus(dc, getMinusCenterX(width), controlY);
-        drawPlus(dc, getPlusCenterX(width), controlY);
+        drawMinus(dc, getMinusCenterX(width, height), controlY, controlSize, controlThickness);
+        drawPlus(dc, getPlusCenterX(width, height), controlY, controlSize, controlThickness);
     }
 }
