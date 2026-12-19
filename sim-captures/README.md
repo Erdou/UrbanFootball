@@ -126,6 +126,11 @@ exclusion picker, undo and the 10-10 / 11-11 scores. Other sheets: fr965, fenix7
 venusq2. The venusq2 zoom shows the tab-shaped panel outline next to the heart-rate gauge and, below it, master 2ee56d6 with the same
 settings: the exclusion countdowns sit at the same place on master and already overlap the score and the Game line there.
 `memory-runs-*`: last match screen of the five memory runs (master and branch on instincte45mm and fenix7pro, branch with red/blue).
+`venusq2-arc-outline-countdown-outline-9c03692.png`: Venu Sq 2 on 9c03692 (master a1b296f merged): light cycle with clock and exclusions,
+dark cycle, red/blue at 1-1 and 10-12, and no colours in dark with exclusions (pixel-identical to master apart from the clock).
+`...-zoom-9c03692.png`: the outer panel edge now follows the gauge circle and emptied frames are closed; the same shot on 8276255 for
+comparison; the 1 px background outline around countdowns that cross a coloured panel; at 10-12 the flag of the 1 crosses the left arc
+by up to 3 px and the 2 touches the right arc.
 
 ## after-master-19d892d
 
