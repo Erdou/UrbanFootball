@@ -1,0 +1,173 @@
+using Toybox.Graphics;
+using Toybox.Math;
+using Toybox.System;
+
+// Shared sizing rules for every screen.
+// Screens up to 280 px tall keep the hand-tuned pixel layout validated on fenix 7 devices.
+// Taller screens scale that 260 px reference, then make room for their real font heights.
+module UrbanFootballLayout {
+
+    const REFERENCE_SIZE = 260;
+    const FIXED_LAYOUT_MAX_HEIGHT = 280;
+
+    // Settings lists (Type, Goalie timer) in the 260 px reference layout.
+    const LIST_TITLE_Y = 20;
+    const LIST_DIVIDER_Y = 60;
+    const LIST_TITLE_GAP = 3;
+    const LIST_ROW_HEIGHT = 40;
+    const LIST_MARKER_BELOW_ROW = 2;
+    const LIST_BOTTOM_MARGIN = 40;
+
+    function isScaled(height) {
+        return height > FIXED_LAYOUT_MAX_HEIGHT;
+    }
+
+    // Vertical position or gap taken from the 260 px reference layout.
+    function scaleY(value, height) {
+        if (!isScaled(height)) {
+            return value;
+        }
+        return (value * height) / REFERENCE_SIZE;
+    }
+
+    // Horizontal position or drawing size taken from the 260 px reference layout.
+    // Width is the short side on every supported screen, so sizes follow it.
+    function scaleX(value, width, height) {
+        if (!isScaled(height)) {
+            return value;
+        }
+        return (value * width) / REFERENCE_SIZE;
+    }
+
+    function isRoundScreen() {
+        return System.getDeviceSettings().screenShape == System.SCREEN_SHAPE_ROUND;
+    }
+
+    // Half of the visible width at row y: round screens narrow towards the top and bottom.
+    function getVisibleHalfWidth(width, height, y) {
+        var half = width / 2;
+        if (!isRoundScreen()) {
+            return half;
+        }
+
+        var dy = y - (height / 2);
+        if (dy < 0) {
+            dy = -dy;
+        }
+        if (dy >= half) {
+            return 0;
+        }
+        return Math.sqrt((half * half) - (dy * dy)).toNumber();
+    }
+
+    // Lowest row where a point at horizontal distance dx from the centre stays inside a centred circle.
+    function getCircleBottomAt(height, radius, dx) {
+        if (dx < 0) {
+            dx = -dx;
+        }
+        if (dx >= radius) {
+            return height / 2;
+        }
+        return (height / 2) + Math.sqrt((radius * radius) - (dx * dx)).toNumber();
+    }
+
+    // Settings list geometry on scaled screens: [titleY, dividerY, firstRowY, rowSpacing, rowFont].
+    // The divider and rows move down when the real title and row fonts are taller than the reference.
+    // Rows then tighten if the list would run into the bottom edge, and fall back to FONT_MEDIUM
+    // when FONT_LARGE still does not fit (tall CJK fonts).
+    function getOptionListLayout(height, optionCount, refFirstRowY, refRowSpacing) {
+        var titleY = scaleY(LIST_TITLE_Y, height);
+        var dividerY = scaleY(LIST_DIVIDER_Y, height);
+        var minDividerY = titleY + Graphics.getFontHeight(Graphics.FONT_MEDIUM) + scaleY(LIST_TITLE_GAP, height);
+        if (dividerY < minDividerY) {
+            dividerY = minDividerY;
+        }
+
+        var firstRowY = scaleY(refFirstRowY, height);
+        var minFirstRowY = dividerY + scaleY(refFirstRowY - LIST_DIVIDER_Y, height);
+        if (firstRowY < minFirstRowY) {
+            firstRowY = minFirstRowY;
+        }
+
+        var bottomLimit = height - scaleY(LIST_BOTTOM_MARGIN, height);
+        var markerBelow = scaleY(LIST_MARKER_BELOW_ROW, height);
+        var rowFont = Graphics.FONT_LARGE;
+        var rowSpacing = 0;
+        while (true) {
+            var rowHeight = Graphics.getFontHeight(rowFont);
+            rowSpacing = scaleY(refRowSpacing, height);
+            var minSpacing = rowHeight + scaleY(refRowSpacing - LIST_ROW_HEIGHT, height);
+            if (rowSpacing < minSpacing) {
+                rowSpacing = minSpacing;
+            }
+
+            var overflow = firstRowY + (rowSpacing * (optionCount - 1)) + rowHeight + markerBelow - bottomLimit;
+            if (overflow > 0 && optionCount > 1) {
+                rowSpacing -= (overflow + optionCount - 2) / (optionCount - 1);
+                if (rowSpacing < rowHeight + markerBelow) {
+                    rowSpacing = rowHeight + markerBelow;
+                }
+                overflow = firstRowY + (rowSpacing * (optionCount - 1)) + rowHeight + markerBelow - bottomLimit;
+            }
+
+            if (overflow <= 0 || rowFont == Graphics.FONT_MEDIUM) {
+                break;
+            }
+            rowFont = Graphics.FONT_MEDIUM;
+        }
+
+        return [titleY, dividerY, firstRowY, rowSpacing, rowFont];
+    }
+
+    function getSmallerFont(font) {
+        if (font == Graphics.FONT_LARGE) {
+            return Graphics.FONT_MEDIUM;
+        } else if (font == Graphics.FONT_MEDIUM) {
+            return Graphics.FONT_SMALL;
+        } else if (font == Graphics.FONT_SMALL) {
+            return Graphics.FONT_TINY;
+        }
+        return Graphics.FONT_XTINY;
+    }
+
+    // Largest font, from the preferred one down, that draws text within maxWidth.
+    // Fixed-layout screens always keep the preferred font.
+    function fitFont(dc, text, font, maxWidth, height) {
+        if (!isScaled(height)) {
+            return font;
+        }
+
+        var fitted = font;
+        while (fitted != Graphics.FONT_XTINY && dc.getTextWidthInPixels(text, fitted) > maxWidth) {
+            fitted = getSmallerFont(fitted);
+        }
+        return fitted;
+    }
+
+    // Draws one centred line in a slot sized for the preferred font. On scaled screens the font steps
+    // down when the text would be cut by the screen edge, and the smaller text stays centred in the slot.
+    function drawFittedText(dc, centerX, y, font, text, width, height) as Void {
+        drawFittedTextWithin(dc, centerX, y, font, text, width, height, null);
+    }
+
+    // Same as drawFittedText, with an optional extra width limit (null for none).
+    function drawFittedTextWithin(dc, centerX, y, font, text, width, height, widthLimit) as Void {
+        var drawFont = font;
+        var drawY = y;
+        if (isScaled(height)) {
+            var slotHeight = dc.getFontHeight(font);
+            // Letters start about a quarter of the line height below its top.
+            var maxWidth = 2 * getVisibleHalfWidth(width, height, y + (slotHeight / 4));
+            var bottomHalfWidth = getVisibleHalfWidth(width, height, y + slotHeight - (slotHeight / 8));
+            if ((2 * bottomHalfWidth) < maxWidth) {
+                maxWidth = 2 * bottomHalfWidth;
+            }
+            if (widthLimit != null && widthLimit < maxWidth) {
+                maxWidth = widthLimit;
+            }
+            drawFont = fitFont(dc, text, font, maxWidth, height);
+            drawY = y + ((slotHeight - dc.getFontHeight(drawFont)) / 2);
+        }
+        dc.drawText(centerX, drawY, drawFont, text, Graphics.TEXT_JUSTIFY_CENTER);
+    }
+}

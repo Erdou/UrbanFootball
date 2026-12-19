@@ -15,6 +15,11 @@ class UrbanFootballMainScreenRenderer {
     const OVERLAY_RING_EDGE_BLEED = 2;
     const STATUS_DOT_RADIUS = 5;
     const CLOCK_CLEARANCE = 4;
+    const PAUSE_SQUARE_HALF_SIZE = 34;
+    // Scaled screens: gaps of the 260 px reference, measured from the score baseline.
+    const SCORE_TO_GAME_TIME_GAP = 15;
+    const GAME_TIME_TO_GOALIE_GAP = 7;
+    const BOTTOM_MARGIN = 24;
 
     var _exclusionRenderer;
 
@@ -57,6 +62,62 @@ class UrbanFootballMainScreenRenderer {
         return lift;
     }
 
+    // Score block on scaled screens, as [scoreY, gameTimeY, goalieY]. The time lines follow the
+    // score baseline with the reference gaps. When they would reach the bottom edge or the clock,
+    // the block first moves up (score digits leave about a fifth of the font ascent empty above
+    // them, so that band may overlap the heart-rate header), then the gaps below the score tighten.
+    function getScaledBlockPositions(width, height, heartRateRenderer, goalieTimerEnabled, clockTop, minGap) {
+        var scoreY = (height / 2) + UrbanFootballLayout.scaleY(SCORE_LINE_Y_OFFSET, height);
+        var scoreAscent = Graphics.getFontAscent(Graphics.FONT_NUMBER_HOT);
+        var gameTimeHeight = Graphics.getFontHeight(Graphics.FONT_TINY);
+        var goalieHeight = Graphics.getFontHeight(Graphics.FONT_SMALL);
+        var scoreGap = UrbanFootballLayout.scaleY(SCORE_TO_GAME_TIME_GAP, height);
+        var lineGap = UrbanFootballLayout.scaleY(GAME_TIME_TO_GOALIE_GAP, height);
+
+        var bottomLimit = height - UrbanFootballLayout.scaleY(BOTTOM_MARGIN, height);
+        if (clockTop != null && (clockTop - CLOCK_CLEARANCE) < bottomLimit) {
+            bottomLimit = clockTop - CLOCK_CLEARANCE;
+        }
+
+        var blockHeight = scoreAscent + scoreGap + gameTimeHeight;
+        if (goalieTimerEnabled) {
+            blockHeight += lineGap + goalieHeight;
+        }
+        var overflow = scoreY + blockHeight - bottomLimit;
+
+        if (overflow > 0) {
+            var minScoreY = heartRateRenderer.getHeaderBottom(width, height) + minGap - (scoreAscent / 5);
+            var lift = scoreY - minScoreY;
+            if (lift > overflow) {
+                lift = overflow;
+            }
+            if (lift > 0) {
+                scoreY -= lift;
+                overflow -= lift;
+            }
+        }
+        if (overflow > 0) {
+            var scoreGapSlack = scoreGap - minGap;
+            if (scoreGapSlack > overflow) {
+                scoreGapSlack = overflow;
+            }
+            if (scoreGapSlack > 0) {
+                scoreGap -= scoreGapSlack;
+                overflow -= scoreGapSlack;
+            }
+        }
+        if (overflow > 0 && goalieTimerEnabled) {
+            var lineGapSlack = lineGap;
+            if (lineGapSlack > overflow) {
+                lineGapSlack = overflow;
+            }
+            lineGap -= lineGapSlack;
+        }
+
+        var gameTimeY = scoreY + scoreAscent + scoreGap;
+        return [scoreY, gameTimeY, gameTimeY + gameTimeHeight + lineGap];
+    }
+
     function drawScreen(
         dc,
         width,
@@ -94,16 +155,20 @@ class UrbanFootballMainScreenRenderer {
 
         var gameTimeY = centerY + 38;
         var goalieY = centerY + 74;
-        if (height > 280) {
-            gameTimeY = scoreY + scoreHeight + minGap;
-            goalieY = gameTimeY + gameTimeFontHeight + minGap;
-        }
-        var goalieMaxY = height - goalieFontHeight - 24;
-        if (goalieY > goalieMaxY) {
-            goalieY = goalieMaxY;
+        if (UrbanFootballLayout.isScaled(height)) {
+            var positions = getScaledBlockPositions(width, height, heartRateRenderer, goalieTimerEnabled, clockTop, minGap) as Lang.Array;
+            scoreY = positions[0];
+            gameTimeY = positions[1];
+            goalieY = positions[2];
+            scoreXOffset = UrbanFootballLayout.scaleX(scoreXOffset, width, height);
+        } else {
+            var goalieMaxY = height - goalieFontHeight - 24;
+            if (goalieY > goalieMaxY) {
+                goalieY = goalieMaxY;
+            }
         }
 
-        if (clockTop != null) {
+        if (clockTop != null && !UrbanFootballLayout.isScaled(height)) {
             // Move the whole score block up rather than pushing the goalie line onto the game time.
             var lift = getClockLift(
                 scoreY,
@@ -113,7 +178,7 @@ class UrbanFootballMainScreenRenderer {
                 goalieFontHeight,
                 goalieTimerEnabled,
                 clockTop,
-                heartRateRenderer.getHeaderBottom() + minGap
+                heartRateRenderer.getHeaderBottom(width, height) + minGap
             );
             scoreY -= lift;
             gameTimeY -= lift;
@@ -127,7 +192,7 @@ class UrbanFootballMainScreenRenderer {
 
         // Exclusions enabled: [left countdown texts, right countdown texts]; null keeps the classic layout.
         if (exclusionRows != null) {
-            var maxScoreLift = scoreY - (heartRateRenderer.getHeaderBottom() + minGap);
+            var maxScoreLift = scoreY - (heartRateRenderer.getHeaderBottom(width, height) + minGap);
             scoreY -= _exclusionRenderer.getScoreLift(scoreY + Graphics.getFontAscent(scoreFont), gameTimeY, Graphics.FONT_TINY, maxScoreLift);
         }
 
@@ -171,7 +236,7 @@ class UrbanFootballMainScreenRenderer {
         }
 
         dc.setColor(SECONDARY_TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, Graphics.TEXT_JUSTIFY_CENTER);
+        UrbanFootballLayout.drawFittedText(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
 
         if (goalieTimerEnabled) {
             if (goalieTimerOvertime) {
@@ -180,7 +245,7 @@ class UrbanFootballMainScreenRenderer {
                 dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
             }
 
-            dc.drawText(centerX, goalieY, goalieFont, goalieTimeText, Graphics.TEXT_JUSTIFY_CENTER);
+            UrbanFootballLayout.drawFittedText(dc, centerX, goalieY, goalieFont, goalieTimeText, width, height);
         }
 
         if (exclusionRows != null) {
@@ -198,17 +263,18 @@ class UrbanFootballMainScreenRenderer {
             );
         }
 
+        var statusDotRadius = UrbanFootballLayout.scaleX(STATUS_DOT_RADIUS, width, height);
         if (isRecording) {
             // Green: actively recording. Red: session exists but paused/stopped.
-            var statusDotX = width - STATUS_DOT_RADIUS;
-            var statusDotY = STATUS_DOT_RADIUS;
+            var statusDotX = width - statusDotRadius;
+            var statusDotY = statusDotRadius;
             dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(statusDotX, statusDotY, STATUS_DOT_RADIUS);
+            dc.fillCircle(statusDotX, statusDotY, statusDotRadius);
         } else if (activityStarted) {
-            var pausedDotX = width - STATUS_DOT_RADIUS;
-            var pausedDotY = STATUS_DOT_RADIUS;
+            var pausedDotX = width - statusDotRadius;
+            var pausedDotY = statusDotRadius;
             dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(pausedDotX, pausedDotY, STATUS_DOT_RADIUS);
+            dc.fillCircle(pausedDotX, pausedDotY, statusDotRadius);
         }
     }
 
@@ -219,11 +285,12 @@ class UrbanFootballMainScreenRenderer {
         if (height < minDimension) {
             minDimension = height;
         }
-        var ringRadius = (minDimension / 2) - (OVERLAY_RING_PEN_WIDTH / 2) + OVERLAY_RING_EDGE_BLEED;
-        var halfSize = 34;
+        var penWidth = UrbanFootballLayout.scaleX(OVERLAY_RING_PEN_WIDTH, width, height);
+        var ringRadius = (minDimension / 2) - (penWidth / 2) + UrbanFootballLayout.scaleX(OVERLAY_RING_EDGE_BLEED, width, height);
+        var halfSize = UrbanFootballLayout.scaleX(PAUSE_SQUARE_HALF_SIZE, width, height);
 
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(OVERLAY_RING_PEN_WIDTH);
+        dc.setPenWidth(penWidth);
         dc.drawCircle(centerX, centerY, ringRadius);
         dc.setPenWidth(1);
 
