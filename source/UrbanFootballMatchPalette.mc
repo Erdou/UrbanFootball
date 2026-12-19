@@ -33,6 +33,9 @@ class UrbanFootballMatchPalette {
     var heartRateZone5;
     // Heart glyph when there is no reading or the reading is in zone 1.
     var heartRateRestGlyph;
+    // Border around the gauge cursor, or null for none. Keeps a light cursor
+    // visible on bright arcs such as the green zone.
+    var heartRateCursorBorder;
     var timeOfDay;
     var recordingDot;
     var pausedDot;
@@ -62,6 +65,7 @@ class UrbanFootballMatchPalette {
             // Dark gray would fade next to the bright zone 2-5 arcs on black.
             heartRateZone1 = Graphics.COLOR_LT_GRAY;
             heartRateRestGlyph = Graphics.COLOR_LT_GRAY;
+            heartRateCursorBorder = Graphics.COLOR_BLACK;
             timeOfDay = Graphics.COLOR_WHITE;
         } else {
             background = Graphics.COLOR_WHITE;
@@ -70,6 +74,7 @@ class UrbanFootballMatchPalette {
             scoreUndo = Graphics.COLOR_DK_GRAY;
             heartRateZone1 = Graphics.COLOR_LT_GRAY;
             heartRateRestGlyph = Graphics.COLOR_DK_GRAY;
+            heartRateCursorBorder = null;
             timeOfDay = Graphics.COLOR_BLACK;
         }
     }

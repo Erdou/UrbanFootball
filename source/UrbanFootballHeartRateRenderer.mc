@@ -23,6 +23,9 @@ class UrbanFootballHeartRateRenderer {
     const HR_TEXT_Y = 30;
     const HEART_GLYPH_Y = 48;
     const HEART_GLYPH_SIZE = 20;
+    const CURSOR_PEN_WIDTH = 10;
+    const CURSOR_HALF_SPAN_DEG = 1;
+    const CURSOR_BORDER_DEG = 1;
 
     function initialize() {
     }
@@ -87,9 +90,14 @@ class UrbanFootballHeartRateRenderer {
         dc.setColor(palette.heartRateZone5, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_5_START_DEG, HR_ZONE_5_END_DEG);
 
+        dc.setPenWidth(CURSOR_PEN_WIDTH);
+        if (palette.heartRateCursorBorder != null) {
+            var borderHalfSpan = CURSOR_HALF_SPAN_DEG + CURSOR_BORDER_DEG;
+            dc.setColor(palette.heartRateCursorBorder, Graphics.COLOR_TRANSPARENT);
+            dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, cursorAngle + borderHalfSpan, cursorAngle - borderHalfSpan);
+        }
         dc.setColor(palette.primaryText, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(10);
-        dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, cursorAngle + 1, cursorAngle - 1);
+        dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, cursorAngle + CURSOR_HALF_SPAN_DEG, cursorAngle - CURSOR_HALF_SPAN_DEG);
 
         dc.setPenWidth(1);
         drawHeartGlyph(dc, centerX - 32, HEART_GLYPH_Y, HEART_GLYPH_SIZE, heartColor);
