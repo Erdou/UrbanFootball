@@ -27,6 +27,12 @@ class UrbanFootballActivityView extends WatchUi.View {
     var activityStarted = false;
     var _fitContributor = null;
 
+    // Finished matches of this activity; scoreA / scoreB stay the score of the match being played.
+    var matchHistory = null;
+    // Session timer value at the current match's kick-off; the game clock counts from here
+    // (0 for the first match).
+    var _kickOffTimerMs = 0;
+
     var _footIcon = null;
     var _gameTimeLabel = null;
     var _gameTimeSeparator = null;
@@ -56,6 +62,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         View.initialize();
 
         goalieTimerStart = System.getTimer();
+        matchHistory = new UrbanFootballMatchHistoryModel();
         _footIcon = WatchUi.loadResource(Rez.Drawables.FootIconScore) as Graphics.BitmapType;
         _gameTimeLabel = WatchUi.loadResource(Rez.Strings.gameTimeLabel);
         _gameTimeSeparator = WatchUi.loadResource(Rez.Strings.gameTimeSeparator);
@@ -283,13 +290,70 @@ class UrbanFootballActivityView extends WatchUi.View {
         _fitContributor = null;
         isRecording = false;
         activityStarted = false;
+        matchHistory.clear();
+        _kickOffTimerMs = 0;
     }
 
     function syncScoreToFit() as Void {
-        // Keep the FIT session fields equal to the displayed score at all times,
-        // so whatever is on screen when the activity is saved is what gets recorded.
+        // Keep the FIT fields equal to the score at all times, so whatever is on screen when a lap
+        // is closed or the activity is saved is what gets recorded: the lap holds the match being
+        // played, the session adds it to the matches already finished (just this match until the
+        // first "New match").
         if (_fitContributor != null) {
-            _fitContributor.setScore(scoreA, scoreB);
+            _fitContributor.setMatchScore(scoreA, scoreB);
+            _fitContributor.setSessionScore(
+                matchHistory.getFinishedLeftTotal() + scoreA,
+                matchHistory.getFinishedRightTotal() + scoreB
+            );
+        }
+    }
+
+    function canStartNewMatch() {
+        return activityStarted && session != null;
+    }
+
+    // Closes the match being played and kicks off the next one, without stopping the recording.
+    // The caller resumes the session first: the closed match keeps its own FIT lap, with its score
+    // in the lap fields, and the next lap starts now. Score, game clock and goalie timer restart.
+    // Returns false (nothing changed) before kick-off.
+    function startNewMatch() {
+        if (!canStartNewMatch()) {
+            return false;
+        }
+
+        // The lap message takes the lap field values set when the lap is closed.
+        syncScoreToFit();
+        addSessionLap();
+        matchHistory.finishMatch(scoreA, scoreB);
+
+        scoreA = 0;
+        scoreB = 0;
+        clearScoreUndoWindow();
+        clearScoreAdjustMode();
+        syncScoreToFit();
+
+        _kickOffTimerMs = getSessionTimerMs(Activity.getActivityInfo());
+        goalieTimerStart = System.getTimer();
+        _goaliePausedRemainingSeconds = null;
+        if (!isRecording) {
+            _goaliePausedRemainingSeconds = goalieTimerDurationSeconds;
+        }
+        _lastGoalieAlertAt = null;
+        triggerStartAnimation();
+        return true;
+    }
+
+    // Single entry point for FIT laps: closes the current lap at the session's current time and opens
+    // a new one. Match boundaries use it; warm-up and period boundaries should go through it too.
+    function addSessionLap() {
+        if (session == null || !isRecording) {
+            return false;
+        }
+
+        try {
+            return session.addLap();
+        } catch (ex) {
+            return false;
         }
     }
 
@@ -373,7 +437,16 @@ class UrbanFootballActivityView extends WatchUi.View {
         return prefix + goalieTimeText;
     }
 
+    // Match time only: the session timer minus whatever was recorded before this match's kick-off.
     function getCurrentGameTimeMs(activityInfo) {
+        var gameMs = getSessionTimerMs(activityInfo) - _kickOffTimerMs;
+        if (gameMs < 0) {
+            gameMs = 0;
+        }
+        return gameMs;
+    }
+
+    function getSessionTimerMs(activityInfo) {
         var liveSessionMs = 0;
         if (session != null && activityInfo != null) {
             if (activityInfo.timerTime != null) {
