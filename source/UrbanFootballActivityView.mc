@@ -361,6 +361,11 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
 
+        // A playing or queued exclusion end alert keeps priority; warn on a later tick, once it is over.
+        if (isExclusionEndAlertPlaying() || _pendingExclusionEndAlerts > 0) {
+            return;
+        }
+
         var vibeData = [
             new Attention.VibeProfile(GOALIE_PRE_ALERT_DUTY_CYCLE, GOALIE_PRE_ALERT_BUZZ_MS),
             new Attention.VibeProfile(0, GOALIE_PRE_ALERT_GAP_MS),

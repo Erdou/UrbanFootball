@@ -116,6 +116,7 @@ Set **Goalie early warning** in Urban Football's app settings in Connect IQ to *
 - It is skipped when the warning is as long as the goalie duration or longer (for example **1 min** with a 1-minute timer), so it never buzzes right after a reset.
 - Pausing does not trigger or repeat it: after you resume, it still fires when the countdown reaches the chosen time, if it has not fired yet.
 - Changing the setting during a match takes effect for the countdown in progress only if the new time is still ahead; otherwise it applies from the next goalie turn.
+- If an exclusion ends at the same moment, its three long buzzes play first and the early warning follows a couple of seconds later.
 
 ---
 

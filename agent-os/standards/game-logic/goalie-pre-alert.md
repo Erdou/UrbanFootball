@@ -30,4 +30,6 @@ The overtime pulse is a light single tick repeated every second; the pre-alert i
 - Keep both flags across pause and resume, so pausing never triggers or repeats the warning
 - A threshold changed mid-cycle re-evaluates `armed` against the new value; it never fires instantly
 - Zero and below belong to the overtime pulse; the pre-alert never fires there
+- Exclusion end alerts keep priority: while one is playing or queued, defer the pre-alert (stay armed, not fired) and fire it on a later tick
+- Run `maybeGoaliePreAlert()` after `maybeAlertExclusionEnd()` in `onTimerTick()`, since `Attention.vibrate` replaces any pattern already playing
 - Read the threshold from the App each tick (`app.getGoaliePreAlertSeconds()`), so `onSettingsChanged()` applies without a restart
