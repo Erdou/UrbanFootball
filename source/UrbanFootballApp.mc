@@ -36,6 +36,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _exclusionsEnabled = false;
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     var _goaliePreAlertSeconds = 0;
+    var _matchTheme = MATCH_THEME_LIGHT;
 
     function initialize() {
         AppBase.initialize();
@@ -93,6 +94,13 @@ class UrbanFootballApp extends Application.AppBase {
         } catch (ex) {
             _goaliePreAlertSeconds = 0;
         }
+
+        try {
+            var theme = Application.Properties.getValue("matchTheme");
+            _matchTheme = (theme == MATCH_THEME_DARK) ? MATCH_THEME_DARK : MATCH_THEME_LIGHT;
+        } catch (ex) {
+            _matchTheme = MATCH_THEME_LIGHT;
+        }
     }
 
     function onSettingsChanged() as Void {
@@ -122,6 +130,10 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getGoaliePreAlertSeconds() {
         return _goaliePreAlertSeconds;
+    }
+
+    function getMatchTheme() {
+        return _matchTheme;
     }
 
     function onStop(state) {
