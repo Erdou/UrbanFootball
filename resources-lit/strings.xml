@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Kėlinys</string>
     <string id="matchBreakLabel">Pertrauka</string>
     <string id="matchFullTimeLabel">Rungtynių pabaiga</string>
-    <string id="settingMatchPeriodsTitle">Rungtynių laikmatis</string>
-    <string id="settingMatchPeriodsOff">Išjungta (žaidimo laikas didėja)</string>
-    <string id="settingMatchPeriodsOne">1 kėlinys</string>
-    <string id="settingMatchPeriodsTwo">2 kėliniai</string>
-    <string id="settingMatchPeriodsThree">3 kėliniai</string>
-    <string id="settingMatchPeriodsFour">4 kėliniai</string>
-    <string id="settingMatchPeriodMinutesTitle">Kėlinio trukmė (min)</string>
+    <string id="matchModeTitle">Rungtynių laikmatis</string>
+    <string id="matchDurationTitle">Rungtynių trukmė</string>
+    <string id="matchHalfTimeTitle">Du kėliniai</string>
+    <string id="settingMatchLengthMinutesTitle">Numatytoji rungtynių trukmė (min)</string>
     <string id="settingMatchBreakMinutesTitle">Pertrauka tarp kėlinių (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Įspėjimas prieš kėlinio pabaigą (min, 0 = išjungta)</string>
 </strings>

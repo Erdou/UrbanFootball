@@ -8,18 +8,8 @@
         <settingConfig type="boolean" />
     </setting>
     <!-- Match timer -->
-    <setting propertyKey="@Properties.matchPeriods"
-             title="@Strings.settingMatchPeriodsTitle">
-        <settingConfig type="list">
-            <listEntry value="0">@Strings.settingMatchPeriodsOff</listEntry>
-            <listEntry value="1">@Strings.settingMatchPeriodsOne</listEntry>
-            <listEntry value="2">@Strings.settingMatchPeriodsTwo</listEntry>
-            <listEntry value="3">@Strings.settingMatchPeriodsThree</listEntry>
-            <listEntry value="4">@Strings.settingMatchPeriodsFour</listEntry>
-        </settingConfig>
-    </setting>
-    <setting propertyKey="@Properties.matchPeriodMinutes"
-             title="@Strings.settingMatchPeriodMinutesTitle">
+    <setting propertyKey="@Properties.matchLengthMinutes"
+             title="@Strings.settingMatchLengthMinutesTitle">
         <settingConfig type="numeric" min="1" max="99" />
     </setting>
     <setting propertyKey="@Properties.matchBreakMinutes"

@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Dio</string>
     <string id="matchBreakLabel">Odmor</string>
     <string id="matchFullTimeLabel">Kraj utakmice</string>
-    <string id="settingMatchPeriodsTitle">Mjerač utakmice</string>
-    <string id="settingMatchPeriodsOff">Isključeno (vrijeme igre raste)</string>
-    <string id="settingMatchPeriodsOne">1 dio</string>
-    <string id="settingMatchPeriodsTwo">2 dijela</string>
-    <string id="settingMatchPeriodsThree">3 dijela</string>
-    <string id="settingMatchPeriodsFour">4 dijela</string>
-    <string id="settingMatchPeriodMinutesTitle">Trajanje dijela (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Odmor između dijelova (min)</string>
+    <string id="matchModeTitle">Mjerač utakmice</string>
+    <string id="matchDurationTitle">Trajanje utakmice</string>
+    <string id="matchHalfTimeTitle">Poluvrijeme</string>
+    <string id="settingMatchLengthMinutesTitle">Zadano trajanje utakmice (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Odmor na poluvremenu (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Upozorenje prije kraja dijela (min, 0 = isključeno)</string>
 </strings>

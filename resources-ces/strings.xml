@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Perioda</string>
     <string id="matchBreakLabel">Přestávka</string>
     <string id="matchFullTimeLabel">Konec zápasu</string>
-    <string id="settingMatchPeriodsTitle">Časovač zápasu</string>
-    <string id="settingMatchPeriodsOff">Vypnuto (čas hry běží nahoru)</string>
-    <string id="settingMatchPeriodsOne">1 perioda</string>
-    <string id="settingMatchPeriodsTwo">2 periody</string>
-    <string id="settingMatchPeriodsThree">3 periody</string>
-    <string id="settingMatchPeriodsFour">4 periody</string>
-    <string id="settingMatchPeriodMinutesTitle">Délka periody (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Přestávka mezi periodami (min)</string>
+    <string id="matchModeTitle">Časovač zápasu</string>
+    <string id="matchDurationTitle">Délka zápasu</string>
+    <string id="matchHalfTimeTitle">Poločas</string>
+    <string id="settingMatchLengthMinutesTitle">Výchozí délka zápasu (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Přestávka v poločase (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Upozornění před koncem periody (min, 0 = vyp.)</string>
 </strings>

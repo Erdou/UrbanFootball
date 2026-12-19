@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">时段</string>
     <string id="matchBreakLabel">休息</string>
     <string id="matchFullTimeLabel">比赛结束</string>
-    <string id="settingMatchPeriodsTitle">比赛计时器</string>
-    <string id="settingMatchPeriodsOff">关闭(比赛时间正计时)</string>
-    <string id="settingMatchPeriodsOne">1 个时段</string>
-    <string id="settingMatchPeriodsTwo">2 个时段</string>
-    <string id="settingMatchPeriodsThree">3 个时段</string>
-    <string id="settingMatchPeriodsFour">4 个时段</string>
-    <string id="settingMatchPeriodMinutesTitle">时段时长(分钟)</string>
-    <string id="settingMatchBreakMinutesTitle">时段间休息(分钟)</string>
+    <string id="matchModeTitle">比赛计时器</string>
+    <string id="matchDurationTitle">比赛时长</string>
+    <string id="matchHalfTimeTitle">分上下半场</string>
+    <string id="settingMatchLengthMinutesTitle">默认比赛时长(分钟)</string>
+    <string id="settingMatchBreakMinutesTitle">中场休息(分钟)</string>
     <string id="settingMatchPreAlertMinutesTitle">时段结束前提醒(分钟,0 = 关闭)</string>
 </strings>

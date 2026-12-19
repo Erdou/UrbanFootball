@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Periode</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Slutfløjt</string>
-    <string id="settingMatchPeriodsTitle">Kamptimer</string>
-    <string id="settingMatchPeriodsOff">Fra (spilletid tæller op)</string>
-    <string id="settingMatchPeriodsOne">1 periode</string>
-    <string id="settingMatchPeriodsTwo">2 perioder</string>
-    <string id="settingMatchPeriodsThree">3 perioder</string>
-    <string id="settingMatchPeriodsFour">4 perioder</string>
-    <string id="settingMatchPeriodMinutesTitle">Periodelængde (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Pause mellem perioder (min)</string>
+    <string id="matchModeTitle">Kamptimer</string>
+    <string id="matchDurationTitle">Kampens længde</string>
+    <string id="matchHalfTimeTitle">Halvleg</string>
+    <string id="settingMatchLengthMinutesTitle">Standard kamplængde (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Pause i halvlegen (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Advarsel før periodens slutning (min, 0 = fra)</string>
 </strings>

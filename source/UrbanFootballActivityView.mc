@@ -116,9 +116,14 @@ class UrbanFootballActivityView extends WatchUi.View {
         WatchUi.requestUpdate();
     }
 
+    // matchMinutes is the total length, split equally between the periods (45 min in halves = 2 x 22:30).
     // Takes effect before kick-off only; a running match keeps the format it started with.
-    function configureMatchTimer(periodCount, periodMinutes, breakMinutes, preAlertMinutes) as Void {
-        _matchTimer.configure(periodCount, periodMinutes * 60, breakMinutes * 60, preAlertMinutes * 60);
+    function configureMatchTimer(periodCount, matchMinutes, breakMinutes, preAlertMinutes) as Void {
+        var periodSeconds = 0;
+        if (periodCount > 0) {
+            periodSeconds = (matchMinutes * 60) / periodCount;
+        }
+        _matchTimer.configure(periodCount, periodSeconds, breakMinutes * 60, preAlertMinutes * 60);
     }
 
     function isMatchPeriodMode() {

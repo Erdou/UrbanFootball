@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Período</string>
     <string id="matchBreakLabel">Intervalo</string>
     <string id="matchFullTimeLabel">Fim de jogo</string>
-    <string id="settingMatchPeriodsTitle">Cronômetro da partida</string>
-    <string id="settingMatchPeriodsOff">Desativado (tempo de jogo progressivo)</string>
-    <string id="settingMatchPeriodsOne">1 período</string>
-    <string id="settingMatchPeriodsTwo">2 períodos</string>
-    <string id="settingMatchPeriodsThree">3 períodos</string>
-    <string id="settingMatchPeriodsFour">4 períodos</string>
-    <string id="settingMatchPeriodMinutesTitle">Duração do período (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Intervalo entre períodos (min)</string>
+    <string id="matchModeTitle">Cronômetro da partida</string>
+    <string id="matchDurationTitle">Duração da partida</string>
+    <string id="matchHalfTimeTitle">Dois tempos</string>
+    <string id="settingMatchLengthMinutesTitle">Duração padrão da partida (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Intervalo (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Aviso antes do fim do período (min, 0 = desativado)</string>
 </strings>

@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Periood</string>
     <string id="matchBreakLabel">Vaheaeg</string>
     <string id="matchFullTimeLabel">Mängu lõpp</string>
-    <string id="settingMatchPeriodsTitle">Mängu taimer</string>
-    <string id="settingMatchPeriodsOff">Väljas (mänguaeg loeb üles)</string>
-    <string id="settingMatchPeriodsOne">1 periood</string>
-    <string id="settingMatchPeriodsTwo">2 perioodi</string>
-    <string id="settingMatchPeriodsThree">3 perioodi</string>
-    <string id="settingMatchPeriodsFour">4 perioodi</string>
-    <string id="settingMatchPeriodMinutesTitle">Perioodi pikkus (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Vaheaeg perioodide vahel (min)</string>
+    <string id="matchModeTitle">Mängu taimer</string>
+    <string id="matchDurationTitle">Mängu kestus</string>
+    <string id="matchHalfTimeTitle">Poolaeg</string>
+    <string id="settingMatchLengthMinutesTitle">Vaikimisi mängu kestus (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Poolajavaheaeg (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Hoiatus enne perioodi lõppu (min, 0 = väljas)</string>
 </strings>

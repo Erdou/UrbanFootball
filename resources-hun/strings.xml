@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Játékrész</string>
     <string id="matchBreakLabel">Szünet</string>
     <string id="matchFullTimeLabel">Mérkőzés vége</string>
-    <string id="settingMatchPeriodsTitle">Mérkőzés időzítő</string>
-    <string id="settingMatchPeriodsOff">Ki (a játékidő felfelé számol)</string>
-    <string id="settingMatchPeriodsOne">1 játékrész</string>
-    <string id="settingMatchPeriodsTwo">2 játékrész</string>
-    <string id="settingMatchPeriodsThree">3 játékrész</string>
-    <string id="settingMatchPeriodsFour">4 játékrész</string>
-    <string id="settingMatchPeriodMinutesTitle">Játékrész hossza (perc)</string>
-    <string id="settingMatchBreakMinutesTitle">Szünet a játékrészek között (perc)</string>
+    <string id="matchModeTitle">Mérkőzés időzítő</string>
+    <string id="matchDurationTitle">Mérkőzés hossza</string>
+    <string id="matchHalfTimeTitle">Félidő</string>
+    <string id="settingMatchLengthMinutesTitle">Alapértelmezett mérkőzéshossz (perc)</string>
+    <string id="settingMatchBreakMinutesTitle">Félidei szünet (perc)</string>
     <string id="settingMatchPreAlertMinutesTitle">Figyelmeztetés a játékrész vége előtt (perc, 0 = ki)</string>
 </strings>

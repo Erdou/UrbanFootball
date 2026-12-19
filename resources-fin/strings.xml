@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Erä</string>
     <string id="matchBreakLabel">Tauko</string>
     <string id="matchFullTimeLabel">Ottelu päättyi</string>
-    <string id="settingMatchPeriodsTitle">Otteluajastin</string>
-    <string id="settingMatchPeriodsOff">Pois (peliaika laskee ylöspäin)</string>
-    <string id="settingMatchPeriodsOne">1 erä</string>
-    <string id="settingMatchPeriodsTwo">2 erää</string>
-    <string id="settingMatchPeriodsThree">3 erää</string>
-    <string id="settingMatchPeriodsFour">4 erää</string>
-    <string id="settingMatchPeriodMinutesTitle">Erän pituus (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Erätauko (min)</string>
+    <string id="matchModeTitle">Otteluajastin</string>
+    <string id="matchDurationTitle">Ottelun kesto</string>
+    <string id="matchHalfTimeTitle">Puoliaika</string>
+    <string id="settingMatchLengthMinutesTitle">Ottelun oletuskesto (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Puoliajan tauko (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Varoitus ennen erän loppua (min, 0 = pois)</string>
 </strings>

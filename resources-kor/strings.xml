@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">피리어드</string>
     <string id="matchBreakLabel">휴식</string>
     <string id="matchFullTimeLabel">경기 종료</string>
-    <string id="settingMatchPeriodsTitle">경기 타이머</string>
-    <string id="settingMatchPeriodsOff">끄기(경기 시간 카운트업)</string>
-    <string id="settingMatchPeriodsOne">1피리어드</string>
-    <string id="settingMatchPeriodsTwo">2피리어드</string>
-    <string id="settingMatchPeriodsThree">3피리어드</string>
-    <string id="settingMatchPeriodsFour">4피리어드</string>
-    <string id="settingMatchPeriodMinutesTitle">피리어드 길이(분)</string>
-    <string id="settingMatchBreakMinutesTitle">피리어드 간 휴식(분)</string>
+    <string id="matchModeTitle">경기 타이머</string>
+    <string id="matchDurationTitle">경기 시간</string>
+    <string id="matchHalfTimeTitle">하프타임</string>
+    <string id="settingMatchLengthMinutesTitle">기본 경기 시간(분)</string>
+    <string id="settingMatchBreakMinutesTitle">하프타임 휴식(분)</string>
     <string id="settingMatchPreAlertMinutesTitle">피리어드 종료 전 알림(분, 0 = 끄기)</string>
 </strings>

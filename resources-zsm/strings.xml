@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Babak</string>
     <string id="matchBreakLabel">Rehat</string>
     <string id="matchFullTimeLabel">Perlawanan tamat</string>
-    <string id="settingMatchPeriodsTitle">Pemasa perlawanan</string>
-    <string id="settingMatchPeriodsOff">Mati (masa permainan dikira naik)</string>
-    <string id="settingMatchPeriodsOne">1 babak</string>
-    <string id="settingMatchPeriodsTwo">2 babak</string>
-    <string id="settingMatchPeriodsThree">3 babak</string>
-    <string id="settingMatchPeriodsFour">4 babak</string>
-    <string id="settingMatchPeriodMinutesTitle">Tempoh babak (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Rehat antara babak (min)</string>
+    <string id="matchModeTitle">Pemasa perlawanan</string>
+    <string id="matchDurationTitle">Tempoh perlawanan</string>
+    <string id="matchHalfTimeTitle">Dua separuh masa</string>
+    <string id="settingMatchLengthMinutesTitle">Tempoh perlawanan lalai (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Rehat separuh masa (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Amaran sebelum babak tamat (min, 0 = mati)</string>
 </strings>

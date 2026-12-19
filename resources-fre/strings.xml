@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Période</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Fin du match</string>
-    <string id="settingMatchPeriodsTitle">Chrono de match</string>
-    <string id="settingMatchPeriodsOff">Désactivé (temps de jeu croissant)</string>
-    <string id="settingMatchPeriodsOne">1 période</string>
-    <string id="settingMatchPeriodsTwo">2 périodes</string>
-    <string id="settingMatchPeriodsThree">3 périodes</string>
-    <string id="settingMatchPeriodsFour">4 périodes</string>
-    <string id="settingMatchPeriodMinutesTitle">Durée d’une période (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Pause entre les périodes (min)</string>
+    <string id="matchModeTitle">Chrono de match</string>
+    <string id="matchDurationTitle">Durée du match</string>
+    <string id="matchHalfTimeTitle">Mi-temps</string>
+    <string id="settingMatchLengthMinutesTitle">Durée de match par défaut (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Pause de mi-temps (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Alerte avant la fin de période (min, 0 = désactivée)</string>
 </strings>

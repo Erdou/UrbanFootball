@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">ピリオド</string>
     <string id="matchBreakLabel">休憩</string>
     <string id="matchFullTimeLabel">試合終了</string>
-    <string id="settingMatchPeriodsTitle">試合タイマー</string>
-    <string id="settingMatchPeriodsOff">オフ(試合時間をカウントアップ)</string>
-    <string id="settingMatchPeriodsOne">1ピリオド</string>
-    <string id="settingMatchPeriodsTwo">2ピリオド</string>
-    <string id="settingMatchPeriodsThree">3ピリオド</string>
-    <string id="settingMatchPeriodsFour">4ピリオド</string>
-    <string id="settingMatchPeriodMinutesTitle">ピリオドの長さ(分)</string>
-    <string id="settingMatchBreakMinutesTitle">ピリオド間の休憩(分)</string>
+    <string id="matchModeTitle">試合タイマー</string>
+    <string id="matchDurationTitle">試合時間</string>
+    <string id="matchHalfTimeTitle">ハーフタイム</string>
+    <string id="settingMatchLengthMinutesTitle">既定の試合時間(分)</string>
+    <string id="settingMatchBreakMinutesTitle">ハーフタイムの休憩(分)</string>
     <string id="settingMatchPreAlertMinutesTitle">ピリオド終了前の通知(分、0 = オフ)</string>
 </strings>

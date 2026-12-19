@@ -29,9 +29,12 @@ class UrbanFootballApp extends Application.AppBase {
     var _goalieSettingsReturnToMain = false;
     var _touchscreenDisabled = false;
     var _timeOfDayVisible = false;
-    // Match timer format from Garmin Connect settings. 0 periods keeps the count-up game time.
-    var _matchPeriodCount = 0;
-    var _matchPeriodMinutes = 20;
+    // Match timer: chosen on the watch before the goalie timer, off by default (count-up game time).
+    // The duration screen starts from the Garmin Connect default; break and warning come from settings.
+    var _matchTimerEnabled = false;
+    var _matchDurationMinutes = null;
+    var _matchHalfTimeEnabled = true;
+    var _matchDefaultMinutes = 90;
     var _matchBreakMinutes = 5;
     var _matchPreAlertMinutes = 2;
 
@@ -62,8 +65,7 @@ class UrbanFootballApp extends Application.AppBase {
             _timeOfDayVisible = false;
         }
 
-        _matchPeriodCount = readNumberSetting("matchPeriods", 0, 0, 4);
-        _matchPeriodMinutes = readNumberSetting("matchPeriodMinutes", 20, 1, 99);
+        _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 99);
         _matchBreakMinutes = readNumberSetting("matchBreakMinutes", 5, 0, 30);
         _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
     }
@@ -95,9 +97,59 @@ class UrbanFootballApp extends Application.AppBase {
 
     // The view ignores a new format once the match has kicked off.
     function applyMatchTimerSettings() as Void {
-        if (_mainView != null) {
-            _mainView.configureMatchTimer(_matchPeriodCount, _matchPeriodMinutes, _matchBreakMinutes, _matchPreAlertMinutes);
+        if (_mainView == null) {
+            return;
         }
+
+        var periodCount = 0;
+        if (_matchTimerEnabled) {
+            periodCount = _matchHalfTimeEnabled ? 2 : 1;
+        }
+        _mainView.configureMatchTimer(periodCount, getMatchDurationMinutes(), _matchBreakMinutes, _matchPreAlertMinutes);
+    }
+
+    function setMatchTimerEnabled(enabled) as Void {
+        _matchTimerEnabled = enabled;
+    }
+
+    function setMatchDurationMinutes(minutes) as Void {
+        if (minutes < 1) {
+            _matchDurationMinutes = 1;
+        } else if (minutes > 99) {
+            _matchDurationMinutes = 99;
+        } else {
+            _matchDurationMinutes = minutes;
+        }
+    }
+
+    // Total match length; halves split it equally.
+    function getMatchDurationMinutes() {
+        if (_matchDurationMinutes == null) {
+            return _matchDefaultMinutes;
+        }
+        return _matchDurationMinutes;
+    }
+
+    function setMatchHalfTimeEnabled(enabled) as Void {
+        _matchHalfTimeEnabled = enabled;
+    }
+
+    function openMatchModeView() as Void {
+        var view = new UrbanFootballMatchModeView(_matchTimerEnabled);
+        var delegate = new UrbanFootballMatchModeDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function openMatchDurationView() as Void {
+        var view = new UrbanFootballMatchDurationView(getMatchDurationMinutes());
+        var delegate = new UrbanFootballMatchDurationDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function openHalfTimeView() as Void {
+        var view = new UrbanFootballHalfTimeView(_matchHalfTimeEnabled);
+        var delegate = new UrbanFootballHalfTimeDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
     function isTimeOfDayVisible() {
@@ -200,7 +252,12 @@ class UrbanFootballApp extends Application.AppBase {
             return;
         }
 
-        openEnvironmentView();
+        // Back to the previous setup question.
+        if (_matchTimerEnabled) {
+            openHalfTimeView();
+        } else {
+            openMatchModeView();
+        }
     }
 
     function handleBackFromGoalieDuration() as Void {

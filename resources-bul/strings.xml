@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Период</string>
     <string id="matchBreakLabel">Почивка</string>
     <string id="matchFullTimeLabel">Край на мача</string>
-    <string id="settingMatchPeriodsTitle">Таймер за мача</string>
-    <string id="settingMatchPeriodsOff">Изкл. (времето на играта расте)</string>
-    <string id="settingMatchPeriodsOne">1 период</string>
-    <string id="settingMatchPeriodsTwo">2 периода</string>
-    <string id="settingMatchPeriodsThree">3 периода</string>
-    <string id="settingMatchPeriodsFour">4 периода</string>
-    <string id="settingMatchPeriodMinutesTitle">Продължителност на периода (мин)</string>
-    <string id="settingMatchBreakMinutesTitle">Почивка между периодите (мин)</string>
+    <string id="matchModeTitle">Таймер за мача</string>
+    <string id="matchDurationTitle">Продължителност на мача</string>
+    <string id="matchHalfTimeTitle">Полувреме</string>
+    <string id="settingMatchLengthMinutesTitle">Стандартна продължителност на мача (мин)</string>
+    <string id="settingMatchBreakMinutesTitle">Почивка на полувремето (мин)</string>
     <string id="settingMatchPreAlertMinutesTitle">Предупреждение преди края на периода (мин, 0 = изкл.)</string>
 </strings>

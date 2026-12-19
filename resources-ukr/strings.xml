@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Період</string>
     <string id="matchBreakLabel">Перерва</string>
     <string id="matchFullTimeLabel">Кінець матчу</string>
-    <string id="settingMatchPeriodsTitle">Таймер матчу</string>
-    <string id="settingMatchPeriodsOff">Вимк. (час гри зростає)</string>
-    <string id="settingMatchPeriodsOne">1 період</string>
-    <string id="settingMatchPeriodsTwo">2 періоди</string>
-    <string id="settingMatchPeriodsThree">3 періоди</string>
-    <string id="settingMatchPeriodsFour">4 періоди</string>
-    <string id="settingMatchPeriodMinutesTitle">Тривалість періоду (хв)</string>
-    <string id="settingMatchBreakMinutesTitle">Перерва між періодами (хв)</string>
+    <string id="matchModeTitle">Таймер матчу</string>
+    <string id="matchDurationTitle">Тривалість матчу</string>
+    <string id="matchHalfTimeTitle">Два тайми</string>
+    <string id="settingMatchLengthMinutesTitle">Тривалість матчу за замовчуванням (хв)</string>
+    <string id="settingMatchBreakMinutesTitle">Перерва між таймами (хв)</string>
     <string id="settingMatchPreAlertMinutesTitle">Попередження до кінця періоду (хв, 0 = вимк.)</string>
 </strings>

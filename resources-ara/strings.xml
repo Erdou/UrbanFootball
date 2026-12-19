@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">الفترة</string>
     <string id="matchBreakLabel">استراحة</string>
     <string id="matchFullTimeLabel">نهاية المباراة</string>
-    <string id="settingMatchPeriodsTitle">مؤقت المباراة</string>
-    <string id="settingMatchPeriodsOff">إيقاف (وقت اللعب تصاعدي)</string>
-    <string id="settingMatchPeriodsOne">فترة واحدة</string>
-    <string id="settingMatchPeriodsTwo">فترتان</string>
-    <string id="settingMatchPeriodsThree">3 فترات</string>
-    <string id="settingMatchPeriodsFour">4 فترات</string>
-    <string id="settingMatchPeriodMinutesTitle">مدة الفترة (د)</string>
-    <string id="settingMatchBreakMinutesTitle">الاستراحة بين الفترات (د)</string>
+    <string id="matchModeTitle">مؤقت المباراة</string>
+    <string id="matchDurationTitle">مدة المباراة</string>
+    <string id="matchHalfTimeTitle">شوطان</string>
+    <string id="settingMatchLengthMinutesTitle">مدة المباراة الافتراضية (د)</string>
+    <string id="settingMatchBreakMinutesTitle">استراحة بين الشوطين (د)</string>
     <string id="settingMatchPreAlertMinutesTitle">تنبيه قبل نهاية الفترة (د، 0 = إيقاف)</string>
 </strings>

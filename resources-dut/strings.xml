@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Periode</string>
     <string id="matchBreakLabel">Rust</string>
     <string id="matchFullTimeLabel">Einde wedstrijd</string>
-    <string id="settingMatchPeriodsTitle">Wedstrijdtimer</string>
-    <string id="settingMatchPeriodsOff">Uit (speeltijd telt op)</string>
-    <string id="settingMatchPeriodsOne">1 periode</string>
-    <string id="settingMatchPeriodsTwo">2 periodes</string>
-    <string id="settingMatchPeriodsThree">3 periodes</string>
-    <string id="settingMatchPeriodsFour">4 periodes</string>
-    <string id="settingMatchPeriodMinutesTitle">Duur van een periode (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Rust tussen periodes (min)</string>
+    <string id="matchModeTitle">Wedstrijdtimer</string>
+    <string id="matchDurationTitle">Wedstrijdduur</string>
+    <string id="matchHalfTimeTitle">Rust</string>
+    <string id="settingMatchLengthMinutesTitle">Standaard wedstrijdduur (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Duur van de rust (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Waarschuwing voor einde periode (min, 0 = uit)</string>
 </strings>

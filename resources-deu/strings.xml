@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Abschnitt</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Spielende</string>
-    <string id="settingMatchPeriodsTitle">Spiel-Timer</string>
-    <string id="settingMatchPeriodsOff">Aus (Spielzeit läuft vorwärts)</string>
-    <string id="settingMatchPeriodsOne">1 Abschnitt</string>
-    <string id="settingMatchPeriodsTwo">2 Abschnitte</string>
-    <string id="settingMatchPeriodsThree">3 Abschnitte</string>
-    <string id="settingMatchPeriodsFour">4 Abschnitte</string>
-    <string id="settingMatchPeriodMinutesTitle">Abschnittsdauer (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Pause zwischen Abschnitten (min)</string>
+    <string id="matchModeTitle">Spiel-Timer</string>
+    <string id="matchDurationTitle">Spieldauer</string>
+    <string id="matchHalfTimeTitle">Halbzeit</string>
+    <string id="settingMatchLengthMinutesTitle">Standard-Spieldauer (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Halbzeitpause (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Warnung vor Abschnittsende (min, 0 = aus)</string>
 </strings>

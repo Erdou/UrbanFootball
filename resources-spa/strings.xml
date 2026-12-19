@@ -39,13 +39,10 @@
     <string id="matchPeriodLabel">Parte</string>
     <string id="matchBreakLabel">Descanso</string>
     <string id="matchFullTimeLabel">Final del partido</string>
-    <string id="settingMatchPeriodsTitle">Temporizador de partido</string>
-    <string id="settingMatchPeriodsOff">Desactivado (el tiempo de juego sube)</string>
-    <string id="settingMatchPeriodsOne">1 parte</string>
-    <string id="settingMatchPeriodsTwo">2 partes</string>
-    <string id="settingMatchPeriodsThree">3 partes</string>
-    <string id="settingMatchPeriodsFour">4 partes</string>
-    <string id="settingMatchPeriodMinutesTitle">Duración de cada parte (min)</string>
+    <string id="matchModeTitle">Temporizador de partido</string>
+    <string id="matchDurationTitle">Duración del partido</string>
+    <string id="matchHalfTimeTitle">Dos partes</string>
+    <string id="settingMatchLengthMinutesTitle">Duración predeterminada del partido (min)</string>
     <string id="settingMatchBreakMinutesTitle">Descanso entre partes (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Aviso antes del final de la parte (min, 0 = desactivado)</string>
 </strings>
