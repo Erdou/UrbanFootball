@@ -4,6 +4,7 @@
 
 ### Added
 - **Optional time-of-day clock** — enable **Show time of day** in app settings to see the watch's local time before kickoff, during the match, and while paused. Disabled by default; respects the watch's 12/24-hour setting.
+- **Final score in Garmin Connect** — saving a match now records the left and right team scores in the activity, where they appear in the activity summary on Garmin Connect. Score undo and Score Adjust Mode corrections are included; discarded activities record nothing. The app now requests the FIT contributor permission.
 - **Goalie timer reset on conceded goal** — set **Reset goalie timer when my team concedes** in app settings to say which score is your team's; the goalie countdown then restarts by itself each time the other side scores. Undoing that goal within the 3-second window brings the previous countdown back. Off by default.
 
 ## [1.0.2] - 2026-04-06

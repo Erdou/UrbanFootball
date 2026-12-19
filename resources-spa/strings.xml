@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Exterior</string>
     <string id="settingDisableTouchscreenTitle">Desactivar pantalla táctil</string>
     <string id="settingShowTimeOfDayTitle">Mostrar hora actual</string>
+    <string id="fitScoreLeftLabel">Marcador del equipo izquierdo</string>
+    <string id="fitScoreRightLabel">Marcador del equipo derecho</string>
     <string id="settingGoalieResetOnConcedeTitle">Reiniciar el temporizador del portero cuando mi equipo encaja un gol</string>
     <string id="settingGoalieResetOnConcedeOff">Desactivado</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mi equipo: marcador izquierdo</string>

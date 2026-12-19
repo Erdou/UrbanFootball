@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Dış</string>
     <string id="settingDisableTouchscreenTitle">Dokunmatik ekranı devre dışı bırak</string>
     <string id="settingShowTimeOfDayTitle">Günün saatini göster</string>
+    <string id="fitScoreLeftLabel">Sol takımın skoru</string>
+    <string id="fitScoreRightLabel">Sağ takımın skoru</string>
     <string id="settingGoalieResetOnConcedeTitle">Takımım gol yediğinde kaleci zamanlayıcısını sıfırla</string>
     <string id="settingGoalieResetOnConcedeOff">Kapalı</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Takımım: soldaki skor</string>

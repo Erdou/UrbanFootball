@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football 室外</string>
     <string id="settingDisableTouchscreenTitle">停用觸控螢幕</string>
     <string id="settingShowTimeOfDayTitle">顯示目前時間</string>
+    <string id="fitScoreLeftLabel">左側球隊得分</string>
+    <string id="fitScoreRightLabel">右側球隊得分</string>
     <string id="settingGoalieResetOnConcedeTitle">我方失球時重設守門員計時器</string>
     <string id="settingGoalieResetOnConcedeOff">關閉</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">我方: 左側比分</string>

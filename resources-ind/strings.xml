@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Luar</string>
     <string id="settingDisableTouchscreenTitle">Nonaktifkan layar sentuh</string>
     <string id="settingShowTimeOfDayTitle">Tampilkan waktu saat ini</string>
+    <string id="fitScoreLeftLabel">Skor tim kiri</string>
+    <string id="fitScoreRightLabel">Skor tim kanan</string>
     <string id="settingGoalieResetOnConcedeTitle">Atur ulang timer kiper saat tim saya kebobolan</string>
     <string id="settingGoalieResetOnConcedeOff">Nonaktif</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Tim saya: skor kiri</string>

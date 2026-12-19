@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Ngoài trời</string>
     <string id="settingDisableTouchscreenTitle">Tắt màn hình cảm ứng</string>
     <string id="settingShowTimeOfDayTitle">Hiển thị giờ hiện tại</string>
+    <string id="fitScoreLeftLabel">Tỷ số đội bên trái</string>
+    <string id="fitScoreRightLabel">Tỷ số đội bên phải</string>
     <string id="settingGoalieResetOnConcedeTitle">Đặt lại hẹn giờ thủ môn khi đội tôi bị thủng lưới</string>
     <string id="settingGoalieResetOnConcedeOff">Tắt</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Đội tôi: tỉ số bên trái</string>

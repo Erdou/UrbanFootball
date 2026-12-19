@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Buiten</string>
     <string id="settingDisableTouchscreenTitle">Touchscreen uitschakelen</string>
     <string id="settingShowTimeOfDayTitle">Tijdstip weergeven</string>
+    <string id="fitScoreLeftLabel">Score linkerteam</string>
+    <string id="fitScoreRightLabel">Score rechterteam</string>
     <string id="settingGoalieResetOnConcedeTitle">Keepertimer resetten als mijn team een doelpunt tegenkrijgt</string>
     <string id="settingGoalieResetOnConcedeOff">Uit</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mijn team: linkerscore</string>
