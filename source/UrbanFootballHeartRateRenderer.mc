@@ -44,27 +44,27 @@ class UrbanFootballHeartRateRenderer {
         return null;
     }
 
-    function getZoneColor(hrValue) {
+    function getZoneColor(hrValue, palette) {
         if (hrValue == null) {
-            return Graphics.COLOR_DK_GRAY;
+            return palette.heartRateRestGlyph;
         } else if (hrValue <= HR_ZONE_1_MAX_BPM) {
-            return Graphics.COLOR_DK_GRAY;
+            return palette.heartRateRestGlyph;
         } else if (hrValue <= HR_ZONE_2_MAX_BPM) {
-            return Graphics.COLOR_BLUE;
+            return palette.heartRateZone2;
         } else if (hrValue <= HR_ZONE_3_MAX_BPM) {
-            return Graphics.COLOR_GREEN;
+            return palette.heartRateZone3;
         } else if (hrValue <= HR_ZONE_4_MAX_BPM) {
-            return Graphics.COLOR_ORANGE;
+            return palette.heartRateZone4;
         }
-        return Graphics.COLOR_RED;
+        return palette.heartRateZone5;
     }
 
-    function drawHeader(dc, width, height, hrValue, primaryTextColor) as Void {
+    function drawHeader(dc, width, height, hrValue, palette) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
         var gaugeRadius = (height / 2) - 12;
         var cursorAngle = getCursorAngle(hrValue);
-        var heartColor = getZoneColor(hrValue);
+        var heartColor = getZoneColor(hrValue, palette);
         var hrText = "--";
         if (hrValue != null) {
             hrText = hrValue.toString();
@@ -72,28 +72,28 @@ class UrbanFootballHeartRateRenderer {
 
         dc.setPenWidth(8);
 
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.heartRateZone1, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_1_START_DEG, HR_ZONE_1_END_DEG);
 
-        dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.heartRateZone2, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_2_START_DEG, HR_ZONE_2_END_DEG);
 
-        dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.heartRateZone3, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_3_START_DEG, HR_ZONE_3_END_DEG);
 
-        dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.heartRateZone4, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_4_START_DEG, HR_ZONE_4_END_DEG);
 
-        dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.heartRateZone5, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_5_START_DEG, HR_ZONE_5_END_DEG);
 
-        dc.setColor(primaryTextColor, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.primaryText, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(10);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, cursorAngle + 1, cursorAngle - 1);
 
         dc.setPenWidth(1);
         drawHeartGlyph(dc, centerX - 32, HEART_GLYPH_Y, HEART_GLYPH_SIZE, heartColor);
-        dc.setColor(primaryTextColor, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.primaryText, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX + 18, HR_TEXT_Y, Graphics.FONT_LARGE, hrText, Graphics.TEXT_JUSTIFY_CENTER);
 
         dc.setPenWidth(1);

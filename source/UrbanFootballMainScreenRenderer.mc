@@ -2,11 +2,6 @@ using Toybox.Graphics;
 
 class UrbanFootballMainScreenRenderer {
 
-    const MAIN_BG_COLOR = Graphics.COLOR_WHITE;
-    const PRIMARY_TEXT_COLOR = Graphics.COLOR_BLACK;
-    const SECONDARY_TEXT_COLOR = Graphics.COLOR_DK_GRAY;
-    const SCORE_HIGHLIGHT_COLOR = Graphics.COLOR_DK_GRAY;
-    const SCORE_TOGGLE_COLOR = 0xFF8C00;
     const SCORE_SINGLE_DIGIT_X_OFFSET = 62;
     const SCORE_DOUBLE_DIGIT_X_OFFSET = 80;
     const SCORE_LINE_Y_OFFSET = -50;
@@ -57,6 +52,7 @@ class UrbanFootballMainScreenRenderer {
         dc,
         width,
         height,
+        palette,
         heartRateRenderer,
         hrValue,
         footIcon,
@@ -120,26 +116,26 @@ class UrbanFootballMainScreenRenderer {
             }
         }
 
-        dc.setColor(MAIN_BG_COLOR, MAIN_BG_COLOR);
+        dc.setColor(palette.background, palette.background);
         dc.clear();
 
-        heartRateRenderer.drawHeader(dc, width, height, hrValue, PRIMARY_TEXT_COLOR);
+        heartRateRenderer.drawHeader(dc, width, height, hrValue, palette);
 
-        var leftScoreColor = PRIMARY_TEXT_COLOR;
+        var leftScoreColor = palette.primaryText;
         if (highlightLeftScore) {
-            leftScoreColor = SCORE_HIGHLIGHT_COLOR;
+            leftScoreColor = palette.scoreUndo;
         }
         if (toggleLeftScore) {
-            leftScoreColor = SCORE_TOGGLE_COLOR;
+            leftScoreColor = palette.scoreAdjust;
         }
         dc.setColor(leftScoreColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX - scoreXOffset, scoreY, scoreFont, scoreA.toString(), Graphics.TEXT_JUSTIFY_CENTER);
-        var rightScoreColor = PRIMARY_TEXT_COLOR;
+        var rightScoreColor = palette.primaryText;
         if (highlightRightScore) {
-            rightScoreColor = SCORE_HIGHLIGHT_COLOR;
+            rightScoreColor = palette.scoreUndo;
         }
         if (toggleRightScore) {
-            rightScoreColor = SCORE_TOGGLE_COLOR;
+            rightScoreColor = palette.scoreAdjust;
         }
         dc.setColor(rightScoreColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX + scoreXOffset, scoreY, scoreFont, scoreB.toString(), Graphics.TEXT_JUSTIFY_CENTER);
@@ -159,14 +155,14 @@ class UrbanFootballMainScreenRenderer {
             dc.drawText(centerX, scoreY, Graphics.FONT_LARGE, "-", Graphics.TEXT_JUSTIFY_CENTER);
         }
 
-        dc.setColor(SECONDARY_TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.secondaryText, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, Graphics.TEXT_JUSTIFY_CENTER);
 
         if (goalieTimerEnabled) {
             if (goalieTimerOvertime) {
-                dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+                dc.setColor(palette.goalieOvertime, Graphics.COLOR_TRANSPARENT);
             } else {
-                dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
+                dc.setColor(palette.goalie, Graphics.COLOR_TRANSPARENT);
             }
 
             dc.drawText(centerX, goalieY, goalieFont, goalieTimeText, Graphics.TEXT_JUSTIFY_CENTER);
@@ -176,17 +172,17 @@ class UrbanFootballMainScreenRenderer {
             // Green: actively recording. Red: session exists but paused/stopped.
             var statusDotX = width - STATUS_DOT_RADIUS;
             var statusDotY = STATUS_DOT_RADIUS;
-            dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(palette.recordingDot, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(statusDotX, statusDotY, STATUS_DOT_RADIUS);
         } else if (activityStarted) {
             var pausedDotX = width - STATUS_DOT_RADIUS;
             var pausedDotY = STATUS_DOT_RADIUS;
-            dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(palette.pausedDot, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(pausedDotX, pausedDotY, STATUS_DOT_RADIUS);
         }
     }
 
-    function drawPauseAnimationOverlay(dc, width, height) as Void {
+    function drawPauseAnimationOverlay(dc, width, height, palette) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
         var minDimension = width;
@@ -196,7 +192,7 @@ class UrbanFootballMainScreenRenderer {
         var ringRadius = (minDimension / 2) - (OVERLAY_RING_PEN_WIDTH / 2) + OVERLAY_RING_EDGE_BLEED;
         var halfSize = 34;
 
-        dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.pauseOverlay, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(OVERLAY_RING_PEN_WIDTH);
         dc.drawCircle(centerX, centerY, ringRadius);
         dc.setPenWidth(1);

@@ -1,0 +1,53 @@
+using Toybox.Graphics;
+
+// Every color drawn on the live match screen.
+// Renderers read colors from here instead of hard-coding them, so a new theme
+// (or per-team colors) only has to supply a different set of values.
+class UrbanFootballMatchPalette {
+
+    const SCORE_ADJUST_ORANGE = 0xFF8C00;
+
+    var background;
+    // Scores, heart rate value and heart rate gauge cursor.
+    var primaryText;
+    // Game time line.
+    var secondaryText;
+    // Score that can still be undone (3-second window after a goal).
+    var scoreUndo;
+    // Score selected in Score Adjust Mode.
+    var scoreAdjust;
+    var goalie;
+    var goalieOvertime;
+    // Heart rate gauge arcs; zones 2 to 5 also color the heart glyph.
+    var heartRateZone1;
+    var heartRateZone2;
+    var heartRateZone3;
+    var heartRateZone4;
+    var heartRateZone5;
+    // Heart glyph when there is no reading or the reading is in zone 1.
+    var heartRateRestGlyph;
+    var timeOfDay;
+    var recordingDot;
+    var pausedDot;
+    var pauseOverlay;
+
+    function initialize() {
+        scoreAdjust = SCORE_ADJUST_ORANGE;
+        goalie = Graphics.COLOR_YELLOW;
+        goalieOvertime = Graphics.COLOR_RED;
+        recordingDot = Graphics.COLOR_GREEN;
+        pausedDot = Graphics.COLOR_RED;
+        pauseOverlay = Graphics.COLOR_RED;
+        heartRateZone2 = Graphics.COLOR_BLUE;
+        heartRateZone3 = Graphics.COLOR_GREEN;
+        heartRateZone4 = Graphics.COLOR_ORANGE;
+        heartRateZone5 = Graphics.COLOR_RED;
+        background = Graphics.COLOR_WHITE;
+        primaryText = Graphics.COLOR_BLACK;
+        secondaryText = Graphics.COLOR_DK_GRAY;
+        scoreUndo = Graphics.COLOR_DK_GRAY;
+        heartRateZone1 = Graphics.COLOR_LT_GRAY;
+        heartRateRestGlyph = Graphics.COLOR_DK_GRAY;
+        timeOfDay = Graphics.COLOR_BLACK;
+    }
+}

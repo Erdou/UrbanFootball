@@ -50,6 +50,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _preStartRenderer;
     var _mainScreenRenderer;
     var _clockRenderer;
+    var _matchPalette;
 
     function initialize() {
         View.initialize();
@@ -65,6 +66,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         _preStartRenderer = new UrbanFootballPreStartRenderer();
         _mainScreenRenderer = new UrbanFootballMainScreenRenderer();
         _clockRenderer = new UrbanFootballClockRenderer();
+        _matchPalette = new UrbanFootballMatchPalette();
 
         _refreshTimer = new Timer.Timer();
         _refreshTimer.start(method(:onTimerTick), 1000, true);
@@ -430,6 +432,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         var height = dc.getHeight();
         var app = Application.getApp() as UrbanFootballApp;
         var showTimeOfDay = app.isTimeOfDayVisible();
+        var palette = _matchPalette;
         var clockTop = showTimeOfDay ? _clockRenderer.getTop(dc, height) : null;
         var remainingSeconds = getGoalieRemainingSeconds();
         var goalieTimeText = formatGoalieTime(remainingSeconds);
@@ -448,6 +451,7 @@ class UrbanFootballActivityView extends WatchUi.View {
                 dc,
                 width,
                 height,
+                palette,
                 _heartRateRenderer,
                 hrValue,
                 _footIcon,
@@ -468,7 +472,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
 
         if (showTimeOfDay) {
-            var clockColor = showPreStartScreen ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
+            // The pre-start screen is always dark; the match screen uses its palette.
+            var clockColor = showPreStartScreen ? Graphics.COLOR_WHITE : palette.timeOfDay;
             var timeText = _clockRenderer.formatClockTime(System.getClockTime(), System.getDeviceSettings().is24Hour);
             _clockRenderer.drawFooter(dc, width, clockTop, timeText, clockColor);
         }
@@ -477,7 +482,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (isStartAnimationActive()) {
             _preStartRenderer.drawStartAnimationOverlay(dc, width, height);
         } else if (isPauseAnimationActive()) {
-            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height);
+            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height, palette);
         }
     }
 
