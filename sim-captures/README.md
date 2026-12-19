@@ -24,3 +24,10 @@ Other folders:
 - `pr4-goalie-pre-alert/clean-default-off/fenix7pro`: branch `claude/goalie-pre-alert` as is, same 19 screens (pixel-identical to `master-630e095/clock-off/fenix7pro`).
 - `pr7-goalie-rotation/pr7-b1-*`: branch `claude/goalie-rotation-on-goal` with its local debug patch (setting forced to "left", 20 s goalie cycle);
   `pr7-cmp-b0` (branch as is) and `pr7-cmp-master` use the same scripted run and are pixel-identical.
+
+`pr10-layout-30b8248/{clock-off,clock-on}`: branch `claude/large-screen-layout`, same scripted run as `master-630e095` on the same
+17 watches (fenix7pro, fenix7s, fenix7x, fr955, enduro3, fenix8solar47mm, instinct3solar45mm, instincte40mm, fr965, fenix847mm,
+fr165, fr265s, venu2, venu2s, vivoactive5, venux1, venusq2). Crops use one fixed window offset, so the two sets can be compared
+pixel by pixel. On touch-only watches the pause menu rows are located on the screenshot before tapping them, and an extra
+`15b-pause-nogoalie` capture exists for the branch. `overview-large-screens-clock-on.png` shows seven key screens on the nine
+large watches.
