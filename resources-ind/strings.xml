@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Luar</string>
     <string id="settingDisableTouchscreenTitle">Nonaktifkan layar sentuh</string>
     <string id="settingShowTimeOfDayTitle">Tampilkan waktu saat ini</string>
+    <string id="settingEnableExclusionsTitle">Pengusiran sementara</string>
+    <string id="settingExclusionDurationTitle">Durasi pengusiran (mnt)</string>
+    <string id="exclusionPickerLabel">Pengusiran</string>
 </strings>

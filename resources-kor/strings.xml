@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football 실외</string>
     <string id="settingDisableTouchscreenTitle">터치스크린 비활성화</string>
     <string id="settingShowTimeOfDayTitle">현재 시간 표시</string>
+    <string id="settingEnableExclusionsTitle">일시 퇴장</string>
+    <string id="settingExclusionDurationTitle">일시 퇴장 시간(분)</string>
+    <string id="exclusionPickerLabel">퇴장</string>
 </strings>

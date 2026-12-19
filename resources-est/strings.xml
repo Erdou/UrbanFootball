@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Väljas</string>
     <string id="settingDisableTouchscreenTitle">Keela puuteekraan</string>
     <string id="settingShowTimeOfDayTitle">Näita kellaaega</string>
+    <string id="settingEnableExclusionsTitle">Ajutised eemaldamised</string>
+    <string id="settingExclusionDurationTitle">Eemaldamise kestus (min)</string>
+    <string id="exclusionPickerLabel">Eemaldamine</string>
 </strings>

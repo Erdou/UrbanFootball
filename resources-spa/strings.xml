@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Exterior</string>
     <string id="settingDisableTouchscreenTitle">Desactivar pantalla táctil</string>
     <string id="settingShowTimeOfDayTitle">Mostrar hora actual</string>
+    <string id="settingEnableExclusionsTitle">Exclusiones temporales</string>
+    <string id="settingExclusionDurationTitle">Duración de la exclusión (min)</string>
+    <string id="exclusionPickerLabel">Exclusión</string>
 </strings>

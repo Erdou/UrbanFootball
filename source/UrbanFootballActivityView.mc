@@ -1,3 +1,4 @@
+import Toybox.Lang;
 using Toybox.Activity;
 using Toybox.Application;
 using Toybox.Attention;
@@ -15,6 +16,13 @@ class UrbanFootballActivityView extends WatchUi.View {
     const PAUSE_ANIMATION_DURATION_MS = 900;
     const SCORE_UNDO_WINDOW_MS = 3000;
     const SCORE_ADJUST_MODE_TIMEOUT_MS = 5000;
+    const EXCLUSION_PICKER_TIMEOUT_MS = 5000;
+    // End-of-exclusion alert: three long buzzes (about 1.3 s), unlike any other cue in the app.
+    const EXCLUSION_END_BUZZ_MS = 350;
+    const EXCLUSION_END_BUZZ_GAP_MS = 150;
+    const EXCLUSION_END_ALERT_MS = 1350;
+    // Silence kept between two queued end alerts so each ended exclusion is felt separately.
+    const EXCLUSION_END_ALERT_SPACING_MS = 400;
 
     var scoreA = 0;
     var scoreB = 0;
@@ -39,6 +47,12 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _scoreUndoExpiresAt = null;
     var _scoreAdjustModeSide = null;
     var _scoreAdjustModeExpiresAt = null;
+    var _exclusionPickerExpiresAt = null;
+    var _pendingExclusionEndAlerts = 0;
+    var _exclusionEndAlertPlayingUntil = null;
+    var _nextExclusionEndAlertAt = null;
+    var _exclusionPickerLabel = null;
+    var _exclusions as UrbanFootballExclusionModel;
 
     var _refreshTimer;
     var _startAnimationTimer;
@@ -60,6 +74,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         _gameTimeSeparator = WatchUi.loadResource(Rez.Strings.gameTimeSeparator);
         _goalieTimePrefix = WatchUi.loadResource(Rez.Strings.goalieTimePrefix);
         _preStartTitle = WatchUi.loadResource(Rez.Strings.preStartTitle);
+        _exclusionPickerLabel = WatchUi.loadResource(Rez.Strings.exclusionPickerLabel);
+        _exclusions = new UrbanFootballExclusionModel();
 
         _heartRateRenderer = new UrbanFootballHeartRateRenderer();
         _preStartRenderer = new UrbanFootballPreStartRenderer();
@@ -79,6 +95,10 @@ class UrbanFootballActivityView extends WatchUi.View {
         // Central heartbeat for time-based UI updates and goalie overtime vibration.
         maybeExpireScoreUndoWindow();
         maybeExpireScoreAdjustMode();
+        maybeExpireExclusionPicker();
+        syncExclusionClock();
+        // Exclusion alerts go first so goalie overtime pulses never cut them short.
+        maybeAlertExclusionEnd();
         maybePulseGoalieAlert();
         WatchUi.requestUpdate();
     }
@@ -173,6 +193,7 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function enterScoreAdjustMode(isLeft) as Void {
         clearScoreUndoWindow();
+        clearExclusionPicker();
 
         var selectedSide = isLeft;
         if (selectedSide == null) {
@@ -273,6 +294,11 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
 
+        if (isExclusionEndAlertPlaying()) {
+            // Resume overtime pulses on the next tick, once the exclusion alert has finished.
+            return;
+        }
+
         var remainingSeconds = getGoalieRemainingSeconds();
         if (remainingSeconds >= 0) {
             _lastGoalieAlertAt = null;
@@ -287,6 +313,110 @@ class UrbanFootballActivityView extends WatchUi.View {
         var vibeData = [new Attention.VibeProfile(GOALIE_ALERT_PULSE_DURATION_MS, GOALIE_ALERT_PULSE_STRENGTH)];
         Attention.vibrate(vibeData);
         _lastGoalieAlertAt = now;
+    }
+
+    function getExclusions() as UrbanFootballExclusionModel {
+        return _exclusions;
+    }
+
+    function isExclusionPickerActive() {
+        return (_exclusionPickerExpiresAt != null) && (System.getTimer() < _exclusionPickerExpiresAt);
+    }
+
+    function openExclusionPicker() as Void {
+        // Modal like Score Adjust Mode: the next UP/DOWN chooses the team instead of scoring.
+        clearScoreUndoWindow();
+        clearScoreAdjustMode();
+        _exclusionPickerExpiresAt = System.getTimer() + EXCLUSION_PICKER_TIMEOUT_MS;
+        WatchUi.requestUpdate();
+    }
+
+    function clearExclusionPicker() as Void {
+        _exclusionPickerExpiresAt = null;
+    }
+
+    function maybeExpireExclusionPicker() as Void {
+        if (_exclusionPickerExpiresAt != null && !isExclusionPickerActive()) {
+            clearExclusionPicker();
+        }
+    }
+
+    function startExclusion(isLeft, durationMs) {
+        clearExclusionPicker();
+        syncExclusionClock();
+        return _exclusions.add(isLeft, durationMs, System.getTimer());
+    }
+
+    // Single place deciding whether exclusion countdowns run (match clock stoppages can join here).
+    function shouldExclusionClockRun() {
+        return activityStarted && isRecording;
+    }
+
+    function syncExclusionClock() as Void {
+        var now = System.getTimer();
+        if (shouldExclusionClockRun()) {
+            _exclusions.resumeAll(now);
+        } else {
+            _exclusions.pauseAll(now);
+        }
+    }
+
+    function clearExclusions() as Void {
+        _exclusions.clear();
+        clearExclusionPicker();
+        _pendingExclusionEndAlerts = 0;
+    }
+
+    function isExclusionEndAlertPlaying() {
+        return (_exclusionEndAlertPlayingUntil != null) && (System.getTimer() < _exclusionEndAlertPlayingUntil);
+    }
+
+    function maybeAlertExclusionEnd() as Void {
+        var now = System.getTimer();
+        _pendingExclusionEndAlerts += _exclusions.collectEnded(now);
+        if (_pendingExclusionEndAlerts <= 0) {
+            return;
+        }
+
+        // Exclusions ending close together are announced one after the other, never merged.
+        if (_nextExclusionEndAlertAt != null && now < _nextExclusionEndAlertAt) {
+            return;
+        }
+
+        _pendingExclusionEndAlerts -= 1;
+        _exclusionEndAlertPlayingUntil = now + EXCLUSION_END_ALERT_MS;
+        _nextExclusionEndAlertAt = _exclusionEndAlertPlayingUntil + EXCLUSION_END_ALERT_SPACING_MS;
+        if (Attention has :vibrate) {
+            Attention.vibrate([
+                new Attention.VibeProfile(100, EXCLUSION_END_BUZZ_MS),
+                new Attention.VibeProfile(0, EXCLUSION_END_BUZZ_GAP_MS),
+                new Attention.VibeProfile(100, EXCLUSION_END_BUZZ_MS),
+                new Attention.VibeProfile(0, EXCLUSION_END_BUZZ_GAP_MS),
+                new Attention.VibeProfile(100, EXCLUSION_END_BUZZ_MS)
+            ]);
+        }
+    }
+
+    function formatExclusionTime(remainingMs as Number) as String {
+        // Round up so the last second reads 0:01 and an exclusion never shows 0:00.
+        var totalSeconds = (remainingMs + 999) / 1000;
+        return (totalSeconds / 60).toString() + ":" + (totalSeconds % 60).format("%02d");
+    }
+
+    function formatExclusionTexts(remainingList as Array<Number>) as Array<String> {
+        var texts = [] as Array<String>;
+        for (var i = 0; i < remainingList.size(); i += 1) {
+            texts.add(formatExclusionTime(remainingList[i]));
+        }
+        return texts;
+    }
+
+    function formatExclusionPickerLine(durationMs) {
+        var label = "Exclusion";
+        if (_exclusionPickerLabel != null) {
+            label = _exclusionPickerLabel;
+        }
+        return label + " " + formatExclusionTime(durationMs);
     }
 
     function formatGoalieTime(remainingSeconds) {
@@ -426,6 +556,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     function onUpdate(dc) {
         maybeExpireScoreUndoWindow();
         maybeExpireScoreAdjustMode();
+        maybeExpireExclusionPicker();
         var width = dc.getWidth();
         var height = dc.getHeight();
         var app = Application.getApp() as UrbanFootballApp;
@@ -444,6 +575,22 @@ class UrbanFootballActivityView extends WatchUi.View {
             var hrValue = _heartRateRenderer.getHeartRateValue(activityInfo);
             var gameTime = formatGameTime(activityInfo);
             var gameTimeText = formatGameLine(gameTime);
+            var toggleLeftScore = isScoreAdjustModeLeftSide();
+            var toggleRightScore = isScoreAdjustModeRightSide();
+            var exclusionRows = null;
+            if (app.areExclusionsEnabled()) {
+                var now = System.getTimer();
+                exclusionRows = [
+                    formatExclusionTexts(_exclusions.list(true, now)),
+                    formatExclusionTexts(_exclusions.list(false, now))
+                ];
+                if (isExclusionPickerActive()) {
+                    // Teams that can still take an exclusion are highlighted; the prompt replaces the game line.
+                    gameTimeText = formatExclusionPickerLine(app.getExclusionDurationMs());
+                    toggleLeftScore = _exclusions.canAdd(true);
+                    toggleRightScore = _exclusions.canAdd(false);
+                }
+            }
             _mainScreenRenderer.drawScreen(
                 dc,
                 width,
@@ -455,15 +602,16 @@ class UrbanFootballActivityView extends WatchUi.View {
                 scoreB,
                 shouldHighlightLeftScore(),
                 shouldHighlightRightScore(),
-                isScoreAdjustModeLeftSide(),
-                isScoreAdjustModeRightSide(),
+                toggleLeftScore,
+                toggleRightScore,
                 gameTimeText,
                 goalieTimerEnabled,
                 formattedGoalieTimeText,
                 remainingSeconds < 0,
                 isRecording,
                 activityStarted,
-                clockTop
+                clockTop,
+                exclusionRows
             );
         }
 

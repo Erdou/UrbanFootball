@@ -1,3 +1,4 @@
+import Toybox.Lang;
 using Toybox.Graphics;
 
 class UrbanFootballMainScreenRenderer {
@@ -15,7 +16,10 @@ class UrbanFootballMainScreenRenderer {
     const STATUS_DOT_RADIUS = 5;
     const CLOCK_CLEARANCE = 4;
 
+    var _exclusionRenderer;
+
     function initialize() {
+        _exclusionRenderer = new UrbanFootballExclusionRenderer();
     }
 
     // How far the score block must move up so its lowest line clears the time-of-day clock.
@@ -72,7 +76,8 @@ class UrbanFootballMainScreenRenderer {
         goalieTimerOvertime,
         isRecording,
         activityStarted,
-        clockTop
+        clockTop,
+        exclusionRows as Array<Array<String>> or Null
     ) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
@@ -118,6 +123,12 @@ class UrbanFootballMainScreenRenderer {
             if (goalieY > clockSafeMaxY) {
                 goalieY = clockSafeMaxY;
             }
+        }
+
+        // Exclusions enabled: [left countdown texts, right countdown texts]; null keeps the classic layout.
+        if (exclusionRows != null) {
+            var maxScoreLift = scoreY - (heartRateRenderer.getHeaderBottom() + minGap);
+            scoreY -= _exclusionRenderer.getScoreLift(scoreY + Graphics.getFontAscent(scoreFont), gameTimeY, Graphics.FONT_TINY, maxScoreLift);
         }
 
         dc.setColor(MAIN_BG_COLOR, MAIN_BG_COLOR);
@@ -170,6 +181,21 @@ class UrbanFootballMainScreenRenderer {
             }
 
             dc.drawText(centerX, goalieY, goalieFont, goalieTimeText, Graphics.TEXT_JUSTIFY_CENTER);
+        }
+
+        if (exclusionRows != null) {
+            _exclusionRenderer.drawRows(
+                dc,
+                width,
+                height,
+                centerX - scoreXOffset,
+                centerX + scoreXOffset,
+                scoreY + Graphics.getFontAscent(scoreFont),
+                gameTimeY,
+                Graphics.FONT_TINY,
+                exclusionRows[0],
+                exclusionRows[1]
+            );
         }
 
         if (isRecording) {

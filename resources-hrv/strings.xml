@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Vani</string>
     <string id="settingDisableTouchscreenTitle">Onemogući zaslon osjetljiv na dodir</string>
     <string id="settingShowTimeOfDayTitle">Prikaži trenutno vrijeme</string>
+    <string id="settingEnableExclusionsTitle">Privremena isključenja</string>
+    <string id="settingExclusionDurationTitle">Trajanje isključenja (min)</string>
+    <string id="exclusionPickerLabel">Isključenje</string>
 </strings>

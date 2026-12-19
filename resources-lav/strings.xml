@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Ārā</string>
     <string id="settingDisableTouchscreenTitle">Atspējot skārienekrānu</string>
     <string id="settingShowTimeOfDayTitle">Rādīt pašreizējo laiku</string>
+    <string id="settingEnableExclusionsTitle">Pagaidu noraidīšana</string>
+    <string id="settingExclusionDurationTitle">Noraidīšanas ilgums (min)</string>
+    <string id="exclusionPickerLabel">Noraidīšana</string>
 </strings>

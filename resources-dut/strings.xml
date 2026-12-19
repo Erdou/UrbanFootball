@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Buiten</string>
     <string id="settingDisableTouchscreenTitle">Touchscreen uitschakelen</string>
     <string id="settingShowTimeOfDayTitle">Tijdstip weergeven</string>
+    <string id="settingEnableExclusionsTitle">Tijdstraffen</string>
+    <string id="settingExclusionDurationTitle">Duur tijdstraf (min)</string>
+    <string id="exclusionPickerLabel">Tijdstraf</string>
 </strings>

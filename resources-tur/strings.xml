@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Dış</string>
     <string id="settingDisableTouchscreenTitle">Dokunmatik ekranı devre dışı bırak</string>
     <string id="settingShowTimeOfDayTitle">Günün saatini göster</string>
+    <string id="settingEnableExclusionsTitle">Geçici ihraçlar</string>
+    <string id="settingExclusionDurationTitle">İhraç süresi (dk)</string>
+    <string id="exclusionPickerLabel">İhraç</string>
 </strings>

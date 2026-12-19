@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football กลางแจ้ง</string>
     <string id="settingDisableTouchscreenTitle">ปิดใช้งานหน้าจอสัมผัส</string>
     <string id="settingShowTimeOfDayTitle">แสดงเวลาปัจจุบัน</string>
+    <string id="settingEnableExclusionsTitle">การพักการเล่นชั่วคราว</string>
+    <string id="settingExclusionDurationTitle">ระยะเวลาพักการเล่น (นาที)</string>
+    <string id="exclusionPickerLabel">พักการเล่น</string>
 </strings>

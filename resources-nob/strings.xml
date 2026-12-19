@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Utendørs</string>
     <string id="settingDisableTouchscreenTitle">Deaktiver berøringsskjerm</string>
     <string id="settingShowTimeOfDayTitle">Vis klokkeslett</string>
+    <string id="settingEnableExclusionsTitle">Midlertidige utvisninger</string>
+    <string id="settingExclusionDurationTitle">Utvisningstid (min)</string>
+    <string id="exclusionPickerLabel">Utvisning</string>
 </strings>

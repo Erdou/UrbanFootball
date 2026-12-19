@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football 室外</string>
     <string id="settingDisableTouchscreenTitle">停用觸控螢幕</string>
     <string id="settingShowTimeOfDayTitle">顯示目前時間</string>
+    <string id="settingEnableExclusionsTitle">暫時罰下</string>
+    <string id="settingExclusionDurationTitle">罰下時長（分鐘）</string>
+    <string id="exclusionPickerLabel">罰下</string>
 </strings>

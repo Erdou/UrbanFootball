@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football خارجي</string>
     <string id="settingDisableTouchscreenTitle">تعطيل الشاشة اللمسية</string>
     <string id="settingShowTimeOfDayTitle">إظهار الوقت الحالي</string>
+    <string id="settingEnableExclusionsTitle">الإيقاف المؤقت</string>
+    <string id="settingExclusionDurationTitle">مدة الإيقاف (د)</string>
+    <string id="exclusionPickerLabel">إيقاف</string>
 </strings>

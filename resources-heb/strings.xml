@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football חוץ</string>
     <string id="settingDisableTouchscreenTitle">השבת מסך מגע</string>
     <string id="settingShowTimeOfDayTitle">הצגת השעה</string>
+    <string id="settingEnableExclusionsTitle">הרחקות זמניות</string>
+    <string id="settingExclusionDurationTitle">משך הרחקה (דק)</string>
+    <string id="exclusionPickerLabel">הרחקה</string>
 </strings>

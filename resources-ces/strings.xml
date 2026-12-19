@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Venku</string>
     <string id="settingDisableTouchscreenTitle">Vypnout dotykový displej</string>
     <string id="settingShowTimeOfDayTitle">Zobrazit aktuální čas</string>
+    <string id="settingEnableExclusionsTitle">Dočasná vyloučení</string>
+    <string id="settingExclusionDurationTitle">Délka vyloučení (min)</string>
+    <string id="exclusionPickerLabel">Vyloučení</string>
 </strings>
