@@ -12,7 +12,7 @@ The recording session intentionally stays alive during settings navigation so GP
 
 ```
 App launch → No session (session = null, activityStarted = false)
-  ├─ Warm-up setting on: Press START → Create session + start recording (warm-up, activityStarted = false)
+  ├─ "Warm-up?" answered Yes: Press START → Create session + start recording (warm-up, activityStarted = false)
   │    ├─ Press START → Pause / resume / save / discard as below (still in warm-up)
   │    └─ Short-press BACK → kickOff(): addSessionLap() + game clock from 00:00 (activityStarted = true)
   └─ Press START → Create session + start recording (activityStarted = true)

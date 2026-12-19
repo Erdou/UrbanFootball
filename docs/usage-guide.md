@@ -2,10 +2,13 @@
 
 ## Setup Flow
 
-When you launch the app, two configuration screens appear before the main activity screen:
+When you launch the app, these configuration screens appear before the main activity screen:
 
 1. **Environment** — Choose **Outdoor** (GPS enabled) or **Indoor** (GPS off).
 2. **Goalie Timer** — Choose **Yes** to enable or **No** to disable. If enabled, pick a duration (1–99 minutes, default 7).
+3. **Warm-up?** — Choose **Yes** to record a warm-up before kick-off (see [Warm-up Phase](#warm-up-phase-optional)), or keep **No** (preselected) to start the match directly.
+
+BACK returns to the previous screen.
 
 Navigate these screens with the **UP/DOWN** buttons to move between options and **START** to confirm. You can also tap an option directly on the touchscreen.
 
@@ -39,9 +42,9 @@ On pause, a menu appears with four options: **Resume**, **Save**, **Discard**, o
 
 ### Warm-up Phase (optional)
 
-Enable **Warm-up before kick-off** in Urban Football's app settings in Connect IQ to record your warm-up before the match. It is **off by default**: without it, START on the pre-start screen kicks off the match directly, exactly as before.
+Answer **Yes** to the **Warm-up?** question at the end of the setup to record your warm-up before the match. **No** is preselected: with it, START on the pre-start screen kicks off the match directly, exactly as before.
 
-With the setting on:
+With **Yes**:
 
 1. Press **START** on the pre-start screen. Recording begins (GPS, heart rate) and the **Warm-up** screen shows your heart rate and how long you have been warming up. The game clock and goalie timer do not run, the score cannot change, and no exclusion can be started.
 2. Short-press **BACK** to kick off. A green arc next to the BACK button reminds you. The match starts from 00:00 with the usual start cue, exactly as if you had pressed START without a warm-up.

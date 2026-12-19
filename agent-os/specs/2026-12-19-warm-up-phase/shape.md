@@ -8,9 +8,13 @@ change. One explicit press kicks off: it closes the warm-up lap in the FIT file 
 
 ## Decisions
 
-- **Entry: a Garmin Connect setting, off by default** (`enableWarmUp`, "Warm-up before kick-off").
-  With it off, nothing changes: pre-start → START → match. With it on, the same START begins the
-  warm-up, so nobody gets an extra screen or question.
+- **Entry: a "Warm-up?" Yes/No question on the watch**, the last setup question (after the goalie
+  timer), with No preselected. The owner chose this after testing a first version driven by a Garmin
+  Connect setting: going through the phone to switch it was impractical. With No, the flow is the
+  previous one plus one confirm press; with Yes, the same START on the pre-start begins the warm-up.
+  The question reuses the goalie timer question's screen and delegate (subclasses, like the match
+  timer questions), and only the initial setup asks it: goalie settings opened from the activity
+  return straight to it (`finishGoalieSettings()`).
 - **Kick-off: short press on the physical BACK key.** START keeps its job everywhere (pause menu), BACK
   is the only other key on every supported watch (two-button Venu/vívoactive, Instinct without touch),
   and it is Garmin's LAP key. Swipes (`onBack` on touch watches) and taps are ignored during the
@@ -29,14 +33,16 @@ change. One explicit press kicks off: it closes the warm-up lap in the FIT file 
 - Choice on the pre-start screen (another key starts the warm-up): no key other than START and BACK
   exists on every watch, BACK on that screen reads as "go back", and it needs a new hint on a screen
   another change is re-laying out.
-- A setup question ("Warm-up? Yes/No"): adds a step for everyone.
+- A Garmin Connect setting, off by default (first version): no extra step, but needs the phone to
+  switch, which the owner found impractical after testing on the watch.
 - Kick-off by tap: unsafe while stretching or juggling; unavailable with the touchscreen disabled.
 
 ## Standards Applied
 
-- app-lifecycle/app-as-coordinator — App owns the setting (`isWarmUpEnabled()`).
+- app-lifecycle/app-as-coordinator — App owns the answer (`setWarmUpEnabled()` / `isWarmUpEnabled()`) and the navigation.
+- app-lifecycle/config-flow-return-flag — the question only follows the initial goalie setup.
 - game-logic/activity-session-lifecycle — warm-up state, kick-off and the lap entry point documented there.
 - ui/renderer-pattern — stateless warm-up renderer.
 - ui/input-state-machine — kick-off on the physical key release, `onBack` de-duplicated after kick-off.
-- resources/string-key-naming, resources/localization-scope — `settingWarmUpTitle`, `warmUpTitle`,
-  `warmUpKickOffHint` in all 36 languages.
+- resources/string-key-naming, resources/localization-scope — `warmUpModeTitle`, `warmUpTitle`,
+  `warmUpKickOffHint` in all 36 languages; Yes/No reuse the goalie question's labels.
