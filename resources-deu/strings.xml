@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Zeitstrafen</string>
     <string id="settingExclusionDurationTitle">Dauer der Zeitstrafe (min)</string>
     <string id="exclusionPickerLabel">Zeitstrafe</string>
+    <string id="exclusionScoreAdjustHint">Zeitstrafe: START</string>
 </strings>

@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Ideiglenes kiállítások</string>
     <string id="settingExclusionDurationTitle">Kiállítás hossza (perc)</string>
     <string id="exclusionPickerLabel">Kiállítás</string>
+    <string id="exclusionScoreAdjustHint">Kiállítás: START</string>
 </strings>

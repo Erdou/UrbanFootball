@@ -241,7 +241,12 @@ class UrbanFootballMainScreenRenderer {
         }
 
         dc.setColor(SECONDARY_TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
-        UrbanFootballLayout.drawFittedText(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
+        if (exclusionRows != null && !UrbanFootballLayout.isScaled(height)) {
+            // The exclusion prompt and reminder can be wider than a game time, and fixed layouts never shrink text.
+            _exclusionRenderer.drawFittedLine(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
+        } else {
+            UrbanFootballLayout.drawFittedText(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
+        }
 
         if (goalieTimerEnabled) {
             if (goalieTimerOvertime) {

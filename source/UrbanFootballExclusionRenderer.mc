@@ -113,6 +113,20 @@ class UrbanFootballExclusionRenderer {
         drawClamped(dc, text, textWidth, anchorX, span, baseline - ascent);
     }
 
+    // One centred line in a slot sized for font; drops to the row font when the text would be cut by the
+    // screen edge (long translations of the exclusion prompt or reminder on 240-280 px screens).
+    function drawFittedLine(dc, centerX, y, font, text, width, height) as Void {
+        var slotHeight = dc.getFontHeight(font);
+        var maxWidth = (2 * getVisibleHalfWidth(width, height, y + (slotHeight / 4), y + slotHeight - (slotHeight / 8))) - (2 * EDGE_MARGIN);
+        var drawFont = font;
+        var drawY = y;
+        if (dc.getTextWidthInPixels(text, font) > maxWidth) {
+            drawFont = ROW_FONT;
+            drawY = y + ((slotHeight - dc.getFontHeight(drawFont)) / 2);
+        }
+        dc.drawText(centerX, drawY, drawFont, text, Graphics.TEXT_JUSTIFY_CENTER);
+    }
+
     // Centres the text on anchorX, moved as little as needed to stay within span (inner edge wins).
     function drawClamped(dc, text, textWidth, anchorX, span as Array<Number>, y) as Void {
         var centerX = anchorX;

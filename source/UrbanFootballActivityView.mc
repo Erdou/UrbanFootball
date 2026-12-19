@@ -53,6 +53,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _exclusionEndAlertPlayingUntil = null;
     var _nextExclusionEndAlertAt = null;
     var _exclusionPickerLabel = null;
+    var _exclusionScoreAdjustHint = null;
     var _exclusions as UrbanFootballExclusionModel;
 
     var _refreshTimer;
@@ -76,6 +77,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         _goalieTimePrefix = WatchUi.loadResource(Rez.Strings.goalieTimePrefix);
         _preStartTitle = WatchUi.loadResource(Rez.Strings.preStartTitle);
         _exclusionPickerLabel = WatchUi.loadResource(Rez.Strings.exclusionPickerLabel);
+        _exclusionScoreAdjustHint = WatchUi.loadResource(Rez.Strings.exclusionScoreAdjustHint);
         _exclusions = new UrbanFootballExclusionModel();
 
         _heartRateRenderer = new UrbanFootballHeartRateRenderer();
@@ -615,6 +617,9 @@ class UrbanFootballActivityView extends WatchUi.View {
                     gameTimeText = formatExclusionPickerLine(app.getExclusionDurationMs());
                     toggleLeftScore = _exclusions.canAdd(true);
                     toggleRightScore = _exclusions.canAdd(false);
+                } else if (isScoreAdjustModeActive() && _exclusionScoreAdjustHint != null) {
+                    // Reminder: in Score Adjust Mode, START opens the exclusion picker.
+                    gameTimeText = _exclusionScoreAdjustHint;
                 }
             }
             _mainScreenRenderer.drawScreen(

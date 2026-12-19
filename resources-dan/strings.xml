@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Midlertidige udvisninger</string>
     <string id="settingExclusionDurationTitle">Udvisningens længde (min)</string>
     <string id="exclusionPickerLabel">Udvisning</string>
+    <string id="exclusionScoreAdjustHint">Udvisning: START</string>
 </strings>

@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Προσωρινές αποβολές</string>
     <string id="settingExclusionDurationTitle">Διάρκεια αποβολής (λ)</string>
     <string id="exclusionPickerLabel">Αποβολή</string>
+    <string id="exclusionScoreAdjustHint">Αποβολή: START</string>
 </strings>

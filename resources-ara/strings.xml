@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">الإيقاف المؤقت</string>
     <string id="settingExclusionDurationTitle">مدة الإيقاف (د)</string>
     <string id="exclusionPickerLabel">إيقاف</string>
+    <string id="exclusionScoreAdjustHint">إيقاف: START</string>
 </strings>

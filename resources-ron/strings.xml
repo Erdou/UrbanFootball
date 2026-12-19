@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Eliminări temporare</string>
     <string id="settingExclusionDurationTitle">Durata eliminării (min)</string>
     <string id="exclusionPickerLabel">Eliminare</string>
+    <string id="exclusionScoreAdjustHint">Eliminare: START</string>
 </strings>

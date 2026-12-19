@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">การพักการเล่นชั่วคราว</string>
     <string id="settingExclusionDurationTitle">ระยะเวลาพักการเล่น (นาที)</string>
     <string id="exclusionPickerLabel">พักการเล่น</string>
+    <string id="exclusionScoreAdjustHint">พักการเล่น: START</string>
 </strings>

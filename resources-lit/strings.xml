@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Laikini pašalinimai</string>
     <string id="settingExclusionDurationTitle">Pašalinimo trukmė (min)</string>
     <string id="exclusionPickerLabel">Pašalinimas</string>
+    <string id="exclusionScoreAdjustHint">Pašalinimas: START</string>
 </strings>

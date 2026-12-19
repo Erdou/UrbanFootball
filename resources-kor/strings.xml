@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">일시 퇴장</string>
     <string id="settingExclusionDurationTitle">일시 퇴장 시간(분)</string>
     <string id="exclusionPickerLabel">퇴장</string>
+    <string id="exclusionScoreAdjustHint">퇴장: START</string>
 </strings>

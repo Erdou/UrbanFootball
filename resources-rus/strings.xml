@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Временные удаления</string>
     <string id="settingExclusionDurationTitle">Длительность удаления (мин)</string>
     <string id="exclusionPickerLabel">Удаление</string>
+    <string id="exclusionScoreAdjustHint">Удаление: START</string>
 </strings>

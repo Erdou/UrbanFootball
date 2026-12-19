@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Geçici ihraçlar</string>
     <string id="settingExclusionDurationTitle">İhraç süresi (dk)</string>
     <string id="exclusionPickerLabel">İhraç</string>
+    <string id="exclusionScoreAdjustHint">İhraç: START</string>
 </strings>

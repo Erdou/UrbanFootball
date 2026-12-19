@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">临时罚下</string>
     <string id="settingExclusionDurationTitle">罚下时长（分钟）</string>
     <string id="exclusionPickerLabel">罚下</string>
+    <string id="exclusionScoreAdjustHint">罚下: START</string>
 </strings>

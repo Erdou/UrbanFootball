@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Временни изгонвания</string>
     <string id="settingExclusionDurationTitle">Продължителност на изгонването (мин)</string>
     <string id="exclusionPickerLabel">Изгонване</string>
+    <string id="exclusionScoreAdjustHint">Изгонване: START</string>
 </strings>

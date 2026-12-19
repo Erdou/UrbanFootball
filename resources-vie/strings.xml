@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Truất quyền tạm thời</string>
     <string id="settingExclusionDurationTitle">Thời gian truất quyền (phút)</string>
     <string id="exclusionPickerLabel">Truất quyền</string>
+    <string id="exclusionScoreAdjustHint">Truất quyền: START</string>
 </strings>

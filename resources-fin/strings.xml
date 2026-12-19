@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Jäähyt</string>
     <string id="settingExclusionDurationTitle">Jäähyn kesto (min)</string>
     <string id="exclusionPickerLabel">Jäähy</string>
+    <string id="exclusionScoreAdjustHint">Jäähy: START</string>
 </strings>

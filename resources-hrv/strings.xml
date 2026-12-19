@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Privremena isključenja</string>
     <string id="settingExclusionDurationTitle">Trajanje isključenja (min)</string>
     <string id="exclusionPickerLabel">Isključenje</string>
+    <string id="exclusionScoreAdjustHint">Isključenje: START</string>
 </strings>

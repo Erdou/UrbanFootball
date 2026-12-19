@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Тимчасові вилучення</string>
     <string id="settingExclusionDurationTitle">Тривалість вилучення (хв)</string>
     <string id="exclusionPickerLabel">Вилучення</string>
+    <string id="exclusionScoreAdjustHint">Вилучення: START</string>
 </strings>

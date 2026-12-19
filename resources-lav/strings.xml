@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Pagaidu noraidīšana</string>
     <string id="settingExclusionDurationTitle">Noraidīšanas ilgums (min)</string>
     <string id="exclusionPickerLabel">Noraidīšana</string>
+    <string id="exclusionScoreAdjustHint">Noraidīšana: START</string>
 </strings>

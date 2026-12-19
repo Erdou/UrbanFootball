@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Dočasná vyloučení</string>
     <string id="settingExclusionDurationTitle">Délka vyloučení (min)</string>
     <string id="exclusionPickerLabel">Vyloučení</string>
+    <string id="exclusionScoreAdjustHint">Vyloučení: START</string>
 </strings>

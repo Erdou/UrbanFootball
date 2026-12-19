@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Pengusiran sementara</string>
     <string id="settingExclusionDurationTitle">Durasi pengusiran (mnt)</string>
     <string id="exclusionPickerLabel">Pengusiran</string>
+    <string id="exclusionScoreAdjustHint">Pengusiran: START</string>
 </strings>

@@ -37,4 +37,5 @@
     <string id="settingEnableExclusionsTitle">Exclusions temporaires</string>
     <string id="settingExclusionDurationTitle">Durée d’exclusion (min)</string>
     <string id="exclusionPickerLabel">Exclusion</string>
+    <string id="exclusionScoreAdjustHint">Exclusion : START</string>
 </strings>
