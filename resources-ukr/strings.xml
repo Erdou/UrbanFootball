@@ -40,4 +40,10 @@
     <string id="exclusionScoreAdjustHint">Вилучення: START</string>
     <string id="matchListTitle">Матчі</string>
     <string id="newMatchConfirmTitle">Новий матч?</string>
+    <string id="settingGoaliePreAlertTitle">Попередження воротарю</string>
+    <string id="settingGoaliePreAlertOff">Вимк.</string>
+    <string id="settingGoaliePreAlert15s">15 с</string>
+    <string id="settingGoaliePreAlert30s">30 с</string>
+    <string id="settingGoaliePreAlert1min">1 хв</string>
+    <string id="settingGoaliePreAlert2min">2 хв</string>
 </strings>

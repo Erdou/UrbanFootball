@@ -40,4 +40,10 @@
     <string id="exclusionScoreAdjustHint">Esclusione: START</string>
     <string id="matchListTitle">Partite</string>
     <string id="newMatchConfirmTitle">Nuova partita?</string>
+    <string id="settingGoaliePreAlertTitle">Preavviso portiere</string>
+    <string id="settingGoaliePreAlertOff">Disattivato</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

@@ -40,4 +40,10 @@
     <string id="exclusionScoreAdjustHint">Изгонване: START</string>
     <string id="matchListTitle">Мачове</string>
     <string id="newMatchConfirmTitle">Нов мач?</string>
+    <string id="settingGoaliePreAlertTitle">Ранно предупреждение за вратаря</string>
+    <string id="settingGoaliePreAlertOff">Изкл.</string>
+    <string id="settingGoaliePreAlert15s">15 сек</string>
+    <string id="settingGoaliePreAlert30s">30 сек</string>
+    <string id="settingGoaliePreAlert1min">1 мин</string>
+    <string id="settingGoaliePreAlert2min">2 мин</string>
 </strings>
