@@ -34,5 +34,4 @@
     <string id="settingShowTimeOfDayTitle">現在時刻を表示</string>
     <string id="fitScoreLeftLabel">左チームのスコア</string>
     <string id="fitScoreRightLabel">右チームのスコア</string>
-    <string id="fitScoreUnitLabel">点</string>
 </strings>

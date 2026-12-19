@@ -1,5 +1,4 @@
 using Toybox.FitContributor;
-using Toybox.WatchUi;
 
 // Writes the match score into the activity FIT file as developer fields so it
 // appears in the activity summary on Garmin Connect.
@@ -18,22 +17,21 @@ class UrbanFootballFitContributor {
     var _sessionScoreRightField = null;
 
     function initialize(session) {
-        var units = WatchUi.loadResource(Rez.Strings.fitScoreUnitLabel);
-        _sessionScoreLeftField = createScoreField(session, "left_team_score", FIELD_ID_SESSION_SCORE_LEFT, FitContributor.MESG_TYPE_SESSION, units);
-        _sessionScoreRightField = createScoreField(session, "right_team_score", FIELD_ID_SESSION_SCORE_RIGHT, FitContributor.MESG_TYPE_SESSION, units);
+        _sessionScoreLeftField = createScoreField(session, "left_team_score", FIELD_ID_SESSION_SCORE_LEFT, FitContributor.MESG_TYPE_SESSION);
+        _sessionScoreRightField = createScoreField(session, "right_team_score", FIELD_ID_SESSION_SCORE_RIGHT, FitContributor.MESG_TYPE_SESSION);
         setScore(0, 0);
     }
 
-    function createScoreField(session, name, fieldId, mesgType, units) {
+    function createScoreField(session, name, fieldId, mesgType) {
         if (session == null) {
             return null;
         }
 
         try {
-            // Scores are clamped to 0-99, so an unsigned byte is enough.
+            // Scores are clamped to 0-99, so an unsigned byte is enough. No unit:
+            // a bare number avoids "1 goals" and plural agreement issues.
             return session.createField(name, fieldId, FitContributor.DATA_TYPE_UINT8, {
-                :mesgType => mesgType,
-                :units => units
+                :mesgType => mesgType
             });
         } catch (ex) {
             // Recording must keep working even if the device refuses the field.

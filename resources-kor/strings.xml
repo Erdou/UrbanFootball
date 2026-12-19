@@ -34,5 +34,4 @@
     <string id="settingShowTimeOfDayTitle">현재 시간 표시</string>
     <string id="fitScoreLeftLabel">왼쪽 팀 점수</string>
     <string id="fitScoreRightLabel">오른쪽 팀 점수</string>
-    <string id="fitScoreUnitLabel">골</string>
 </strings>
