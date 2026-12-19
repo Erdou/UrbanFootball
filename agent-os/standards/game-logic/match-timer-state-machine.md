@@ -68,7 +68,7 @@ Features that act per period (laps, foul counters, side switch, end-of-match sum
 | Resume (pause menu or START) | `resumeMatchTimer()` |
 | Save / discard | `resetMatchTimer()` |
 | Every refresh tick (1 s) | `update()` + dispatch, then one match alert pulse |
-| Settings / main view opened | `configureMatchTimer()`: ignored after kick-off |
+| Settings / main view opened | `configureMatchTimer(periodCount, matchMinutes, break, warning)`: ignored after kick-off |
 
 ## Haptics
 
@@ -83,6 +83,7 @@ Match alerts are runs of single pulses, one per refresh tick (some Forerunners i
 
 ## Rules
 
-- Settings come from the App (`readNumberSetting` with clamping) and reach the view through `configureMatchTimer`; the format is frozen at kick-off.
+- The format is chosen on the watch during setup (Match Timer → Match Duration → Half-time, before the goalie question; views and delegates subclass the goalie screens). Half-time maps to 2 equal periods, no half-time to 1; the total duration is split in seconds (45 min → 2 × 22:30). Break length, warning and the duration screen's starting value come from Garmin Connect settings (`readNumberSetting` with clamping). The App passes everything to the view through `configureMatchTimer`; the format is frozen at kick-off.
+- The model still supports up to 4 periods; only 1 or 2 are offered on screen.
 - Pausing the activity pauses the match clock in every phase, so a period or break cannot end while the pause menu is open.
 - Keep the timer free of UI, haptics and session calls; put reactions in the view hooks.

@@ -5,7 +5,7 @@
 ### Added
 - **Optional time-of-day clock** — enable **Show time of day** in app settings to see the watch's local time before kickoff, during the match, and while paused. Disabled by default; respects the watch's 12/24-hour setting.
 - **Final score in Garmin Connect** — saving a match now records the left and right team scores in the activity, where they appear in the activity summary on Garmin Connect. Score undo and Score Adjust Mode corrections are included; discarded activities record nothing. The app now requests the FIT contributor permission.
-- **Match timer with periods** — set **Match timer** to 1–4 periods in app settings to replace the count-up game time with a period countdown, with an optional break between periods, a warning a few minutes before each period ends, and vibration alerts at the end of each period and at full time. Independent of the goalie timer. Off by default, which keeps the count-up game time.
+- **Match timer** — a new setup question before the goalie timer lets you count the match down instead of up: pick the total duration (default 90 min) and whether to play two halves with a break. A warning a few minutes before each half ends and vibration alerts at half-time and full time follow; the break length, the warning and the default duration are in app settings. Independent of the goalie timer. Off by default, which keeps the count-up game time.
 
 ## [1.0.2] - 2026-04-06
 
