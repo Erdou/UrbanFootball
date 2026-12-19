@@ -86,3 +86,12 @@ PR #4 (goalie pre-alert, head a5a0317): a new match started from the pause menu 
 cycle. PR #6 (warm-up, head 3c9f8bd): warm-up, match 1 (2-1), new match, match 2 (0-1), save, on fenix7pro and fr965, and the
 Matches list opened from the pause menu during the warm-up. The last `13-saved` frame shows the simulator launcher because the
 app had already exited.
+
+`after-master-ebc54b4/pr13-match-timer-1f57670-*.png`: PR #13 (match timer, head 1f57670, on-watch setup flow) on top of
+`master` ebc54b4. `setup-flow-*`: Match timer / Match duration / Half-time / Break duration screens, BACK from each screen,
+90 -> 60 min with the proposed break going 15 -> 10 (buttons on fenix7pro and fr965, taps on venu2).
+`defaults-and-back-on-prestart`: default answers up to the pre-start screen, then BACK pressed five times there (the screen
+does not change, as on `master`). `match-4min*`: a full match with the default length forced locally to 4 min and the warning
+to 1 min (two 2-min periods, 1-min break; clock on for fr965). `single-period-2min`: Half-time answered No.
+`new-match-during-break`: pause during the break, Matches, New match. Only `resources/settings/properties.xml` was changed
+locally for the short lengths; every run started a fresh simulator.
