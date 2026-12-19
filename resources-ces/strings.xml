@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Zahodit?</string>
     <string id="pauseSavedTitle">Aktivita uložena</string>
     <string id="pauseDiscardedTitle">Aktivita zahozena</string>
+    <string id="goalTimelineTitle">Góly</string>
+    <string id="goalTimelineEmpty">Žádné góly</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Uvnitř</string>
     <string id="sessionNameOutdoor">Urban Football Venku</string>

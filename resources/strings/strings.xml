@@ -29,6 +29,8 @@
     <string id="pauseDiscardConfirmTitle">Discard?</string>
     <string id="pauseSavedTitle">Activity saved</string>
     <string id="pauseDiscardedTitle">Activity discarded</string>
+    <string id="goalTimelineTitle">Goals</string>
+    <string id="goalTimelineEmpty">No goals</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Int</string>
     <string id="sessionNameOutdoor">Urban Football Ext</string>

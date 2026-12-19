@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Odrzucić?</string>
     <string id="pauseSavedTitle">Aktywność zapisana</string>
     <string id="pauseDiscardedTitle">Aktywność odrzucona</string>
+    <string id="goalTimelineTitle">Gole</string>
+    <string id="goalTimelineEmpty">Brak goli</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Hala</string>
     <string id="sessionNameOutdoor">Urban Football Zewnątrz</string>

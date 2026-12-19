@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Scartare?</string>
     <string id="pauseSavedTitle">Attività salvata</string>
     <string id="pauseDiscardedTitle">Attività scartata</string>
+    <string id="goalTimelineTitle">Gol</string>
+    <string id="goalTimelineEmpty">Nessun gol</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Interno</string>
     <string id="sessionNameOutdoor">Urban Football Esterno</string>

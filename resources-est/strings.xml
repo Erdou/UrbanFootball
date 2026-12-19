@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Hüljata?</string>
     <string id="pauseSavedTitle">Tegevus salvestatud</string>
     <string id="pauseDiscardedTitle">Tegevus hüljatud</string>
+    <string id="goalTimelineTitle">Väravad</string>
+    <string id="goalTimelineEmpty">Väravaid pole</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Siseruumis</string>
     <string id="sessionNameOutdoor">Urban Football Väljas</string>

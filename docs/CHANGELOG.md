@@ -10,6 +10,7 @@
 - **Goalie early warning** — choose **15 s**, **30 s**, **1 min** or **2 min** under **Goalie early warning** in app settings to get one short double vibration before the goalie timer runs out, distinct from the overtime pulse. Off by default.
 - **Dark match screen** — set **Match screen theme** to **Dark** in app settings for a black background with light text during the match. **Light** stays the default and looks exactly as before; the time-of-day clock follows the chosen theme.
 - **More supported watches** — fēnix 9, fēnix 9 Pro and fēnix 9 Pro Solar, Enduro 4, Forerunner 70, 170 and 170 Music, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3) and MARQ Aviator (Gen 2).
+- **Goal timeline** — every goal is stamped with the game time and the scoring side. Open **Goals** from the pause menu to review the goals by minute (13'), with the running score after each goal. Undone goals and goals removed in Score Adjust Mode disappear from it.
 - **Optional warm-up phase** — answer **Yes** to the new **Warm-up?** question at the end of the setup on the watch: START then begins recording (GPS, heart rate) without starting the match, and a short press on **BACK** kicks off. The warm-up is saved as its own lap, so the match lap in Garmin Connect only covers the match. **No** is preselected; with it, START kicks off directly as before.
 
 ## [1.0.2] - 2026-04-06

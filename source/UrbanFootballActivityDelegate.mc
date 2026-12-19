@@ -138,6 +138,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         _view.syncScoreToFit();
+        _view.recordScoreChange(isLeft, updatedScore - previousScore);
 
         if (delta > 0) {
             _view.startScoreUndoWindow(isLeft);
