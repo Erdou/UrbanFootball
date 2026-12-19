@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Показване на текущия час</string>
     <string id="fitScoreLeftLabel">Резултат на левия отбор</string>
     <string id="fitScoreRightLabel">Резултат на десния отбор</string>
+    <string id="settingEnableExclusionsTitle">Временни изгонвания</string>
+    <string id="settingExclusionDurationTitle">Продължителност на изгонването (мин)</string>
+    <string id="exclusionPickerLabel">Изгонване</string>
+    <string id="exclusionScoreAdjustHint">Изгонване: START</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Период</string>

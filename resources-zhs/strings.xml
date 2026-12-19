@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">显示当前时间</string>
     <string id="fitScoreLeftLabel">左侧球队得分</string>
     <string id="fitScoreRightLabel">右侧球队得分</string>
+    <string id="settingEnableExclusionsTitle">临时罚下</string>
+    <string id="settingExclusionDurationTitle">罚下时长（分钟）</string>
+    <string id="exclusionPickerLabel">罚下</string>
+    <string id="exclusionScoreAdjustHint">罚下: START</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">时段</string>

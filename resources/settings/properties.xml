@@ -1,6 +1,8 @@
 <properties>
     <property id="disableTouchscreen" type="boolean">false</property>
     <property id="showTimeOfDay" type="boolean">false</property>
+    <property id="enableExclusions" type="boolean">false</property>
+    <property id="exclusionDurationMinutes" type="number">2</property>
     <!-- Match timer: chosen on the watch; these are the defaults it starts from. -->
     <property id="matchLengthMinutes" type="number">90</property>
     <property id="matchBreakMinutes" type="number">5</property>

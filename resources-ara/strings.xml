@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">إظهار الوقت الحالي</string>
     <string id="fitScoreLeftLabel">نتيجة الفريق الأيسر</string>
     <string id="fitScoreRightLabel">نتيجة الفريق الأيمن</string>
+    <string id="settingEnableExclusionsTitle">الإيقاف المؤقت</string>
+    <string id="settingExclusionDurationTitle">مدة الإيقاف (د)</string>
+    <string id="exclusionPickerLabel">إيقاف</string>
+    <string id="exclusionScoreAdjustHint">إيقاف: START</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">الفترة</string>

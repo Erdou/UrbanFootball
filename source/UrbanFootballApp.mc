@@ -8,6 +8,8 @@ using Toybox.WatchUi;
 class UrbanFootballApp extends Application.AppBase {
 
     const DISCARD_EXIT_DELAY_MS = 2000;
+    const EXCLUSION_DEFAULT_MINUTES = 2;
+    const EXCLUSION_MAX_MINUTES = 20;
 
     var _gpsEnabled = false;
     var _goalieTimerEnabled = true;
@@ -29,6 +31,8 @@ class UrbanFootballApp extends Application.AppBase {
     var _goalieSettingsReturnToMain = false;
     var _touchscreenDisabled = false;
     var _timeOfDayVisible = false;
+    var _exclusionsEnabled = false;
+    var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     // Match timer: chosen on the watch before the goalie timer, off by default (count-up game time).
     // The duration screen starts from the Garmin Connect default; break and warning come from settings.
     var _matchTimerEnabled = false;
@@ -65,6 +69,29 @@ class UrbanFootballApp extends Application.AppBase {
             _timeOfDayVisible = false;
         }
 
+        try {
+            var exclusions = Application.Properties.getValue("enableExclusions");
+            _exclusionsEnabled = (exclusions instanceof Toybox.Lang.Boolean) && exclusions;
+        } catch (ex) {
+            _exclusionsEnabled = false;
+        }
+
+        _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
+        try {
+            var minutes = Application.Properties.getValue("exclusionDurationMinutes");
+            if (minutes instanceof Toybox.Lang.Number) {
+                if (minutes < 1) {
+                    _exclusionDurationMinutes = 1;
+                } else if (minutes > EXCLUSION_MAX_MINUTES) {
+                    _exclusionDurationMinutes = EXCLUSION_MAX_MINUTES;
+                } else {
+                    _exclusionDurationMinutes = minutes;
+                }
+            }
+        } catch (ex) {
+            _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
+        }
+
         _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 99);
         _matchBreakMinutes = readNumberSetting("matchBreakMinutes", 5, 0, 30);
         _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
@@ -92,7 +119,19 @@ class UrbanFootballApp extends Application.AppBase {
     function onSettingsChanged() as Void {
         loadSettings();
         applyMatchTimerSettings();
+        if (!_exclusionsEnabled && _mainView != null) {
+            // Turning the feature off mid-match drops running exclusions and their alerts.
+            _mainView.clearExclusions();
+        }
         WatchUi.requestUpdate();
+    }
+
+    function areExclusionsEnabled() {
+        return _exclusionsEnabled;
+    }
+
+    function getExclusionDurationMs() {
+        return _exclusionDurationMinutes * 60000;
     }
 
     // The view ignores a new format once the match has kicked off.
@@ -367,6 +406,7 @@ class UrbanFootballApp extends Application.AppBase {
             }
 
             _mainView.clearRecordingSession();
+            _mainView.clearExclusions();
             _mainView.resetMatchTimer();
         }
 
@@ -401,6 +441,7 @@ class UrbanFootballApp extends Application.AppBase {
             }
 
             _mainView.clearRecordingSession();
+            _mainView.clearExclusions();
             _mainView.resetMatchTimer();
         }
 
@@ -436,6 +477,7 @@ class UrbanFootballApp extends Application.AppBase {
         }
         _mainView.isRecording = true;
         _mainView.resumeGoalieTimer();
+        _mainView.syncExclusionClock();
         _mainView.resumeMatchTimer();
         _mainView.triggerStartAnimation();
         _mainDelegate.playStartFeedback();

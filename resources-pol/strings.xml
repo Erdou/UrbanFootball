@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Pokaż aktualną godzinę</string>
     <string id="fitScoreLeftLabel">Wynik lewej drużyny</string>
     <string id="fitScoreRightLabel">Wynik prawej drużyny</string>
+    <string id="settingEnableExclusionsTitle">Wykluczenia czasowe</string>
+    <string id="settingExclusionDurationTitle">Czas wykluczenia (min)</string>
+    <string id="exclusionPickerLabel">Wykluczenie</string>
+    <string id="exclusionScoreAdjustHint">Wykluczenie: START</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Część</string>
