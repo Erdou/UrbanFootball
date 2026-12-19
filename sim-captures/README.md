@@ -1,0 +1,18 @@
+# Simulator captures (working branch, not meant to be merged)
+
+Screens rendered in the Connect IQ simulator (SDK 9.3.0), cropped to the watch display.
+
+Layout: `<build>/<variant>/<device>/NN-screen.png`, plus one contact sheet `sheet-<device>.png` per device.
+
+- `master-630e095/clock-off`: `master` as is (time of day off).
+- `master-630e095/clock-on`: `master` with `showTimeOfDay` defaulted to `true` locally.
+
+Screens, in capture order: 01 Type, 02 Goalie timer, 03 Goalie duration, 04 pre-start (goalie on), 05 match (goalie on),
+06 goalie menu after a long BACK press during the match (three options; on watches without that gesture it shows the match),
+06b after BACK, 07-09 pause menu with each row selected (button watches only), 10 save confirmation, 10b back to the pause menu,
+11 discard confirmation, 12 "Activity discarded", 13 Goalie timer with "No" selected, 14 pre-start (goalie off),
+15 match (goalie off), 16 save confirmation, 17 "Activity saved".
+
+Notes: the simulator runs in English with the 12-hour format and no heart rate ("--"). Touch-only watches (venu2, venusq2,
+venux1) have no UP/DOWN buttons, so screens 08, 09 and 13 are missing for them. On the Instinct models the red circle is the
+simulator's outline of the round sub-display, not something the app draws.
