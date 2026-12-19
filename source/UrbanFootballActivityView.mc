@@ -243,6 +243,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     // (laps, foul counts, side switch, end-of-match summary) belong here.
     function onMatchPeriodStarted(periodIndex) as Void {
         if (periodIndex > 1) {
+            releaseGoalieTimerForMatch();
             requestMatchAlert(MATCH_ALERT_PERIOD_START);
         }
     }
@@ -252,6 +253,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function onMatchPeriodEnded(periodIndex, isFinalPeriod) as Void {
+        freezeGoalieTimerForMatch();
         if (!isFinalPeriod) {
             requestMatchAlert(MATCH_ALERT_PERIOD_END);
         }
@@ -334,7 +336,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             // Preserve timer only when returning from in-activity settings.
             goalieTimerStart = System.getTimer();
             _goaliePausedRemainingSeconds = null;
-            if (activityStarted && !isRecording) {
+            if (activityStarted && !isGoalieClockRunning()) {
                 _goaliePausedRemainingSeconds = goalieTimerDurationSeconds;
             }
             _lastGoalieAlertAt = null;
@@ -352,15 +354,45 @@ class UrbanFootballActivityView extends WatchUi.View {
             return goalieTimerDurationSeconds;
         }
 
-        if (!isRecording && _goaliePausedRemainingSeconds != null) {
+        if (!isGoalieClockRunning() && _goaliePausedRemainingSeconds != null) {
             return _goaliePausedRemainingSeconds;
         }
 
         return computeGoalieRemainingFromClock(System.getTimer());
     }
 
+    // The goalie timer runs while the activity records and the ball is in play: with the match
+    // timer it stops for the half-time break and after full time.
+    function isGoalieClockRunning() {
+        return isRecording && isMatchInPlay();
+    }
+
+    // Match hook side: snapshot the goalie time when a period ends (break or full time).
+    // A paused activity has already taken its snapshot.
+    function freezeGoalieTimerForMatch() as Void {
+        if (!activityStarted || !isRecording) {
+            return;
+        }
+
+        _goaliePausedRemainingSeconds = computeGoalieRemainingFromClock(System.getTimer());
+        _lastGoalieAlertAt = null;
+    }
+
+    // Match hook side: the goalie timer runs again when the next period kicks off. If the activity
+    // is paused at that moment, resuming it restarts the goalie timer instead.
+    function releaseGoalieTimerForMatch() as Void {
+        if (isRecording) {
+            resumeGoalieTimer();
+        }
+    }
+
     function pauseGoalieTimer() as Void {
         if (!activityStarted) {
+            return;
+        }
+        if (!isMatchInPlay() && _goaliePausedRemainingSeconds != null) {
+            // Already frozen for the break or full time; the clock reference is stale.
+            _lastGoalieAlertAt = null;
             return;
         }
 
@@ -369,7 +401,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function resumeGoalieTimer() as Void {
-        if (!activityStarted || _goaliePausedRemainingSeconds == null) {
+        // During the break or after full time it stays frozen until the next period starts.
+        if (!activityStarted || _goaliePausedRemainingSeconds == null || !isMatchInPlay()) {
             return;
         }
 
@@ -382,7 +415,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     function resetGoalieTimer() as Void {
         goalieTimerStart = System.getTimer();
         _goaliePausedRemainingSeconds = null;
-        if (activityStarted && !isRecording) {
+        if (activityStarted && !isGoalieClockRunning()) {
             _goaliePausedRemainingSeconds = goalieTimerDurationSeconds;
         }
         _lastGoalieAlertAt = null;
@@ -652,7 +685,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function maybeGoaliePreAlert() as Void {
-        if (!goalieTimerEnabled || !isRecording || !(Attention has :vibrate)) {
+        // Stays armed through the half-time break: the frozen countdown can still cross the threshold later.
+        if (!goalieTimerEnabled || !isGoalieClockRunning() || !(Attention has :vibrate)) {
             return;
         }
 
@@ -694,7 +728,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function maybePulseGoalieAlert() as Void {
-        if (!goalieTimerEnabled || !isRecording || !(Attention has :vibrate)) {
+        if (!goalieTimerEnabled || !isGoalieClockRunning() || !(Attention has :vibrate)) {
             _lastGoalieAlertAt = null;
             return;
         }
