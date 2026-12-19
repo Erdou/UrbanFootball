@@ -25,6 +25,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     var session = null;
     var isRecording = false;
     var activityStarted = false;
+    var _fitContributor = null;
 
     var _footIcon = null;
     var _gameTimeLabel = null;
@@ -263,8 +264,33 @@ class UrbanFootballActivityView extends WatchUi.View {
             }
         }
 
+        syncScoreToFit();
         clearScoreUndoWindow();
         return true;
+    }
+
+    function setRecordingSession(newSession) as Void {
+        session = newSession;
+        _fitContributor = null;
+        if (newSession != null) {
+            _fitContributor = new UrbanFootballFitContributor(newSession);
+            syncScoreToFit();
+        }
+    }
+
+    function clearRecordingSession() as Void {
+        session = null;
+        _fitContributor = null;
+        isRecording = false;
+        activityStarted = false;
+    }
+
+    function syncScoreToFit() as Void {
+        // Keep the FIT session fields equal to the displayed score at all times,
+        // so whatever is on screen when the activity is saved is what gets recorded.
+        if (_fitContributor != null) {
+            _fitContributor.setScore(scoreA, scoreB);
+        }
     }
 
     function maybePulseGoalieAlert() as Void {
