@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Luar</string>
     <string id="settingDisableTouchscreenTitle">Nyahdayakan skrin sentuh</string>
     <string id="settingShowTimeOfDayTitle">Paparkan waktu semasa</string>
+    <string id="fitScoreLeftLabel">Skor pasukan kiri</string>
+    <string id="fitScoreRightLabel">Skor pasukan kanan</string>
     <string id="settingWarmUpTitle">Pemanasan sebelum sepak mula</string>
     <string id="warmUpTitle">Pemanasan</string>
     <string id="warmUpKickOffHint">BACK: sepak mula</string>

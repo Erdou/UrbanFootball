@@ -22,6 +22,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Overtime pulse vibration alerts when goalie time is exceeded
 - Pre-start screen and start transition overlay
 - Optional time-of-day clock on the pre-start, live match, and pause screens (off by default; follows the watch's 12/24-hour format)
+- Final score saved with the activity (FIT developer fields shown in the Garmin Connect activity summary)
 - Optional warm-up phase before kick-off (off by default): recording starts with START, `BACK` kicks off the match, and the warm-up gets its own lap in Garmin Connect
 
 ## Quick Start

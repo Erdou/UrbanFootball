@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Vonku</string>
     <string id="settingDisableTouchscreenTitle">Vypnúť dotykovú obrazovku</string>
     <string id="settingShowTimeOfDayTitle">Zobraziť aktuálny čas</string>
+    <string id="fitScoreLeftLabel">Skóre ľavého tímu</string>
+    <string id="fitScoreRightLabel">Skóre pravého tímu</string>
     <string id="settingWarmUpTitle">Rozcvička pred výkopom</string>
     <string id="warmUpTitle">Rozcvička</string>
     <string id="warmUpKickOffHint">BACK: výkop</string>

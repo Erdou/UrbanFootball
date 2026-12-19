@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football חוץ</string>
     <string id="settingDisableTouchscreenTitle">השבת מסך מגע</string>
     <string id="settingShowTimeOfDayTitle">הצגת השעה</string>
+    <string id="fitScoreLeftLabel">תוצאת הקבוצה השמאלית</string>
+    <string id="fitScoreRightLabel">תוצאת הקבוצה הימנית</string>
     <string id="settingWarmUpTitle">חימום לפני בעיטת הפתיחה</string>
     <string id="warmUpTitle">חימום</string>
     <string id="warmUpKickOffHint">BACK: בעיטת פתיחה</string>
