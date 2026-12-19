@@ -32,4 +32,6 @@
     <string id="sessionNameOutdoor">Urban Football Открито</string>
     <string id="settingDisableTouchscreenTitle">Деактивиране на сензорния екран</string>
     <string id="settingShowTimeOfDayTitle">Показване на текущия час</string>
+    <string id="fitScoreLeftLabel">Резултат на левия отбор</string>
+    <string id="fitScoreRightLabel">Резултат на десния отбор</string>
 </strings>

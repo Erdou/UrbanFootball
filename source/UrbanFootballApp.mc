@@ -254,6 +254,9 @@ class UrbanFootballApp extends Application.AppBase {
 
     function saveFromPauseMenu() as Void {
         if (_mainView != null && _mainView.session != null) {
+            // Push the final score once more so the saved FIT session matches the screen.
+            _mainView.syncScoreToFit();
+
             try {
                 if (_mainView.isRecording) {
                     _mainView.session.stop();
@@ -268,9 +271,7 @@ class UrbanFootballApp extends Application.AppBase {
                 // Keep exit flow safe even if session state is already invalid.
             }
 
-            _mainView.session = null;
-            _mainView.isRecording = false;
-            _mainView.activityStarted = false;
+            _mainView.clearRecordingSession();
         }
 
         if (_savedView == null || _savedDelegate == null) {
@@ -303,9 +304,7 @@ class UrbanFootballApp extends Application.AppBase {
                 // Keep exit flow safe even if session state is already invalid.
             }
 
-            _mainView.session = null;
-            _mainView.isRecording = false;
-            _mainView.activityStarted = false;
+            _mainView.clearRecordingSession();
         }
 
         if (_discardedView == null || _discardedDelegate == null) {

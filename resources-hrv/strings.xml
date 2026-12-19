@@ -32,4 +32,6 @@
     <string id="sessionNameOutdoor">Urban Football Vani</string>
     <string id="settingDisableTouchscreenTitle">Onemogući zaslon osjetljiv na dodir</string>
     <string id="settingShowTimeOfDayTitle">Prikaži trenutno vrijeme</string>
+    <string id="fitScoreLeftLabel">Rezultat lijeve ekipe</string>
+    <string id="fitScoreRightLabel">Rezultat desne ekipe</string>
 </strings>

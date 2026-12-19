@@ -32,4 +32,6 @@
     <string id="sessionNameOutdoor">Urban Football Udendørs</string>
     <string id="settingDisableTouchscreenTitle">Deaktiver touchscreen</string>
     <string id="settingShowTimeOfDayTitle">Vis klokkeslæt</string>
+    <string id="fitScoreLeftLabel">Venstre holds score</string>
+    <string id="fitScoreRightLabel">Højre holds score</string>
 </strings>
