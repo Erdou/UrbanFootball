@@ -32,4 +32,6 @@
     <string id="sessionNameOutdoor">Urban Football Ulkona</string>
     <string id="settingDisableTouchscreenTitle">Poista kosketusnäyttö käytöstä</string>
     <string id="settingShowTimeOfDayTitle">Näytä kellonaika</string>
+    <string id="fitScoreLeftLabel">Vasemman joukkueen tulos</string>
+    <string id="fitScoreRightLabel">Oikean joukkueen tulos</string>
 </strings>

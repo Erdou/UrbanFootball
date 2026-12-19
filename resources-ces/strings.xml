@@ -32,4 +32,6 @@
     <string id="sessionNameOutdoor">Urban Football Venku</string>
     <string id="settingDisableTouchscreenTitle">Vypnout dotykový displej</string>
     <string id="settingShowTimeOfDayTitle">Zobrazit aktuální čas</string>
+    <string id="fitScoreLeftLabel">Skóre levého týmu</string>
+    <string id="fitScoreRightLabel">Skóre pravého týmu</string>
 </strings>

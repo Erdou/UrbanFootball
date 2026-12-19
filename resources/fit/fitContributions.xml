@@ -1,0 +1,19 @@
+<resources xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <!-- Ids must match the field ids in source/UrbanFootballFitContributor.mc. -->
+    <fitContributions>
+        <fitField id="0"
+            displayInChart="false"
+            displayInActivitySummary="true"
+            sortOrder="0"
+            precision="0"
+            dataLabel="@Strings.fitScoreLeftLabel"
+            unitLabel="@Strings.fitScoreUnitLabel" />
+        <fitField id="1"
+            displayInChart="false"
+            displayInActivitySummary="true"
+            sortOrder="1"
+            precision="0"
+            dataLabel="@Strings.fitScoreRightLabel"
+            unitLabel="@Strings.fitScoreUnitLabel" />
+    </fitContributions>
+</resources>

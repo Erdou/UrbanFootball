@@ -121,6 +121,12 @@ After pausing, the pause menu offers:
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
 
+### Final Score in Garmin Connect
+
+When you save, the score shown on the watch is stored with the activity: **Left team score** and **Right team score** (the numbers on the left and right of the match screen). Corrections made with score undo or Score Adjust Mode are included.
+
+After the watch syncs, open the activity in Garmin Connect: both values appear in the activity summary, with the data recorded by Urban Football. A discarded activity records nothing.
+
 ---
 
 ## Quick Reference

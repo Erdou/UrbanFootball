@@ -32,4 +32,6 @@
     <string id="sessionNameOutdoor">Urban Football Εξωτερικό</string>
     <string id="settingDisableTouchscreenTitle">Απενεργοποίηση οθόνης αφής</string>
     <string id="settingShowTimeOfDayTitle">Εμφάνιση ώρας</string>
+    <string id="fitScoreLeftLabel">Σκορ αριστερής ομάδας</string>
+    <string id="fitScoreRightLabel">Σκορ δεξιάς ομάδας</string>
 </strings>
