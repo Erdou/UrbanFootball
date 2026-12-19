@@ -156,18 +156,44 @@ module UrbanFootballLayout {
         var drawY = y;
         if (isScaled(height)) {
             var slotHeight = dc.getFontHeight(font);
-            // Letters start about a quarter of the line height below its top.
-            var maxWidth = 2 * getVisibleHalfWidth(width, height, y + (slotHeight / 4));
-            var bottomHalfWidth = getVisibleHalfWidth(width, height, y + slotHeight - (slotHeight / 8));
-            if ((2 * bottomHalfWidth) < maxWidth) {
-                maxWidth = 2 * bottomHalfWidth;
-            }
+            var maxWidth = getVisibleLineWidth(width, height, y, slotHeight);
             if (widthLimit != null && widthLimit < maxWidth) {
                 maxWidth = widthLimit;
             }
             drawFont = fitFont(dc, text, font, maxWidth, height);
             drawY = y + ((slotHeight - dc.getFontHeight(drawFont)) / 2);
         }
+        dc.drawText(centerX, drawY, drawFont, text, Graphics.TEXT_JUSTIFY_CENTER);
+    }
+
+    // Visible width for a line of text whose slot starts at y: the narrower of the rows where its
+    // letters start (about a quarter of the line height below the top) and where they end.
+    function getVisibleLineWidth(width, height, y, slotHeight) {
+        var maxWidth = 2 * getVisibleHalfWidth(width, height, y + (slotHeight / 4));
+        var bottomHalfWidth = getVisibleHalfWidth(width, height, y + slotHeight - (slotHeight / 8));
+        if ((2 * bottomHalfWidth) < maxWidth) {
+            maxWidth = 2 * bottomHalfWidth;
+        }
+        return maxWidth;
+    }
+
+    // Screen titles (setup questions). Scaled screens: same as drawFittedText. Fixed-layout screens
+    // keep the preferred font whenever the title fits, so they stay pixel-identical; only a title
+    // that would be cut by the round edge (long translations) steps down a font size, centred in
+    // the same slot.
+    function drawFittedTitle(dc, centerX, y, font, text, width, height) as Void {
+        if (isScaled(height)) {
+            drawFittedText(dc, centerX, y, font, text, width, height);
+            return;
+        }
+
+        var slotHeight = dc.getFontHeight(font);
+        var maxWidth = getVisibleLineWidth(width, height, y, slotHeight);
+        var drawFont = font;
+        while (drawFont != Graphics.FONT_XTINY && dc.getTextWidthInPixels(text, drawFont) > maxWidth) {
+            drawFont = getSmallerFont(drawFont);
+        }
+        var drawY = y + ((slotHeight - dc.getFontHeight(drawFont)) / 2);
         dc.drawText(centerX, drawY, drawFont, text, Graphics.TEXT_JUSTIFY_CENTER);
     }
 }
