@@ -12,6 +12,9 @@ The recording session intentionally stays alive during settings navigation so GP
 
 ```
 App launch → No session (session = null, activityStarted = false)
+  ├─ Warm-up setting on: Press START → Create session + start recording (warm-up, activityStarted = false)
+  │    ├─ Press START → Pause / resume / save / discard as below (still in warm-up)
+  │    └─ Short-press BACK → kickOff(): addSessionLap() + game clock from 00:00 (activityStarted = true)
   └─ Press START → Create session + start recording (activityStarted = true)
        ├─ Press START again → Pause (isRecording = false, session stays alive)
        ├─ Navigate to settings → Session persists (view cached)
@@ -37,10 +40,16 @@ if (firstStart) {
 }
 ```
 
+## Warm-up and laps
+
+- `activityStarted` means "match kicked off". During the warm-up it stays `false`, so scoring, the goalie timer and the game clock stay idle with no extra guard; `isWarmUpActive()` tells the warm-up apart from the pre-start screen.
+- The game clock is the session timer minus `_kickOffTimerMs` (the timer value at kick-off, 0 without a warm-up).
+- `UrbanFootballActivityView.addSessionLap()` is the only place that calls `session.addLap()`. It returns `false` (no lap) without a session or while paused. Any feature that splits the recording (kick-off, periods, several matches) goes through it.
+
 ## Rules
 
 - Session is created once per game, reused across pause/resume cycles
 - `activityStarted` flag is set once (first start) and never reset until save/discard
 - GPS mode is re-applied at session creation to ensure correct state
 - View caching preserves scores, timers, and session across settings trips
-- Save/discard fully resets state: session = null, isRecording = false, activityStarted = false
+- Save/discard fully resets state: session = null, isRecording = false, activityStarted = false, `clearWarmUp()`

@@ -4,6 +4,7 @@
 
 ### Added
 - **Optional time-of-day clock** — enable **Show time of day** in app settings to see the watch's local time before kickoff, during the match, and while paused. Disabled by default; respects the watch's 12/24-hour setting.
+- **Optional warm-up phase** — enable **Warm-up before kick-off** in app settings: START then begins recording (GPS, heart rate) without starting the match, and a short press on **BACK** kicks off. The warm-up is saved as its own lap, so the match lap in Garmin Connect only covers the match. Disabled by default; without it, START kicks off directly as before.
 
 ## [1.0.2] - 2026-04-06
 

@@ -28,6 +28,23 @@ The clock follows the watch's 12/24-hour setting and keeps updating while the ma
 
 On pause, a menu appears with three options: **Resume**, **Save**, or **Discard**. Use UP/DOWN to navigate and START to confirm, or tap an option.
 
+### Warm-up Phase (optional)
+
+Enable **Warm-up before kick-off** in Urban Football's app settings in Connect IQ to record your warm-up before the match. It is **off by default**: without it, START on the pre-start screen kicks off the match directly, exactly as before.
+
+With the setting on:
+
+1. Press **START** on the pre-start screen. Recording begins (GPS, heart rate) and the **Warm-up** screen shows your heart rate and how long you have been warming up. The game clock and goalie timer do not run, and the score cannot change.
+2. Short-press **BACK** to kick off. A green arc next to the BACK button reminds you. The match starts from 00:00 with the usual start cue, exactly as if you had pressed START without a warm-up.
+
+| Action during the warm-up | How |
+|---|---|
+| Kick off the match | Short-press **BACK** (physical button only; swipes and taps do nothing) |
+| Pause / Save / Discard | Press **START**, as during the match |
+| Change goalie timer settings | Long-press **BACK** |
+
+In Garmin Connect the warm-up is saved as its own lap, and the match starts a new lap at kick-off, so the match lap's time, distance and heart rate only cover the match. The activity totals still include the warm-up. If you save without kicking off, the activity contains only the warm-up lap.
+
 ### Scoring
 
 There are two ways to change the score — **buttons** or **screen taps**. Both are only active while recording.
@@ -97,6 +114,7 @@ All five physical buttons on the watch:
 | **UP** (top-left) | +1 left score | Enter Score Adjust Mode |
 | **DOWN** (bottom-left) | +1 right score | — |
 | **BACK** (bottom-right) | Reset goalie timer | Open goalie timer config |
+| **BACK** during the warm-up | Kick off the match | Open goalie timer config |
 | **BACK** in pause menu | Resume activity | — |
 
 ---
