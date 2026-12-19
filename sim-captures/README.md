@@ -131,6 +131,10 @@ dark cycle, red/blue at 1-1 and 10-12, and no colours in dark with exclusions (p
 `...-zoom-9c03692.png`: the outer panel edge now follows the gauge circle and emptied frames are closed; the same shot on 8276255 for
 comparison; the 1 px background outline around countdowns that cross a coloured panel; at 10-12 the flag of the 1 crosses the left arc
 by up to 3 px and the 2 touches the right arc.
+`venusq2-notch-panels-d011914.png`: Venu Sq 2 on d011914: red/blue at 1-1, undo window and 10-12; light cycle with clock and
+exclusions; dark cycle. Below each gauge end the panels now run to the screen edge, with a shallow V notch around the gauge end.
+`...-zoom-d011914.png`: the notch, the closed frames of emptied panels, 10-12 inside the panels (9c03692 next to it), and the
+countdown outline on red and blue.
 
 ## after-master-19d892d
 
