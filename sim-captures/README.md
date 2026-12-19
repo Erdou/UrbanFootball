@@ -76,3 +76,7 @@ The PNG files in `pr-recent-watches/` are contact sheets of scripted simulator r
 `<scenario>-<device>-<commit>.png`: A (default settings), B and C (clock and exclusions on), T (two-button touch watches) on
 831728c; M and MT (clock on, two matches in one activity) on 662c9b4; `A-ref-fenix7pro-master-885893f.png` is the same A script
 on master for comparison. On `instinctcrossoveramoled` the simulator draws the physical watch hands across the screen centre.
+
+`after-master-ebc54b4/pr5-dark-theme-fd2a119-dark-match-list.png`: PR #5 (dark theme, head fd2a119) after `master` reached ebc54b4
+(PR #14 multiple matches merged), dark theme forced locally: match at 1-1, pause menu with the Matches row, match list,
+"New match?", match 2 at 0-0, then Discard, on fenix7pro and fr965.
