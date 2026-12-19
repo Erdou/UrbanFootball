@@ -35,3 +35,12 @@ large watches.
 Crop note: every per-screen image was re-cropped with the exact display origin (x = json x + 1, y = json y + 26, checked on the
 rectangular venusq2). Earlier pushes were 5 px too far left. Only a few composite `overview*.png` / `sheet.png` files under the
 PR folders still come from the old crop; the per-screen images are the reference.
+
+`pr-multiple-matches/`: contact sheets for branch `claude/multiple-matches` (several matches in one activity), each scenario
+played in a fresh simulator. `three_matches`, `single_branch`, `discard_two`, `long_list`, `tod`, `fr265`, `touch_va5`,
+`touch_venu3` and `touch_venusq2` were built from 0b41637 with the branch's local trace patch (`tod` also forces
+`showTimeOfDay=true`; `single_branch` is the branch as is); `single_master` is the same script on master 6706fa4.
+`fenix7pro-misc.png` gathers the fenix7pro screens of `single_branch`, `single_master`, `discard_two`, `long_list` and `tod`
+at native size. `wide-scores.png` was built from be2bcc0 with the score forced to 99-99 (widest match list row) on fenix7pro,
+fenix7s, fr265, venusq2 and vivoactive5: first row before a new match, second row after. In `three_matches` and
+`discard_two` the last capture shows the simulator launcher because the app has already closed after Save/Discard.
