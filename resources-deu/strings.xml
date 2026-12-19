@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Uhrzeit anzeigen</string>
     <string id="fitScoreLeftLabel">Ergebnis linkes Team</string>
     <string id="fitScoreRightLabel">Ergebnis rechtes Team</string>
+    <string id="settingEnableExclusionsTitle">Zeitstrafen</string>
+    <string id="settingExclusionDurationTitle">Dauer der Zeitstrafe (min)</string>
+    <string id="exclusionPickerLabel">Zeitstrafe</string>
+    <string id="exclusionScoreAdjustHint">Zeitstrafe: START</string>
     <string id="matchListTitle">Spiele</string>
     <string id="newMatchConfirmTitle">Neues Spiel?</string>
 </strings>

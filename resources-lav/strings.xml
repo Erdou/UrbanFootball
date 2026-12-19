@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Rādīt pašreizējo laiku</string>
     <string id="fitScoreLeftLabel">Kreisās komandas rezultāts</string>
     <string id="fitScoreRightLabel">Labās komandas rezultāts</string>
+    <string id="settingEnableExclusionsTitle">Pagaidu noraidīšana</string>
+    <string id="settingExclusionDurationTitle">Noraidīšanas ilgums (min)</string>
+    <string id="exclusionPickerLabel">Noraidīšana</string>
+    <string id="exclusionScoreAdjustHint">Noraidīšana: START</string>
     <string id="matchListTitle">Spēles</string>
     <string id="newMatchConfirmTitle">Jauna spēle?</string>
 </strings>

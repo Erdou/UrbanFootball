@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Paparkan waktu semasa</string>
     <string id="fitScoreLeftLabel">Skor pasukan kiri</string>
     <string id="fitScoreRightLabel">Skor pasukan kanan</string>
+    <string id="settingEnableExclusionsTitle">Penyingkiran sementara</string>
+    <string id="settingExclusionDurationTitle">Tempoh penyingkiran (min)</string>
+    <string id="exclusionPickerLabel">Penyingkiran</string>
+    <string id="exclusionScoreAdjustHint">Penyingkiran: START</string>
     <string id="matchListTitle">Perlawanan</string>
     <string id="newMatchConfirmTitle">Perlawanan baharu?</string>
 </strings>
