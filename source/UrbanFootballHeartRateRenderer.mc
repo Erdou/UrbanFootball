@@ -28,6 +28,8 @@ class UrbanFootballHeartRateRenderer {
     const GAUGE_INSET = 12;
     const GAUGE_PEN_WIDTH = 8;
     const CURSOR_PEN_WIDTH = 10;
+    const CURSOR_HALF_SPAN_DEG = 1;
+    const CURSOR_BORDER_DEG = 1;
 
     function initialize() {
     }
@@ -49,28 +51,28 @@ class UrbanFootballHeartRateRenderer {
         return null;
     }
 
-    function getZoneColor(hrValue) {
+    function getZoneColor(hrValue, palette) {
         if (hrValue == null) {
-            return Graphics.COLOR_DK_GRAY;
+            return palette.heartRateRestGlyph;
         } else if (hrValue <= HR_ZONE_1_MAX_BPM) {
-            return Graphics.COLOR_DK_GRAY;
+            return palette.heartRateRestGlyph;
         } else if (hrValue <= HR_ZONE_2_MAX_BPM) {
-            return Graphics.COLOR_BLUE;
+            return palette.heartRateZone2;
         } else if (hrValue <= HR_ZONE_3_MAX_BPM) {
-            return Graphics.COLOR_GREEN;
+            return palette.heartRateZone3;
         } else if (hrValue <= HR_ZONE_4_MAX_BPM) {
-            return Graphics.COLOR_ORANGE;
+            return palette.heartRateZone4;
         }
-        return Graphics.COLOR_RED;
+        return palette.heartRateZone5;
     }
 
-    function drawHeader(dc, width, height, hrValue, primaryTextColor) as Void {
+    function drawHeader(dc, width, height, hrValue, palette) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
         var gaugeRadius = (height / 2) - UrbanFootballLayout.scaleX(GAUGE_INSET, width, height);
         var gaugePenWidth = UrbanFootballLayout.scaleX(GAUGE_PEN_WIDTH, width, height);
         var cursorAngle = getCursorAngle(hrValue);
-        var heartColor = getZoneColor(hrValue);
+        var heartColor = getZoneColor(hrValue, palette);
         var hrText = "--";
         if (hrValue != null) {
             hrText = hrValue.toString();
@@ -78,24 +80,29 @@ class UrbanFootballHeartRateRenderer {
 
         dc.setPenWidth(gaugePenWidth);
 
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.heartRateZone1, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_1_START_DEG, HR_ZONE_1_END_DEG);
 
-        dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.heartRateZone2, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_2_START_DEG, HR_ZONE_2_END_DEG);
 
-        dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.heartRateZone3, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_3_START_DEG, HR_ZONE_3_END_DEG);
 
-        dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.heartRateZone4, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_4_START_DEG, HR_ZONE_4_END_DEG);
 
-        dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.heartRateZone5, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_5_START_DEG, HR_ZONE_5_END_DEG);
 
-        dc.setColor(primaryTextColor, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(UrbanFootballLayout.scaleX(CURSOR_PEN_WIDTH, width, height));
-        dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, cursorAngle + 1, cursorAngle - 1);
+        if (palette.heartRateCursorBorder != null) {
+            var borderHalfSpan = CURSOR_HALF_SPAN_DEG + CURSOR_BORDER_DEG;
+            dc.setColor(palette.heartRateCursorBorder, Graphics.COLOR_TRANSPARENT);
+            dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, cursorAngle + borderHalfSpan, cursorAngle - borderHalfSpan);
+        }
+        dc.setColor(palette.primaryText, Graphics.COLOR_TRANSPARENT);
+        dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, cursorAngle + CURSOR_HALF_SPAN_DEG, cursorAngle - CURSOR_HALF_SPAN_DEG);
 
         dc.setPenWidth(1);
         drawHeartGlyph(
@@ -105,7 +112,7 @@ class UrbanFootballHeartRateRenderer {
             UrbanFootballLayout.scaleX(HEART_GLYPH_SIZE, width, height),
             heartColor
         );
-        dc.setColor(primaryTextColor, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(palette.primaryText, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
             centerX + UrbanFootballLayout.scaleX(HR_TEXT_OFFSET_X, width, height),
             UrbanFootballLayout.scaleY(HR_TEXT_Y, height),
