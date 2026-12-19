@@ -44,7 +44,7 @@ class UrbanFootballMainScreenRenderer {
         rightTeamColor,
         leftFilled,
         rightFilled
-    ) as Void {
+    ) as Boolean {
         if (_teamPanelRenderer == null) {
             _teamPanelRenderer = new UrbanFootballTeamPanelRenderer();
         }
@@ -54,7 +54,7 @@ class UrbanFootballMainScreenRenderer {
         if (hasExclusionRows) {
             bottomLimit = _exclusionRenderer.getRowDigitTop(scoreBaseline, gameTimeY, Graphics.FONT_TINY);
         }
-        _teamPanelRenderer.drawPanels(
+        return _teamPanelRenderer.drawPanels(
             dc,
             width,
             height,
@@ -87,7 +87,8 @@ class UrbanFootballMainScreenRenderer {
         rightTeamColor,
         leftFilled,
         rightFilled
-    ) as Void {
+    ) as Boolean {
+        return false;
     }
 
     // How far the score block must move up so its lowest line clears the time-of-day clock.
@@ -284,9 +285,10 @@ class UrbanFootballMainScreenRenderer {
         dc.setColor(palette.background, palette.background);
         dc.clear();
 
+        var countdownsOverPanels = false;
         if (teamColors != null) {
             // Under the header, so the heart rate gauge always stays on top.
-            drawTeamPanels(
+            countdownsOverPanels = drawTeamPanels(
                 dc,
                 width,
                 height,
@@ -360,6 +362,18 @@ class UrbanFootballMainScreenRenderer {
         }
 
         if (exclusionRows != null) {
+            // Countdowns that cross a team panel get a background-colored outline, so a red countdown
+            // stays readable on a Red panel.
+            var leftHalo = null;
+            var rightHalo = null;
+            if (countdownsOverPanels) {
+                if (leftTeamColor != TEAM_COLOR_NONE) {
+                    leftHalo = palette.background;
+                }
+                if (rightTeamColor != TEAM_COLOR_NONE) {
+                    rightHalo = palette.background;
+                }
+            }
             _exclusionRenderer.drawRows(
                 dc,
                 width,
@@ -371,7 +385,9 @@ class UrbanFootballMainScreenRenderer {
                 Graphics.FONT_TINY,
                 exclusionRows[0],
                 exclusionRows[1],
-                palette.exclusionCountdown
+                palette.exclusionCountdown,
+                leftHalo,
+                rightHalo
             );
         }
 

@@ -1,3 +1,4 @@
+import Toybox.Lang;
 using Toybox.Graphics;
 
 // Team colors on the live match screen: each team's half of the score band takes its color,
@@ -31,6 +32,8 @@ class UrbanFootballTeamPanelRenderer {
 
     // scoreBaseline and scoreAscent place the score digits; bottomLimit is the first row the panels must
     // leave free (exclusion countdowns or game line). A side whose color is TEAM_COLOR_NONE is not drawn.
+    // Returns true when the panels had to go past bottomLimit to hold the digits (no room for the
+    // countdown line, Venu Sq 2 with the clock): the countdowns then cross the panels.
     function drawPanels(
         dc,
         width,
@@ -45,7 +48,7 @@ class UrbanFootballTeamPanelRenderer {
         rightColor,
         leftFilled,
         rightFilled
-    ) as Void {
+    ) as Boolean {
         var pad = UrbanFootballLayout.scaleY(PANEL_PAD, height);
         var headerClearance = UrbanFootballLayout.scaleY(HEADER_CLEARANCE, height);
         var digitPercent = UrbanFootballLayout.isScaled(height) ? DIGIT_PERCENT_SCALED : DIGIT_PERCENT_FIXED;
@@ -90,6 +93,7 @@ class UrbanFootballTeamPanelRenderer {
         if (rightColor != TEAM_COLOR_NONE) {
             drawPanel(dc, palette, rightColor, rightFilled, centerX + innerX, width, top, bottom, splitY, innerRadius, outerRadius, edge);
         }
+        return bottom > bottomLimit;
     }
 
     function drawPanel(dc, palette, colorId, filled, left, right, top, bottom, splitY, innerRadius, outerRadius, edge) as Void {
