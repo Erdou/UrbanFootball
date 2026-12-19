@@ -28,6 +28,18 @@ Set **Match screen theme** in Urban Football's app settings in Connect IQ to cho
 
 Only the live match screen changes: the setup, pre-start, and pause screens are always dark. Scores, game time, goalie timer, heart rate gauge, and the time-of-day clock all follow the chosen theme. The watch applies a new theme as soon as it receives the updated settings, even mid-match.
 
+### Team Colors
+
+Set **Left team color** and **Right team color** in Urban Football's app settings in Connect IQ to see at a glance which team plays on which side. Each list offers **None** (default), **White**, **Black**, **Red**, **Orange**, **Yellow**, **Green**, **Sky blue**, **Blue**, **Purple**, and **Pink**.
+
+- On the live match screen, each team's half of the score area, from the edge of the screen to the ball icon, takes the team's color. The score is drawn in black or white, whichever reads best on that color.
+- On the light theme, white, yellow, and sky blue get a gray edge; on the dark theme, black and blue get a light gray edge, so every color stands out from the background.
+- While a score is highlighted — the 3-second undo window, Score Adjust Mode, or the exclusion picker — its colored area empties to an outline and the score shows its usual gray or orange.
+- The heart rate gauge, ball icon, game time, goalie timer, exclusion countdowns, and clock keep the theme's colors.
+- With **None** on both sides, the screen looks exactly as before. You can also color one team only.
+- The watch applies new colors as soon as it receives the updated settings, even mid-match. Colors appear on the live match screen only.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) cannot show colors: the settings have no effect there.
+
 ### Starting & Stopping
 
 | Action | How |

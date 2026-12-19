@@ -1,0 +1,78 @@
+# Team Colors — Shaping Notes
+
+## Scope
+
+Request from a Forerunner 965 user (Connect IQ feedback): make it easier to see which team is on
+which side. A color per team in the settings, each half of the screen takes its team's color, the
+score stays readable on every color, in the light and dark themes.
+Out of scope: match list and goal timeline colors, pre-start screen, half-time side switch (hook only).
+
+## Decisions
+
+- **Team panel behind each score**: the team's half of the score band, from the screen edge to the
+  centre icon (which stays on the background, between the two panels), from just above the score
+  digits to just below their baseline. Only the score digits sit on the color.
+- **Rejected alternatives**:
+  - Full half-screen fill: the game line, goalie timer, clock and heart rate value straddle the
+    centre line, so no single text color works on two different team colors, and the heart rate zone
+    arcs would sit on team colors.
+  - Colored score digits only: yellow and white digits are unreadable on the light theme, and the
+    digits already use orange (Score Adjust, exclusion picker) and gray (undo).
+  - Edge strip along the round bezel: weak signal, and it meets two-digit scores at 260 px.
+  - Band under the score: no room on 240–280 px screens with exclusion countdowns.
+- **States on an empty panel**: in the undo window, Score Adjust Mode and the exclusion picker the
+  panel keeps only its edge and the score keeps its master color on the theme background. The state
+  reads as "full → empty" plus the usual color, whatever the team color.
+- **Edges**: a fill under 3:1 against the background (white, yellow, sky blue on light; black, blue
+  on dark) gets a `secondaryText` edge; the same color frames its empty panel.
+- **Settings**: `leftTeamColor`, `rightTeamColor` (list, `0` = None by default), titles aligned with
+  the FIT labels ("Left team score"). Values are stable ids, not colors.
+- **Monochrome**: Instinct E and Instinct 3 Solar are built without the feature (jungle
+  annotations), because the device maps colors to black or white and a black-or-white score could
+  land on a panel of the same shade. Instinct 3 AMOLED keeps it.
+- **AMOLED always-on (#12)**: the low-power layout returns before the normal renderer, so it never
+  draws panels.
+- **Half-time side switch (future card)**: colors belong to teams; `getTeamOnSide()` in the
+  activity view is the single mapping to flip.
+
+## Colors and contrast
+
+Computed with the WCAG 2 formula (relative luminance, sRGB); all fills are exact colors of the
+64-color MIP palette, so MIP and AMOLED show the same values.
+
+| # | Color | Fill | Score digits | Digits contrast | Panel on light bg | Edge (light) | Panel on dark bg | Edge (dark) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | White | `FFFFFF` | black | 21.00:1 | 1.00:1 | gray `555555` | 21.00:1 | fill |
+| 2 | Black | `000000` | white | 21.00:1 | 21.00:1 | fill | 1.00:1 | gray `AAAAAA` |
+| 3 | Red | `FF0000` | black | 5.25:1 | 4.00:1 | fill | 5.25:1 | fill |
+| 4 | Orange | `FF5500` | black | 6.55:1 | 3.21:1 | fill | 6.55:1 | fill |
+| 5 | Yellow | `FFFF00` | black | 19.56:1 | 1.07:1 | gray `555555` | 19.56:1 | fill |
+| 6 | Green | `00AA00` | black | 6.75:1 | 3.11:1 | fill | 6.75:1 | fill |
+| 7 | Sky blue | `00AAFF` | black | 8.19:1 | 2.56:1 | gray `555555` | 8.19:1 | fill |
+| 8 | Blue | `0000FF` | white | 8.59:1 | 8.59:1 | fill | 2.44:1 | gray `AAAAAA` |
+| 9 | Purple | `AA00FF` | white | 5.06:1 | 5.06:1 | fill | 4.15:1 | fill |
+| 10 | Pink | `FF00FF` | black | 6.70:1 | 3.14:1 | fill | 6.70:1 | fill |
+
+State colors keep their master contrast, since they are always drawn on the theme background.
+Closest pair of fills: red / orange (CIE76 ΔE 19). Left out: amber `FFAA00` (goalie color, and Score
+Adjust `FF8C00` once rounded on MIP), grays (undo), lime `00FF00` (recording dot, 1.37:1 on white),
+navy `0000AA` (1.58:1 on black), and any off-palette shade.
+
+## Geometry
+
+- Top: digit top (80 % of the font ascent above the baseline) minus 6 px (260 px reference, scaled),
+  never above the heart rate value and glyph; above the gauge's lowest point the panel stays inside
+  the gauge ring (clip + `fillCircle`).
+- Bottom: baseline plus 6 px, at most up to 2 px above the single exclusion countdown line (when the
+  feature is on) or the game line digits. When countdowns have to be stacked (narrow screens) the
+  first one may touch the panel edge; that only happens on Instinct, which has no team colors.
+- Sides: screen edge to `icon width / 2 + 4 px` from the centre; round screens clip the outer side
+  along the bezel, rectangular screens keep a straight outer edge.
+- Edge width: 3 px (scaled).
+
+## Standards Applied
+
+- ui/team-colors (new) — rules above
+- ui/renderer-pattern — stateless `UrbanFootballTeamPanelRenderer`
+- ui/responsive-layout — 260 px reference values through `scaleX` / `scaleY`
+- resources/string-key-naming, resources/localization-scope — 13 strings in all 36 locales

@@ -27,6 +27,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Optional temporary exclusions (off by default): timed sin-bin countdowns per team, up to 2 per team, with an end-of-exclusion vibration
 - Several matches in one activity: **Matches** in the pause menu lists the scores of the session's matches and starts a new match (score back to 0 – 0, game time and goalie timer restarted, recording kept); each match is its own lap with its score in Garmin Connect
 - Light or dark theme for the live match screen (light by default)
+- Optional team colors: each team's half of the score area takes the color chosen for it in the settings (none by default; color watches only)
 
 ## Quick Start
 1. Install prerequisites: Java, Garmin Connect IQ SDK, developer key.
