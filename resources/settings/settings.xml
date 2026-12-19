@@ -7,6 +7,14 @@
              title="@Strings.settingShowTimeOfDayTitle">
         <settingConfig type="boolean" />
     </setting>
+    <setting propertyKey="@Properties.enableExclusions"
+             title="@Strings.settingEnableExclusionsTitle">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.exclusionDurationMinutes"
+             title="@Strings.settingExclusionDurationTitle">
+        <settingConfig type="numeric" min="1" max="20" />
+    </setting>
     <setting propertyKey="@Properties.matchTheme"
              title="@Strings.settingMatchThemeTitle">
         <settingConfig type="list">

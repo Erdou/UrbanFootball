@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Mostra l’ora</string>
     <string id="fitScoreLeftLabel">Punteggio squadra di sinistra</string>
     <string id="fitScoreRightLabel">Punteggio squadra di destra</string>
+    <string id="settingEnableExclusionsTitle">Esclusioni temporanee</string>
+    <string id="settingExclusionDurationTitle">Durata esclusione (min)</string>
+    <string id="exclusionPickerLabel">Esclusione</string>
+    <string id="exclusionScoreAdjustHint">Esclusione: START</string>
     <string id="settingMatchThemeTitle">Tema della schermata partita</string>
     <string id="settingMatchThemeLight">Chiaro</string>
     <string id="settingMatchThemeDark">Scuro</string>

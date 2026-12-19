@@ -1,5 +1,5 @@
+import Toybox.Lang;
 using Toybox.Graphics;
-using Toybox.Lang;
 
 class UrbanFootballMainScreenRenderer {
 
@@ -16,7 +16,10 @@ class UrbanFootballMainScreenRenderer {
     const GAME_TIME_TO_GOALIE_GAP = 7;
     const BOTTOM_MARGIN = 24;
 
+    var _exclusionRenderer;
+
     function initialize() {
+        _exclusionRenderer = new UrbanFootballExclusionRenderer();
     }
 
     // How far the score block must move up so its lowest line clears the time-of-day clock.
@@ -130,7 +133,8 @@ class UrbanFootballMainScreenRenderer {
         goalieTimerOvertime,
         isRecording,
         activityStarted,
-        clockTop
+        clockTop,
+        exclusionRows as Array<Array<String>> or Null
     ) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
@@ -182,6 +186,17 @@ class UrbanFootballMainScreenRenderer {
             }
         }
 
+        // Exclusions enabled: [left countdown texts, right countdown texts]; null keeps the classic layout.
+        if (exclusionRows != null) {
+            var scoreAscent = Graphics.getFontAscent(scoreFont);
+            var minScoreY = heartRateRenderer.getHeaderBottom(width, height) + minGap;
+            if (UrbanFootballLayout.isScaled(height)) {
+                // Same limit as the scaled block: the empty band above the digits may reach the header.
+                minScoreY -= scoreAscent / 5;
+            }
+            scoreY -= _exclusionRenderer.getScoreLift(scoreY + scoreAscent, gameTimeY, Graphics.FONT_TINY, scoreY - minScoreY);
+        }
+
         dc.setColor(palette.background, palette.background);
         dc.clear();
 
@@ -222,7 +237,12 @@ class UrbanFootballMainScreenRenderer {
         }
 
         dc.setColor(palette.secondaryText, Graphics.COLOR_TRANSPARENT);
-        UrbanFootballLayout.drawFittedText(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
+        if (exclusionRows != null && !UrbanFootballLayout.isScaled(height)) {
+            // The exclusion prompt and reminder can be wider than a game time, and fixed layouts never shrink text.
+            _exclusionRenderer.drawFittedLine(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
+        } else {
+            UrbanFootballLayout.drawFittedText(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
+        }
 
         if (goalieTimerEnabled) {
             if (goalieTimerOvertime) {
@@ -232,6 +252,21 @@ class UrbanFootballMainScreenRenderer {
             }
 
             UrbanFootballLayout.drawFittedText(dc, centerX, goalieY, goalieFont, goalieTimeText, width, height);
+        }
+
+        if (exclusionRows != null) {
+            _exclusionRenderer.drawRows(
+                dc,
+                width,
+                height,
+                centerX - scoreXOffset,
+                centerX + scoreXOffset,
+                scoreY + Graphics.getFontAscent(scoreFont),
+                gameTimeY,
+                Graphics.FONT_TINY,
+                exclusionRows[0],
+                exclusionRows[1]
+            );
         }
 
         var statusDotRadius = UrbanFootballLayout.scaleX(STATUS_DOT_RADIUS, width, height);

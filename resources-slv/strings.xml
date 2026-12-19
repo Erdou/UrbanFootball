@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Prikaži trenutni čas</string>
     <string id="fitScoreLeftLabel">Rezultat leve ekipe</string>
     <string id="fitScoreRightLabel">Rezultat desne ekipe</string>
+    <string id="settingEnableExclusionsTitle">Začasne izključitve</string>
+    <string id="settingExclusionDurationTitle">Trajanje izključitve (min)</string>
+    <string id="exclusionPickerLabel">Izključitev</string>
+    <string id="exclusionScoreAdjustHint">Izključitev: START</string>
     <string id="settingMatchThemeTitle">Tema zaslona tekme</string>
     <string id="settingMatchThemeLight">Svetla</string>
     <string id="settingMatchThemeDark">Temna</string>

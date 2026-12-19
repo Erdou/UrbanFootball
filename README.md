@@ -23,6 +23,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Pre-start screen and start transition overlay
 - Optional time-of-day clock on the pre-start, live match, and pause screens (off by default; follows the watch's 12/24-hour format)
 - Final score saved with the activity (FIT developer fields shown in the Garmin Connect activity summary)
+- Optional temporary exclusions (off by default): timed sin-bin countdowns per team, up to 2 per team, with an end-of-exclusion vibration
 - Light or dark theme for the live match screen (light by default)
 
 ## Quick Start
@@ -54,6 +55,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `UP` short press: +1 left score
 - `UP` long press: enter Score Adjust Mode
 - `DOWN` short press: +1 right score
+- `START` in Score Adjust Mode (exclusions enabled): open the exclusion picker, then `UP` = left team, `DOWN` = right team
 - `DOWN` in Score Adjust Mode: -1 selected score
 - `START` or `ENTER`: start/stop activity recording
 - `ESC` short press: reset goalie timer

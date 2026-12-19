@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">現在時刻を表示</string>
     <string id="fitScoreLeftLabel">左チームのスコア</string>
     <string id="fitScoreRightLabel">右チームのスコア</string>
+    <string id="settingEnableExclusionsTitle">一時退場</string>
+    <string id="settingExclusionDurationTitle">一時退場の時間（分）</string>
+    <string id="exclusionPickerLabel">退場</string>
+    <string id="exclusionScoreAdjustHint">退場: START</string>
     <string id="settingMatchThemeTitle">試合画面のテーマ</string>
     <string id="settingMatchThemeLight">ライト</string>
     <string id="settingMatchThemeDark">ダーク</string>

@@ -37,6 +37,10 @@
     <string id="fitScoreLeftLabel">Left team score</string>
     <string id="fitScoreRightLabel">Right team score</string>
     <string id="fitScoreUnitLabel" translatable="false"></string>
+    <string id="settingEnableExclusionsTitle">Temporary exclusions</string>
+    <string id="settingExclusionDurationTitle">Exclusion duration (min)</string>
+    <string id="exclusionPickerLabel">Exclusion</string>
+    <string id="exclusionScoreAdjustHint">Exclusion: START</string>
     <string id="settingMatchThemeTitle">Match screen theme</string>
     <string id="settingMatchThemeLight">Light</string>
     <string id="settingMatchThemeDark">Dark</string>
