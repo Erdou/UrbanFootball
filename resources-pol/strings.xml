@@ -40,4 +40,6 @@
     <string id="settingExclusionDurationTitle">Czas wykluczenia (min)</string>
     <string id="exclusionPickerLabel">Wykluczenie</string>
     <string id="exclusionScoreAdjustHint">Wykluczenie: START</string>
+    <string id="matchListTitle">Mecze</string>
+    <string id="newMatchConfirmTitle">Nowy mecz?</string>
 </strings>

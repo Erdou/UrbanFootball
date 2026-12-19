@@ -33,6 +33,11 @@ class UrbanFootballPauseMenuDelegate extends WatchUi.BehaviorDelegate {
             return;
         }
 
+        if (_view.isMatchesSelection()) {
+            _app.openMatchListView();
+            return;
+        }
+
         // Other actions are intentionally left unimplemented for now.
     }
 

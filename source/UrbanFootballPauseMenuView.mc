@@ -11,7 +11,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const RING_PEN_WIDTH = 6;
     const RING_EDGE_BLEED = 2;
     const CLOCK_RING_CLEARANCE = 2;
-    const MENU_ITEM_COUNT = 4;
+    const MENU_ITEM_COUNT = 5;
     const TIMER_TITLE_Y = 18;
     const TIMER_Y = 36;
     const ITEM_START_Y = 98;
@@ -26,6 +26,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const ITEM_MARKER_X = 34;
     const ITEM_ICON_SIZE = 18;
     const DISCARD_ICON_SIZE = 16;
+    const MATCHES_ICON_SIZE = 18;
     const CLOCK_CLEARANCE = 4;
 
     var _selectedIndex = 0;
@@ -42,6 +43,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     var _saveLabel = null;
     var _discardLabel = null;
     var _goalsLabel = null;
+    var _matchesLabel = null;
     var _timerTitle = null;
     var _nextItemShownAsArrow = false;
     var _clockRenderer;
@@ -53,6 +55,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         _saveLabel = WatchUi.loadResource(Rez.Strings.pauseMenuSave);
         _discardLabel = WatchUi.loadResource(Rez.Strings.pauseMenuDiscard);
         _goalsLabel = WatchUi.loadResource(Rez.Strings.goalTimelineTitle);
+        _matchesLabel = WatchUi.loadResource(Rez.Strings.matchListTitle);
         _timerTitle = WatchUi.loadResource(Rez.Strings.pauseMenuTimerTitle);
         _clockRenderer = new UrbanFootballClockRenderer();
     }
@@ -130,6 +133,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         return _selectedIndex == 3;
     }
 
+    function isMatchesSelection() {
+        return _selectedIndex == 4;
+    }
+
     function setSelectionIndex(index) as Void {
         if (index == null || index < 0) {
             _selectedIndex = 0;
@@ -147,8 +154,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             return _saveLabel;
         } else if (index == 2) {
             return _discardLabel;
+        } else if (index == 3) {
+            return _goalsLabel;
         }
-        return _goalsLabel;
+        return _matchesLabel;
     }
 
     function getScrollOffset() {
@@ -285,6 +294,19 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         return limit;
     }
 
+    // List glyph: three bars, one per match played.
+    function drawMatchesIcon(dc, x, y, size) as Void {
+        var half = size / 2;
+        var barHeight = (size * 3) / 18;
+        if (barHeight < 2) {
+            barHeight = 2;
+        }
+        var step = (size - barHeight) / 2;
+        for (var i = 0; i < 3; i += 1) {
+            dc.fillRectangle(x - half, y - half + (i * step), size, barHeight);
+        }
+    }
+
     function drawMenuRow(dc, width, height, rowY, rowFont, rowHeight, label, isSelected, iconType) as Void {
         var iconX = UrbanFootballLayout.scaleX(ITEM_ICON_X, width, height);
         var textX = UrbanFootballLayout.scaleX(ITEM_TEXT_X, width, height);
@@ -308,8 +330,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             drawSaveIcon(dc, iconX, iconCenterY, iconSize);
         } else if (iconType == 2) {
             drawDiscardIcon(dc, iconX, iconCenterY, UrbanFootballLayout.scaleX(DISCARD_ICON_SIZE, width, height));
-        } else {
+        } else if (iconType == 3) {
             drawGoalsIcon(dc, iconX, iconCenterY, iconSize);
+        } else {
+            drawMatchesIcon(dc, iconX, iconCenterY, UrbanFootballLayout.scaleX(MATCHES_ICON_SIZE, width, height));
         }
 
         // Long labels step down a font size rather than run under the ring.

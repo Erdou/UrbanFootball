@@ -8,8 +8,9 @@ times to the FIT file, and a full end-of-match screen.
 
 ## Decisions
 
-- **Game time** is the activity timer (`timerTime`, pauses excluded), the same clock as the
-  "Game" line on the match screen. Stored in seconds; shown as the football minute (the minute
+- **Game time** is the match clock (`timerTime` since the current match's kick-off, pauses
+  excluded), the same clock as the "Game" line on the match screen. Starting a new match
+  (Matches → New match) empties the timeline. Stored in seconds; shown as the football minute (the minute
   being played: 12:03 → `13'`). `mm:ss` was tried first: with the time on the scoring side it is
   too wide for round screens (4 rows on a fenix 7 Pro, none on Instinct or Venu Sq 2 past one
   hour, from the SDK font metrics). Switching back is a one-function change in the renderer.
@@ -22,8 +23,8 @@ times to the FIT file, and a full end-of-match screen.
   and capped at 198 entries (both sides at the 99-goal maximum, so the cap is never hit while
   the timeline mirrors the score): about 1 KB in the worst case, which also fits the 128 KB
   Instinct devices.
-- **Display: a Goals item in the pause menu**, placed last so Resume/Save/Discard keep their
-  positions (one UP press from Resume reaches it). It works mid-match (half-time) and before
+- **Display: a Goals item in the pause menu**, after Discard so Resume/Save/Discard keep their
+  positions; Matches (multiple matches) comes last, so UP from Resume reaches Matches, then Goals. It works mid-match (half-time) and before
   saving. Alternatives left to the owner: show the timeline automatically between Save and the
   save confirmation; show it after saving instead of the 2-second "Activity saved" exit; a
   hidden shortcut (hold UP in the pause menu) that leaves the menu unchanged.

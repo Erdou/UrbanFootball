@@ -40,4 +40,6 @@
     <string id="settingExclusionDurationTitle">Dĺžka vylúčenia (min)</string>
     <string id="exclusionPickerLabel">Vylúčenie</string>
     <string id="exclusionScoreAdjustHint">Vylúčenie: START</string>
+    <string id="matchListTitle">Zápasy</string>
+    <string id="newMatchConfirmTitle">Nový zápas?</string>
 </strings>

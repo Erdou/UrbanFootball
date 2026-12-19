@@ -26,7 +26,7 @@ The clock follows the watch's 12/24-hour setting and keeps updating while the ma
 | Start recording | Press **START** (center button) |
 | Pause recording | Press **START** again while recording |
 
-On pause, a menu appears with four options: **Resume**, **Save**, **Discard**, and **Goals** (the [goal timeline](#goal-timeline), below Discard — press UP once from Resume to reach it). Use UP/DOWN to navigate and START to confirm, or tap an option.
+On pause, a menu appears with five options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)) and **Matches**. Use UP/DOWN to navigate and START to confirm, or tap an option. **Matches** is the last row: one **UP** press from **Resume** reaches it, and a second one reaches **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
 
 ### Scoring
 
@@ -90,7 +90,7 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 - Each running exclusion shows its remaining time in red under the team's score, soonest first. When two countdowns do not fit side by side, they are stacked; when there is no room for that either (Venu Sq 2), the soonest one is shown with the number of other running exclusions, for example `0:32 +1`.
 - Up to **2 exclusions per team** run at the same time. A third one is refused with a double short buzz.
 - When an exclusion ends, the watch gives **three long buzzes**. Exclusions ending at nearly the same time are announced one after the other, and goalie overtime pulses wait until the alert is over.
-- Exclusions pause with the activity (like the goalie timer) and resume when you resume it. Saving or discarding the activity clears them.
+- Exclusions pause with the activity (like the goalie timer) and resume when you resume it. Saving or discarding the activity clears them, and so does starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 - While the picker is open, **START does not pause**; press it again once the picker is closed.
 - Holding DOWN is not used: on fenix, epix and Forerunner watches it opens the watch's own music controls.
 - Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70, D2 Air X10): hold the bottom button (Score Adjust Mode, where available), press the top button, then tap the team's half; or hold the screen, then tap. Exclusions are not available there when the touchscreen is disabled.
@@ -120,6 +120,8 @@ The timeline always matches the score:
 - A goal undone within the 3-second window disappears.
 - **Score Adjust Mode** removes the **most recent** goal of the selected side. With temporary exclusions enabled, START there opens the exclusion picker and changes neither the score nor the timeline; DOWN still removes the goal.
 - A goal added later as a correction (a normal +1 after the undo window) is stamped with the time it was entered.
+
+The timeline belongs to the match being played: its minutes count from that match's kick-off, and starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)) empties it.
 
 ---
 
@@ -162,6 +164,7 @@ After pausing, the pause menu offers:
 - **Save** — Save the activity session to Garmin. A confirmation screen appears; press START to confirm.
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
 - **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
+- **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
 
@@ -170,6 +173,45 @@ In both confirmation screens, press **DOWN** or **BACK** to go back to the pause
 When you save, the score shown on the watch is stored with the activity: **Left team score** and **Right team score** (the numbers on the left and right of the match screen). Corrections made with score undo or Score Adjust Mode are included.
 
 After the watch syncs, open the activity in Garmin Connect: both values appear in the activity summary, with the data recorded by Urban Football. A discarded activity records nothing.
+
+If you played several matches (see below), each match is a lap of the activity: the **Laps** tab shows the left and right team score of every match, and the activity summary shows the goals of all matches added up for each side.
+
+---
+
+## Several Matches in One Activity
+
+Play several matches in a row without stopping the recording: each match keeps its own score and its own lap in Garmin Connect.
+
+### Starting a New Match
+
+1. At the end of a match, press **START** to pause.
+2. Select **Matches** (one **UP** press from **Resume**) and press **START**, or tap it.
+3. The match list opens. Press **START**, or tap the green **+** next to it.
+4. The **New match?** screen asks for confirmation. Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
+
+The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. Running temporary exclusions are cleared, without their end-of-exclusion buzz, and the [goal timeline](#goal-timeline) starts empty. The match you just finished is closed with its score.
+
+Start the new match when it kicks off: until then, stay on the pause menu (the activity stays paused) or keep the previous match running.
+
+### Match List
+
+The **Matches** screen lists the matches of the activity, the latest first:
+
+- the match being played, marked with a green ▶ and its current score;
+- every finished match, with its number and final score.
+
+Press **UP**/**DOWN** or swipe up/down to scroll when the list is longer than the screen. Press **BACK** (or swipe right) to return to the pause menu.
+
+The list shows the latest 99 finished matches; every match, however many, keeps its own lap in Garmin Connect.
+
+### What Garmin Connect Shows
+
+- **Laps** — one lap per match, with its **Left team score** and **Right team score**. The last lap is the match on screen when you save.
+- **Activity summary** — **Left team score** and **Right team score** are the goals of all matches added up for each side.
+
+If you save right after starting a new match, the last lap is that new match, at 0 – 0.
+
+If you never start a new match, the activity has a single lap, with the match score in the summary as before (and in that lap).
 
 ---
 
@@ -184,4 +226,4 @@ For the full Garmin store listing with features and controls, see the [Store Lis
 - Touchscreen input can be disabled in the app settings if you prefer buttons only.
 - Button-triggered scores give a short vibration; screen taps do not.
 - The goalie timer pauses automatically when the activity is paused and resumes when you continue.
-- Maximum score per side is 99.
+- Maximum score per side is 99 in each match.
