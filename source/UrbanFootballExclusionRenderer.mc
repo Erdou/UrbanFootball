@@ -8,7 +8,6 @@ using Toybox.System;
 class UrbanFootballExclusionRenderer {
 
     const ROW_FONT = Graphics.FONT_XTINY;
-    const ROW_COLOR = Graphics.COLOR_RED;
     // Clearance wanted between the countdown digits and the score above / game line below.
     const ROW_CLEARANCE = 5;
     // Smallest clearance accepted when countdowns have to be stacked on narrow screens.
@@ -59,10 +58,11 @@ class UrbanFootballExclusionRenderer {
         gameTimeY,
         gameTimeFont,
         leftTexts as Array<String>,
-        rightTexts as Array<String>
+        rightTexts as Array<String>,
+        color
     ) as Void {
         var bandBottom = getDigitTop(gameTimeFont, gameTimeY);
-        dc.setColor(ROW_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         drawTeam(dc, width, height, true, leftAnchorX, scoreBaseline, bandBottom, leftTexts);
         drawTeam(dc, width, height, false, rightAnchorX, scoreBaseline, bandBottom, rightTexts);
     }
