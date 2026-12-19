@@ -18,8 +18,10 @@ class UrbanFootballExclusionRenderer {
     // expose internal leading), so this is used to estimate where digits really start.
     const DIGIT_HEIGHT_PERCENT = 80;
     const EDGE_MARGIN = 4;
-    // Free space kept between the two teams' countdowns around the vertical centre line.
-    const CENTER_GAP = 8;
+    // Free space kept between the two teams' countdowns around the vertical centre line,
+    // as a share of the screen width so both teams' lines stay visibly apart on large screens.
+    const CENTER_GAP_PERCENT = 8;
+    const CENTER_GAP_MIN = 8;
 
     function initialize() {
     }
@@ -119,10 +121,14 @@ class UrbanFootballExclusionRenderer {
     function getSideSpan(width, height, isLeft, top, bottom) as Array<Number> {
         var centerX = width / 2;
         var halfVisible = getVisibleHalfWidth(width, height, top, bottom);
-        if (isLeft) {
-            return [centerX - halfVisible + EDGE_MARGIN, centerX - (CENTER_GAP / 2)];
+        var halfGap = (width * CENTER_GAP_PERCENT / 100) / 2;
+        if (halfGap < CENTER_GAP_MIN / 2) {
+            halfGap = CENTER_GAP_MIN / 2;
         }
-        return [centerX + (CENTER_GAP / 2), centerX + halfVisible - EDGE_MARGIN];
+        if (isLeft) {
+            return [centerX - halfVisible + EDGE_MARGIN, centerX - halfGap];
+        }
+        return [centerX + halfGap, centerX + halfVisible - EDGE_MARGIN];
     }
 
     function getVisibleHalfWidth(width, height, top, bottom) {
