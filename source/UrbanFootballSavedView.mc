@@ -5,6 +5,7 @@ class UrbanFootballSavedView extends WatchUi.View {
 
     const RING_PEN_WIDTH = 6;
     const CHECK_PEN_WIDTH = 5;
+    const TITLE_OFFSET_Y = 16;
 
     var _title = null;
 
@@ -20,10 +21,11 @@ class UrbanFootballSavedView extends WatchUi.View {
         if (height < minDimension) {
             minDimension = height;
         }
-        var ringRadius = (minDimension / 2) - (RING_PEN_WIDTH / 2);
+        var penWidth = UrbanFootballLayout.scaleX(RING_PEN_WIDTH, width, height);
+        var ringRadius = (minDimension / 2) - (penWidth / 2);
 
         dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(RING_PEN_WIDTH);
+        dc.setPenWidth(penWidth);
         dc.drawCircle(centerX, centerY, ringRadius);
         dc.setPenWidth(1);
     }
@@ -31,13 +33,17 @@ class UrbanFootballSavedView extends WatchUi.View {
     function drawCheck(dc, width, height) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
-        var checkX = centerX + 56;
-        var checkY = centerY - 52;
+        var checkX = centerX + UrbanFootballLayout.scaleX(56, width, height);
+        var checkY = centerY - UrbanFootballLayout.scaleY(52, height);
+        var s2 = UrbanFootballLayout.scaleX(2, width, height);
+        var s6 = UrbanFootballLayout.scaleX(6, width, height);
+        var s12 = UrbanFootballLayout.scaleX(12, width, height);
+        var s14 = UrbanFootballLayout.scaleX(14, width, height);
 
         dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(CHECK_PEN_WIDTH);
-        dc.drawLine(checkX - 12, checkY + 2, checkX - 2, checkY + 12);
-        dc.drawLine(checkX - 2, checkY + 12, checkX + 14, checkY - 6);
+        dc.setPenWidth(UrbanFootballLayout.scaleX(CHECK_PEN_WIDTH, width, height));
+        dc.drawLine(checkX - s12, checkY + s2, checkX - s2, checkY + s12);
+        dc.drawLine(checkX - s2, checkY + s12, checkX + s14, checkY - s6);
         dc.setPenWidth(1);
     }
 
@@ -53,6 +59,7 @@ class UrbanFootballSavedView extends WatchUi.View {
         drawCheck(dc, width, height);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, (height / 2) - 16, Graphics.FONT_MEDIUM, _title, Graphics.TEXT_JUSTIFY_CENTER);
+        var titleY = (height / 2) - UrbanFootballLayout.scaleY(TITLE_OFFSET_Y, height);
+        UrbanFootballLayout.drawFittedText(dc, centerX, titleY, Graphics.FONT_MEDIUM, _title, width, height);
     }
 }
