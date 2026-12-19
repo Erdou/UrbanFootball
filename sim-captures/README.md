@@ -102,3 +102,8 @@ arrow, scrolling with UP/DOWN, the arrow tap and a swipe, the timeline, the matc
 with and without the time of day. `fr965-venu2-venusq2`: four rows plus an arrow on fr965 and venu2, three plus an arrow on
 venusq2. `touch`: Goals and Matches opened by taps on venu2 and venusq2 (rows located on the first screenshot).
 `clock-zoom`: bottom of the pause menu with the time of day on, at 3x.
+
+`after-master-b51b5e0/pr7-*` and `pr13-*`: re-runs after `master` reached b51b5e0 (PR #4, goalie pre-alert). PR #7 (goalie
+rotation, head 0fd5bd5): 60 s goalie cycle, 30 s pre-alert, conceded goals undone before and after the pre-alert. PR #13 (match
+timer, head fda066e): a full 4-minute match with half-time (2 x 2 min, 1 min break), and a new match started during the second
+period. Durations and options were forced with local, uncommitted patches; every run started a fresh simulator.
