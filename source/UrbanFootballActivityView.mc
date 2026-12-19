@@ -345,7 +345,8 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     // Closes the match being played and kicks off the next one, without stopping the recording.
     // The caller resumes the session first: the closed match keeps its own FIT lap, with its score
-    // in the lap fields, and the next lap starts now. Score, game clock and goalie timer restart.
+    // in the lap fields, and the next lap starts now. Score, game clock, goalie timer and
+    // exclusions restart.
     // Returns false (nothing changed) before kick-off.
     function startNewMatch() {
         if (!canStartNewMatch()) {
@@ -365,6 +366,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         scoreB = 0;
         clearScoreUndoWindow();
         clearScoreAdjustMode();
+        // Exclusions belong to the match: running countdowns and their pending end alerts are dropped.
+        clearExclusions();
         syncScoreToFit();
 
         _kickOffTimerMs = getSessionTimerMs(Activity.getActivityInfo());

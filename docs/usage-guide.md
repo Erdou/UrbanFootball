@@ -90,7 +90,7 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 - Each running exclusion shows its remaining time in red under the team's score, soonest first. When two countdowns do not fit side by side, they are stacked; when there is no room for that either (Venu Sq 2), the soonest one is shown with the number of other running exclusions, for example `0:32 +1`.
 - Up to **2 exclusions per team** run at the same time. A third one is refused with a double short buzz.
 - When an exclusion ends, the watch gives **three long buzzes**. Exclusions ending at nearly the same time are announced one after the other, and goalie overtime pulses wait until the alert is over.
-- Exclusions pause with the activity (like the goalie timer) and resume when you resume it. Saving or discarding the activity clears them.
+- Exclusions pause with the activity (like the goalie timer) and resume when you resume it. Saving or discarding the activity clears them, and so does starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 - While the picker is open, **START does not pause**; press it again once the picker is closed.
 - Holding DOWN is not used: on fenix, epix and Forerunner watches it opens the watch's own music controls.
 - Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70, D2 Air X10): hold the bottom button (Score Adjust Mode, where available), press the top button, then tap the team's half; or hold the screen, then tap. Exclusions are not available there when the touchscreen is disabled.
@@ -158,7 +158,7 @@ Play several matches in a row without stopping the recording: each match keeps i
 3. The match list opens. Press **START**, or tap the green **+** next to it.
 4. The **New match?** screen asks for confirmation. Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
 
-The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. The match you just finished is closed with its score.
+The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. Running temporary exclusions are cleared, without their end-of-exclusion buzz. The match you just finished is closed with its score.
 
 Start the new match when it kicks off: until then, stay on the pause menu (the activity stays paused) or keep the previous match running.
 

@@ -30,6 +30,9 @@ Out of scope: winner-stays rotation (it builds on the model below), per-period l
   the lap message at once. So `startNewMatch()` writes the closing score, calls `addSessionLap()`,
   and keeps that score in the lap fields for 2 s (session fields keep following the score);
   saving releases the hold at once.
+- **Temporary exclusions (#9)** are per match: New match clears running exclusions and their
+  pending end-of-exclusion alerts, so no countdown runs into the next match or during its start
+  overlay. Alternative: carry them over into the next match.
 - **Saving right after New match**: the last lap is the new match at 0-0 (a FIT lap cannot be
   removed); the totals are unchanged.
 - **Memory**: the list keeps the latest 99 finished matches, one packed Number each (< 1 KB);
