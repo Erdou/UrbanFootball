@@ -42,4 +42,10 @@
     <string id="exclusionScoreAdjustHint">Utvisning: START</string>
     <string id="matchListTitle">Kamper</string>
     <string id="newMatchConfirmTitle">Ny kamp?</string>
+    <string id="settingGoaliePreAlertTitle">Tidlig varsel til keeper</string>
+    <string id="settingGoaliePreAlertOff">Av</string>
+    <string id="settingGoaliePreAlert15s">15 sek</string>
+    <string id="settingGoaliePreAlert30s">30 sek</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

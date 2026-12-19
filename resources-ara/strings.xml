@@ -42,4 +42,10 @@
     <string id="exclusionScoreAdjustHint">إيقاف: START</string>
     <string id="matchListTitle">المباريات</string>
     <string id="newMatchConfirmTitle">مباراة جديدة؟</string>
+    <string id="settingGoaliePreAlertTitle">تنبيه مسبق لمؤقت الحارس</string>
+    <string id="settingGoaliePreAlertOff">إيقاف</string>
+    <string id="settingGoaliePreAlert15s">15 ث</string>
+    <string id="settingGoaliePreAlert30s">30 ث</string>
+    <string id="settingGoaliePreAlert1min">1 د</string>
+    <string id="settingGoaliePreAlert2min">2 د</string>
 </strings>

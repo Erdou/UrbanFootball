@@ -42,4 +42,10 @@
     <string id="exclusionScoreAdjustHint">Isključenje: START</string>
     <string id="matchListTitle">Utakmice</string>
     <string id="newMatchConfirmTitle">Nova utakmica?</string>
+    <string id="settingGoaliePreAlertTitle">Rano upozorenje za golmana</string>
+    <string id="settingGoaliePreAlertOff">Isključeno</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

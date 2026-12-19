@@ -45,4 +45,10 @@
     <string id="exclusionScoreAdjustHint">Exclusion: START</string>
     <string id="matchListTitle">Matches</string>
     <string id="newMatchConfirmTitle">New match?</string>
+    <string id="settingGoaliePreAlertTitle">Goalie early warning</string>
+    <string id="settingGoaliePreAlertOff">Off</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>

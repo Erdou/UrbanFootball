@@ -42,4 +42,10 @@
     <string id="exclusionScoreAdjustHint">罚下: START</string>
     <string id="matchListTitle">比赛列表</string>
     <string id="newMatchConfirmTitle">新比赛？</string>
+    <string id="settingGoaliePreAlertTitle">守门员提前提醒</string>
+    <string id="settingGoaliePreAlertOff">关闭</string>
+    <string id="settingGoaliePreAlert15s">15秒</string>
+    <string id="settingGoaliePreAlert30s">30秒</string>
+    <string id="settingGoaliePreAlert1min">1分钟</string>
+    <string id="settingGoaliePreAlert2min">2分钟</string>
 </strings>
