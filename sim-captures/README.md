@@ -110,3 +110,8 @@ period. Durations and options were forced with local, uncommitted patches; every
 `D-*-dc511cc.png` in the same folder: dark theme with clock and exclusions on dc511cc (goalie timer set to 1 min, overtime shown in
 shot 08). `H12-*` / `H6-*-c502690-trial.png`: uncommitted trial that parks the Instinct Crossover AMOLED hands from the first
 view only; the hands return to the horizontal position on every later screen.
+
+`pr-team-colors/`: team jersey colours (branch `claude/team-jersey-colors`). `mockup-A-*` / `mockup-B-*-e6e3230.png`: red/blue,
+yellow/black and green/white in both themes on e6e3230, A = panel emptied during undo, Score Adjust and the exclusion picker,
+B = panel always filled (trial patch); `cycle-10-colors-*-eeb42c2.png`: the ten colours in turn. Colours, clock, exclusions and a
+display-only 10-12 score were forced with local, uncommitted patches; every run started a fresh simulator.
