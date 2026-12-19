@@ -34,4 +34,7 @@
     <string id="sessionNameOutdoor">Urban Football Ext</string>
     <string id="settingDisableTouchscreenTitle">Disable touchscreen</string>
     <string id="settingShowTimeOfDayTitle">Show time of day</string>
+    <string id="settingWarmUpTitle">Warm-up before kick-off</string>
+    <string id="warmUpTitle">Warm-up</string>
+    <string id="warmUpKickOffHint">BACK: kick-off</string>
 </strings>

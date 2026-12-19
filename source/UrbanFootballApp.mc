@@ -29,6 +29,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _goalieSettingsReturnToMain = false;
     var _touchscreenDisabled = false;
     var _timeOfDayVisible = false;
+    var _warmUpEnabled = false;
 
     function initialize() {
         AppBase.initialize();
@@ -56,6 +57,13 @@ class UrbanFootballApp extends Application.AppBase {
         } catch (ex) {
             _timeOfDayVisible = false;
         }
+
+        try {
+            var warmUp = Application.Properties.getValue("enableWarmUp");
+            _warmUpEnabled = (warmUp instanceof Toybox.Lang.Boolean) && warmUp;
+        } catch (ex) {
+            _warmUpEnabled = false;
+        }
     }
 
     function onSettingsChanged() as Void {
@@ -69,6 +77,10 @@ class UrbanFootballApp extends Application.AppBase {
 
     function isTouchscreenDisabled() {
         return _touchscreenDisabled;
+    }
+
+    function isWarmUpEnabled() {
+        return _warmUpEnabled;
     }
 
     function onStop(state) {
@@ -271,6 +283,7 @@ class UrbanFootballApp extends Application.AppBase {
             _mainView.session = null;
             _mainView.isRecording = false;
             _mainView.activityStarted = false;
+            _mainView.clearWarmUp();
         }
 
         if (_savedView == null || _savedDelegate == null) {
@@ -306,6 +319,7 @@ class UrbanFootballApp extends Application.AppBase {
             _mainView.session = null;
             _mainView.isRecording = false;
             _mainView.activityStarted = false;
+            _mainView.clearWarmUp();
         }
 
         if (_discardedView == null || _discardedDelegate == null) {

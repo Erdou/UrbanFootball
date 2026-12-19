@@ -7,4 +7,8 @@
              title="@Strings.settingShowTimeOfDayTitle">
         <settingConfig type="boolean" />
     </setting>
+    <setting propertyKey="@Properties.enableWarmUp"
+             title="@Strings.settingWarmUpTitle">
+        <settingConfig type="boolean" />
+    </setting>
 </settings>
