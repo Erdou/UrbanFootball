@@ -70,10 +70,16 @@ class UrbanFootballTeamPanelRenderer {
             bottom = scoreBaseline + 1;
         }
 
-        // Above splitY the panels stay inside the gauge ring, below it they reach the screen edge
-        // (outerRadius is null on rectangular screens).
+        // Above splitY the panels stay inside the gauge ring, below it they reach the round screen edge.
+        // Rectangular screens (Venu Sq 2) have the gauge ends inside the screen, next to the panels' outer
+        // top corners: when a panel reaches that high, its whole outer edge follows the gauge ring (no step).
         var innerRadius = heartRateRenderer.getGaugeInnerRadius(width, height) - headerClearance;
-        var outerRadius = UrbanFootballLayout.isRoundScreen() ? (width / 2) : null;
+        var outerRadius = null;
+        if (UrbanFootballLayout.isRoundScreen()) {
+            outerRadius = width / 2;
+        } else if (top < splitY) {
+            splitY = bottom;
+        }
         var edge = UrbanFootballLayout.scaleX(EDGE_WIDTH, width, height);
 
         var innerX = (iconWidth / 2) + UrbanFootballLayout.scaleX(ICON_CLEARANCE, width, height);
@@ -103,10 +109,10 @@ class UrbanFootballTeamPanelRenderer {
         fillInset(dc, fill, left, right, top, bottom, splitY, innerRadius, outerRadius, inset);
     }
 
-    // fillShape with the shape shrunk by inset on every side.
+    // fillShape with the shape shrunk by inset on every side, the step at splitY included.
     function fillInset(dc, color, left, right, top, bottom, splitY, innerRadius, outerRadius, inset) as Void {
         var insetOuterRadius = (outerRadius != null) ? outerRadius - inset : null;
-        fillShape(dc, color, left + inset, right - inset, top + inset, bottom - inset, splitY, innerRadius - inset, insetOuterRadius);
+        fillShape(dc, color, left + inset, right - inset, top + inset, bottom - inset, splitY + inset, innerRadius - inset, insetOuterRadius);
     }
 
     // Fills the rectangle cut by the innerRadius circle above splitY (clear of the heart rate gauge)
