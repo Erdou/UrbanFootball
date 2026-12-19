@@ -25,6 +25,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     var session = null;
     var isRecording = false;
     var activityStarted = false;
+    var goalTimeline = null;
 
     var _footIcon = null;
     var _gameTimeLabel = null;
@@ -55,6 +56,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         View.initialize();
 
         goalieTimerStart = System.getTimer();
+        goalTimeline = new UrbanFootballGoalTimelineModel();
         _footIcon = WatchUi.loadResource(Rez.Drawables.FootIconScore) as Graphics.BitmapType;
         _gameTimeLabel = WatchUi.loadResource(Rez.Strings.gameTimeLabel);
         _gameTimeSeparator = WatchUi.loadResource(Rez.Strings.gameTimeSeparator);
@@ -256,15 +258,32 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (_scoreUndoSide) {
             if (scoreA > 0) {
                 scoreA -= 1;
+                goalTimeline.removeLatestGoal(true);
             }
         } else {
             if (scoreB > 0) {
                 scoreB -= 1;
+                goalTimeline.removeLatestGoal(false);
             }
         }
 
         clearScoreUndoWindow();
         return true;
+    }
+
+    // Mirrors a real scoreboard change into the goal timeline: increases are stamped with
+    // the current game time, decreases remove that side's latest goal.
+    function recordScoreChange(isLeft, change) as Void {
+        if (change > 0) {
+            var gameTimeMs = getCurrentGameTimeMs(Activity.getActivityInfo());
+            for (var i = 0; i < change; i += 1) {
+                goalTimeline.addGoal(isLeft, gameTimeMs);
+            }
+        } else {
+            for (var i = 0; i < -change; i += 1) {
+                goalTimeline.removeLatestGoal(isLeft);
+            }
+        }
     }
 
     function maybePulseGoalieAlert() as Void {
