@@ -103,9 +103,9 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 By default the game time counts up from kick-off, exactly as before. To count the match down instead, answer **Yes** to **Match timer** during setup:
 
 - **Match duration** is the total length of the match (default 90 minutes; the starting value can be changed with **Default match length** in the app settings).
-- **Half-time: Yes** splits it into two equal halves (90 → 2 × 45:00, 45 → 2 × 22:30), then **Break duration** sets the half-time break: 15 minutes for a 90-minute match, in proportion otherwise (match length ÷ 6, rounded to the nearest minute: 60 → 10, 45 → 8, 30 → 5), at least 1 minute. **No** plays a single period of the full length.
+- **Half-time: Yes** splits it into two equal halves (90 → 2 × 45:00, 45 → 2 × 22:30), then **Break duration** sets the half-time break (1–30 minutes): 15 minutes for a 90-minute match, in proportion otherwise (match length ÷ 6, rounded to the nearest minute: 60 → 10, 45 → 8, 30 → 5), at least 1 minute. **No** plays a single period of the full length.
 
-Your answers are kept while the app stays open (going back through setup shows them again) and reset to the defaults the next time it starts. Changing the match duration brings the break back to its proportional value.
+Your answers are kept while the app stays open (going back through setup shows them again) and reset to the defaults the next time it starts. If you go back and change the match duration, the proposed break follows it, unless you had set a different break yourself.
 
 Two options live in Urban Football's app settings in Connect IQ (Garmin Connect app or Garmin Express):
 

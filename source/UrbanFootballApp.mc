@@ -41,6 +41,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _matchTimerEnabled = false;
     var _matchDurationMinutes = null;
     var _matchHalfTimeEnabled = true;
+    // Null while the break follows the match length; set once the user picks another value.
     var _matchBreakMinutes = null;
     var _matchDefaultMinutes = 90;
     var _matchPreAlertMinutes = 2;
@@ -159,17 +160,12 @@ class UrbanFootballApp extends Application.AppBase {
     }
 
     function setMatchDurationMinutes(minutes) as Void {
-        var previous = getMatchDurationMinutes();
         if (minutes < 1) {
             _matchDurationMinutes = 1;
         } else if (minutes > 99) {
             _matchDurationMinutes = 99;
         } else {
             _matchDurationMinutes = minutes;
-        }
-        if (_matchDurationMinutes != previous) {
-            // A new match length brings back the proportional break.
-            _matchBreakMinutes = null;
         }
     }
 
@@ -185,24 +181,31 @@ class UrbanFootballApp extends Application.AppBase {
         _matchHalfTimeEnabled = enabled;
     }
 
+    // Keeping the proposed value leaves the break proportional, so a later change of match length
+    // updates it; any other value is the user's choice and is kept.
     function setMatchBreakMinutes(minutes) as Void {
         if (minutes < 1) {
-            _matchBreakMinutes = 1;
-        } else if (minutes > 99) {
-            _matchBreakMinutes = 99;
-        } else {
-            _matchBreakMinutes = minutes;
+            minutes = 1;
+        } else if (minutes > 30) {
+            minutes = 30;
         }
+        _matchBreakMinutes = (minutes == getProportionalBreakMinutes()) ? null : minutes;
     }
 
-    // Half-time break: 15 min for a 90 min match, in proportion otherwise (match / 6, nearest minute, at least 1).
     function getMatchBreakMinutes() {
         if (_matchBreakMinutes != null) {
             return _matchBreakMinutes;
         }
+        return getProportionalBreakMinutes();
+    }
+
+    // Half-time break: 15 min for a 90 min match, in proportion otherwise (match / 6, nearest minute, 1 to 30).
+    function getProportionalBreakMinutes() {
         var minutes = (getMatchDurationMinutes() + 3) / 6;
         if (minutes < 1) {
             minutes = 1;
+        } else if (minutes > 30) {
+            minutes = 30;
         }
         return minutes;
     }
