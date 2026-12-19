@@ -120,3 +120,11 @@ e6e3230 and right half 3d08d7e, rows fenix7pro, fenix7s, fr965) after the panels
 Yellow and Blue panels gained a team-colour band.
 `monochrome-no-panels-*-2711f41.png`: fenix7pro on 3d08d7e then 2711f41 (same screens, only the clock differs), then Instinct E 45mm on
 2711f41 with the colours forced and on master 2ee56d6 with clock and exclusions on: no panels, pixel-identical to master.
+
+## after-master-19d892d
+
+Checks made after #15 (16 recent watches, 71 products) reached master.
+`pr11-goal-timeline-243697f-new-*-watches.png`: PR #11 (goal timeline) on six of the new watches, branch as is except the
+"pause + clock" column (time of day forced locally, never committed). MIP sheet at x2 (fenix 9 Pro Solar 47mm, Enduro 4; last
+column is master 19d892d's pause menu, where the fourth row is cut by the ring), AMOLED sheet at x1 (fenix 9 Pro 51mm,
+fenix 9 43mm, Forerunner 70, Approach S72 43mm driven by taps only). Every run started a fresh simulator.
