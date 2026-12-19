@@ -17,11 +17,17 @@ class UrbanFootballTeamPanelRenderer {
     const ICON_CLEARANCE = 4;
     // Free space kept below the heart rate value, glyph and gauge.
     const HEADER_CLEARANCE = 2;
+    // Share of the score font ascent covered by the digits, up from their baseline: about two thirds
+    // with the MIP fonts of the fixed layouts (66-67 % measured on fenix 7S and 7 Pro), about four
+    // fifths on scaled screens (77 % on Forerunner 965). Kept a little high: an overestimate only adds
+    // space above the digits, an underestimate would cut them.
+    const DIGIT_PERCENT_FIXED = 70;
+    const DIGIT_PERCENT_SCALED = 80;
 
     function initialize() {
     }
 
-    // digitTop and scoreBaseline frame the score digits; bottomLimit is the first row the panels must
+    // scoreBaseline and scoreAscent place the score digits; bottomLimit is the first row the panels must
     // leave free (exclusion countdowns or game line). A side whose color is TEAM_COLOR_NONE is not drawn.
     function drawPanels(
         dc,
@@ -29,7 +35,7 @@ class UrbanFootballTeamPanelRenderer {
         height,
         palette,
         heartRateRenderer,
-        digitTop,
+        scoreAscent,
         scoreBaseline,
         bottomLimit,
         iconWidth,
@@ -40,12 +46,19 @@ class UrbanFootballTeamPanelRenderer {
     ) as Void {
         var pad = UrbanFootballLayout.scaleY(PANEL_PAD, height);
         var headerClearance = UrbanFootballLayout.scaleY(HEADER_CLEARANCE, height);
+        var digitPercent = UrbanFootballLayout.isScaled(height) ? DIGIT_PERCENT_SCALED : DIGIT_PERCENT_FIXED;
+        var digitTop = scoreBaseline - (scoreAscent * digitPercent / 100);
+        var splitY = heartRateRenderer.getGaugeBottom(width, height) + headerClearance;
 
         // Never over the heart rate value or glyph; give up the pad before cutting the digits.
         var top = digitTop - pad;
         var headerLimit = heartRateRenderer.getHeaderBottom(width, height) + headerClearance;
         if (top < headerLimit) {
             top = (headerLimit < digitTop) ? headerLimit : digitTop;
+        }
+        // Start under the gauge when that only takes some of the pad: no notch at the gauge ends.
+        if (top < splitY && splitY <= digitTop) {
+            top = splitY;
         }
         var bottom = scoreBaseline + pad;
         if (bottom > bottomLimit) {
@@ -57,7 +70,6 @@ class UrbanFootballTeamPanelRenderer {
 
         // Above splitY the panels stay inside the gauge ring, below it they reach the screen edge
         // (outerRadius is null on rectangular screens).
-        var splitY = heartRateRenderer.getGaugeBottom(width, height) + headerClearance;
         var innerRadius = heartRateRenderer.getGaugeInnerRadius(width, height) - headerClearance;
         var outerRadius = UrbanFootballLayout.isRoundScreen() ? (width / 2) : null;
         var edge = UrbanFootballLayout.scaleX(EDGE_WIDTH, width, height);
@@ -80,8 +92,19 @@ class UrbanFootballTeamPanelRenderer {
         }
 
         fillShape(dc, palette.getTeamEdge(colorId), left, right, top, bottom, splitY, innerRadius, outerRadius);
-        var insetOuterRadius = (outerRadius != null) ? outerRadius - edge : null;
-        fillShape(dc, fill, left + edge, right - edge, top + edge, bottom - edge, splitY, innerRadius - edge, insetOuterRadius);
+        var inset = edge;
+        if (!filled && palette.isTeamPanelOutlined(colorId)) {
+            // The edge is gray for colors close to the background: keep a band of the team color inside it.
+            fillInset(dc, palette.getTeamFill(colorId), left, right, top, bottom, splitY, innerRadius, outerRadius, inset);
+            inset += edge;
+        }
+        fillInset(dc, fill, left, right, top, bottom, splitY, innerRadius, outerRadius, inset);
+    }
+
+    // fillShape with the shape shrunk by inset on every side.
+    function fillInset(dc, color, left, right, top, bottom, splitY, innerRadius, outerRadius, inset) as Void {
+        var insetOuterRadius = (outerRadius != null) ? outerRadius - inset : null;
+        fillShape(dc, color, left + inset, right - inset, top + inset, bottom - inset, splitY, innerRadius - inset, insetOuterRadius);
     }
 
     // Fills the rectangle cut by the innerRadius circle above splitY (clear of the heart rate gauge)

@@ -234,7 +234,7 @@ class UrbanFootballMainScreenRenderer {
                 height,
                 palette,
                 heartRateRenderer,
-                _exclusionRenderer.getDigitTop(scoreFont, scoreY),
+                Graphics.getFontAscent(scoreFont),
                 scoreBaseline,
                 panelBottomLimit - UrbanFootballLayout.scaleY(TEAM_PANEL_BOTTOM_CLEARANCE, height),
                 iconWidth,
