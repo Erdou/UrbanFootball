@@ -9,6 +9,8 @@ class UrbanFootballDiscardConfirmView extends WatchUi.View {
     const BACK_INDICATOR_START_DEG = 223;
     const BACK_ICON_TAP_RADIUS = 30;
     const DELETE_ICON_TAP_RADIUS = 30;
+    const ACTION_INDICATOR_INSET = 8;
+    const TITLE_OFFSET_Y = 16;
 
     var _title = null;
 
@@ -34,39 +36,46 @@ class UrbanFootballDiscardConfirmView extends WatchUi.View {
     }
 
     function getTitleY(height) {
-        return (height / 2) - 16;
+        return (height / 2) - UrbanFootballLayout.scaleY(TITLE_OFFSET_Y, height);
     }
 
     function isTapOnBackAction(x, y, width, height) {
         var centerX = getBackIconCenterX(width);
         var centerY = getBackIconCenterY(height);
-        return (x >= (centerX - BACK_ICON_TAP_RADIUS) && x <= (centerX + BACK_ICON_TAP_RADIUS) && y >= (centerY - BACK_ICON_TAP_RADIUS) && y <= (centerY + BACK_ICON_TAP_RADIUS));
+        var radius = UrbanFootballLayout.scaleX(BACK_ICON_TAP_RADIUS, width, height);
+        return (x >= (centerX - radius) && x <= (centerX + radius) && y >= (centerY - radius) && y <= (centerY + radius));
     }
 
     function isTapOnDeleteAction(x, y, width, height) {
         var centerX = getDeleteIconCenterX(width);
         var centerY = getDeleteIconCenterY(height);
-        return (x >= (centerX - DELETE_ICON_TAP_RADIUS) && x <= (centerX + DELETE_ICON_TAP_RADIUS) && y >= (centerY - DELETE_ICON_TAP_RADIUS) && y <= (centerY + DELETE_ICON_TAP_RADIUS));
+        var radius = UrbanFootballLayout.scaleX(DELETE_ICON_TAP_RADIUS, width, height);
+        return (x >= (centerX - radius) && x <= (centerX + radius) && y >= (centerY - radius) && y <= (centerY + radius));
     }
 
-    function drawDeleteIcon(dc, centerX, centerY) as Void {
-        var bodyWidth = 18;
-        var bodyHeight = 14;
-        var lidWidth = 24;
-        var lidHeight = 4;
+    function drawDeleteIcon(dc, centerX, centerY, width, height) as Void {
+        var bodyWidth = UrbanFootballLayout.scaleX(18, width, height);
+        var bodyHeight = UrbanFootballLayout.scaleX(14, width, height);
+        var lidWidth = UrbanFootballLayout.scaleX(24, width, height);
+        var lidHeight = UrbanFootballLayout.scaleX(4, width, height);
+        var handleHalfWidth = UrbanFootballLayout.scaleX(4, width, height);
 
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(centerX - (lidWidth / 2), centerY - 10, lidWidth, lidHeight);
-        dc.fillRectangle(centerX - (bodyWidth / 2), centerY - 6, bodyWidth, bodyHeight);
-        dc.fillRectangle(centerX - 4, centerY - 13, 8, 3);
+        dc.fillRectangle(centerX - (lidWidth / 2), centerY - UrbanFootballLayout.scaleX(10, width, height), lidWidth, lidHeight);
+        dc.fillRectangle(centerX - (bodyWidth / 2), centerY - UrbanFootballLayout.scaleX(6, width, height), bodyWidth, bodyHeight);
+        dc.fillRectangle(centerX - handleHalfWidth, centerY - UrbanFootballLayout.scaleX(13, width, height), handleHalfWidth * 2, UrbanFootballLayout.scaleX(3, width, height));
     }
 
-    function drawBackIcon(dc, centerX, centerY) as Void {
+    function drawBackIcon(dc, centerX, centerY, width, height) as Void {
+        var s4 = UrbanFootballLayout.scaleX(4, width, height);
+        var s8 = UrbanFootballLayout.scaleX(8, width, height);
+        var s10 = UrbanFootballLayout.scaleX(10, width, height);
+        var s16 = UrbanFootballLayout.scaleX(16, width, height);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(3);
-        dc.drawLine(centerX + 16, centerY, centerX - 8, centerY);
-        dc.drawLine(centerX - 8, centerY, centerX + 4, centerY - 10);
-        dc.drawLine(centerX - 8, centerY, centerX + 4, centerY + 10);
+        dc.setPenWidth(UrbanFootballLayout.scaleX(3, width, height));
+        dc.drawLine(centerX + s16, centerY, centerX - s8, centerY);
+        dc.drawLine(centerX - s8, centerY, centerX + s4, centerY - s10);
+        dc.drawLine(centerX - s8, centerY, centerX + s4, centerY + s10);
         dc.setPenWidth(1);
     }
 
@@ -77,10 +86,10 @@ class UrbanFootballDiscardConfirmView extends WatchUi.View {
         if (height < minDimension) {
             minDimension = height;
         }
-        var outerRadius = (minDimension / 2) - 8;
+        var outerRadius = (minDimension / 2) - UrbanFootballLayout.scaleX(ACTION_INDICATOR_INSET, width, height);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(ACTION_INDICATOR_PEN_WIDTH);
+        dc.setPenWidth(UrbanFootballLayout.scaleX(ACTION_INDICATOR_PEN_WIDTH, width, height));
         dc.drawArc(centerX, centerY, outerRadius, Graphics.ARC_CLOCKWISE, DELETE_INDICATOR_START_DEG, DELETE_INDICATOR_START_DEG - INDICATOR_GAP_DEG);
         dc.drawArc(centerX, centerY, outerRadius, Graphics.ARC_CLOCKWISE, BACK_INDICATOR_START_DEG, BACK_INDICATOR_START_DEG - INDICATOR_GAP_DEG);
         dc.setPenWidth(1);
@@ -97,10 +106,10 @@ class UrbanFootballDiscardConfirmView extends WatchUi.View {
         drawActionIndicators(dc, width, height);
 
         dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-        drawDeleteIcon(dc, getDeleteIconCenterX(width), getDeleteIconCenterY(height));
+        drawDeleteIcon(dc, getDeleteIconCenterX(width), getDeleteIconCenterY(height), width, height);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, getTitleY(height), Graphics.FONT_MEDIUM, _title, Graphics.TEXT_JUSTIFY_CENTER);
+        UrbanFootballLayout.drawFittedText(dc, centerX, getTitleY(height), Graphics.FONT_MEDIUM, _title, width, height);
 
-        drawBackIcon(dc, getBackIconCenterX(width), getBackIconCenterY(height));
+        drawBackIcon(dc, getBackIconCenterX(width), getBackIconCenterY(height), width, height);
     }
 }

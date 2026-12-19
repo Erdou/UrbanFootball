@@ -1,4 +1,5 @@
 using Toybox.Graphics;
+using Toybox.Lang;
 using Toybox.System;
 using Toybox.WatchUi;
 
@@ -6,6 +7,18 @@ class UrbanFootballGoalieModeView extends WatchUi.View {
 
     const OPTION_ROW_SPACING_TWO = 66;
     const OPTION_ROW_SPACING_THREE = 50;
+    // 260 px reference values (small-screen tier) used to scale taller screens.
+    const REFERENCE_FIRST_OPTION_Y_TWO = 82;
+    const REFERENCE_ROW_SPACING_TWO = 62;
+    const REFERENCE_FIRST_OPTION_Y_THREE = 76;
+    const REFERENCE_ROW_SPACING_THREE = 46;
+    const DIVIDER_MARGIN = 32;
+    const DIVIDER_THICKNESS = 2;
+    const MARKER_X = 36;
+    const MARKER_WIDTH = 4;
+    const MARKER_ABOVE_ROW = 8;
+    const MARKER_EXTRA_HEIGHT = 10;
+    const MARKER_LABEL_GAP = 4;
 
     var _selectedIndex = 0;
     var _title = null;
@@ -57,15 +70,17 @@ class UrbanFootballGoalieModeView extends WatchUi.View {
     }
 
     function selectFromTap(y) as Void {
-        var height = System.getDeviceSettings().screenHeight;
-        var firstOptionY = getFirstOptionY(height);
-        var rowSpacing = getOptionRowSpacing(height);
+        var layout = getLayout(System.getDeviceSettings().screenHeight) as Lang.Array;
+        var firstOptionY = layout[2];
+        var rowSpacing = layout[3];
+        var halfRowHeight = Graphics.getFontHeight(layout[4]) / 2;
         var optionCount = getOptionCount();
 
+        // Closest row centre, so a tap lands on the row drawn under the finger.
         var closestIndex = 0;
         var closestDistance = 9999;
         for (var i = 0; i < optionCount; i += 1) {
-            var rowY = firstOptionY + (rowSpacing * i);
+            var rowY = firstOptionY + (rowSpacing * i) + halfRowHeight;
             var distance = y - rowY;
             if (distance < 0) {
                 distance = -distance;
@@ -81,21 +96,25 @@ class UrbanFootballGoalieModeView extends WatchUi.View {
         WatchUi.requestUpdate();
     }
 
-    function getTitleY(height) {
-        if (height < 280) {
-            return 20;
+    // [titleY, dividerY, firstOptionY, rowSpacing, rowFont]
+    function getLayout(height) {
+        if (UrbanFootballLayout.isScaled(height)) {
+            if (_showCancelOption) {
+                return UrbanFootballLayout.getOptionListLayout(height, 3, REFERENCE_FIRST_OPTION_Y_THREE, REFERENCE_ROW_SPACING_THREE);
+            }
+            return UrbanFootballLayout.getOptionListLayout(height, 2, REFERENCE_FIRST_OPTION_Y_TWO, REFERENCE_ROW_SPACING_TWO);
         }
-        return 24;
+
+        var titleY = 24;
+        var dividerY = 68;
+        if (height < 280) {
+            titleY = 20;
+            dividerY = 60;
+        }
+        return [titleY, dividerY, getFixedFirstOptionY(height), getFixedOptionRowSpacing(height), Graphics.FONT_LARGE];
     }
 
-    function getDividerY(height) {
-        if (height < 280) {
-            return 60;
-        }
-        return 68;
-    }
-
-    function getFirstOptionY(height) {
+    function getFixedFirstOptionY(height) {
         if (_showCancelOption) {
             if (height < 280) {
                 return 76;
@@ -109,7 +128,7 @@ class UrbanFootballGoalieModeView extends WatchUi.View {
         return 94;
     }
 
-    function getOptionRowSpacing(height) {
+    function getFixedOptionRowSpacing(height) {
         if (_showCancelOption) {
             if (height < 280) {
                 return 46;
@@ -123,43 +142,51 @@ class UrbanFootballGoalieModeView extends WatchUi.View {
         return OPTION_ROW_SPACING_TWO;
     }
 
-    function drawOptionRow(dc, centerX, rowY, rowFont, rowHeight, label, isSelected) as Void {
+    function drawOptionRow(dc, width, height, rowY, rowFont, rowHeight, label, isSelected) as Void {
+        var centerX = width / 2;
         if (isSelected) {
-            var markerY = rowY - 8;
-            var markerHeight = rowHeight + 10;
+            var markerY = rowY - UrbanFootballLayout.scaleY(MARKER_ABOVE_ROW, height);
+            var markerHeight = rowHeight + UrbanFootballLayout.scaleY(MARKER_EXTRA_HEIGHT, height);
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(36, markerY, 4, markerHeight);
-            dc.drawText(centerX, rowY, rowFont, label, Graphics.TEXT_JUSTIFY_CENTER);
+            dc.fillRectangle(
+                UrbanFootballLayout.scaleX(MARKER_X, width, height),
+                markerY,
+                UrbanFootballLayout.scaleX(MARKER_WIDTH, width, height),
+                markerHeight
+            );
         } else {
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(centerX, rowY, rowFont, label, Graphics.TEXT_JUSTIFY_CENTER);
         }
+        // Long labels stay clear of the selection marker on both sides.
+        var markerRight = UrbanFootballLayout.scaleX(MARKER_X + MARKER_WIDTH + MARKER_LABEL_GAP, width, height);
+        UrbanFootballLayout.drawFittedTextWithin(dc, centerX, rowY, rowFont, label, width, height, 2 * (centerX - markerRight));
     }
 
     function onUpdate(dc) {
         var width = dc.getWidth();
         var height = dc.getHeight();
-        var titleY = getTitleY(height);
-        var dividerY = getDividerY(height);
-        var firstOptionY = getFirstOptionY(height);
-        var rowSpacing = getOptionRowSpacing(height);
+        var layout = getLayout(height) as Lang.Array;
+        var titleY = layout[0];
+        var dividerY = layout[1];
+        var firstOptionY = layout[2];
+        var rowSpacing = layout[3];
+        var rowFont = layout[4];
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
         var centerX = width / 2;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, titleY, Graphics.FONT_MEDIUM, _title, Graphics.TEXT_JUSTIFY_CENTER);
+        UrbanFootballLayout.drawFittedText(dc, centerX, titleY, Graphics.FONT_MEDIUM, _title, width, height);
 
-        var dividerMargin = 32;
-        dc.fillRectangle(dividerMargin, dividerY, width - (dividerMargin * 2), 2);
+        var dividerMargin = UrbanFootballLayout.scaleX(DIVIDER_MARGIN, width, height);
+        dc.fillRectangle(dividerMargin, dividerY, width - (dividerMargin * 2), UrbanFootballLayout.scaleY(DIVIDER_THICKNESS, height));
 
-        var rowFont = Graphics.FONT_LARGE;
         var rowHeight = dc.getFontHeight(rowFont);
-        drawOptionRow(dc, centerX, firstOptionY, rowFont, rowHeight, _yesLabel, _selectedIndex == 0);
-        drawOptionRow(dc, centerX, firstOptionY + rowSpacing, rowFont, rowHeight, _noLabel, _selectedIndex == 1);
+        drawOptionRow(dc, width, height, firstOptionY, rowFont, rowHeight, _yesLabel, _selectedIndex == 0);
+        drawOptionRow(dc, width, height, firstOptionY + rowSpacing, rowFont, rowHeight, _noLabel, _selectedIndex == 1);
         if (_showCancelOption) {
-            drawOptionRow(dc, centerX, firstOptionY + (rowSpacing * 2), rowFont, rowHeight, _cancelLabel, _selectedIndex == 2);
+            drawOptionRow(dc, width, height, firstOptionY + (rowSpacing * 2), rowFont, rowHeight, _cancelLabel, _selectedIndex == 2);
         }
     }
 }
