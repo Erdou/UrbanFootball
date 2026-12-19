@@ -40,6 +40,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     var session = null;
     var isRecording = false;
     var activityStarted = false;
+    var goalTimeline = null;
     var _fitContributor = null;
 
     // Finished matches of this activity; scoreA / scoreB stay the score of the match being played.
@@ -90,6 +91,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         View.initialize();
 
         goalieTimerStart = System.getTimer();
+        goalTimeline = new UrbanFootballGoalTimelineModel();
         matchHistory = new UrbanFootballMatchHistoryModel();
         _footIcon = WatchUi.loadResource(Rez.Drawables.FootIconScore) as Graphics.BitmapType;
         _gameTimeLabel = WatchUi.loadResource(Rez.Strings.gameTimeLabel);
@@ -310,16 +312,33 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (_scoreUndoSide) {
             if (scoreA > 0) {
                 scoreA -= 1;
+                goalTimeline.removeLatestGoal(true);
             }
         } else {
             if (scoreB > 0) {
                 scoreB -= 1;
+                goalTimeline.removeLatestGoal(false);
             }
         }
 
         syncScoreToFit();
         clearScoreUndoWindow();
         return true;
+    }
+
+    // Mirrors a real scoreboard change into the goal timeline: increases are stamped with
+    // the current game time, decreases remove that side's latest goal.
+    function recordScoreChange(isLeft, change) as Void {
+        if (change > 0) {
+            var gameTimeMs = getCurrentGameTimeMs(Activity.getActivityInfo());
+            for (var i = 0; i < change; i += 1) {
+                goalTimeline.addGoal(isLeft, gameTimeMs);
+            }
+        } else {
+            for (var i = 0; i < -change; i += 1) {
+                goalTimeline.removeLatestGoal(isLeft);
+            }
+        }
     }
 
     function setRecordingSession(newSession) as Void {
@@ -337,6 +356,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         isRecording = false;
         activityStarted = false;
         matchHistory.clear();
+        goalTimeline.clear();
         _kickOffTimerMs = 0;
         _lapFieldsHeldUntil = null;
     }
@@ -363,8 +383,8 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     // Closes the match being played and kicks off the next one, without stopping the recording.
     // The caller resumes the session first: the closed match keeps its own FIT lap, with its score
-    // in the lap fields, and the next lap starts now. Score, game clock, goalie timer and
-    // exclusions restart.
+    // in the lap fields, and the next lap starts now. Score, game clock, goalie timer,
+    // exclusions and goal timeline restart.
     // Returns false (nothing changed) before kick-off.
     function startNewMatch() {
         if (!canStartNewMatch()) {
@@ -386,6 +406,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         clearScoreAdjustMode();
         // Exclusions belong to the match: running countdowns and their pending end alerts are dropped.
         clearExclusions();
+        // So does the goal timeline: its minutes count from this match's kick-off.
+        goalTimeline.clear();
         syncScoreToFit();
 
         _kickOffTimerMs = getSessionTimerMs(Activity.getActivityInfo());

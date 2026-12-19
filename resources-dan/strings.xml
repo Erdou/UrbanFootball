@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Kassér?</string>
     <string id="pauseSavedTitle">Aktivitet gemt</string>
     <string id="pauseDiscardedTitle">Aktivitet kasseret</string>
+    <string id="goalTimelineTitle">Mål</string>
+    <string id="goalTimelineEmpty">Ingen mål</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Indendørs</string>
     <string id="sessionNameOutdoor">Urban Football Udendørs</string>
