@@ -15,10 +15,13 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     const BACK_RESET_DEDUPE_MS = 250;
     // A touch hold may be followed by a tap from the same contact; ignore it.
     const HOLD_RELEASE_TAP_GUARD_MS = 400;
+    // Key-down events closer than this without a release are auto-repeats of the same hold.
+    const KEY_REPEAT_GAP_MS = 700;
 
     var _view;
     var _leftButtonDownAt = null;
     var _downButtonDownAt = null;
+    var _downButtonLastPressAt = null;
     var _holdOpenedExclusionPicker = false;
     var _ignoreTapsUntil = null;
     var _backButtonDownAt = null;
@@ -375,7 +378,15 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (key == WatchUi.KEY_DOWN) {
-            _downButtonDownAt = now;
+            // Keep the hold start across auto-repeated key-down events, but never reuse a stale
+            // press whose release went to another view.
+            var isRepeat = (_downButtonDownAt != null)
+                && (_downButtonLastPressAt != null)
+                && ((now - _downButtonLastPressAt) <= KEY_REPEAT_GAP_MS);
+            if (!isRepeat) {
+                _downButtonDownAt = now;
+            }
+            _downButtonLastPressAt = now;
             return true;
         }
 
