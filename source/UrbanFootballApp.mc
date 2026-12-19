@@ -63,6 +63,12 @@ class UrbanFootballApp extends Application.AppBase {
         WatchUi.requestUpdate();
     }
 
+    // AMOLED watches only (API 5.0.0): redraw at once when the screen enters or
+    // leaves its low-power always-on mode, so the match view swaps layouts immediately.
+    function onDisplayModeChanged() as Void {
+        WatchUi.requestUpdate();
+    }
+
     function isTimeOfDayVisible() {
         return _timeOfDayVisible;
     }
