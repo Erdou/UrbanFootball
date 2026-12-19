@@ -165,3 +165,13 @@ ceiling at 120 without wrapping, proposed break (120 → 20), pre-start "Period 
 period, stays at −01:00 after full time; Goals shows 2' and 3'.
 `-late-goals-and-no-timer-fenix7pro`: a goal entered during the break (2') and one after full time (4'); and with "Match timer: No",
 goals stamped on the plain game clock (1', 2').
+`pr6-setup-titles-*-ab0ed9a-*.png`: PR #6 at ab0ed9a (same tree as dff3fda): setup titles (Type, Goalie timer, Goalie duration,
+"Warm-up?") now step down a font size on fixed layouts when they would be cut by the round edge. English is pixel-identical to
+master a1b296f on fenix7pro, fenix7s, Instinct 3 Solar 45mm and fr965. The language renders use a diagnostic build (one local
+`println` of the chosen font, never committed) with an out-of-repo resource overlay per language; jpn, kor, zhs, zht, tha (and
+ara, heb, vie) were rendered with the simulator itself set to that language (Settings > Language), so the device loads its own
+fonts. Labels give the font chosen and the smallest margin to the round edge, left/right, in px.
+`-36-languages-fenix7pro`, `-33-languages-fenix7s`: no title is cut; Arabic and Hebrew glyphs are missing in the simulator
+(not rendered), Vietnamese only partly. `-before-097b543-after-ab0ed9a-fenix7pro`: the eight languages rendered at both heads.
+`-instinct3solar45mm`: titles fit the 176 px width; the subscreen ring still covers part of them, as on master. `-fr965`: scaled
+layout, unchanged.
