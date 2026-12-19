@@ -16,7 +16,8 @@ class UrbanFootballWarmUpRenderer {
     function initialize() {
     }
 
-    function drawScreen(dc, width, height, heartRateRenderer, hrValue, title, elapsedText, kickOffHint, clockTop) as Void {
+    // headerPalette colors the heart-rate header; the warm-up screen itself is always dark, like the pre-start.
+    function drawScreen(dc, width, height, heartRateRenderer, headerPalette, hrValue, title, elapsedText, kickOffHint, clockTop) as Void {
         var centerX = width / 2;
         var titleFont = Graphics.FONT_SMALL;
         var elapsedFont = Graphics.FONT_NUMBER_MEDIUM;
@@ -50,7 +51,7 @@ class UrbanFootballWarmUpRenderer {
         dc.setColor(WARM_UP_BG_COLOR, WARM_UP_BG_COLOR);
         dc.clear();
 
-        heartRateRenderer.drawHeader(dc, width, height, hrValue, Graphics.COLOR_WHITE);
+        heartRateRenderer.drawHeader(dc, width, height, hrValue, headerPalette);
 
         dc.setColor(TITLE_COLOR, Graphics.COLOR_TRANSPARENT);
         UrbanFootballLayout.drawFittedText(dc, centerX, titleY, titleFont, title, width, height);

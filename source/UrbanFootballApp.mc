@@ -36,6 +36,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _exclusionsEnabled = false;
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     var _goaliePreAlertSeconds = 0;
+    var _matchTheme = MATCH_THEME_LIGHT;
     var _warmUpEnabled = false;
 
     function initialize() {
@@ -96,6 +97,13 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         try {
+            var theme = Application.Properties.getValue("matchTheme");
+            _matchTheme = (theme == MATCH_THEME_DARK) ? MATCH_THEME_DARK : MATCH_THEME_LIGHT;
+        } catch (ex) {
+            _matchTheme = MATCH_THEME_LIGHT;
+        }
+
+        try {
             var warmUp = Application.Properties.getValue("enableWarmUp");
             _warmUpEnabled = (warmUp instanceof Toybox.Lang.Boolean) && warmUp;
         } catch (ex) {
@@ -130,6 +138,10 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getGoaliePreAlertSeconds() {
         return _goaliePreAlertSeconds;
+    }
+
+    function getMatchTheme() {
+        return _matchTheme;
     }
 
     function isWarmUpEnabled() {

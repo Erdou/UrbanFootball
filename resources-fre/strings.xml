@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 s</string>
     <string id="settingGoaliePreAlert1min">1 min</string>
     <string id="settingGoaliePreAlert2min">2 min</string>
+    <string id="settingMatchThemeTitle">Thème de l’écran de match</string>
+    <string id="settingMatchThemeLight">Clair</string>
+    <string id="settingMatchThemeDark">Sombre</string>
     <string id="settingWarmUpTitle">Échauffement avant le coup d’envoi</string>
     <string id="warmUpTitle">Échauffement</string>
     <string id="warmUpKickOffHint">BACK : coup d’envoi</string>

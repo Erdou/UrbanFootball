@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 ث</string>
     <string id="settingGoaliePreAlert1min">1 د</string>
     <string id="settingGoaliePreAlert2min">2 د</string>
+    <string id="settingMatchThemeTitle">مظهر شاشة المباراة</string>
+    <string id="settingMatchThemeLight">فاتح</string>
+    <string id="settingMatchThemeDark">داكن</string>
     <string id="settingWarmUpTitle">الإحماء قبل ضربة البداية</string>
     <string id="warmUpTitle">الإحماء</string>
     <string id="warmUpKickOffHint">BACK: ضربة البداية</string>

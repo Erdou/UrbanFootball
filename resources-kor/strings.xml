@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30초</string>
     <string id="settingGoaliePreAlert1min">1분</string>
     <string id="settingGoaliePreAlert2min">2분</string>
+    <string id="settingMatchThemeTitle">경기 화면 테마</string>
+    <string id="settingMatchThemeLight">라이트</string>
+    <string id="settingMatchThemeDark">다크</string>
     <string id="settingWarmUpTitle">킥오프 전 워밍업</string>
     <string id="warmUpTitle">워밍업</string>
     <string id="warmUpKickOffHint">BACK: 킥오프</string>

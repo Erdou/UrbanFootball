@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30秒</string>
     <string id="settingGoaliePreAlert1min">1分鐘</string>
     <string id="settingGoaliePreAlert2min">2分鐘</string>
+    <string id="settingMatchThemeTitle">比賽畫面主題</string>
+    <string id="settingMatchThemeLight">淺色</string>
+    <string id="settingMatchThemeDark">深色</string>
     <string id="settingWarmUpTitle">開球前熱身</string>
     <string id="warmUpTitle">熱身</string>
     <string id="warmUpKickOffHint">BACK: 開球</string>

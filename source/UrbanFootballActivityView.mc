@@ -86,6 +86,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _preStartRenderer;
     var _mainScreenRenderer;
     var _clockRenderer;
+    var _matchPalette = null;
+    var _warmUpHeaderPalette = null;
     var _warmUpRenderer;
     var _warmUpTitle = null;
     var _warmUpKickOffHint = null;
@@ -785,6 +787,22 @@ class UrbanFootballActivityView extends WatchUi.View {
         return PAUSE_ANIMATION_DURATION_MS;
     }
 
+    // The warm-up screen is always dark, whatever the match theme, so its heart-rate header uses the dark colors.
+    function getWarmUpHeaderPalette() {
+        if (_warmUpHeaderPalette == null) {
+            _warmUpHeaderPalette = new UrbanFootballMatchPalette(MATCH_THEME_DARK);
+        }
+        return _warmUpHeaderPalette;
+    }
+
+    // Rebuilt only when the theme setting changes.
+    function getMatchPalette(theme) {
+        if (_matchPalette == null || _matchPalette.theme != theme) {
+            _matchPalette = new UrbanFootballMatchPalette(theme);
+        }
+        return _matchPalette;
+    }
+
     function onLayout(dc) {
     }
 
@@ -799,6 +817,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         var height = dc.getHeight();
         var app = Application.getApp() as UrbanFootballApp;
         var showTimeOfDay = app.isTimeOfDayVisible();
+        var palette = getMatchPalette(app.getMatchTheme());
         var clockTop = showTimeOfDay ? _clockRenderer.getTop(dc, height) : null;
         var remainingSeconds = getGoalieRemainingSeconds();
         var goalieTimeText = formatGoalieTime(remainingSeconds);
@@ -816,6 +835,7 @@ class UrbanFootballActivityView extends WatchUi.View {
                 width,
                 height,
                 _heartRateRenderer,
+                getWarmUpHeaderPalette(),
                 _heartRateRenderer.getHeartRateValue(warmUpInfo),
                 _warmUpTitle,
                 formatDuration(getSessionTimerMs(warmUpInfo) / 1000),
@@ -850,6 +870,7 @@ class UrbanFootballActivityView extends WatchUi.View {
                 dc,
                 width,
                 height,
+                palette,
                 _heartRateRenderer,
                 hrValue,
                 _footIcon,
@@ -871,7 +892,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
 
         if (showTimeOfDay) {
-            var clockColor = (showPreStartScreen || showWarmUpScreen) ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
+            // The pre-start and warm-up screens are always dark; the match screen follows the theme.
+            var clockColor = (showPreStartScreen || showWarmUpScreen) ? Graphics.COLOR_WHITE : palette.timeOfDay;
             var timeText = _clockRenderer.formatClockTime(System.getClockTime(), System.getDeviceSettings().is24Hour);
             _clockRenderer.drawFooter(dc, width, clockTop, timeText, clockColor);
         }
@@ -880,7 +902,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (isStartAnimationActive()) {
             _preStartRenderer.drawStartAnimationOverlay(dc, width, height);
         } else if (isPauseAnimationActive()) {
-            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height);
+            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height, palette);
         }
     }
 

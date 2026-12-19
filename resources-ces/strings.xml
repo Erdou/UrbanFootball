@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 s</string>
     <string id="settingGoaliePreAlert1min">1 min</string>
     <string id="settingGoaliePreAlert2min">2 min</string>
+    <string id="settingMatchThemeTitle">Motiv obrazovky zápasu</string>
+    <string id="settingMatchThemeLight">Světlý</string>
+    <string id="settingMatchThemeDark">Tmavý</string>
     <string id="settingWarmUpTitle">Rozcvička před výkopem</string>
     <string id="warmUpTitle">Rozcvička</string>
     <string id="warmUpKickOffHint">BACK: výkop</string>
