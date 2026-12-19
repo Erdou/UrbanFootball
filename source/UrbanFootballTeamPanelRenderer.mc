@@ -6,6 +6,8 @@ using Toybox.Graphics;
 // clock) stays on the theme background. A score in a special state (undo window, Score Adjust
 // Mode, exclusion picker) gets an empty panel, only its edge, so the state keeps its usual color
 // on the usual background whatever the team color.
+// Monochrome builds leave this class out (see UrbanFootballMatchPalette.supportsTeamColors).
+(:colorDisplay)
 class UrbanFootballTeamPanelRenderer {
 
     // 260 px reference values.

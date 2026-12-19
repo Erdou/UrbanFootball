@@ -24,7 +24,18 @@ class UrbanFootballMainScreenRenderer {
 
     function initialize() {
         _exclusionRenderer = new UrbanFootballExclusionRenderer();
-        _teamPanelRenderer = new UrbanFootballTeamPanelRenderer();
+        _teamPanelRenderer = createTeamPanelRenderer();
+    }
+
+    // Monochrome builds have no team colors, hence no panel renderer (see monkey.jungle).
+    (:colorDisplay)
+    function createTeamPanelRenderer() {
+        return new UrbanFootballTeamPanelRenderer();
+    }
+
+    (:monochromeDisplay)
+    function createTeamPanelRenderer() {
+        return null;
     }
 
     // How far the score block must move up so its lowest line clears the time-of-day clock.

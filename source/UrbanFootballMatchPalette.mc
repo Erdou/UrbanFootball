@@ -86,8 +86,8 @@ class UrbanFootballMatchPalette {
     var pauseOverlay;
     // Per TEAM_COLOR_*: score digits drawn on the team panel, and the panel edge color
     // (the fill itself, or secondaryText when the fill is too close to the background).
-    var _teamTexts as Array<Number or Null>;
-    var _teamEdges as Array<Number or Null>;
+    var _teamTexts as Array<Number or Null> = [] as Array<Number or Null>;
+    var _teamEdges as Array<Number or Null> = [] as Array<Number or Null>;
 
     function initialize(themeId) {
         theme = (themeId == MATCH_THEME_DARK) ? MATCH_THEME_DARK : MATCH_THEME_LIGHT;
@@ -127,6 +127,12 @@ class UrbanFootballMatchPalette {
             timeOfDay = Graphics.COLOR_BLACK;
         }
 
+        initTeamStyles();
+    }
+
+    // Score text and panel edge color of every team color, for this theme.
+    (:colorDisplay)
+    function initTeamStyles() as Void {
         _teamTexts = new [TEAM_COLOR_COUNT] as Array<Number or Null>;
         _teamEdges = new [TEAM_COLOR_COUNT] as Array<Number or Null>;
         for (var i = 1; i < TEAM_COLOR_COUNT; i += 1) {
@@ -136,6 +142,11 @@ class UrbanFootballMatchPalette {
             _teamTexts[i] = (onBlack >= onWhite) ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
             _teamEdges[i] = (getContrastRatio(fill, background) >= TEAM_PANEL_MIN_CONTRAST) ? fill : secondaryText;
         }
+    }
+
+    // Monochrome builds never show team colors.
+    (:monochromeDisplay)
+    function initTeamStyles() as Void {
     }
 
     // Watches with a color screen; monochrome ones are built with the other variant (see monkey.jungle).
@@ -167,6 +178,7 @@ class UrbanFootballMatchPalette {
     }
 
     // WCAG 2 contrast ratio between two 0xRRGGBB colors, from 1 (same) to 21 (black on white).
+    (:colorDisplay)
     function getContrastRatio(colorA, colorB) {
         var lumA = getRelativeLuminance(colorA);
         var lumB = getRelativeLuminance(colorB);
@@ -178,12 +190,14 @@ class UrbanFootballMatchPalette {
         return (lumA + 0.05) / (lumB + 0.05);
     }
 
+    (:colorDisplay)
     function getRelativeLuminance(color) {
         return (0.2126 * getLinearChannel((color >> 16) & 0xFF))
             + (0.7152 * getLinearChannel((color >> 8) & 0xFF))
             + (0.0722 * getLinearChannel(color & 0xFF));
     }
 
+    (:colorDisplay)
     function getLinearChannel(value) {
         var channel = value / 255.0;
         if (channel <= 0.04045) {
