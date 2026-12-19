@@ -4,6 +4,7 @@
 
 ### Added
 - **Optional time-of-day clock** — enable **Show time of day** in app settings to see the watch's local time before kickoff, during the match, and while paused. Disabled by default; respects the watch's 12/24-hour setting.
+- **Match timer with periods** — set **Match timer** to 1–4 periods in app settings to replace the count-up game time with a period countdown, with an optional break between periods, a warning a few minutes before each period ends, and vibration alerts at the end of each period and at full time. Independent of the goalie timer. Off by default, which keeps the count-up game time.
 
 ## [1.0.2] - 2026-04-06
 

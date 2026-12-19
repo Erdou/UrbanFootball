@@ -9,6 +9,8 @@ When you launch the app, two configuration screens appear before the main activi
 
 Navigate these screens with the **UP/DOWN** buttons to move between options and **START** to confirm. You can also tap an option directly on the touchscreen.
 
+The match timer (periods, break, warning) is set once in the app settings — see [Match Timer](#match-timer). It adds no screen to this flow.
+
 ---
 
 ## Main Activity Screen
@@ -74,6 +76,41 @@ For correcting scores downward:
 
 ---
 
+## Match Timer
+
+By default the game time counts up from kick-off, exactly as before. To play timed periods instead, open Urban Football's app settings in Connect IQ (Garmin Connect app or Garmin Express) and set:
+
+| Setting | Values | Default |
+|---|---|---|
+| **Match timer** | Off (game time counts up), 1, 2, 3 or 4 periods | Off |
+| **Period length (min)** | 1–99 | 20 |
+| **Break between periods (min)** | 0–30 (0 = next period starts straight away) | 5 |
+| **Warning before period end (min, 0 = off)** | 0–10 | 2 |
+
+The settings are remembered. A change made during a match applies to the next match; the running match keeps its format.
+
+With periods on, the game time line counts down instead:
+
+- Before kick-off, the pre-start screen shows the first period, e.g. **Period 1/2: 20:00** (just **Game: 20:00** for a single period).
+- **START** kicks off period 1.
+- During a break the line shows **Break** and the time left; the next period starts on its own when the break ends.
+- When the last period reaches zero the line shows **Full time**. The activity keeps recording and scores can still be changed until you pause and save.
+
+The match timer is independent of the goalie timer: resetting or reconfiguring the goalie timer never touches it. Pausing the activity pauses the match timer (period or break), and resuming continues it where it stopped.
+
+### Match Alerts
+
+| Moment | Vibration |
+|---|---|
+| Warning before the end of a period | 2 short pulses |
+| End of a period (break starts) | 3 pulses |
+| Next period starts (end of break) | 1 long pulse |
+| Full time | 5 pulses |
+
+Match alerts take priority over goalie overtime pulses: the goalie pulses pause while a match alert plays, then carry on.
+
+---
+
 ## Goalie Timer
 
 The goalie timer counts down from the configured duration while recording.
@@ -123,5 +160,5 @@ For the full Garmin store listing with features and controls, see the [Store Lis
 
 - Touchscreen input can be disabled in the app settings if you prefer buttons only.
 - Button-triggered scores give a short vibration; screen taps do not.
-- The goalie timer pauses automatically when the activity is paused and resumes when you continue.
+- The goalie timer pauses automatically when the activity is paused and resumes when you continue. The match timer does the same.
 - Maximum score per side is 99.
