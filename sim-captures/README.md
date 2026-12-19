@@ -72,3 +72,7 @@ kick-off, and the s1 recording run) and PR #11 (goal timeline, head b292ac9: X1,
 2-1 score). `fenix7pro-goalie-menu-then-back.png` shows, row by row, master 885893f, PR #4 (314e1fb), PR #11 (b292ac9) and
 master 6706fa4 on three screens of the same scripted run: match, goalie menu after a long BACK, and the match again after BACK.
 The goalie timer reads 07:00 on the first and third rows and 06:58 on the others.
+The PNG files in `pr-recent-watches/` are contact sheets of scripted simulator runs on the new products, named
+`<scenario>-<device>-<commit>.png`: A (default settings), B and C (clock and exclusions on), T (two-button touch watches) on
+831728c; M and MT (clock on, two matches in one activity) on 662c9b4; `A-ref-fenix7pro-master-885893f.png` is the same A script
+on master for comparison. On `instinctcrossoveramoled` the simulator draws the physical watch hands across the screen centre.
