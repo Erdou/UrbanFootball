@@ -46,7 +46,7 @@ This reduced screen is the same whatever the **Match screen theme**: even with *
 | Start recording | Press **START** (center button) |
 | Pause recording | Press **START** again while recording |
 
-On pause, a menu appears with four options: **Resume**, **Save**, **Discard**, or **Matches**. Use UP/DOWN to navigate and START to confirm, or tap an option. **Matches** is the last row: one **UP** press from **Resume** reaches it.
+On pause, a menu appears with five options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)) and **Matches**. Use UP/DOWN to navigate and START to confirm, or tap an option. **Matches** is the last row: one **UP** press from **Resume** reaches it, and a second one reaches **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
 
 ### Scoring
 
@@ -117,6 +117,34 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 
 ---
 
+## Goal Timeline
+
+Every goal is stamped with the **game time** (the same clock as the "Game" line on the match screen, pauses excluded) and the side that scored.
+
+To review it, pause the activity and choose **Goals** in the pause menu:
+
+```
+       GOALS
+   6'  1 - 0
+       1 - 1  10'
+  16'  2 - 1
+```
+
+- One row per goal, oldest first. The **centre column** is the score after that goal; the **minute** sits on the side that scored (left team on the left, as on the match screen), and the scorer's number is brighter.
+- Minutes follow the football convention: the minute being played, so a goal at **12:03** on the game clock is shown as **13'**.
+- Scroll with **UP/DOWN** or by **swiping up/down**: each step moves one page and keeps the last row of the previous page on screen. A bar on the right edge shows where you are in a long list.
+- Press **BACK** or **START** (or swipe right) to go back to the pause menu.
+
+The timeline always matches the score:
+
+- A goal undone within the 3-second window disappears.
+- **Score Adjust Mode** removes the **most recent** goal of the selected side. With temporary exclusions enabled, START there opens the exclusion picker and changes neither the score nor the timeline; DOWN still removes the goal.
+- A goal added later as a correction (a normal +1 after the undo window) is stamped with the time it was entered.
+
+The timeline belongs to the match being played: its minutes count from that match's kick-off, and starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)) empties it.
+
+---
+
 ## Goalie Timer
 
 The goalie timer counts down from the configured duration while recording.
@@ -153,6 +181,8 @@ All five physical buttons on the watch:
 | **BACK** in pause menu | Resume activity | — |
 | **START** in Score Adjust Mode (exclusions enabled) | Open exclusion picker | — |
 | **UP / DOWN** in exclusion picker | Exclude left / right team | — |
+| **UP/DOWN** in goal timeline | Scroll one page | — |
+| **BACK/START** in goal timeline | Back to pause menu | — |
 
 ---
 
@@ -163,6 +193,7 @@ After pausing, the pause menu offers:
 - **Resume** — Continue recording.
 - **Save** — Save the activity session to Garmin. A confirmation screen appears; press START to confirm.
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
+- **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 - **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
@@ -188,7 +219,7 @@ Play several matches in a row without stopping the recording: each match keeps i
 3. The match list opens. Press **START**, or tap the green **+** next to it.
 4. The **New match?** screen asks for confirmation. Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
 
-The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. Running temporary exclusions are cleared, without their end-of-exclusion buzz. The match you just finished is closed with its score.
+The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. Running temporary exclusions are cleared, without their end-of-exclusion buzz, and the [goal timeline](#goal-timeline) starts empty. The match you just finished is closed with its score.
 
 Start the new match when it kicks off: until then, stay on the pause menu (the activity stays paused) or keep the previous match running.
 

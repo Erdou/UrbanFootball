@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Noraidīt?</string>
     <string id="pauseSavedTitle">Aktivitāte saglabāta</string>
     <string id="pauseDiscardedTitle">Aktivitāte noraidīta</string>
+    <string id="goalTimelineTitle">Vārti</string>
+    <string id="goalTimelineEmpty">Nav vārtu</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Iekštelpās</string>
     <string id="sessionNameOutdoor">Urban Football Ārā</string>

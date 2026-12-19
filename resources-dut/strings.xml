@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Verwerpen?</string>
     <string id="pauseSavedTitle">Activiteit opgeslagen</string>
     <string id="pauseDiscardedTitle">Activiteit verworpen</string>
+    <string id="goalTimelineTitle">Doelpunten</string>
+    <string id="goalTimelineEmpty">Geen doelpunten</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Binnen</string>
     <string id="sessionNameOutdoor">Urban Football Buiten</string>
