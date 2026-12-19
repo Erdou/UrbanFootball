@@ -15,6 +15,7 @@ class UrbanFootballLowPowerRenderer {
     const GAME_TIME_FONT = Graphics.FONT_TINY;
     const GOALIE_FONT = Graphics.FONT_SMALL;
     const CLOCK_FONT = Graphics.FONT_XTINY;
+    const EXCLUSION_FONT = Graphics.FONT_XTINY;
     // Sizes in the 260 px reference layout, scaled through UrbanFootballLayout.
     const LINE_GAP = 5;
     const SCORE_SEPARATOR_WIDTH = 9;
@@ -48,7 +49,8 @@ class UrbanFootballLowPowerRenderer {
         return getShiftX(minute + SHIFT_STEPS - 2);
     }
 
-    // titleText replaces the score before kickoff; gameTimeText and clockText may be null.
+    // titleText replaces the score before kickoff. Exclusion texts (one line of running
+    // countdowns per team, drawn under its score), gameTimeText and clockText may be null.
     function drawScreen(
         dc,
         width,
@@ -57,6 +59,8 @@ class UrbanFootballLowPowerRenderer {
         showScore,
         scoreA,
         scoreB,
+        leftExclusionText,
+        rightExclusionText,
         titleText,
         gameTimeText,
         goalieTimerEnabled,
@@ -74,6 +78,10 @@ class UrbanFootballLowPowerRenderer {
         var topFont = showScore ? SCORE_FONT : TITLE_FONT;
         var topHeight = dc.getFontHeight(topFont);
         var totalHeight = topHeight;
+        var showExclusions = showScore && (leftExclusionText != null || rightExclusionText != null);
+        if (showExclusions) {
+            totalHeight += gap + dc.getFontHeight(EXCLUSION_FONT);
+        }
         if (gameTimeText != null) {
             totalHeight += gap + dc.getFontHeight(GAME_TIME_FONT);
         }
@@ -87,10 +95,11 @@ class UrbanFootballLowPowerRenderer {
         var centerX = (width / 2) + getShiftX(minute);
         var y = ((height - totalHeight) / 2) + getShiftY(minute);
 
+        // Centre each score so even two-digit scores keep separatorGap around the dash.
+        var scoreOffset = (dc.getTextWidthInPixels("00", SCORE_FONT) / 2) + (separatorWidth / 2) + separatorGap;
+
         dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
         if (showScore) {
-            // Centre each score so even two-digit scores keep separatorGap around the dash.
-            var scoreOffset = (dc.getTextWidthInPixels("00", SCORE_FONT) / 2) + (separatorWidth / 2) + separatorGap;
             dc.drawText(centerX - scoreOffset, y, SCORE_FONT, scoreA.toString(), Graphics.TEXT_JUSTIFY_CENTER);
             dc.drawText(centerX + scoreOffset, y, SCORE_FONT, scoreB.toString(), Graphics.TEXT_JUSTIFY_CENTER);
             dc.fillRectangle(
@@ -103,6 +112,31 @@ class UrbanFootballLowPowerRenderer {
             UrbanFootballLayout.drawFittedText(dc, centerX, y, TITLE_FONT, titleText, width, height);
         }
         y += topHeight;
+
+        if (showExclusions) {
+            y += gap;
+            dc.setColor(ALERT_COLOR, Graphics.COLOR_TRANSPARENT);
+            // Under each score, but never past the dash gap, so the two teams stay apart.
+            var halfGap = (separatorWidth / 2) + separatorGap;
+            if (leftExclusionText != null) {
+                var leftX = centerX - scoreOffset;
+                var maxLeftX = centerX - halfGap - (dc.getTextWidthInPixels(leftExclusionText, EXCLUSION_FONT) / 2);
+                if (leftX > maxLeftX) {
+                    leftX = maxLeftX;
+                }
+                dc.drawText(leftX, y, EXCLUSION_FONT, leftExclusionText, Graphics.TEXT_JUSTIFY_CENTER);
+            }
+            if (rightExclusionText != null) {
+                var rightX = centerX + scoreOffset;
+                var minRightX = centerX + halfGap + (dc.getTextWidthInPixels(rightExclusionText, EXCLUSION_FONT) / 2);
+                if (rightX < minRightX) {
+                    rightX = minRightX;
+                }
+                dc.drawText(rightX, y, EXCLUSION_FONT, rightExclusionText, Graphics.TEXT_JUSTIFY_CENTER);
+            }
+            dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
+            y += dc.getFontHeight(EXCLUSION_FONT);
+        }
 
         if (gameTimeText != null) {
             y += gap;
