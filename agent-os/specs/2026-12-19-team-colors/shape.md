@@ -60,15 +60,17 @@ navy `0000AA` (1.58:1 on black), and any off-palette shade.
 
 ## Geometry
 
-- Top: digit top (80 % of the font ascent above the baseline) minus 6 px (260 px reference, scaled),
-  never above the heart rate value and glyph; above the gauge's lowest point the panel stays inside
-  the gauge ring (clip + `fillCircle`).
+- Top: digit top minus 6 px (260 px reference, scaled), never above the heart rate value and glyph.
+  Digit top = baseline minus 70 % of the `FONT_NUMBER_HOT` ascent on fixed layouts, 80 % on scaled
+  screens (simulator measurements: 66–67 % on fenix 7S / 7 Pro MIP fonts, 77 % on Forerunner 965).
+  When the gauge's lowest point falls in that 6 px band, the panel starts just under the gauge;
+  otherwise, above the gauge's lowest point the panel stays inside the gauge ring (clip + `fillCircle`).
 - Bottom: baseline plus 6 px, at most up to 2 px above the single exclusion countdown line (when the
   feature is on) or the game line digits. When countdowns have to be stacked (narrow screens) the
   first one may touch the panel edge; that only happens on Instinct, which has no team colors.
 - Sides: screen edge to `icon width / 2 + 4 px` from the centre; round screens clip the outer side
   along the bezel, rectangular screens keep a straight outer edge.
-- Edge width: 3 px (scaled).
+- Edge width: 3 px (scaled). An empty panel with a gray edge keeps a 3 px band of the team color inside it.
 
 ## Standards Applied
 

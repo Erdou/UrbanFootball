@@ -38,7 +38,12 @@ like every other match screen color; renderers never hard-code them.
 - A score in a state (undo window, Score Adjust Mode, team highlighted in the exclusion picker) gets
   an **empty panel** (edge only, theme background inside) and keeps its usual state color. States are
   therefore always read on the theme background, whatever the team color (an orange team never hides
-  Score Adjust orange).
+  Score Adjust orange). A color with a gray edge keeps a band of the team color inside that edge.
+- The panel top follows the score digits, estimated from the score font ascent: digits cover about
+  2/3 of it with the MIP fonts of the fixed layouts and 4/5 on scaled screens (measured on fenix 7S,
+  fenix 7 Pro and Forerunner 965). Keep the estimate on the high side: too high only adds space above
+  the digits, too low cuts them. When the gauge bottom falls inside the space above the digits, the
+  panel starts just under it (no notch at the gauge ends).
 - Low-power (AMOLED always-on) layouts never draw team panels.
 
 ## Devices
@@ -47,7 +52,11 @@ like every other match screen color; renderers never hard-code them.
   `excludeAnnotations = colorDisplay` for them (and `monochromeDisplay` for every other product), which
   selects the variant of `UrbanFootballMatchPalette.supportsTeamColors()` returning `false`.
   **Add every new monochrome product of `manifest.xml` to that list.** There, the settings are shown
-  by Garmin Connect but have no effect.
+  by Garmin Connect but have no effect, and `UrbanFootballTeamPanelRenderer` and the palette's contrast
+  code are left out of the build (`(:colorDisplay)`), since these watches have a 128 KB app memory limit.
+- Monochrome = `bitsPerPixel` 1 in the SDK's `compiler.json`. Today: instincte40mm, instincte45mm and
+  instinct3solar45mm (complete for the 55 and 71-product manifests). Other 1 bpp devices to list if they
+  join the manifest: descentg1, edge130, edge130plus, instinct2, instinct2s, instinct2x, instinctcrossover.
 
 ## Teams and sides
 
