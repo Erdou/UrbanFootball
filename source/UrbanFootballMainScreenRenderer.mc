@@ -192,8 +192,13 @@ class UrbanFootballMainScreenRenderer {
 
         // Exclusions enabled: [left countdown texts, right countdown texts]; null keeps the classic layout.
         if (exclusionRows != null) {
-            var maxScoreLift = scoreY - (heartRateRenderer.getHeaderBottom(width, height) + minGap);
-            scoreY -= _exclusionRenderer.getScoreLift(scoreY + Graphics.getFontAscent(scoreFont), gameTimeY, Graphics.FONT_TINY, maxScoreLift);
+            var scoreAscent = Graphics.getFontAscent(scoreFont);
+            var minScoreY = heartRateRenderer.getHeaderBottom(width, height) + minGap;
+            if (UrbanFootballLayout.isScaled(height)) {
+                // Same limit as the scaled block: the empty band above the digits may reach the header.
+                minScoreY -= scoreAscent / 5;
+            }
+            scoreY -= _exclusionRenderer.getScoreLift(scoreY + scoreAscent, gameTimeY, Graphics.FONT_TINY, scoreY - minScoreY);
         }
 
         dc.setColor(MAIN_BG_COLOR, MAIN_BG_COLOR);

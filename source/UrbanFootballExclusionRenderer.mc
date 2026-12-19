@@ -102,6 +102,14 @@ class UrbanFootballExclusionRenderer {
             return;
         }
 
+        // Last resort: the soonest countdown and how many more are running, e.g. "0:32 +1".
+        var shortText = texts[0] + " +" + (count - 1).toString();
+        var shortWidth = dc.getTextWidthInPixels(shortText, ROW_FONT);
+        if (shortWidth <= (span[1] - span[0])) {
+            drawClamped(dc, shortText, shortWidth, anchorX, span, baseline - ascent);
+            return;
+        }
+
         drawClamped(dc, text, textWidth, anchorX, span, baseline - ascent);
     }
 
