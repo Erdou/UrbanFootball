@@ -15,13 +15,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     const BACK_RESET_DEDUPE_MS = 250;
     // A touch hold may be followed by a tap from the same contact; ignore it.
     const HOLD_RELEASE_TAP_GUARD_MS = 400;
-    // Key-down events closer than this without a release are auto-repeats of the same hold.
-    const KEY_REPEAT_GAP_MS = 700;
 
     var _view;
     var _leftButtonDownAt = null;
-    var _downButtonDownAt = null;
-    var _downButtonLastPressAt = null;
     var _holdOpenedExclusionPicker = false;
     var _consumeBackReleasePressedAt = null;
     var _exclusionPickerClosedByBackAt = null;
@@ -211,14 +207,18 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         return (baseApp instanceof UrbanFootballApp) && (baseApp as UrbanFootballApp).areExclusionsEnabled();
     }
 
-    function canOpenExclusionPicker() {
+    // True when the live match can take a new exclusion command right now.
+    function canStartExclusionCommand() {
         return areExclusionsEnabled()
             && _view.activityStarted
             && _view.isRecording
             && !_view.isPauseAnimationActive()
             && !_view.isStartAnimationActive()
-            && !_view.isScoreAdjustModeActive()
             && !_view.isExclusionPickerActive();
+    }
+
+    function canOpenExclusionPicker() {
+        return canStartExclusionCommand() && !_view.isScoreAdjustModeActive();
     }
 
     function vibrateProfiles(profiles) as Void {
@@ -383,15 +383,6 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (key == WatchUi.KEY_DOWN) {
-            // Keep the hold start across auto-repeated key-down events, but never reuse a stale
-            // press whose release went to another view.
-            var isRepeat = (_downButtonDownAt != null)
-                && (_downButtonLastPressAt != null)
-                && ((now - _downButtonLastPressAt) <= KEY_REPEAT_GAP_MS);
-            if (!isRepeat) {
-                _downButtonDownAt = now;
-            }
-            _downButtonLastPressAt = now;
             return true;
         }
 
@@ -430,15 +421,10 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (key == WatchUi.KEY_DOWN) {
-            var downLongPress = (_downButtonDownAt != null) && ((now - _downButtonDownAt) >= LONG_PRESS_THRESHOLD_MS);
-            _downButtonDownAt = null;
-
             if (_view.isScoreAdjustModeActive()) {
                 decreaseSelectedScoreFromToggleMode(true);
             } else if (_view.isExclusionPickerActive()) {
                 startExclusionFromPicker(false);
-            } else if (downLongPress && canOpenExclusionPicker()) {
-                openExclusionPicker();
             } else {
                 adjustScore(false, 1, false);
             }
@@ -541,7 +527,12 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
 
         if ((key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) && keyType == WatchUi.PRESS_TYPE_ACTION) {
             if (_view.isScoreAdjustModeActive()) {
-                decreaseSelectedScoreFromToggleMode(true);
+                if (canStartExclusionCommand()) {
+                    // Exclusions enabled: hold UP (Score Adjust Mode), then START opens the exclusion picker.
+                    openExclusionPicker();
+                } else {
+                    decreaseSelectedScoreFromToggleMode(true);
+                }
                 return true;
             }
 
