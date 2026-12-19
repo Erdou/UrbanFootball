@@ -152,3 +152,12 @@ pixel-identical to master a1b296f. `-fr965-venu2-instinct`: Yes path on fr965, t
 45mm (setup titles cross the subscreen ring, as the existing titles do).
 `-title-languages-fenix7pro`: goalie question (existing title) and warm-up question (new title) with the default strings replaced
 locally by eight languages (never committed): on this 260 px screen several titles are cut by the round edge.
+`pr13-match-timer-c179bf0-*.png`: PR #13 (match timer, head c179bf0: length in 1-minute steps to 10 then 5-minute steps to 120,
+goalie timer frozen at half-time and after full time, goal minutes on cumulative played time); a fresh simulator per run.
+`-length-screen-fenix7pro`, `-fr965`, `-venu2-touch`, `-instinct3solar45mm`: branch as is; 90 → 60 → 10 → 9 → 15, floor at 1 and
+ceiling at 120 without wrapping, proposed break (120 → 20), pre-start "Period 1/2: 60:00".
+`-real-time-2x2-match-fenix7pro`: the two match-timer defaults set locally (length 4, period warning 1 min; never committed),
+2 × 2 min with a 1-minute break and a 3-minute goalie timer: goalie stays at 01:00 for the whole break, counts again in the second
+period, stays at −01:00 after full time; Goals shows 2' and 3'.
+`-late-goals-and-no-timer-fenix7pro`: a goal entered during the break (2') and one after full time (4'); and with "Match timer: No",
+goals stamped on the plain game clock (1', 2').
