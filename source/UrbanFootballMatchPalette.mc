@@ -54,12 +54,13 @@ class UrbanFootballMatchPalette {
         heartRateZone5 = Graphics.COLOR_RED;
 
         if (theme == MATCH_THEME_DARK) {
-            // Neutral tones mirror the light theme so muted elements stay muted.
+            // Neutral text tones mirror the light theme so muted elements stay muted.
             background = Graphics.COLOR_BLACK;
             primaryText = Graphics.COLOR_WHITE;
             secondaryText = Graphics.COLOR_LT_GRAY;
             scoreUndo = Graphics.COLOR_LT_GRAY;
-            heartRateZone1 = Graphics.COLOR_DK_GRAY;
+            // Dark gray would fade next to the bright zone 2-5 arcs on black.
+            heartRateZone1 = Graphics.COLOR_LT_GRAY;
             heartRateRestGlyph = Graphics.COLOR_LT_GRAY;
             timeOfDay = Graphics.COLOR_WHITE;
         } else {
