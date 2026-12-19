@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Tempoh penyingkiran (min)</string>
     <string id="exclusionPickerLabel">Penyingkiran</string>
     <string id="exclusionScoreAdjustHint">Penyingkiran: START</string>
+    <string id="matchListTitle">Perlawanan</string>
+    <string id="newMatchConfirmTitle">Perlawanan baharu?</string>
     <string id="settingMatchThemeTitle">Tema skrin perlawanan</string>
     <string id="settingMatchThemeLight">Cerah</string>
     <string id="settingMatchThemeDark">Gelap</string>

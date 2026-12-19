@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Тривалість вилучення (хв)</string>
     <string id="exclusionPickerLabel">Вилучення</string>
     <string id="exclusionScoreAdjustHint">Вилучення: START</string>
+    <string id="matchListTitle">Матчі</string>
+    <string id="newMatchConfirmTitle">Новий матч?</string>
     <string id="settingMatchThemeTitle">Тема екрана матчу</string>
     <string id="settingMatchThemeLight">Світла</string>
     <string id="settingMatchThemeDark">Темна</string>

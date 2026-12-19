@@ -41,6 +41,8 @@
     <string id="settingExclusionDurationTitle">Exclusion duration (min)</string>
     <string id="exclusionPickerLabel">Exclusion</string>
     <string id="exclusionScoreAdjustHint">Exclusion: START</string>
+    <string id="matchListTitle">Matches</string>
+    <string id="newMatchConfirmTitle">New match?</string>
     <string id="settingMatchThemeTitle">Match screen theme</string>
     <string id="settingMatchThemeLight">Light</string>
     <string id="settingMatchThemeDark">Dark</string>

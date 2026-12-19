@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Διάρκεια αποβολής (λ)</string>
     <string id="exclusionPickerLabel">Αποβολή</string>
     <string id="exclusionScoreAdjustHint">Αποβολή: START</string>
+    <string id="matchListTitle">Αγώνες</string>
+    <string id="newMatchConfirmTitle">Νέος αγώνας;</string>
     <string id="settingMatchThemeTitle">Θέμα οθόνης αγώνα</string>
     <string id="settingMatchThemeLight">Φωτεινό</string>
     <string id="settingMatchThemeDark">Σκούρο</string>

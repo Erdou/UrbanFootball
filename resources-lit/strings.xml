@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Pašalinimo trukmė (min)</string>
     <string id="exclusionPickerLabel">Pašalinimas</string>
     <string id="exclusionScoreAdjustHint">Pašalinimas: START</string>
+    <string id="matchListTitle">Rungtynės</string>
+    <string id="newMatchConfirmTitle">Naujos rungtynės?</string>
     <string id="settingMatchThemeTitle">Žaidimo ekrano tema</string>
     <string id="settingMatchThemeLight">Šviesi</string>
     <string id="settingMatchThemeDark">Tamsi</string>

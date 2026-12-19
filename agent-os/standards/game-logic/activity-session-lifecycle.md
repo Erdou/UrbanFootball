@@ -16,6 +16,7 @@ App launch → No session (session = null, activityStarted = false)
        ├─ Press START again → Pause (isRecording = false, session stays alive)
        ├─ Navigate to settings → Session persists (view cached)
        ├─ Resume from pause → session.start() (no markActivityStarted)
+       ├─ New match (pause menu → Matches → confirm) → session.start() + startNewMatch()
        ├─ Save → session.stop() + session.save() + exit
        └─ Discard → session.stop() + session.discard() + exit
 ```
@@ -43,6 +44,8 @@ if (firstStart) {
 - `activityStarted` flag is set once (first start) and never reset until save/discard
 - GPS mode is re-applied at session creation to ensure correct state
 - The session is attached with `_view.setRecordingSession()`, which also creates the FIT score fields (`UrbanFootballFitContributor`) before the first `start()`
-- Every score change (increment, undo, Score Adjust decrement) calls `syncScoreToFit()` so the FIT session fields always match the screen
+- Every score change (increment, undo, Score Adjust decrement) calls `syncScoreToFit()` so the FIT fields always match the screen: lap fields = score of the match being played, session fields = that score plus the finished matches' goals
+- FIT laps only go through `_view.addSessionLap()` (returns false without a session, while paused, or if `addLap()` throws); a new match calls it after the session has resumed
+- "New match" keeps the session and `activityStarted`: it closes the match's lap, records its score in `matchHistory`, and restarts score, game clock (`_kickOffTimerMs`) and goalie timer (see match-history-model)
 - View caching preserves scores, timers, and session across settings trips
-- Save/discard fully resets state through `clearRecordingSession()`: session = null, FIT contributor = null, isRecording = false, activityStarted = false
+- Save/discard fully resets state through `clearRecordingSession()`: session = null, FIT contributor = null, isRecording = false, activityStarted = false, match history cleared, game clock offset = 0

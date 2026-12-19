@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Продължителност на изгонването (мин)</string>
     <string id="exclusionPickerLabel">Изгонване</string>
     <string id="exclusionScoreAdjustHint">Изгонване: START</string>
+    <string id="matchListTitle">Мачове</string>
+    <string id="newMatchConfirmTitle">Нов мач?</string>
     <string id="settingMatchThemeTitle">Тема на екрана на мача</string>
     <string id="settingMatchThemeLight">Светла</string>
     <string id="settingMatchThemeDark">Тъмна</string>

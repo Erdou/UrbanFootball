@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Kiállítás hossza (perc)</string>
     <string id="exclusionPickerLabel">Kiállítás</string>
     <string id="exclusionScoreAdjustHint">Kiállítás: START</string>
+    <string id="matchListTitle">Meccsek</string>
+    <string id="newMatchConfirmTitle">Új meccs?</string>
     <string id="settingMatchThemeTitle">Mérkőzésképernyő témája</string>
     <string id="settingMatchThemeLight">Világos</string>
     <string id="settingMatchThemeDark">Sötét</string>
