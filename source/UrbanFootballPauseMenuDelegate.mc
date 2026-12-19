@@ -80,8 +80,9 @@ class UrbanFootballPauseMenuDelegate extends WatchUi.BehaviorDelegate {
         }
         var coords = clickEvent.getCoordinates();
         var y = coords[1];
-        _view.selectFromTap(y);
-        confirmSelection();
+        if (_view.selectFromTap(y)) {
+            confirmSelection();
+        }
         return true;
     }
 }

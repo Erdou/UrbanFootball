@@ -14,6 +14,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const ITEM_START_Y = 98;
     const ITEM_SPACING = 40;
     const VISIBLE_ITEM_COUNT = 3;
+    const PEEK_ICON_SIZE = 18;
 
     var _selectedIndex = 0;
     var _resumeLabel = null;
@@ -21,6 +22,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     var _discardLabel = null;
     var _goalsLabel = null;
     var _timerTitle = null;
+    var _nextItemShownAsArrow = false;
     var _clockRenderer;
 
     function initialize() {
@@ -49,7 +51,9 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         _selectedIndex = 0;
     }
 
-    function selectFromTap(y) as Void {
+    // Selects the row nearest to y. Returns false when the tap landed on the "more" arrow:
+    // the next item is then only selected (the list scrolls), not opened unseen.
+    function selectFromTap(y) {
         var scrollOffset = getScrollOffset();
         var maxOffset = MENU_ITEM_COUNT - VISIBLE_ITEM_COUNT;
         var closestIndex = 0;
@@ -81,8 +85,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         if (closestIndex >= MENU_ITEM_COUNT) {
             closestIndex = MENU_ITEM_COUNT - 1;
         }
+        var tappedArrow = _nextItemShownAsArrow && closestIndex == scrollOffset + VISIBLE_ITEM_COUNT;
         _selectedIndex = closestIndex;
         WatchUi.requestUpdate();
+        return !tappedArrow;
     }
 
     function isResumeSelection() {
@@ -227,6 +233,31 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         dc.drawText(textX, rowY, rowFont, label, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
+    function isInsideRadius(x, y, width, height, radius) {
+        var dx = x - (width / 2);
+        var dy = y - (height / 2);
+        return (dx * dx) + (dy * dy) <= radius * radius;
+    }
+
+    // Small downward arrow centred in [top, bottom]; skipped when there is no room.
+    function drawMoreArrow(dc, centerX, top, bottom, rowHeight) as Void {
+        var arrowHeight = rowHeight / 4;
+        if (arrowHeight < 4) {
+            arrowHeight = 4;
+        }
+        if (bottom - top < arrowHeight) {
+            return;
+        }
+
+        var arrowTop = top + ((bottom - top - arrowHeight) / 2);
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon([
+            [centerX - arrowHeight, arrowTop],
+            [centerX + arrowHeight, arrowTop],
+            [centerX, arrowTop + arrowHeight]
+        ]);
+    }
+
     function getRingRadius(width, height) {
         var minDimension = width;
         if (height < minDimension) {
@@ -283,16 +314,35 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             drawMenuRow(dc, textX, iconX, rowY, rowFont, rowHeight, getLabelForIndex(itemIndex), _selectedIndex == itemIndex, itemIndex);
         }
 
-        // Show a cropped preview of the next item so users can see the list continues.
+        // Preview the next item so users can see the list continues: the full row when it fits
+        // inside the ring and above the time of day, otherwise a small arrow (no cut-off text).
+        _nextItemShownAsArrow = false;
         if (scrollOffset < maxOffset) {
             var peekIndex = scrollOffset + VISIBLE_ITEM_COUNT;
             var peekY = ITEM_START_Y + (VISIBLE_ITEM_COUNT * ITEM_SPACING);
-            if (clockTop != null) {
-                // Crop the preview above the time of day so the two never overlap.
-                dc.setClip(0, 0, width, clockTop - CLOCK_RING_CLEARANCE);
+            var peekLabel = getLabelForIndex(peekIndex);
+            var innerRadius = getRingRadius(width, height) - (RING_PEN_WIDTH / 2) - CLOCK_RING_CLEARANCE;
+            var limitY = (height / 2) + innerRadius;
+            if (clockTop != null && clockTop - CLOCK_RING_CLEARANCE < limitY) {
+                limitY = clockTop - CLOCK_RING_CLEARANCE;
             }
-            drawMenuRow(dc, textX, iconX, peekY, rowFont, rowHeight, getLabelForIndex(peekIndex), false, peekIndex);
-            dc.clearClip();
+
+            var rowLeft = iconX - (PEEK_ICON_SIZE / 2);
+            var rowRight = textX + dc.getTextWidthInPixels(peekLabel, rowFont);
+            var rowBottom = peekY + rowHeight;
+            var rowFits = rowBottom <= limitY
+                && isInsideRadius(rowLeft, peekY, width, height, innerRadius)
+                && isInsideRadius(rowRight, peekY, width, height, innerRadius)
+                && isInsideRadius(rowLeft, rowBottom, width, height, innerRadius)
+                && isInsideRadius(rowRight, rowBottom, width, height, innerRadius);
+
+            if (rowFits) {
+                drawMenuRow(dc, textX, iconX, peekY, rowFont, rowHeight, peekLabel, false, peekIndex);
+            } else {
+                _nextItemShownAsArrow = true;
+                var lastRowBottom = ITEM_START_Y + ((VISIBLE_ITEM_COUNT - 1) * ITEM_SPACING) + rowHeight;
+                drawMoreArrow(dc, centerX, lastRowBottom, limitY, rowHeight);
+            }
         }
 
         if (clockTop != null) {
