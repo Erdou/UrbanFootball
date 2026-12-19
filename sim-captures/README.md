@@ -115,3 +115,6 @@ view only; the hands return to the horizontal position on every later screen.
 yellow/black and green/white in both themes on e6e3230, A = panel emptied during undo, Score Adjust and the exclusion picker,
 B = panel always filled (trial patch); `cycle-10-colors-*-eeb42c2.png`: the ten colours in turn. Colours, clock, exclusions and a
 display-only 10-12 score were forced with local, uncommitted patches; every run started a fresh simulator.
+`*-3d08d7e.png`: the same mock-up and before/after sheets (top row e6e3230, bottom row 3d08d7e; in the corner zoom, left half
+e6e3230 and right half 3d08d7e, rows fenix7pro, fenix7s, fr965) after the panels were fitted to the score digits and the emptied
+Yellow and Blue panels gained a team-colour band.
