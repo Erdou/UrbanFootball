@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Αποβολή: START</string>
     <string id="matchListTitle">Αγώνες</string>
     <string id="newMatchConfirmTitle">Νέος αγώνας;</string>
+    <string id="settingGoaliePreAlertTitle">Προειδοποίηση τερματοφύλακα</string>
+    <string id="settingGoaliePreAlertOff">Ανενεργή</string>
+    <string id="settingGoaliePreAlert15s">15 δ</string>
+    <string id="settingGoaliePreAlert30s">30 δ</string>
+    <string id="settingGoaliePreAlert1min">1 λ</string>
+    <string id="settingGoaliePreAlert2min">2 λ</string>
     <string id="settingMatchThemeTitle">Θέμα οθόνης αγώνα</string>
     <string id="settingMatchThemeLight">Φωτεινό</string>
     <string id="settingMatchThemeDark">Σκούρο</string>

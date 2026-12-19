@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Izključitev: START</string>
     <string id="matchListTitle">Tekme</string>
     <string id="newMatchConfirmTitle">Nova tekma?</string>
+    <string id="settingGoaliePreAlertTitle">Zgodnje opozorilo vratarju</string>
+    <string id="settingGoaliePreAlertOff">Izklopljeno</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
     <string id="settingMatchThemeTitle">Tema zaslona tekme</string>
     <string id="settingMatchThemeLight">Svetla</string>
     <string id="settingMatchThemeDark">Temna</string>

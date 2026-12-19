@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Eemaldamine: START</string>
     <string id="matchListTitle">Mängud</string>
     <string id="newMatchConfirmTitle">Uus mäng?</string>
+    <string id="settingGoaliePreAlertTitle">Väravavahi eelhoiatus</string>
+    <string id="settingGoaliePreAlertOff">Väljas</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
     <string id="settingMatchThemeTitle">Mänguekraani teema</string>
     <string id="settingMatchThemeLight">Hele</string>
     <string id="settingMatchThemeDark">Tume</string>

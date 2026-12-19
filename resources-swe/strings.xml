@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Utvisning: START</string>
     <string id="matchListTitle">Matcher</string>
     <string id="newMatchConfirmTitle">Ny match?</string>
+    <string id="settingGoaliePreAlertTitle">Förvarning till målvakt</string>
+    <string id="settingGoaliePreAlertOff">Av</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
     <string id="settingMatchThemeTitle">Tema för matchskärm</string>
     <string id="settingMatchThemeLight">Ljust</string>
     <string id="settingMatchThemeDark">Mörkt</string>
