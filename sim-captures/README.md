@@ -50,3 +50,6 @@ file name carries the PR and the branch head it was built from: PR #5 dark theme
 dark theme on fr965, fenix7pro, venu2, venusq2), PR #6 warm-up (9c38d3f), PR #9 exclusions (6e2a5f9, still with the long-press
 DOWN command, which the real fenix 7 Pro reserves for music controls), PR #11 goal timeline (158fca8). Settings were forced
 with local, uncommitted patches; every run started a fresh simulator.
+The `pr9-exclusions-7bd78a3-new-command-*` sheets show PR #9 after the command change (hold UP for Score Adjust, START opens
+the picker, UP/DOWN picks the team) and the "Exclusion: START" hint, including the Estonian strings forced on fenix7pro,
+fenix7s and instincte45mm to check the longest hint.
