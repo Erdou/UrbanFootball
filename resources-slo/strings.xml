@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Vylúčenie: START</string>
     <string id="matchListTitle">Zápasy</string>
     <string id="newMatchConfirmTitle">Nový zápas?</string>
+    <string id="settingGoaliePreAlertTitle">Včasné upozornenie brankára</string>
+    <string id="settingGoaliePreAlertOff">Vypnuté</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
     <string id="settingGoalieResetOnConcedeTitle">Vynulovať časovač brankára, keď môj tím inkasuje gól</string>
     <string id="settingGoalieResetOnConcedeOff">Vypnuté</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Môj tím: skóre vľavo</string>

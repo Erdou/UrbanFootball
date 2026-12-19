@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Exclusión: START</string>
     <string id="matchListTitle">Partidos</string>
     <string id="newMatchConfirmTitle">¿Nuevo partido?</string>
+    <string id="settingGoaliePreAlertTitle">Aviso previo al portero</string>
+    <string id="settingGoaliePreAlertOff">Desactivado</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
     <string id="settingGoalieResetOnConcedeTitle">Reiniciar el temporizador del portero cuando mi equipo encaja un gol</string>
     <string id="settingGoalieResetOnConcedeOff">Desactivado</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mi equipo: marcador izquierdo</string>

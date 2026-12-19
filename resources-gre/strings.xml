@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Αποβολή: START</string>
     <string id="matchListTitle">Αγώνες</string>
     <string id="newMatchConfirmTitle">Νέος αγώνας;</string>
+    <string id="settingGoaliePreAlertTitle">Προειδοποίηση τερματοφύλακα</string>
+    <string id="settingGoaliePreAlertOff">Ανενεργή</string>
+    <string id="settingGoaliePreAlert15s">15 δ</string>
+    <string id="settingGoaliePreAlert30s">30 δ</string>
+    <string id="settingGoaliePreAlert1min">1 λ</string>
+    <string id="settingGoaliePreAlert2min">2 λ</string>
     <string id="settingGoalieResetOnConcedeTitle">Μηδενισμός χρονομέτρου τερματοφύλακα όταν η ομάδα μου δέχεται γκολ</string>
     <string id="settingGoalieResetOnConcedeOff">Ανενεργό</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Η ομάδα μου: σκορ αριστερά</string>

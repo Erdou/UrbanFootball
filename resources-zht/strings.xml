@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">罰下: START</string>
     <string id="matchListTitle">比賽列表</string>
     <string id="newMatchConfirmTitle">新比賽？</string>
+    <string id="settingGoaliePreAlertTitle">守門員提前提醒</string>
+    <string id="settingGoaliePreAlertOff">關閉</string>
+    <string id="settingGoaliePreAlert15s">15秒</string>
+    <string id="settingGoaliePreAlert30s">30秒</string>
+    <string id="settingGoaliePreAlert1min">1分鐘</string>
+    <string id="settingGoaliePreAlert2min">2分鐘</string>
     <string id="settingGoalieResetOnConcedeTitle">我方失球時重設守門員計時器</string>
     <string id="settingGoalieResetOnConcedeOff">關閉</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">我方: 左側比分</string>

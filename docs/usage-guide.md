@@ -108,6 +108,16 @@ The goalie timer counts down from the configured duration while recording.
 
 When the timer reaches zero it enters **overtime** and a **vibration pulse** repeats every ~1 second until you reset the timer or pause the activity.
 
+### Early Warning
+
+Set **Goalie early warning** in Urban Football's app settings in Connect IQ to **15 s**, **30 s**, **1 min** or **2 min** to feel one short **double vibration** when that much goalie time is left. It is **off by default**.
+
+- It fires once per goalie turn; resetting the timer or starting a new match re-arms it.
+- It is skipped when the warning is as long as the goalie duration or longer (for example **1 min** with a 1-minute timer), so it never buzzes right after a reset.
+- Pausing does not trigger or repeat it: after you resume, it still fires when the countdown reaches the chosen time, if it has not fired yet.
+- Changing the setting during a match takes effect for the countdown in progress only if the new time is still ahead; otherwise it applies from the next goalie turn.
+- If an exclusion ends at the same moment, its three long buzzes play first and the early warning follows a couple of seconds later.
+
 ### Reset on Conceded Goal
 
 A common rule between friends: the team that concedes a goal changes goalie. To have the goalie timer follow it, set **Reset goalie timer when my team concedes** in Urban Football's app settings in Connect IQ and pick which score on the watch is your team's:
@@ -121,6 +131,7 @@ A common rule between friends: the team that concedes a goal changes goalie. To 
 - The countdown restarts from the full duration, exactly like a manual reset, and any overtime vibration stops.
 - Goals scored by your own team leave the goalie timer alone.
 - Undoing the goal within the 3-second undo window also puts the goalie timer back where it was. If you reset the timer by hand after the goal, that reset is kept.
+- The early warning follows the goalie timer: it is re-armed when the goal restarts the timer, and undoing the goal brings its state back, so a warning you already felt does not repeat and a warning still to come is not lost.
 - Lowering a score in Score Adjust Mode does not change the goalie timer.
 - The setting has no effect when the goalie timer is turned off.
 
