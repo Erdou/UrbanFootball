@@ -7,7 +7,7 @@ El panel definitivo para tus partidos improvisados y encuentros de 5-a-side.
 - **Marcador:** Toca a la izquierda (Equipo A) o a la derecha (Equipo B) para añadir goles.
 - **Temporizador de Portero:** Toca la zona inferior para reiniciar el temporizador del portero (con vibración).
 - **Registro de Actividad:** Registra GPS, frecuencia cardíaca y guarda el partido como actividad de Fútbol.
-- **Solo pantalla táctil:** Optimizado para Fenix 7/8, Epix, Venu y modelos táctiles Forerunner.
+- **Pantalla táctil o botones:** Toca la pantalla o usa los botones físicos (la pantalla táctil se puede desactivar en los ajustes de la aplicación). También funciona en Instinct 3 e Instinct E, que solo tienen botones.
 
 ## Controles
 

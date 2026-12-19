@@ -7,7 +7,7 @@ O painel definitivo para os seus jogos informais e partidas de 5-a-side.
 - **Placar:** Toque à esquerda (Equipa A) ou à direita (Equipa B) para adicionar golos.
 - **Temporizador do Guarda-Redes:** Toque na zona inferior para reiniciar o temporizador do guarda-redes (com vibração).
 - **Gravação de Atividade:** Regista GPS, frequência cardíaca e guarda o jogo como atividade de Futebol.
-- **Apenas ecrã tátil:** Otimizado para Fenix 7/8, Epix, Venu e modelos táteis Forerunner.
+- **Ecrã tátil ou botões:** Toque no ecrã ou use os botões físicos (o ecrã tátil pode ser desativado nas definições da aplicação). Também funciona nos Instinct 3 e Instinct E, que só têm botões.
 
 ## Controlos
 

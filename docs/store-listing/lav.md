@@ -7,7 +7,7 @@ Labakais panelisvisam tavam draudzibas un 5-a-side spelem.
 - **Rezultatu tabula:** Pieskaries pa kreisi (Komanda A) vai pa labi (Komanda B), lai pievienotu vartus.
 - **Vartsarga taimeris:** Pieskaries apaksai, lai atiestatitu vartsarga taimeri (ar vibraciju).
 - **Aktivitates ierakstisana:** Izseko GPS, sirdsdarbibas frekvenci un saglaba spelikaaktivitati.
-- **Tikai skarienekrans:** Optimizets Fenix 7/8, Epix, Venu un Forerunner skarienmodeliem.
+- **Skārienekrāns vai pogas:** Pieskaries ekrānam vai izmanto fiziskās pogas (skārienekrānu var atspējot lietotnes iestatījumos). Darbojas arī pulksteņos Instinct 3 un Instinct E, kuriem ir tikai pogas.
 
 ## Vadiba
 

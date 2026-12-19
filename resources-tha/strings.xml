@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football กลางแจ้ง</string>
     <string id="settingDisableTouchscreenTitle">ปิดใช้งานหน้าจอสัมผัส</string>
     <string id="settingShowTimeOfDayTitle">แสดงเวลาปัจจุบัน</string>
+    <string id="fitScoreLeftLabel">คะแนนทีมซ้าย</string>
+    <string id="fitScoreRightLabel">คะแนนทีมขวา</string>
     <string id="settingGoaliePreAlertTitle">แจ้งเตือนล่วงหน้าผู้รักษาประตู</string>
     <string id="settingGoaliePreAlertOff">ปิด</string>
     <string id="settingGoaliePreAlert15s">15 วินาที</string>

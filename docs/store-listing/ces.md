@@ -7,7 +7,7 @@ Dokonaly panel pro vase pratelske zapasy a 5-a-side utkani.
 - **Tabule skore:** Klepnete vlevo (Tym A) nebo vpravo (Tym B) pro pridani golu.
 - **Casovac brankaere:** Klepnete na spodni cast pro resetovani casovace brankaere (s vibraci).
 - **Zaznam aktivity:** Sleduje GPS, tepovou frekvenci a ulozi zapas jako fotbalovou aktivitu.
-- **Pouze dotykovy displej:** Optimalizovano pro Fenix 7/8, Epix, Venu a dotykove modely Forerunner.
+- **Dotykový displej nebo tlačítka:** Klepněte na displej nebo použijte fyzická tlačítka (dotykový displej lze vypnout v nastavení aplikace). Funguje i na hodinkách Instinct 3 a Instinct E, které mají pouze tlačítka.
 
 ## Ovladani
 

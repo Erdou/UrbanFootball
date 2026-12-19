@@ -20,6 +20,7 @@ Only string resources are localized. Layouts, menus, and drawables are language-
 ## Localization rules
 
 - All string IDs must be present in all 35 locale files (complete parity)
+- Exception: a string with nothing to translate (the empty FIT unit label `fitScoreUnitLabel`) is marked `translatable="false"` and lives only in the base file
 - Format strings include locale-specific punctuation (French " : " vs English ": ")
 - Abbreviations are localized (Arabic "د" vs English "min")
 - App branding ("UrbanFootball") stays in English across all locales

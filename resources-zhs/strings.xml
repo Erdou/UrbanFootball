@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football 室外</string>
     <string id="settingDisableTouchscreenTitle">禁用触摸屏</string>
     <string id="settingShowTimeOfDayTitle">显示当前时间</string>
+    <string id="fitScoreLeftLabel">左侧球队得分</string>
+    <string id="fitScoreRightLabel">右侧球队得分</string>
     <string id="settingGoaliePreAlertTitle">守门员提前提醒</string>
     <string id="settingGoaliePreAlertOff">关闭</string>
     <string id="settingGoaliePreAlert15s">15秒</string>

@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Kültér</string>
     <string id="settingDisableTouchscreenTitle">Érintőképernyő letiltása</string>
     <string id="settingShowTimeOfDayTitle">Pontos idő megjelenítése</string>
+    <string id="fitScoreLeftLabel">Bal oldali csapat eredménye</string>
+    <string id="fitScoreRightLabel">Jobb oldali csapat eredménye</string>
     <string id="settingGoaliePreAlertTitle">Kapus előzetes figyelmeztetés</string>
     <string id="settingGoaliePreAlertOff">Ki</string>
     <string id="settingGoaliePreAlert15s">15 mp</string>

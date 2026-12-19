@@ -7,7 +7,7 @@ Det ultimate dashboardet for dine treningskamper og 5-a-side kamper.
 - **Resultattavle:** Trykk venstre (Lag A) eller hoyre (Lag B) for a legge til mal.
 - **Malvakttimer:** Trykk pa det nedre omradet for a tilbakestille malvakttimeren (med vibrasjon).
 - **Aktivitetsregistrering:** Sporer GPS, puls og lagrer kampen som en fotballaktivitet.
-- **Kun berøringsskjerm:** Optimalisert for Fenix 7/8, Epix, Venu og Forerunner berøringsmodeller.
+- **Berøringsskjerm eller knapper:** Trykk på skjermen eller bruk de fysiske knappene (berøringsskjermen kan deaktiveres i appinnstillingene). Fungerer også på Instinct 3 og Instinct E, som bare har knapper.
 
 ## Kontroller
 
