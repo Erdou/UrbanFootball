@@ -19,6 +19,16 @@ Enable **Show time of day** in Urban Football's app settings in Connect IQ to di
 
 The clock follows the watch's 12/24-hour setting and keeps updating while the match is paused. It is separate from the elapsed game time and goalie countdown. No extra button press or setup question is required.
 
+### Always-On Screen (AMOLED Watches)
+
+On watches with an AMOLED screen (for example Forerunner 965, 265 and 165, epix, Venu, fēnix 8 AMOLED), the watch can dim the screen into a low-power always-on mode. In that mode Garmin turns the screen off if an app lights up too much of it, so Urban Football switches the pre-start and match screens to a reduced black layout instead:
+
+- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey;
+- the goalie timer turns red in overtime;
+- the time of day, if **Show time of day** is enabled.
+
+The whole layout moves by a few pixels every minute so that no pixel stays lit in the same place. As soon as the watch brings the screen back to full brightness, the full match screen returns. Nothing changes on watches with a MIP screen (for example fēnix 7 or Forerunner 955).
+
 ### Starting & Stopping
 
 | Action | How |
