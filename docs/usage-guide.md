@@ -86,7 +86,7 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 | Close the picker without excluding | **BACK**, **START**, or wait 5 seconds |
 
 - While the picker is open, the game line shows the exclusion length (for example `Exclusion 2:00`) and the teams that can still take an exclusion have their score highlighted in orange.
-- Each running exclusion shows its remaining time in red under the team's score, soonest first.
+- Each running exclusion shows its remaining time in red under the team's score, soonest first. When two countdowns do not fit side by side, they are stacked; when there is no room for that either (Venu Sq 2), the soonest one is shown with the number of other running exclusions, for example `0:32 +1`.
 - Up to **2 exclusions per team** run at the same time. A third one is refused with a double short buzz.
 - When an exclusion ends, the watch gives **three long buzzes**. Exclusions ending at nearly the same time are announced one after the other, and goalie overtime pulses wait until the alert is over.
 - Exclusions pause with the activity (like the goalie timer) and resume when you resume it. Saving or discarding the activity clears them.

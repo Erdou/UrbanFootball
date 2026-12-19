@@ -20,7 +20,10 @@ several at once, distinct vibration when each one ends. Optional and invisible b
   countdowns fit on one line per team on 240–280 px screens). A third is refused with a double buzz.
 - **Display:** red `m:ss` countdowns (rounded up) between each score and the game line, soonest
   first, kept inside the team's half; stacked one per line when the line is too wide (Instinct).
-  While the feature is on, the score moves up just enough (2 px on fenix 7 Pro) for that line.
+  While the feature is on, the score moves up just enough (2 px on fenix 7 Pro) for that line; on
+  scaled screens (> 280 px) it may rise as far as the scaled block allows. When neither one line nor
+  one per line fits (Venu Sq 2), the soonest countdown is shown with a count, e.g. `0:32 +1`.
+  Known limit: Venu Sq 2 with time of day + goalie timer leaves no free band (about 6 px overlap).
 - **Pause:** countdowns stop when the activity is paused and resume with it, like the goalie timer.
 - **End alert:** three 350 ms buzzes; alerts for exclusions ending close together are queued and
   spaced, and goalie overtime pulses are skipped while an exclusion alert plays.
