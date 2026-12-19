@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 сек</string>
     <string id="settingGoaliePreAlert1min">1 мин</string>
     <string id="settingGoaliePreAlert2min">2 мин</string>
+    <string id="settingMatchThemeTitle">Тема экрана матча</string>
+    <string id="settingMatchThemeLight">Светлая</string>
+    <string id="settingMatchThemeDark">Тёмная</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Период</string>

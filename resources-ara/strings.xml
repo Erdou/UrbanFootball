@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 ث</string>
     <string id="settingGoaliePreAlert1min">1 د</string>
     <string id="settingGoaliePreAlert2min">2 د</string>
+    <string id="settingMatchThemeTitle">مظهر شاشة المباراة</string>
+    <string id="settingMatchThemeLight">فاتح</string>
+    <string id="settingMatchThemeDark">داكن</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">الفترة</string>

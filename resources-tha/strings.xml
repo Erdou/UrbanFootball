@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 วินาที</string>
     <string id="settingGoaliePreAlert1min">1 นาที</string>
     <string id="settingGoaliePreAlert2min">2 นาที</string>
+    <string id="settingMatchThemeTitle">ธีมหน้าจอการแข่งขัน</string>
+    <string id="settingMatchThemeLight">สว่าง</string>
+    <string id="settingMatchThemeDark">มืด</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">ช่วง</string>

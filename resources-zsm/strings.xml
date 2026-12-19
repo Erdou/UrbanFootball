@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 saat</string>
     <string id="settingGoaliePreAlert1min">1 min</string>
     <string id="settingGoaliePreAlert2min">2 min</string>
+    <string id="settingMatchThemeTitle">Tema skrin perlawanan</string>
+    <string id="settingMatchThemeLight">Cerah</string>
+    <string id="settingMatchThemeDark">Gelap</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Babak</string>

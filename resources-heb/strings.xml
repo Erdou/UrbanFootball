@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 שנ׳</string>
     <string id="settingGoaliePreAlert1min">1 דק</string>
     <string id="settingGoaliePreAlert2min">2 דק</string>
+    <string id="settingMatchThemeTitle">ערכת נושא למסך המשחק</string>
+    <string id="settingMatchThemeLight">בהירה</string>
+    <string id="settingMatchThemeDark">כהה</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">פרק</string>

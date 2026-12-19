@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30秒</string>
     <string id="settingGoaliePreAlert1min">1分钟</string>
     <string id="settingGoaliePreAlert2min">2分钟</string>
+    <string id="settingMatchThemeTitle">比赛界面主题</string>
+    <string id="settingMatchThemeLight">浅色</string>
+    <string id="settingMatchThemeDark">深色</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">时段</string>

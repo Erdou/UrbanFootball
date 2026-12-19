@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 s</string>
     <string id="settingGoaliePreAlert1min">1 min</string>
     <string id="settingGoaliePreAlert2min">2 min</string>
+    <string id="settingMatchThemeTitle">Mänguekraani teema</string>
+    <string id="settingMatchThemeLight">Hele</string>
+    <string id="settingMatchThemeDark">Tume</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Periood</string>

@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 mp</string>
     <string id="settingGoaliePreAlert1min">1 perc</string>
     <string id="settingGoaliePreAlert2min">2 perc</string>
+    <string id="settingMatchThemeTitle">Mérkőzésképernyő témája</string>
+    <string id="settingMatchThemeLight">Világos</string>
+    <string id="settingMatchThemeDark">Sötét</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Játékrész</string>

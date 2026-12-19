@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 s</string>
     <string id="settingGoaliePreAlert1min">1 min</string>
     <string id="settingGoaliePreAlert2min">2 min</string>
+    <string id="settingMatchThemeTitle">Tema ecranului de meci</string>
+    <string id="settingMatchThemeLight">Luminoasă</string>
+    <string id="settingMatchThemeDark">Întunecată</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Repriză</string>
