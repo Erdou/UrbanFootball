@@ -43,7 +43,10 @@ like every other match screen color; renderers never hard-code them.
   2/3 of it with the MIP fonts of the fixed layouts and 4/5 on scaled screens (measured on fenix 7S,
   fenix 7 Pro and Forerunner 965). Keep the estimate on the high side: too high only adds space above
   the digits, too low cuts them. When the gauge bottom falls inside the space above the digits, the
-  panel starts just under it (no notch at the gauge ends).
+  panel starts just under it (no notch at the gauge ends). On rectangular screens, where the gauge
+  ends sit inside the screen, a panel that reaches the gauge rows follows the gauge's inner circle
+  along its whole outer edge. Edged and empty panels shrink the whole shape, steps included, so the
+  edge is always closed.
 - Low-power (AMOLED always-on) layouts never draw team panels.
 
 ## Devices

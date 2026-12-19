@@ -69,7 +69,13 @@ navy `0000AA` (1.58:1 on black), and any off-palette shade.
   feature is on) or the game line digits. When countdowns have to be stacked (narrow screens) the
   first one may touch the panel edge; that only happens on Instinct, which has no team colors.
 - Sides: screen edge to `icon width / 2 + 4 px` from the centre; round screens clip the outer side
-  along the bezel, rectangular screens keep a straight outer edge.
+  along the bezel. On rectangular screens (Venu Sq 2) the gauge ends sit inside the screen, next to
+  the panels' outer top corners: when a panel reaches the gauge rows, its whole outer edge follows the
+  gauge's inner circle (concentric arc, no step); otherwise it keeps a straight outer edge.
+- Known limits: on Venu Sq 2 with clock and exclusions the countdowns already overlap the score and
+  the game line (exclusions spec); the top of a red countdown is then hard to see on a Red panel.
+  With exclusions on, the bottom of the digits is 1–2 px above the panel bottom, so on edged panels
+  it touches the edge (no room below the score on 240–280 px screens).
 - Edge width: 3 px (scaled). An empty panel with a gray edge keeps a 3 px band of the team color inside it.
 
 ## Standards Applied
