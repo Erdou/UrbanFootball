@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Tema do ecrã de jogo</string>
     <string id="settingMatchThemeLight">Claro</string>
     <string id="settingMatchThemeDark">Escuro</string>
-    <string id="settingWarmUpTitle">Aquecimento antes do pontapé inicial</string>
+    <string id="warmUpModeTitle">Aquecimento?</string>
     <string id="warmUpTitle">Aquecimento</string>
     <string id="warmUpKickOffHint">BACK: pontapé inicial</string>
 </strings>

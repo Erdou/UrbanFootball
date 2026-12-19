@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Žaidimo ekrano tema</string>
     <string id="settingMatchThemeLight">Šviesi</string>
     <string id="settingMatchThemeDark">Tamsi</string>
-    <string id="settingWarmUpTitle">Apšilimas prieš pradžios smūgį</string>
+    <string id="warmUpModeTitle">Apšilimas?</string>
     <string id="warmUpTitle">Apšilimas</string>
     <string id="warmUpKickOffHint">BACK: pradžios smūgis</string>
 </strings>

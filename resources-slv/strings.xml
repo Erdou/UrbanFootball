@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Tema zaslona tekme</string>
     <string id="settingMatchThemeLight">Svetla</string>
     <string id="settingMatchThemeDark">Temna</string>
-    <string id="settingWarmUpTitle">Ogrevanje pred začetnim udarcem</string>
+    <string id="warmUpModeTitle">Ogrevanje?</string>
     <string id="warmUpTitle">Ogrevanje</string>
     <string id="warmUpKickOffHint">BACK: začetni udarec</string>
 </strings>

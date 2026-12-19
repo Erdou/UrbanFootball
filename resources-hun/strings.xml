@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Mérkőzésképernyő témája</string>
     <string id="settingMatchThemeLight">Világos</string>
     <string id="settingMatchThemeDark">Sötét</string>
-    <string id="settingWarmUpTitle">Bemelegítés a kezdőrúgás előtt</string>
+    <string id="warmUpModeTitle">Bemelegítés?</string>
     <string id="warmUpTitle">Bemelegítés</string>
     <string id="warmUpKickOffHint">BACK: kezdőrúgás</string>
 </strings>

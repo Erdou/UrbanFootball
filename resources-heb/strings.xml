@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">ערכת נושא למסך המשחק</string>
     <string id="settingMatchThemeLight">בהירה</string>
     <string id="settingMatchThemeDark">כהה</string>
-    <string id="settingWarmUpTitle">חימום לפני בעיטת הפתיחה</string>
+    <string id="warmUpModeTitle">חימום?</string>
     <string id="warmUpTitle">חימום</string>
     <string id="warmUpKickOffHint">BACK: בעיטת פתיחה</string>
 </strings>

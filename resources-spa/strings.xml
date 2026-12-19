@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Tema de la pantalla de partido</string>
     <string id="settingMatchThemeLight">Claro</string>
     <string id="settingMatchThemeDark">Oscuro</string>
-    <string id="settingWarmUpTitle">Calentamiento antes del saque inicial</string>
+    <string id="warmUpModeTitle">¿Calentamiento?</string>
     <string id="warmUpTitle">Calentamiento</string>
     <string id="warmUpKickOffHint">BACK: saque inicial</string>
 </strings>

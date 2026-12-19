@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Design des Spielbildschirms</string>
     <string id="settingMatchThemeLight">Hell</string>
     <string id="settingMatchThemeDark">Dunkel</string>
-    <string id="settingWarmUpTitle">Aufwärmen vor dem Anstoß</string>
+    <string id="warmUpModeTitle">Aufwärmen?</string>
     <string id="warmUpTitle">Aufwärmen</string>
     <string id="warmUpKickOffHint">BACK: Anstoß</string>
 </strings>

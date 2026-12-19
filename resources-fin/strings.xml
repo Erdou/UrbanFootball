@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Ottelunäytön teema</string>
     <string id="settingMatchThemeLight">Vaalea</string>
     <string id="settingMatchThemeDark">Tumma</string>
-    <string id="settingWarmUpTitle">Lämmittely ennen aloituspotkua</string>
+    <string id="warmUpModeTitle">Lämmitelläänkö?</string>
     <string id="warmUpTitle">Lämmittely</string>
     <string id="warmUpKickOffHint">BACK: aloituspotku</string>
 </strings>

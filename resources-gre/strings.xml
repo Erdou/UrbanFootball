@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Θέμα οθόνης αγώνα</string>
     <string id="settingMatchThemeLight">Φωτεινό</string>
     <string id="settingMatchThemeDark">Σκούρο</string>
-    <string id="settingWarmUpTitle">Προθέρμανση πριν από τη σέντρα</string>
+    <string id="warmUpModeTitle">Προθέρμανση;</string>
     <string id="warmUpTitle">Προθέρμανση</string>
     <string id="warmUpKickOffHint">BACK: σέντρα</string>
 </strings>

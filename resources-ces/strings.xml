@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Motiv obrazovky zápasu</string>
     <string id="settingMatchThemeLight">Světlý</string>
     <string id="settingMatchThemeDark">Tmavý</string>
-    <string id="settingWarmUpTitle">Rozcvička před výkopem</string>
+    <string id="warmUpModeTitle">Rozcvička?</string>
     <string id="warmUpTitle">Rozcvička</string>
     <string id="warmUpKickOffHint">BACK: výkop</string>
 </strings>

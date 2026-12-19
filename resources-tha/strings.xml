@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">ธีมหน้าจอการแข่งขัน</string>
     <string id="settingMatchThemeLight">สว่าง</string>
     <string id="settingMatchThemeDark">มืด</string>
-    <string id="settingWarmUpTitle">วอร์มอัพก่อนเริ่มเกม</string>
+    <string id="warmUpModeTitle">วอร์มอัพ?</string>
     <string id="warmUpTitle">วอร์มอัพ</string>
     <string id="warmUpKickOffHint">BACK: เริ่มเกม</string>
 </strings>

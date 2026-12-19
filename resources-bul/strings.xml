@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Тема на екрана на мача</string>
     <string id="settingMatchThemeLight">Светла</string>
     <string id="settingMatchThemeDark">Тъмна</string>
-    <string id="settingWarmUpTitle">Загрявка преди началния удар</string>
+    <string id="warmUpModeTitle">Загрявка?</string>
     <string id="warmUpTitle">Загрявка</string>
     <string id="warmUpKickOffHint">BACK: начален удар</string>
 </strings>

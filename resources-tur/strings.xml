@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Maç ekranı teması</string>
     <string id="settingMatchThemeLight">Açık</string>
     <string id="settingMatchThemeDark">Koyu</string>
-    <string id="settingWarmUpTitle">Başlama vuruşundan önce ısınma</string>
+    <string id="warmUpModeTitle">Isınma yapılsın mı?</string>
     <string id="warmUpTitle">Isınma</string>
     <string id="warmUpKickOffHint">BACK: başlama vuruşu</string>
 </strings>

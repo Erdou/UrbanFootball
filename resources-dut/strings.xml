@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Thema van wedstrijdscherm</string>
     <string id="settingMatchThemeLight">Licht</string>
     <string id="settingMatchThemeDark">Donker</string>
-    <string id="settingWarmUpTitle">Warming-up voor de aftrap</string>
+    <string id="warmUpModeTitle">Warming-up?</string>
     <string id="warmUpTitle">Warming-up</string>
     <string id="warmUpKickOffHint">BACK: aftrap</string>
 </strings>

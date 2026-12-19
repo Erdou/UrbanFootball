@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Тема экрана матча</string>
     <string id="settingMatchThemeLight">Светлая</string>
     <string id="settingMatchThemeDark">Тёмная</string>
-    <string id="settingWarmUpTitle">Разминка перед началом матча</string>
+    <string id="warmUpModeTitle">Разминка?</string>
     <string id="warmUpTitle">Разминка</string>
     <string id="warmUpKickOffHint">BACK: начало матча</string>
 </strings>

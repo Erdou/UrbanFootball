@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Tema for kampskærm</string>
     <string id="settingMatchThemeLight">Lys</string>
     <string id="settingMatchThemeDark">Mørk</string>
-    <string id="settingWarmUpTitle">Opvarmning før afspark</string>
+    <string id="warmUpModeTitle">Opvarmning?</string>
     <string id="warmUpTitle">Opvarmning</string>
     <string id="warmUpKickOffHint">BACK: afspark</string>
 </strings>

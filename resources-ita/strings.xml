@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Tema della schermata partita</string>
     <string id="settingMatchThemeLight">Chiaro</string>
     <string id="settingMatchThemeDark">Scuro</string>
-    <string id="settingWarmUpTitle">Riscaldamento prima del calcio d’inizio</string>
+    <string id="warmUpModeTitle">Riscaldamento?</string>
     <string id="warmUpTitle">Riscaldamento</string>
     <string id="warmUpKickOffHint">BACK: calcio d’inizio</string>
 </strings>

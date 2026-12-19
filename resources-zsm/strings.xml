@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Tema skrin perlawanan</string>
     <string id="settingMatchThemeLight">Cerah</string>
     <string id="settingMatchThemeDark">Gelap</string>
-    <string id="settingWarmUpTitle">Pemanasan sebelum sepak mula</string>
+    <string id="warmUpModeTitle">Pemanasan?</string>
     <string id="warmUpTitle">Pemanasan</string>
     <string id="warmUpKickOffHint">BACK: sepak mula</string>
 </strings>

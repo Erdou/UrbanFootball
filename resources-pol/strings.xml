@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Motyw ekranu meczu</string>
     <string id="settingMatchThemeLight">Jasny</string>
     <string id="settingMatchThemeDark">Ciemny</string>
-    <string id="settingWarmUpTitle">Rozgrzewka przed rozpoczęciem meczu</string>
+    <string id="warmUpModeTitle">Rozgrzewka?</string>
     <string id="warmUpTitle">Rozgrzewka</string>
     <string id="warmUpKickOffHint">BACK: start meczu</string>
 </strings>

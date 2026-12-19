@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Spēles ekrāna motīvs</string>
     <string id="settingMatchThemeLight">Gaišs</string>
     <string id="settingMatchThemeDark">Tumšs</string>
-    <string id="settingWarmUpTitle">Iesildīšanās pirms sākuma sitiena</string>
+    <string id="warmUpModeTitle">Iesildīšanās?</string>
     <string id="warmUpTitle">Iesildīšanās</string>
     <string id="warmUpKickOffHint">BACK: sākuma sitiens</string>
 </strings>

@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Tema för matchskärm</string>
     <string id="settingMatchThemeLight">Ljust</string>
     <string id="settingMatchThemeDark">Mörkt</string>
-    <string id="settingWarmUpTitle">Uppvärmning före avspark</string>
+    <string id="warmUpModeTitle">Uppvärmning?</string>
     <string id="warmUpTitle">Uppvärmning</string>
     <string id="warmUpKickOffHint">BACK: avspark</string>
 </strings>

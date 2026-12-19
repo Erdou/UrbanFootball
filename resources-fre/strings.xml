@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Thème de l’écran de match</string>
     <string id="settingMatchThemeLight">Clair</string>
     <string id="settingMatchThemeDark">Sombre</string>
-    <string id="settingWarmUpTitle">Échauffement avant le coup d’envoi</string>
+    <string id="warmUpModeTitle">Échauffement ?</string>
     <string id="warmUpTitle">Échauffement</string>
     <string id="warmUpKickOffHint">BACK : coup d’envoi</string>
 </strings>

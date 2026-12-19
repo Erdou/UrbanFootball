@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">試合画面のテーマ</string>
     <string id="settingMatchThemeLight">ライト</string>
     <string id="settingMatchThemeDark">ダーク</string>
-    <string id="settingWarmUpTitle">キックオフ前のウォームアップ</string>
+    <string id="warmUpModeTitle">ウォームアップ？</string>
     <string id="warmUpTitle">ウォームアップ</string>
     <string id="warmUpKickOffHint">BACK: キックオフ</string>
 </strings>

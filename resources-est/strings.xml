@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Mänguekraani teema</string>
     <string id="settingMatchThemeLight">Hele</string>
     <string id="settingMatchThemeDark">Tume</string>
-    <string id="settingWarmUpTitle">Soojendus enne avalööki</string>
+    <string id="warmUpModeTitle">Soojendus?</string>
     <string id="warmUpTitle">Soojendus</string>
     <string id="warmUpKickOffHint">BACK: avalöök</string>
 </strings>

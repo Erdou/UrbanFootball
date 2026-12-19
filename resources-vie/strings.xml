@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Giao diện màn hình trận đấu</string>
     <string id="settingMatchThemeLight">Sáng</string>
     <string id="settingMatchThemeDark">Tối</string>
-    <string id="settingWarmUpTitle">Khởi động trước khi giao bóng</string>
+    <string id="warmUpModeTitle">Khởi động?</string>
     <string id="warmUpTitle">Khởi động</string>
     <string id="warmUpKickOffHint">BACK: giao bóng</string>
 </strings>

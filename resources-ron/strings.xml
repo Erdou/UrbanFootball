@@ -49,7 +49,7 @@
     <string id="settingMatchThemeTitle">Tema ecranului de meci</string>
     <string id="settingMatchThemeLight">Luminoasă</string>
     <string id="settingMatchThemeDark">Întunecată</string>
-    <string id="settingWarmUpTitle">Încălzire înainte de lovitura de începere</string>
+    <string id="warmUpModeTitle">Încălzire?</string>
     <string id="warmUpTitle">Încălzire</string>
     <string id="warmUpKickOffHint">BACK: lovitura de începere</string>
 </strings>
