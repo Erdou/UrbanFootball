@@ -80,3 +80,9 @@ on master for comparison. On `instinctcrossoveramoled` the simulator draws the p
 `after-master-ebc54b4/pr5-dark-theme-fd2a119-dark-match-list.png`: PR #5 (dark theme, head fd2a119) after `master` reached ebc54b4
 (PR #14 multiple matches merged), dark theme forced locally: match at 1-1, pause menu with the Matches row, match list,
 "New match?", match 2 at 0-0, then Discard, on fenix7pro and fr965.
+
+`after-master-ebc54b4/pr4-*` and `pr6-*`: re-runs after `master` reached ebc54b4 (PR #14, several matches per activity).
+PR #4 (goalie pre-alert, head a5a0317): a new match started from the pause menu about 20 s before the end of a 1-minute goalie
+cycle. PR #6 (warm-up, head 3c9f8bd): warm-up, match 1 (2-1), new match, match 2 (0-1), save, on fenix7pro and fr965, and the
+Matches list opened from the pause menu during the warm-up. The last `13-saved` frame shows the simulator launcher because the
+app had already exited.
