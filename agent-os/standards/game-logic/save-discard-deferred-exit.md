@@ -12,9 +12,10 @@ Session operations (stop, save/discard) complete synchronously before showing th
 
 ```
 User confirms save/discard
+  → syncScoreToFit() (save only: final score into the FIT session fields)
   → session.stop() (synchronous)
   → session.save() or session.discard() (synchronous)
-  → Reset state (session=null, isRecording=false, activityStarted=false)
+  → Reset state with clearRecordingSession() (session=null, FIT contributor=null, isRecording=false, activityStarted=false)
   → Switch to result screen (saved/discarded)
   → Play haptic feedback (TONE_SUCCESS / TONE_FAILURE)
   → Start 2-second exit timer
@@ -27,12 +28,11 @@ User confirms save/discard
 const DISCARD_EXIT_DELAY_MS = 2000;
 
 function saveFromPauseMenu() {
-    // 1. Stop and save synchronously
+    // 1. Write the final score, then stop and save synchronously
+    _mainView.syncScoreToFit();
     if (_mainView.isRecording) { _mainView.session.stop(); }
     _mainView.session.save();
-    _mainView.session = null;
-    _mainView.isRecording = false;
-    _mainView.activityStarted = false;
+    _mainView.clearRecordingSession();
 
     // 2. Show result + feedback
     WatchUi.switchToView(_savedView, _savedDelegate, WatchUi.SLIDE_IMMEDIATE);
