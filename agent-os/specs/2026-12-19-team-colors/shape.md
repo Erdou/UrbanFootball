@@ -70,8 +70,10 @@ navy `0000AA` (1.58:1 on black), and any off-palette shade.
   first one may touch the panel edge; that only happens on Instinct, which has no team colors.
 - Sides: screen edge to `icon width / 2 + 4 px` from the centre; round screens clip the outer side
   along the bezel. On rectangular screens (Venu Sq 2) the gauge ends sit inside the screen, next to
-  the panels' outer top corners: when a panel reaches the gauge rows, its whole outer edge follows the
-  gauge's inner circle (concentric arc, no step); otherwise it keeps a straight outer edge.
+  the panels' outer top corners: when a panel reaches the gauge rows, it is the part inside the
+  gauge's inner circle plus the corner below the line that extends each gauge end outwards, 2 px
+  below it, down to the screen edge. The gauge end sits in a shallow notch, and two-digit scores keep
+  the full width (a concentric arc alone cut up to 3 px of "10" / "12" on Venu Sq 2).
 - Known limit: on Venu Sq 2 with clock and exclusions the countdowns already overlap the score and
   the game line (exclusions spec). When the panels have to extend past the countdown line, the
   countdowns on a colored side get a 1 px outline in the background color, so a red countdown stays

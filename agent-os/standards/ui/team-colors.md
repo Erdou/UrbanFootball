@@ -44,8 +44,9 @@ like every other match screen color; renderers never hard-code them.
   fenix 7 Pro and Forerunner 965). Keep the estimate on the high side: too high only adds space above
   the digits, too low cuts them. When the gauge bottom falls inside the space above the digits, the
   panel starts just under it (no notch at the gauge ends). On rectangular screens, where the gauge
-  ends sit inside the screen, a panel that reaches the gauge rows follows the gauge's inner circle
-  along its whole outer edge. Edged and empty panels shrink the whole shape, steps included, so the
+  ends sit inside the screen, a panel that reaches the gauge rows is the part inside the gauge's
+  inner circle plus the corner below the line extending each gauge end outwards (no step, full width
+  for the digits). Edged and empty panels shrink the whole shape, steps included, so the
   edge is always closed.
 - If a layout leaves no room between the score and the exclusion countdowns (Venu Sq 2 with the
   clock), `drawPanels` reports it and the countdowns on a colored side are outlined in the background

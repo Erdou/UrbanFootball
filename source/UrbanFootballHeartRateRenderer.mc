@@ -53,14 +53,24 @@ class UrbanFootballHeartRateRenderer {
             - (UrbanFootballLayout.scaleX(CURSOR_PEN_WIDTH, width, height) / 2);
     }
 
+    // Angle above the horizontal of the radius that bounds one end of the gauge from below:
+    // the outer edge of the cursor at that end of its travel, border included.
+    (:colorDisplay)
+    function getGaugeEndDegrees(isLeft) {
+        var cursorReachDeg = CURSOR_HALF_SPAN_DEG + CURSOR_BORDER_DEG;
+        if (isLeft) {
+            return 180 - (HR_ZONE_1_START_DEG + cursorReachDeg);
+        }
+        return HR_ZONE_5_END_DEG - cursorReachDeg;
+    }
+
     // Lowest row the gauge reaches: the inner corner of the cursor at either end of its travel.
     (:colorDisplay)
     function getGaugeBottom(width, height) {
-        var cursorReachDeg = CURSOR_HALF_SPAN_DEG + CURSOR_BORDER_DEG;
-        var lowestDeg = HR_ZONE_5_END_DEG - cursorReachDeg;
-        var leftLowestDeg = 180 - (HR_ZONE_1_START_DEG + cursorReachDeg);
-        if (leftLowestDeg < lowestDeg) {
-            lowestDeg = leftLowestDeg;
+        var lowestDeg = getGaugeEndDegrees(true);
+        var rightDeg = getGaugeEndDegrees(false);
+        if (rightDeg < lowestDeg) {
+            lowestDeg = rightDeg;
         }
         var rise = getGaugeInnerRadius(width, height) * Math.sin(lowestDeg * Math.PI / 180);
         return (height / 2) - rise.toNumber();

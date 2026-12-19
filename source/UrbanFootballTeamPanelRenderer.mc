@@ -1,5 +1,6 @@
 import Toybox.Lang;
 using Toybox.Graphics;
+using Toybox.Math;
 
 // Team colors on the live match screen: each team's half of the score band takes its color,
 // from the screen edge to the centre icon, with the score digits in black or white on it.
@@ -73,62 +74,90 @@ class UrbanFootballTeamPanelRenderer {
             bottom = scoreBaseline + 1;
         }
 
-        // Above splitY the panels stay inside the gauge ring, below it they reach the round screen edge.
-        // Rectangular screens (Venu Sq 2) have the gauge ends inside the screen, next to the panels' outer
-        // top corners: when a panel reaches that high, its whole outer edge follows the gauge ring (no step).
+        // Round screens: above splitY the panels stay inside the gauge ring, below it they reach the screen
+        // edge. Rectangular screens (Venu Sq 2) have the gauge ends inside the screen, next to the panels'
+        // outer top corners: when a panel reaches that high, it is the part inside the gauge ring plus the
+        // corner below the line that extends each gauge end outwards (endDegrees), down to the screen edge.
         var innerRadius = heartRateRenderer.getGaugeInnerRadius(width, height) - headerClearance;
         var outerRadius = null;
+        var leftEndDegrees = null;
+        var rightEndDegrees = null;
         if (UrbanFootballLayout.isRoundScreen()) {
             outerRadius = width / 2;
         } else if (top < splitY) {
             splitY = bottom;
+            leftEndDegrees = heartRateRenderer.getGaugeEndDegrees(true);
+            rightEndDegrees = heartRateRenderer.getGaugeEndDegrees(false);
         }
         var edge = UrbanFootballLayout.scaleX(EDGE_WIDTH, width, height);
 
         var innerX = (iconWidth / 2) + UrbanFootballLayout.scaleX(ICON_CLEARANCE, width, height);
         var centerX = width / 2;
         if (leftColor != TEAM_COLOR_NONE) {
-            drawPanel(dc, palette, leftColor, leftFilled, 0, centerX - innerX, top, bottom, splitY, innerRadius, outerRadius, edge);
+            drawPanel(dc, palette, leftColor, leftFilled, true, 0, centerX - innerX, top, bottom, splitY, innerRadius, outerRadius, leftEndDegrees, headerClearance, edge);
         }
         if (rightColor != TEAM_COLOR_NONE) {
-            drawPanel(dc, palette, rightColor, rightFilled, centerX + innerX, width, top, bottom, splitY, innerRadius, outerRadius, edge);
+            drawPanel(dc, palette, rightColor, rightFilled, false, centerX + innerX, width, top, bottom, splitY, innerRadius, outerRadius, rightEndDegrees, headerClearance, edge);
         }
         return bottom > bottomLimit;
     }
 
-    function drawPanel(dc, palette, colorId, filled, left, right, top, bottom, splitY, innerRadius, outerRadius, edge) as Void {
+    function drawPanel(dc, palette, colorId, filled, isLeft, left, right, top, bottom, splitY, innerRadius, outerRadius, endDegrees, clearance, edge) as Void {
         var fill = filled ? palette.getTeamFill(colorId) : palette.background;
         if (filled && !palette.isTeamPanelOutlined(colorId)) {
-            fillShape(dc, fill, left, right, top, bottom, splitY, innerRadius, outerRadius);
+            fillShape(dc, fill, isLeft, left, right, top, bottom, splitY, innerRadius, outerRadius, endDegrees, clearance, 0);
             return;
         }
 
-        fillShape(dc, palette.getTeamEdge(colorId), left, right, top, bottom, splitY, innerRadius, outerRadius);
+        fillShape(dc, palette.getTeamEdge(colorId), isLeft, left, right, top, bottom, splitY, innerRadius, outerRadius, endDegrees, clearance, 0);
         var inset = edge;
         if (!filled && palette.isTeamPanelOutlined(colorId)) {
             // The edge is gray for colors close to the background: keep a band of the team color inside it.
-            fillInset(dc, palette.getTeamFill(colorId), left, right, top, bottom, splitY, innerRadius, outerRadius, inset);
+            fillShape(dc, palette.getTeamFill(colorId), isLeft, left, right, top, bottom, splitY, innerRadius, outerRadius, endDegrees, clearance, inset);
             inset += edge;
         }
-        fillInset(dc, fill, left, right, top, bottom, splitY, innerRadius, outerRadius, inset);
+        fillShape(dc, fill, isLeft, left, right, top, bottom, splitY, innerRadius, outerRadius, endDegrees, clearance, inset);
     }
 
-    // fillShape with the shape shrunk by inset on every side, the step at splitY included.
-    function fillInset(dc, color, left, right, top, bottom, splitY, innerRadius, outerRadius, inset) as Void {
-        var insetOuterRadius = (outerRadius != null) ? outerRadius - inset : null;
-        fillShape(dc, color, left + inset, right - inset, top + inset, bottom - inset, splitY + inset, innerRadius - inset, insetOuterRadius);
-    }
-
-    // Fills the rectangle cut by the innerRadius circle above splitY (clear of the heart rate gauge)
-    // and by the outerRadius circle below it (the round screen edge; null keeps the rectangle).
-    function fillShape(dc, color, left, right, top, bottom, splitY, innerRadius, outerRadius) as Void {
+    // Fills the panel shape shrunk by inset on every side (0 for the full shape): the rectangle cut by
+    // the inner circle of the gauge above splitY and by the round screen edge below it (outerRadius;
+    // null on rectangular screens), plus, when endDegrees is set (rectangular screens), the corner below
+    // the line that extends the gauge end outwards, clearance below it.
+    function fillShape(dc, color, isLeft, left, right, top, bottom, splitY, innerRadius, outerRadius, endDegrees, clearance, inset) as Void {
+        left += inset;
+        right -= inset;
+        top += inset;
+        bottom -= inset;
         if (right <= left || bottom <= top) {
             return;
         }
 
+        splitY += inset;
+        innerRadius -= inset;
+        if (outerRadius != null) {
+            outerRadius -= inset;
+        }
         var centerX = dc.getWidth() / 2;
         var centerY = dc.getHeight() / 2;
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+
+        if (endDegrees != null) {
+            // The line runs parallel to the gauge end's radius, (clearance + inset) below it.
+            var endRadians = endDegrees * Math.PI / 180;
+            var startRadians = endRadians - ((clearance + inset).toFloat() / innerRadius);
+            var side = isLeft ? -1 : 1;
+            var pointX = centerX + (side * innerRadius * Math.cos(startRadians));
+            var pointY = centerY - (innerRadius * Math.sin(startRadians));
+            var far = dc.getWidth();
+            dc.setClip(left, top, right - left, bottom - top);
+            dc.fillPolygon([
+                [pointX.toNumber(), pointY.toNumber()],
+                [(pointX + (side * far * Math.cos(endRadians))).toNumber(), (pointY - (far * Math.sin(endRadians))).toNumber()],
+                [(pointX + (side * far)).toNumber(), (pointY + far).toNumber()],
+                [pointX.toNumber(), (pointY + far).toNumber()]
+            ]);
+            dc.clearClip();
+        }
 
         if (top < splitY) {
             var partBottom = (splitY < bottom) ? splitY : bottom;
