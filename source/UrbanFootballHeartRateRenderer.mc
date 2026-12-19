@@ -21,16 +21,21 @@ class UrbanFootballHeartRateRenderer {
 
     const HR_HEADER_DIVIDER_Y = 86;
     const HR_TEXT_Y = 30;
+    const HR_TEXT_OFFSET_X = 18;
     const HEART_GLYPH_Y = 48;
+    const HEART_GLYPH_OFFSET_X = 32;
     const HEART_GLYPH_SIZE = 20;
+    const GAUGE_INSET = 12;
+    const GAUGE_PEN_WIDTH = 8;
+    const CURSOR_PEN_WIDTH = 10;
 
     function initialize() {
     }
 
     // Lowest visible point of the header: the heart glyph or the HR digits, which sit on the baseline.
-    function getHeaderBottom() {
-        var textBottom = HR_TEXT_Y + Graphics.getFontAscent(Graphics.FONT_LARGE);
-        var heartBottom = HEART_GLYPH_Y + (HEART_GLYPH_SIZE / 2);
+    function getHeaderBottom(width, height) {
+        var textBottom = UrbanFootballLayout.scaleY(HR_TEXT_Y, height) + Graphics.getFontAscent(Graphics.FONT_LARGE);
+        var heartBottom = UrbanFootballLayout.scaleY(HEART_GLYPH_Y, height) + (UrbanFootballLayout.scaleX(HEART_GLYPH_SIZE, width, height) / 2);
         if (heartBottom > textBottom) {
             return heartBottom;
         }
@@ -62,7 +67,8 @@ class UrbanFootballHeartRateRenderer {
     function drawHeader(dc, width, height, hrValue, primaryTextColor) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
-        var gaugeRadius = (height / 2) - 12;
+        var gaugeRadius = (height / 2) - UrbanFootballLayout.scaleX(GAUGE_INSET, width, height);
+        var gaugePenWidth = UrbanFootballLayout.scaleX(GAUGE_PEN_WIDTH, width, height);
         var cursorAngle = getCursorAngle(hrValue);
         var heartColor = getZoneColor(hrValue);
         var hrText = "--";
@@ -70,7 +76,7 @@ class UrbanFootballHeartRateRenderer {
             hrText = hrValue.toString();
         }
 
-        dc.setPenWidth(8);
+        dc.setPenWidth(gaugePenWidth);
 
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_1_START_DEG, HR_ZONE_1_END_DEG);
@@ -88,13 +94,25 @@ class UrbanFootballHeartRateRenderer {
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, HR_ZONE_5_START_DEG, HR_ZONE_5_END_DEG);
 
         dc.setColor(primaryTextColor, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(10);
+        dc.setPenWidth(UrbanFootballLayout.scaleX(CURSOR_PEN_WIDTH, width, height));
         dc.drawArc(centerX, centerY, gaugeRadius, Graphics.ARC_CLOCKWISE, cursorAngle + 1, cursorAngle - 1);
 
         dc.setPenWidth(1);
-        drawHeartGlyph(dc, centerX - 32, HEART_GLYPH_Y, HEART_GLYPH_SIZE, heartColor);
+        drawHeartGlyph(
+            dc,
+            centerX - UrbanFootballLayout.scaleX(HEART_GLYPH_OFFSET_X, width, height),
+            UrbanFootballLayout.scaleY(HEART_GLYPH_Y, height),
+            UrbanFootballLayout.scaleX(HEART_GLYPH_SIZE, width, height),
+            heartColor
+        );
         dc.setColor(primaryTextColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX + 18, HR_TEXT_Y, Graphics.FONT_LARGE, hrText, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(
+            centerX + UrbanFootballLayout.scaleX(HR_TEXT_OFFSET_X, width, height),
+            UrbanFootballLayout.scaleY(HR_TEXT_Y, height),
+            Graphics.FONT_LARGE,
+            hrText,
+            Graphics.TEXT_JUSTIFY_CENTER
+        );
 
         dc.setPenWidth(1);
     }

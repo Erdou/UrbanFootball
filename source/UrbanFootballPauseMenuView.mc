@@ -1,6 +1,7 @@
 using Toybox.Activity;
 using Toybox.Application;
 using Toybox.Graphics;
+using Toybox.Math;
 using Toybox.System;
 using Toybox.WatchUi;
 
@@ -11,11 +12,32 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const RING_EDGE_BLEED = 2;
     const CLOCK_RING_CLEARANCE = 2;
     const MENU_ITEM_COUNT = 3;
+    const TIMER_TITLE_Y = 18;
+    const TIMER_Y = 36;
     const ITEM_START_Y = 98;
     const ITEM_SPACING = 40;
     const VISIBLE_ITEM_COUNT = 3;
+    // 260 px reference gaps used on scaled screens.
+    const TIMER_TO_FIRST_ITEM_GAP = 22;
+    const TIGHT_TIMER_TO_FIRST_ITEM_GAP = 6;
+    const ITEM_GAP = 3;
+    const ITEM_ICON_X = 52;
+    const ITEM_TEXT_X = 78;
+    const ITEM_MARKER_X = 34;
+    const ITEM_ICON_SIZE = 18;
+    const DISCARD_ICON_SIZE = 16;
+    const CLOCK_CLEARANCE = 4;
 
     var _selectedIndex = 0;
+    // Last drawn layout, also used to map taps to rows.
+    var _timerTitleY = TIMER_TITLE_Y;
+    var _timerY = TIMER_Y;
+    var _itemStartY = ITEM_START_Y;
+    var _itemSpacing = ITEM_SPACING;
+    var _visibleItemCount = VISIBLE_ITEM_COUNT;
+    var _itemBottomLimit = null;
+    var _timerFont = Graphics.FONT_LARGE;
+    var _rowFont = Graphics.FONT_MEDIUM;
     var _resumeLabel = null;
     var _saveLabel = null;
     var _discardLabel = null;
@@ -49,11 +71,13 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
 
     function selectFromTap(y) as Void {
         var scrollOffset = getScrollOffset();
-        var maxOffset = MENU_ITEM_COUNT - VISIBLE_ITEM_COUNT;
+        var maxOffset = MENU_ITEM_COUNT - _visibleItemCount;
         var closestIndex = 0;
         var closestDistance = 9999;
-        for (var i = 0; i < VISIBLE_ITEM_COUNT; i += 1) {
-            var rowY = ITEM_START_Y + (i * ITEM_SPACING);
+        // Compare with row centres so a tap lands on the row drawn under the finger.
+        var halfRowHeight = Graphics.getFontHeight(_rowFont) / 2;
+        for (var i = 0; i < _visibleItemCount; i += 1) {
+            var rowY = _itemStartY + (i * _itemSpacing) + halfRowHeight;
             var distance = y - rowY;
             if (distance < 0) {
                 distance = -distance;
@@ -65,14 +89,14 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         }
 
         if (scrollOffset < maxOffset) {
-            var peekY = ITEM_START_Y + (VISIBLE_ITEM_COUNT * ITEM_SPACING);
+            var peekY = _itemStartY + (_visibleItemCount * _itemSpacing) + halfRowHeight;
             var peekDistance = y - peekY;
             if (peekDistance < 0) {
                 peekDistance = -peekDistance;
             }
             if (peekDistance < closestDistance) {
                 closestDistance = peekDistance;
-                closestIndex = scrollOffset + VISIBLE_ITEM_COUNT;
+                closestIndex = scrollOffset + _visibleItemCount;
             }
         }
 
@@ -115,12 +139,12 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     }
 
     function getScrollOffset() {
-        var offset = _selectedIndex - (VISIBLE_ITEM_COUNT - 1);
+        var offset = _selectedIndex - (_visibleItemCount - 1);
         if (offset < 0) {
             return 0;
         }
 
-        var maxOffset = MENU_ITEM_COUNT - VISIBLE_ITEM_COUNT;
+        var maxOffset = MENU_ITEM_COUNT - _visibleItemCount;
         if (offset > maxOffset) {
             return maxOffset;
         }
@@ -163,47 +187,66 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         ]);
     }
 
+    // Proportions match the 18 px reference icon: 4 px shaft, 2 px offsets, 3 px tray.
     function drawSaveIcon(dc, x, y, size) as Void {
         var half = size / 2;
-        var shaftHeight = size - 6;
-        var shaftWidth = 4;
-        var trayWidth = size + 6;
+        var offset = size / 9;
+        var shaftHeight = size - (size / 3);
+        var shaftWidth = (size * 4) / 18;
+        var trayWidth = size + (size / 3);
 
         dc.fillRectangle(x - (shaftWidth / 2), y - half, shaftWidth, shaftHeight);
         dc.fillPolygon([
-            [x - half, y + 2],
-            [x + half, y + 2],
+            [x - half, y + offset],
+            [x + half, y + offset],
             [x, y + half]
         ]);
-        dc.fillRectangle(x - (trayWidth / 2), y + half + 2, trayWidth, 3);
+        dc.fillRectangle(x - (trayWidth / 2), y + half + offset, trayWidth, size / 6);
     }
 
+    // 3 px strokes on the 16 px reference icon.
     function drawDiscardIcon(dc, x, y, size) as Void {
         var half = size / 2;
-        dc.setPenWidth(3);
+        dc.setPenWidth((size * 3) / 16);
         dc.drawLine(x - half, y - half, x + half, y + half);
         dc.drawLine(x - half, y + half, x + half, y - half);
         dc.setPenWidth(1);
     }
 
-    function drawMenuRow(dc, textX, iconX, rowY, rowFont, rowHeight, label, isSelected, iconType) as Void {
+    function drawMenuRow(dc, width, height, rowY, rowFont, rowHeight, label, isSelected, iconType) as Void {
+        var iconX = UrbanFootballLayout.scaleX(ITEM_ICON_X, width, height);
+        var textX = UrbanFootballLayout.scaleX(ITEM_TEXT_X, width, height);
         if (isSelected) {
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(34, rowY - 2, 4, rowHeight + 4);
+            dc.fillRectangle(
+                UrbanFootballLayout.scaleX(ITEM_MARKER_X, width, height),
+                rowY - UrbanFootballLayout.scaleY(2, height),
+                UrbanFootballLayout.scaleX(4, width, height),
+                rowHeight + UrbanFootballLayout.scaleY(4, height)
+            );
         } else {
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         }
 
-        var iconCenterY = rowY + (rowHeight / 2) + 1;
+        var iconCenterY = rowY + (rowHeight / 2) + UrbanFootballLayout.scaleY(1, height);
+        var iconSize = UrbanFootballLayout.scaleX(ITEM_ICON_SIZE, width, height);
         if (iconType == 0) {
-            drawPlayIcon(dc, iconX, iconCenterY, 18);
+            drawPlayIcon(dc, iconX, iconCenterY, iconSize);
         } else if (iconType == 1) {
-            drawSaveIcon(dc, iconX, iconCenterY, 18);
+            drawSaveIcon(dc, iconX, iconCenterY, iconSize);
         } else {
-            drawDiscardIcon(dc, iconX, iconCenterY, 16);
+            drawDiscardIcon(dc, iconX, iconCenterY, UrbanFootballLayout.scaleX(DISCARD_ICON_SIZE, width, height));
         }
 
-        dc.drawText(textX, rowY, rowFont, label, Graphics.TEXT_JUSTIFY_LEFT);
+        // Long labels step down a font size rather than run under the ring.
+        var maxTextWidth = (width / 2) + getRingInnerHalfWidth(width, height, rowY + rowHeight) - textX;
+        var labelFont = UrbanFootballLayout.fitFont(dc, label, rowFont, maxTextWidth, height);
+        var labelY = rowY + ((rowHeight - dc.getFontHeight(labelFont)) / 2);
+        dc.drawText(textX, labelY, labelFont, label, Graphics.TEXT_JUSTIFY_LEFT);
+    }
+
+    function getRingPenWidth(width, height) {
+        return UrbanFootballLayout.scaleX(RING_PEN_WIDTH, width, height);
     }
 
     function getRingRadius(width, height) {
@@ -211,7 +254,106 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         if (height < minDimension) {
             minDimension = height;
         }
-        return (minDimension / 2) - (RING_PEN_WIDTH / 2) + RING_EDGE_BLEED;
+        return (minDimension / 2) - (getRingPenWidth(width, height) / 2) + UrbanFootballLayout.scaleX(RING_EDGE_BLEED, width, height);
+    }
+
+    function getRingInnerRadius(width, height) {
+        return getRingRadius(width, height) - (getRingPenWidth(width, height) / 2);
+    }
+
+    // Half width inside the ring at row y.
+    function getRingInnerHalfWidth(width, height, y) {
+        var radius = getRingInnerRadius(width, height);
+        var dy = y - (height / 2);
+        if (dy < 0) {
+            dy = -dy;
+        }
+        if (dy >= radius) {
+            return 0;
+        }
+        return Math.sqrt((radius * radius) - (dy * dy)).toNumber();
+    }
+
+    function hasHiddenItems() {
+        return _visibleItemCount < MENU_ITEM_COUNT;
+    }
+
+    // Tries a timer font, row font and gap set; keeps it when all rows stay above the limit.
+    function tryLayout(height, timerFont, rowFont, tightGaps) {
+        var rowHeight = Graphics.getFontHeight(rowFont);
+        var timerBottom = _timerY + Graphics.getFontHeight(timerFont);
+        var itemStartY = timerBottom + UrbanFootballLayout.scaleY(TIGHT_TIMER_TO_FIRST_ITEM_GAP, height);
+        var itemSpacing = rowHeight + UrbanFootballLayout.scaleY(ITEM_GAP, height);
+        if (!tightGaps) {
+            itemStartY = UrbanFootballLayout.scaleY(ITEM_START_Y, height);
+            if (itemStartY < timerBottom + UrbanFootballLayout.scaleY(TIMER_TO_FIRST_ITEM_GAP, height)) {
+                itemStartY = timerBottom + UrbanFootballLayout.scaleY(TIMER_TO_FIRST_ITEM_GAP, height);
+            }
+            if (itemSpacing < UrbanFootballLayout.scaleY(ITEM_SPACING, height)) {
+                itemSpacing = UrbanFootballLayout.scaleY(ITEM_SPACING, height);
+            }
+        }
+
+        if ((itemStartY + (itemSpacing * (MENU_ITEM_COUNT - 1)) + rowHeight) > _itemBottomLimit) {
+            return false;
+        }
+        _timerFont = timerFont;
+        _rowFont = rowFont;
+        _itemStartY = itemStartY;
+        _itemSpacing = itemSpacing;
+        _visibleItemCount = MENU_ITEM_COUNT;
+        return true;
+    }
+
+    // Places the timer and menu rows. Scaled screens keep the reference gaps around the real font
+    // heights, as long as every row icon stays inside the ring and above the clock. Otherwise the
+    // gaps tighten, then the rows and the timer use smaller fonts. Only when nothing fits (very tall
+    // CJK fonts on small rectangular screens) do the last rows scroll into view.
+    function updateLayout(width, height, clockTop) as Void {
+        _timerFont = Graphics.FONT_LARGE;
+        _rowFont = Graphics.FONT_MEDIUM;
+        if (!UrbanFootballLayout.isScaled(height)) {
+            _timerTitleY = TIMER_TITLE_Y;
+            _timerY = TIMER_Y;
+            _itemStartY = ITEM_START_Y;
+            _itemSpacing = ITEM_SPACING;
+            _visibleItemCount = VISIBLE_ITEM_COUNT;
+            _itemBottomLimit = null;
+            return;
+        }
+
+        _timerTitleY = UrbanFootballLayout.scaleY(TIMER_TITLE_Y, height);
+        // Like the reference, the timer may start on the last pixel row of the title line.
+        _timerY = UrbanFootballLayout.scaleY(TIMER_Y, height);
+        var minTimerY = _timerTitleY + Graphics.getFontHeight(Graphics.FONT_XTINY) - UrbanFootballLayout.scaleY(1, height);
+        if (_timerY < minTimerY) {
+            _timerY = minTimerY;
+        }
+
+        var iconLeft = UrbanFootballLayout.scaleX(ITEM_ICON_X, width, height) - (UrbanFootballLayout.scaleX(ITEM_ICON_SIZE, width, height) / 2);
+        _itemBottomLimit = UrbanFootballLayout.getCircleBottomAt(height, getRingInnerRadius(width, height), (width / 2) - iconLeft);
+        if (clockTop != null && (clockTop - CLOCK_CLEARANCE) < _itemBottomLimit) {
+            _itemBottomLimit = clockTop - CLOCK_CLEARANCE;
+        }
+
+        var timerFonts = [Graphics.FONT_LARGE, Graphics.FONT_LARGE, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM];
+        var rowFonts = [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_TINY];
+        for (var i = 0; i < timerFonts.size(); i += 1) {
+            if (tryLayout(height, timerFonts[i], rowFonts[i], false) || tryLayout(height, timerFonts[i], rowFonts[i], true)) {
+                return;
+            }
+        }
+
+        // Nothing fits: keep the smallest fonts and tight gaps, and scroll the remaining rows.
+        var rowHeight = Graphics.getFontHeight(Graphics.FONT_TINY);
+        _timerFont = Graphics.FONT_MEDIUM;
+        _rowFont = Graphics.FONT_TINY;
+        _itemStartY = _timerY + Graphics.getFontHeight(Graphics.FONT_MEDIUM) + UrbanFootballLayout.scaleY(TIGHT_TIMER_TO_FIRST_ITEM_GAP, height);
+        _itemSpacing = rowHeight + UrbanFootballLayout.scaleY(ITEM_GAP, height);
+        _visibleItemCount = MENU_ITEM_COUNT;
+        while (_visibleItemCount > 1 && (_itemStartY + (_itemSpacing * (_visibleItemCount - 1)) + rowHeight) > _itemBottomLimit) {
+            _visibleItemCount -= 1;
+        }
     }
 
     function drawOuterRing(dc, width, height) as Void {
@@ -220,7 +362,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         var ringRadius = getRingRadius(width, height);
 
         dc.setColor(RING_COLOR, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(RING_PEN_WIDTH);
+        dc.setPenWidth(getRingPenWidth(width, height));
         dc.drawCircle(centerX, centerY, ringRadius);
         dc.setPenWidth(1);
     }
@@ -229,42 +371,52 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         var width = dc.getWidth();
         var height = dc.getHeight();
         var centerX = width / 2;
-        var rowFont = Graphics.FONT_MEDIUM;
+        var app = Application.getApp() as UrbanFootballApp;
+        var timeText = null;
+        var clockTop = null;
+        if (app.isTimeOfDayVisible()) {
+            timeText = _clockRenderer.formatClockTime(System.getClockTime(), System.getDeviceSettings().is24Hour);
+            var clockRadius = getRingRadius(width, height) - (getRingPenWidth(width, height) / 2) - UrbanFootballLayout.scaleX(CLOCK_RING_CLEARANCE, width, height);
+            clockTop = _clockRenderer.getTopInsideCircle(dc, height, clockRadius, timeText);
+        }
+
+        updateLayout(width, height, clockTop);
+        var rowFont = _rowFont;
         var rowHeight = dc.getFontHeight(rowFont);
         var scrollOffset = getScrollOffset();
-        var maxOffset = MENU_ITEM_COUNT - VISIBLE_ITEM_COUNT;
+        var maxOffset = MENU_ITEM_COUNT - _visibleItemCount;
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
         var timerText = formatActivityTime();
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, 18, Graphics.FONT_XTINY, _timerTitle, Graphics.TEXT_JUSTIFY_CENTER);
-        dc.drawText(centerX, 36, Graphics.FONT_LARGE, timerText, Graphics.TEXT_JUSTIFY_CENTER);
+        UrbanFootballLayout.drawFittedText(dc, centerX, _timerTitleY, Graphics.FONT_XTINY, _timerTitle, width, height);
+        dc.drawText(centerX, _timerY, _timerFont, timerText, Graphics.TEXT_JUSTIFY_CENTER);
 
-        var iconX = 52;
-        var textX = 78;
-        for (var i = 0; i < VISIBLE_ITEM_COUNT; i += 1) {
+        for (var i = 0; i < _visibleItemCount; i += 1) {
             var itemIndex = scrollOffset + i;
             if (itemIndex >= MENU_ITEM_COUNT) {
                 break;
             }
-            var rowY = ITEM_START_Y + (i * ITEM_SPACING);
-            drawMenuRow(dc, textX, iconX, rowY, rowFont, rowHeight, getLabelForIndex(itemIndex), _selectedIndex == itemIndex, itemIndex);
+            var rowY = _itemStartY + (i * _itemSpacing);
+            drawMenuRow(dc, width, height, rowY, rowFont, rowHeight, getLabelForIndex(itemIndex), _selectedIndex == itemIndex, itemIndex);
         }
 
         // Show a cropped preview of the next item so users can see the list continues.
         if (scrollOffset < maxOffset) {
-            var peekIndex = scrollOffset + VISIBLE_ITEM_COUNT;
-            var peekY = ITEM_START_Y + (VISIBLE_ITEM_COUNT * ITEM_SPACING);
-            drawMenuRow(dc, textX, iconX, peekY, rowFont, rowHeight, getLabelForIndex(peekIndex), false, peekIndex);
+            var peekIndex = scrollOffset + _visibleItemCount;
+            var peekY = _itemStartY + (_visibleItemCount * _itemSpacing);
+            if (_itemBottomLimit == null) {
+                drawMenuRow(dc, width, height, peekY, rowFont, rowHeight, getLabelForIndex(peekIndex), false, peekIndex);
+            } else if ((_itemBottomLimit - peekY) >= (rowHeight / 3)) {
+                dc.setClip(0, peekY, width, _itemBottomLimit - peekY);
+                drawMenuRow(dc, width, height, peekY, rowFont, rowHeight, getLabelForIndex(peekIndex), false, peekIndex);
+                dc.clearClip();
+            }
         }
 
-        var app = Application.getApp() as UrbanFootballApp;
-        if (app.isTimeOfDayVisible()) {
-            var timeText = _clockRenderer.formatClockTime(System.getClockTime(), System.getDeviceSettings().is24Hour);
-            var clockRadius = getRingRadius(width, height) - (RING_PEN_WIDTH / 2) - CLOCK_RING_CLEARANCE;
-            var clockTop = _clockRenderer.getTopInsideCircle(dc, height, clockRadius, timeText);
+        if (clockTop != null) {
             _clockRenderer.drawFooter(dc, width, clockTop, timeText, Graphics.COLOR_WHITE);
         }
 
