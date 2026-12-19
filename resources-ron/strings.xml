@@ -34,4 +34,6 @@
     <string id="sessionNameOutdoor">Urban Football Exterior</string>
     <string id="settingDisableTouchscreenTitle">Dezactivați ecranul tactil</string>
     <string id="settingShowTimeOfDayTitle">Afișează ora curentă</string>
+    <string id="fitScoreLeftLabel">Scorul echipei din stânga</string>
+    <string id="fitScoreRightLabel">Scorul echipei din dreapta</string>
 </strings>

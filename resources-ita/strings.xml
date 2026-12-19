@@ -34,4 +34,6 @@
     <string id="sessionNameOutdoor">Urban Football Esterno</string>
     <string id="settingDisableTouchscreenTitle">Disattiva touchscreen</string>
     <string id="settingShowTimeOfDayTitle">Mostra l’ora</string>
+    <string id="fitScoreLeftLabel">Punteggio squadra di sinistra</string>
+    <string id="fitScoreRightLabel">Punteggio squadra di destra</string>
 </strings>
