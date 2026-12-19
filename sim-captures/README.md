@@ -120,6 +120,12 @@ e6e3230 and right half 3d08d7e, rows fenix7pro, fenix7s, fr965) after the panels
 Yellow and Blue panels gained a team-colour band.
 `monochrome-no-panels-*-2711f41.png`: fenix7pro on 3d08d7e then 2711f41 (same screens, only the clock differs), then Instinct E 45mm on
 2711f41 with the colours forced and on master 2ee56d6 with clock and exclusions on: no panels, pixel-identical to master.
+`final-*-8276255.png`: last series on 8276255 (master 19d892d merged, 71 products). `final-10-colors-fenix7pro-light-dark`: the ten
+colours on fenix7pro, light (clock, exclusions and a 1-minute goalie timer on) then dark; the `*-full-run` sheets add Score Adjust, the
+exclusion picker, undo and the 10-10 / 11-11 scores. Other sheets: fr965, fenix7x, instinct3amoled45mm, fenix9pro47mm, fr70, venu2 and
+venusq2. The venusq2 zoom shows the tab-shaped panel outline next to the heart-rate gauge and, below it, master 2ee56d6 with the same
+settings: the exclusion countdowns sit at the same place on master and already overlap the score and the Game line there.
+`memory-runs-*`: last match screen of the five memory runs (master and branch on instincte45mm and fenix7pro, branch with red/blue).
 
 ## after-master-19d892d
 
