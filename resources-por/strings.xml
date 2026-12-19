@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Cronômetro da partida</string>
     <string id="matchDurationTitle">Duração da partida</string>
     <string id="matchHalfTimeTitle">Dois tempos</string>
+    <string id="matchBreakDurationTitle">Duração do intervalo</string>
     <string id="settingMatchLengthMinutesTitle">Duração padrão da partida (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Intervalo (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Aviso antes do fim do período (min, 0 = desativado)</string>
 </strings>

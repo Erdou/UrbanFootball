@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Časovač zápasu</string>
     <string id="matchDurationTitle">Délka zápasu</string>
     <string id="matchHalfTimeTitle">Poločas</string>
+    <string id="matchBreakDurationTitle">Délka přestávky</string>
     <string id="settingMatchLengthMinutesTitle">Výchozí délka zápasu (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Přestávka v poločase (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Upozornění před koncem periody (min, 0 = vyp.)</string>
 </strings>

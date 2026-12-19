@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Kamptimer</string>
     <string id="matchDurationTitle">Kampens længde</string>
     <string id="matchHalfTimeTitle">Halvleg</string>
+    <string id="matchBreakDurationTitle">Pausens længde</string>
     <string id="settingMatchLengthMinutesTitle">Standard kamplængde (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Pause i halvlegen (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Advarsel før periodens slutning (min, 0 = fra)</string>
 </strings>

@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Mängu taimer</string>
     <string id="matchDurationTitle">Mängu kestus</string>
     <string id="matchHalfTimeTitle">Poolaeg</string>
+    <string id="matchBreakDurationTitle">Vaheaja kestus</string>
     <string id="settingMatchLengthMinutesTitle">Vaikimisi mängu kestus (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Poolajavaheaeg (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Hoiatus enne perioodi lõppu (min, 0 = väljas)</string>
 </strings>

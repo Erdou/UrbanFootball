@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Pemasa perlawanan</string>
     <string id="matchDurationTitle">Tempoh perlawanan</string>
     <string id="matchHalfTimeTitle">Dua separuh masa</string>
+    <string id="matchBreakDurationTitle">Tempoh rehat</string>
     <string id="settingMatchLengthMinutesTitle">Tempoh perlawanan lalai (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Rehat separuh masa (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Amaran sebelum babak tamat (min, 0 = mati)</string>
 </strings>

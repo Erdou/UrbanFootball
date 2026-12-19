@@ -128,8 +128,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         maybeExpireScoreUndoWindow();
         maybeExpireScoreAdjustMode();
         maybeExpireExclusionPicker();
-        syncExclusionClock();
         dispatchMatchEvents(_matchTimer.update(System.getTimer()));
+        syncExclusionClock();
         // Exclusion alerts go first; match pulses wait for them, and goalie overtime pulses wait for both.
         maybeAlertExclusionEnd();
         if (!maybePulseMatchAlert()) {
@@ -549,8 +549,16 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     // Single place deciding whether exclusion countdowns run (match clock stoppages can join here).
+    // Exclusions only run while the ball is in play: like temporary dismissals in the laws of the game,
+    // the rest is served after half-time, and nothing counts after full time.
     function shouldExclusionClockRun() {
-        return activityStarted && isRecording;
+        return activityStarted && isRecording && isMatchInPlay();
+    }
+
+    // False during the half-time break and after full time; always true in count-up mode once started.
+    function isMatchInPlay() {
+        var phase = _matchTimer.getPhase();
+        return phase != UrbanFootballMatch.PHASE_BREAK && phase != UrbanFootballMatch.PHASE_FINISHED;
     }
 
     function syncExclusionClock() as Void {

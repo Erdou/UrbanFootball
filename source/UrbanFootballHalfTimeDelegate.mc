@@ -6,8 +6,13 @@ class UrbanFootballHalfTimeDelegate extends UrbanFootballGoalieModeDelegate {
     }
 
     function confirmSelection() as Void {
-        _app.setMatchHalfTimeEnabled(_view.isTimerEnabledSelection());
-        _app.openGoalieModeView(false);
+        if (_view.isTimerEnabledSelection()) {
+            _app.setMatchHalfTimeEnabled(true);
+            _app.openBreakDurationView();
+        } else {
+            _app.setMatchHalfTimeEnabled(false);
+            _app.openGoalieModeView(false);
+        }
     }
 
     function handleBackAction() as Void {

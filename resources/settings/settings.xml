@@ -20,10 +20,6 @@
              title="@Strings.settingMatchLengthMinutesTitle">
         <settingConfig type="numeric" min="1" max="99" />
     </setting>
-    <setting propertyKey="@Properties.matchBreakMinutes"
-             title="@Strings.settingMatchBreakMinutesTitle">
-        <settingConfig type="numeric" min="0" max="30" />
-    </setting>
     <setting propertyKey="@Properties.matchPreAlertMinutes"
              title="@Strings.settingMatchPreAlertMinutesTitle">
         <settingConfig type="numeric" min="0" max="10" />

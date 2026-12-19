@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Wedstrijdtimer</string>
     <string id="matchDurationTitle">Wedstrijdduur</string>
     <string id="matchHalfTimeTitle">Rust</string>
+    <string id="matchBreakDurationTitle">Duur van de rust</string>
     <string id="settingMatchLengthMinutesTitle">Standaard wedstrijdduur (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Duur van de rust (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Waarschuwing voor einde periode (min, 0 = uit)</string>
 </strings>

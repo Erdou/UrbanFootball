@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Mjerač utakmice</string>
     <string id="matchDurationTitle">Trajanje utakmice</string>
     <string id="matchHalfTimeTitle">Poluvrijeme</string>
+    <string id="matchBreakDurationTitle">Trajanje odmora</string>
     <string id="settingMatchLengthMinutesTitle">Zadano trajanje utakmice (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Odmor na poluvremenu (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Upozorenje prije kraja dijela (min, 0 = isključeno)</string>
 </strings>

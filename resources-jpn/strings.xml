@@ -46,7 +46,7 @@
     <string id="matchModeTitle">試合タイマー</string>
     <string id="matchDurationTitle">試合時間</string>
     <string id="matchHalfTimeTitle">ハーフタイム</string>
+    <string id="matchBreakDurationTitle">休憩時間</string>
     <string id="settingMatchLengthMinutesTitle">既定の試合時間(分)</string>
-    <string id="settingMatchBreakMinutesTitle">ハーフタイムの休憩(分)</string>
     <string id="settingMatchPreAlertMinutesTitle">ピリオド終了前の通知(分、0 = オフ)</string>
 </strings>

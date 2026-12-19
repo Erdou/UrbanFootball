@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Otteluajastin</string>
     <string id="matchDurationTitle">Ottelun kesto</string>
     <string id="matchHalfTimeTitle">Puoliaika</string>
+    <string id="matchBreakDurationTitle">Tauon kesto</string>
     <string id="settingMatchLengthMinutesTitle">Ottelun oletuskesto (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Puoliajan tauko (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Varoitus ennen erän loppua (min, 0 = pois)</string>
 </strings>

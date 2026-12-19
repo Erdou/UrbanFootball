@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Таймер за мача</string>
     <string id="matchDurationTitle">Продължителност на мача</string>
     <string id="matchHalfTimeTitle">Полувреме</string>
+    <string id="matchBreakDurationTitle">Продължителност на почивката</string>
     <string id="settingMatchLengthMinutesTitle">Стандартна продължителност на мача (мин)</string>
-    <string id="settingMatchBreakMinutesTitle">Почивка на полувремето (мин)</string>
     <string id="settingMatchPreAlertMinutesTitle">Предупреждение преди края на периода (мин, 0 = изкл.)</string>
 </strings>

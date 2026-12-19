@@ -46,7 +46,7 @@
     <string id="matchModeTitle">경기 타이머</string>
     <string id="matchDurationTitle">경기 시간</string>
     <string id="matchHalfTimeTitle">하프타임</string>
+    <string id="matchBreakDurationTitle">휴식 시간</string>
     <string id="settingMatchLengthMinutesTitle">기본 경기 시간(분)</string>
-    <string id="settingMatchBreakMinutesTitle">하프타임 휴식(분)</string>
     <string id="settingMatchPreAlertMinutesTitle">피리어드 종료 전 알림(분, 0 = 끄기)</string>
 </strings>

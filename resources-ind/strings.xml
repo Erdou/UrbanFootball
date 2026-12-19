@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Timer pertandingan</string>
     <string id="matchDurationTitle">Durasi pertandingan</string>
     <string id="matchHalfTimeTitle">Dua babak</string>
+    <string id="matchBreakDurationTitle">Durasi jeda</string>
     <string id="settingMatchLengthMinutesTitle">Durasi pertandingan bawaan (mnt)</string>
-    <string id="settingMatchBreakMinutesTitle">Jeda turun minum (mnt)</string>
     <string id="settingMatchPreAlertMinutesTitle">Peringatan sebelum babak berakhir (mnt, 0 = mati)</string>
 </strings>

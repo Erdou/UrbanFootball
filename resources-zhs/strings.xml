@@ -46,7 +46,7 @@
     <string id="matchModeTitle">比赛计时器</string>
     <string id="matchDurationTitle">比赛时长</string>
     <string id="matchHalfTimeTitle">分上下半场</string>
+    <string id="matchBreakDurationTitle">休息时长</string>
     <string id="settingMatchLengthMinutesTitle">默认比赛时长(分钟)</string>
-    <string id="settingMatchBreakMinutesTitle">中场休息(分钟)</string>
     <string id="settingMatchPreAlertMinutesTitle">时段结束前提醒(分钟,0 = 关闭)</string>
 </strings>

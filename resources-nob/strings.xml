@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Kamp-timer</string>
     <string id="matchDurationTitle">Kamplengde</string>
     <string id="matchHalfTimeTitle">To omganger</string>
+    <string id="matchBreakDurationTitle">Pauselengde</string>
     <string id="settingMatchLengthMinutesTitle">Standard kamplengde (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Pause mellom omgangene (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Varsel før periodeslutt (min, 0 = av)</string>
 </strings>

@@ -34,12 +34,13 @@ class UrbanFootballApp extends Application.AppBase {
     var _exclusionsEnabled = false;
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     // Match timer: chosen on the watch before the goalie timer, off by default (count-up game time).
-    // The duration screen starts from the Garmin Connect default; break and warning come from settings.
+    // The duration screen starts from the Garmin Connect default and the break screen from a share of
+    // the match length; the warning before a period ends comes from settings.
     var _matchTimerEnabled = false;
     var _matchDurationMinutes = null;
     var _matchHalfTimeEnabled = true;
+    var _matchBreakMinutes = null;
     var _matchDefaultMinutes = 90;
-    var _matchBreakMinutes = 5;
     var _matchPreAlertMinutes = 2;
 
     function initialize() {
@@ -93,7 +94,6 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 99);
-        _matchBreakMinutes = readNumberSetting("matchBreakMinutes", 5, 0, 30);
         _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
     }
 
@@ -141,10 +141,15 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         var periodCount = 0;
+        var breakMinutes = 0;
         if (_matchTimerEnabled) {
-            periodCount = _matchHalfTimeEnabled ? 2 : 1;
+            periodCount = 1;
+            if (_matchHalfTimeEnabled) {
+                periodCount = 2;
+                breakMinutes = getMatchBreakMinutes();
+            }
         }
-        _mainView.configureMatchTimer(periodCount, getMatchDurationMinutes(), _matchBreakMinutes, _matchPreAlertMinutes);
+        _mainView.configureMatchTimer(periodCount, getMatchDurationMinutes(), breakMinutes, _matchPreAlertMinutes);
     }
 
     function setMatchTimerEnabled(enabled) as Void {
@@ -152,12 +157,17 @@ class UrbanFootballApp extends Application.AppBase {
     }
 
     function setMatchDurationMinutes(minutes) as Void {
+        var previous = getMatchDurationMinutes();
         if (minutes < 1) {
             _matchDurationMinutes = 1;
         } else if (minutes > 99) {
             _matchDurationMinutes = 99;
         } else {
             _matchDurationMinutes = minutes;
+        }
+        if (_matchDurationMinutes != previous) {
+            // A new match length brings back the proportional break.
+            _matchBreakMinutes = null;
         }
     }
 
@@ -171,6 +181,28 @@ class UrbanFootballApp extends Application.AppBase {
 
     function setMatchHalfTimeEnabled(enabled) as Void {
         _matchHalfTimeEnabled = enabled;
+    }
+
+    function setMatchBreakMinutes(minutes) as Void {
+        if (minutes < 1) {
+            _matchBreakMinutes = 1;
+        } else if (minutes > 99) {
+            _matchBreakMinutes = 99;
+        } else {
+            _matchBreakMinutes = minutes;
+        }
+    }
+
+    // Half-time break: 15 min for a 90 min match, in proportion otherwise (match / 6, nearest minute, at least 1).
+    function getMatchBreakMinutes() {
+        if (_matchBreakMinutes != null) {
+            return _matchBreakMinutes;
+        }
+        var minutes = (getMatchDurationMinutes() + 3) / 6;
+        if (minutes < 1) {
+            minutes = 1;
+        }
+        return minutes;
     }
 
     function openMatchModeView() as Void {
@@ -188,6 +220,12 @@ class UrbanFootballApp extends Application.AppBase {
     function openHalfTimeView() as Void {
         var view = new UrbanFootballHalfTimeView(_matchHalfTimeEnabled);
         var delegate = new UrbanFootballHalfTimeDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function openBreakDurationView() as Void {
+        var view = new UrbanFootballBreakDurationView(getMatchBreakMinutes());
+        var delegate = new UrbanFootballBreakDurationDelegate(self, view);
         WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
@@ -292,10 +330,12 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         // Back to the previous setup question.
-        if (_matchTimerEnabled) {
-            openHalfTimeView();
-        } else {
+        if (!_matchTimerEnabled) {
             openMatchModeView();
+        } else if (_matchHalfTimeEnabled) {
+            openBreakDurationView();
+        } else {
+            openHalfTimeView();
         }
     }
 

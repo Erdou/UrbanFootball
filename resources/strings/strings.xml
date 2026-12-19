@@ -49,7 +49,7 @@
     <string id="matchModeTitle">Match timer</string>
     <string id="matchDurationTitle">Match duration</string>
     <string id="matchHalfTimeTitle">Half-time</string>
+    <string id="matchBreakDurationTitle">Break duration</string>
     <string id="settingMatchLengthMinutesTitle">Default match length (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Half-time break (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Warning before period end (min, 0 = off)</string>
 </strings>

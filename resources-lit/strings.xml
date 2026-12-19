@@ -46,7 +46,7 @@
     <string id="matchModeTitle">Rungtynių laikmatis</string>
     <string id="matchDurationTitle">Rungtynių trukmė</string>
     <string id="matchHalfTimeTitle">Du kėliniai</string>
+    <string id="matchBreakDurationTitle">Pertraukos trukmė</string>
     <string id="settingMatchLengthMinutesTitle">Numatytoji rungtynių trukmė (min)</string>
-    <string id="settingMatchBreakMinutesTitle">Pertrauka tarp kėlinių (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Įspėjimas prieš kėlinio pabaigą (min, 0 = išjungta)</string>
 </strings>
