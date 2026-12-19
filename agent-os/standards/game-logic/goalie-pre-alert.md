@@ -26,7 +26,7 @@ The overtime pulse is a light single tick repeated every second; the pre-alert i
 - Only check when: goalie timer enabled AND recording AND `Attention has :vibrate` AND threshold > 0
 - Arm only after the countdown is seen above the threshold, so a delay >= the goalie duration never fires
 - Fire once per cycle, when `0 < remaining <= threshold` while armed
-- Re-arm (`armed = false`, `fired = false`) on every new cycle: activity start, reset, duration/mode change
+- Re-arm (`armed = false`, `fired = false`) on every new cycle: activity start, reset, duration/mode change, new match (`startNewMatch()`)
 - Keep both flags across pause and resume, so pausing never triggers or repeats the warning
 - A threshold changed mid-cycle re-evaluates `armed` against the new value; it never fires instantly
 - Zero and below belong to the overtime pulse; the pre-alert never fires there

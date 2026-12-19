@@ -46,4 +46,4 @@ function resetGoalieTimer() {
 - `_goaliePausedRemainingSeconds` is only a snapshot used during pause
 - On resume, reconstruct `goalieTimerStart` from the snapshot, don't use the snapshot as a new countdown base
 - Clear alert state (`_lastGoalieAlertAt`) on pause, resume, and reset
-- Re-arm the pre-alert (`rearmGoaliePreAlert()`) on reset and activity start only, not on pause or resume (see goalie-pre-alert)
+- Re-arm the pre-alert (`rearmGoaliePreAlert()`) wherever the goalie countdown restarts (activity start, reset, new match), not on pause or resume (see goalie-pre-alert)

@@ -394,6 +394,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             _goaliePausedRemainingSeconds = goalieTimerDurationSeconds;
         }
         _lastGoalieAlertAt = null;
+        rearmGoaliePreAlert();
         triggerStartAnimation();
         return true;
     }
