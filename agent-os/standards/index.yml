@@ -40,7 +40,7 @@ ui:
   renderer-pattern:
     description: Stateless renderer classes for non-trivial drawing logic
   responsive-layout:
-    description: Two-tier layout with height < 280 breakpoint for small screens
+    description: Fixed pixel layout up to 280 px, scaled and font-aware layout on taller screens
   timer-state-expiration:
     description: Dual-trigger pattern for time-limited UI states
   view-caching-strategy:
