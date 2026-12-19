@@ -67,6 +67,7 @@ Features that act per period (laps, foul counters, side switch, end-of-match sum
 | Pause (START while recording) | `pauseMatchTimer()`: flushes due transitions, then stops the clock |
 | Resume (pause menu or START) | `resumeMatchTimer()` |
 | Save / discard | `resetMatchTimer()` |
+| New match (pause menu, same activity) | `restartMatchTimer()`: reset, latest format, kick-off |
 | Every refresh tick (1 s) | `update()` + dispatch, then one match alert pulse |
 | Settings / main view opened | `configureMatchTimer(periodCount, matchMinutes, break, warning)`: ignored after kick-off |
 

@@ -199,7 +199,7 @@ Play several matches in a row without stopping the recording: each match keeps i
 3. The match list opens. Press **START**, or tap the green **+** next to it.
 4. The **New match?** screen asks for confirmation. Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
 
-The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. Running temporary exclusions are cleared, without their end-of-exclusion buzz. The match you just finished is closed with its score.
+The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. With the match timer on, it starts again from the first half with the same duration, half-time and break. Running temporary exclusions are cleared, without their end-of-exclusion buzz. The match you just finished is closed with its score.
 
 Start the new match when it kicks off: until then, stay on the pause menu (the activity stays paused) or keep the previous match running.
 

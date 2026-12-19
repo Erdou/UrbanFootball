@@ -90,6 +90,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _matchAlertPulsesLeft = 0;
     var _matchAlertPulseMs = 0;
     var _requestedMatchAlert = MATCH_ALERT_NONE;
+    // Latest format requested by the App, kept for the next match of the activity.
+    var _matchFormat = null;
 
     var _refreshTimer;
     var _startAnimationTimer;
@@ -157,6 +159,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (periodCount > 0) {
             periodSeconds = (matchMinutes * 60) / periodCount;
         }
+        _matchFormat = [periodCount, periodSeconds, breakMinutes * 60, preAlertMinutes * 60];
         _matchTimer.configure(periodCount, periodSeconds, breakMinutes * 60, preAlertMinutes * 60);
     }
 
@@ -183,6 +186,20 @@ class UrbanFootballActivityView extends WatchUi.View {
     function resetMatchTimer() as Void {
         _matchTimer.reset();
         _matchAlertPulsesLeft = 0;
+    }
+
+    // "New match" in the same activity: the latest format starts again from its first period.
+    function restartMatchTimer() as Void {
+        var now = System.getTimer();
+        resetMatchTimer();
+        if (_matchFormat != null) {
+            var format = _matchFormat as Lang.Array<Lang.Number>;
+            _matchTimer.configure(format[0], format[1], format[2], format[3]);
+        }
+        dispatchMatchEvents(_matchTimer.kickOff(now));
+        if (!isRecording) {
+            _matchTimer.pause(now);
+        }
     }
 
     function dispatchMatchEvents(events as Lang.Array<Lang.Array<Lang.Number> >) as Void {
@@ -541,6 +558,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         clearScoreAdjustMode();
         // Exclusions belong to the match: running countdowns and their pending end alerts are dropped.
         clearExclusions();
+        restartMatchTimer();
         syncScoreToFit();
 
         _kickOffTimerMs = getSessionTimerMs(Activity.getActivityInfo());
