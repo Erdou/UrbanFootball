@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Durée d’exclusion (min)</string>
     <string id="exclusionPickerLabel">Exclusion</string>
     <string id="exclusionScoreAdjustHint">Exclusion : START</string>
+    <string id="matchListTitle">Matchs</string>
+    <string id="newMatchConfirmTitle">Nouveau match ?</string>
     <string id="settingWarmUpTitle">Échauffement avant le coup d’envoi</string>
     <string id="warmUpTitle">Échauffement</string>
     <string id="warmUpKickOffHint">BACK : coup d’envoi</string>

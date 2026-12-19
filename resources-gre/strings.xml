@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Διάρκεια αποβολής (λ)</string>
     <string id="exclusionPickerLabel">Αποβολή</string>
     <string id="exclusionScoreAdjustHint">Αποβολή: START</string>
+    <string id="matchListTitle">Αγώνες</string>
+    <string id="newMatchConfirmTitle">Νέος αγώνας;</string>
     <string id="settingWarmUpTitle">Προθέρμανση πριν από τη σέντρα</string>
     <string id="warmUpTitle">Προθέρμανση</string>
     <string id="warmUpKickOffHint">BACK: σέντρα</string>

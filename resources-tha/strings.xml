@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">ระยะเวลาพักการเล่น (นาที)</string>
     <string id="exclusionPickerLabel">พักการเล่น</string>
     <string id="exclusionScoreAdjustHint">พักการเล่น: START</string>
+    <string id="matchListTitle">รายการแมตช์</string>
+    <string id="newMatchConfirmTitle">แมตช์ใหม่?</string>
     <string id="settingWarmUpTitle">วอร์มอัพก่อนเริ่มเกม</string>
     <string id="warmUpTitle">วอร์มอัพ</string>
     <string id="warmUpKickOffHint">BACK: เริ่มเกม</string>

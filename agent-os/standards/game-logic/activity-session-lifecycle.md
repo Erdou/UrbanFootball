@@ -19,6 +19,7 @@ App launch → No session (session = null, activityStarted = false)
        ├─ Press START again → Pause (isRecording = false, session stays alive)
        ├─ Navigate to settings → Session persists (view cached)
        ├─ Resume from pause → session.start() (no markActivityStarted)
+       ├─ New match (pause menu → Matches → confirm) → session.start() + startNewMatch()
        ├─ Save → session.stop() + session.save() + exit
        └─ Discard → session.stop() + session.discard() + exit
 ```
@@ -43,7 +44,7 @@ if (firstStart) {
 ## Warm-up and laps
 
 - `activityStarted` means "match kicked off". During the warm-up it stays `false`, so scoring, the goalie timer, the game clock and exclusions (`canStartExclusionCommand()`, `shouldExclusionClockRun()`) stay idle with no extra guard; `kickOff()` also clears exclusions so the match starts clean; `isWarmUpActive()` tells the warm-up apart from the pre-start screen.
-- The game clock is the session timer minus `_kickOffTimerMs` (the timer value at kick-off, 0 without a warm-up).
+- The game clock is the session timer minus `_kickOffTimerMs`, set at kick-off after the warm-up and again at each new match (0 for a first match without warm-up).
 - `UrbanFootballActivityView.addSessionLap()` is the only place that calls `session.addLap()`. It returns `false` (no lap) without a session or while paused. Any feature that splits the recording (kick-off, periods, several matches) goes through it.
 
 ## Rules
@@ -52,6 +53,8 @@ if (firstStart) {
 - `activityStarted` flag is set once (first start) and never reset until save/discard
 - GPS mode is re-applied at session creation to ensure correct state
 - The session is attached with `_view.setRecordingSession()`, which also creates the FIT score fields (`UrbanFootballFitContributor`) before the first `start()`
-- Every score change (increment, undo, Score Adjust decrement) calls `syncScoreToFit()` so the FIT session fields always match the screen
+- Every score change (increment, undo, Score Adjust decrement) calls `syncScoreToFit()` so the FIT fields always match the screen: lap fields = score of the match being played, session fields = that score plus the finished matches' goals
+- FIT laps only go through `_view.addSessionLap()` (returns false without a session, while paused, or if `addLap()` throws); a new match calls it after the session has resumed
+- "New match" keeps the session and `activityStarted`: it closes the match's lap, records its score in `matchHistory`, and restarts score, game clock (`_kickOffTimerMs`) and goalie timer (see match-history-model)
 - View caching preserves scores, timers, and session across settings trips
-- Save/discard fully resets state through `clearRecordingSession()`: session = null, FIT contributor = null, isRecording = false, activityStarted = false, warm-up cleared (`clearWarmUp()`)
+- Save/discard fully resets state through `clearRecordingSession()`: session = null, FIT contributor = null, isRecording = false, activityStarted = false, match history cleared, game clock offset = 0, warm-up cleared (`clearWarmUp()`)

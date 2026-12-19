@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Durasi pengusiran (mnt)</string>
     <string id="exclusionPickerLabel">Pengusiran</string>
     <string id="exclusionScoreAdjustHint">Pengusiran: START</string>
+    <string id="matchListTitle">Pertandingan</string>
+    <string id="newMatchConfirmTitle">Pertandingan baru?</string>
     <string id="settingWarmUpTitle">Pemanasan sebelum sepak mula</string>
     <string id="warmUpTitle">Pemanasan</string>
     <string id="warmUpKickOffHint">BACK: sepak mula</string>

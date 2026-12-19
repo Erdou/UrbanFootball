@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">İhraç süresi (dk)</string>
     <string id="exclusionPickerLabel">İhraç</string>
     <string id="exclusionScoreAdjustHint">İhraç: START</string>
+    <string id="matchListTitle">Maçlar</string>
+    <string id="newMatchConfirmTitle">Yeni maç?</string>
     <string id="settingWarmUpTitle">Başlama vuruşundan önce ısınma</string>
     <string id="warmUpTitle">Isınma</string>
     <string id="warmUpKickOffHint">BACK: başlama vuruşu</string>

@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Utvisningstid (min)</string>
     <string id="exclusionPickerLabel">Utvisning</string>
     <string id="exclusionScoreAdjustHint">Utvisning: START</string>
+    <string id="matchListTitle">Matcher</string>
+    <string id="newMatchConfirmTitle">Ny match?</string>
     <string id="settingWarmUpTitle">Uppvärmning före avspark</string>
     <string id="warmUpTitle">Uppvärmning</string>
     <string id="warmUpKickOffHint">BACK: avspark</string>

@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Trajanje izključitve (min)</string>
     <string id="exclusionPickerLabel">Izključitev</string>
     <string id="exclusionScoreAdjustHint">Izključitev: START</string>
+    <string id="matchListTitle">Tekme</string>
+    <string id="newMatchConfirmTitle">Nova tekma?</string>
     <string id="settingWarmUpTitle">Ogrevanje pred začetnim udarcem</string>
     <string id="warmUpTitle">Ogrevanje</string>
     <string id="warmUpKickOffHint">BACK: začetni udarec</string>

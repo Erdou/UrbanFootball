@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Tempoh penyingkiran (min)</string>
     <string id="exclusionPickerLabel">Penyingkiran</string>
     <string id="exclusionScoreAdjustHint">Penyingkiran: START</string>
+    <string id="matchListTitle">Perlawanan</string>
+    <string id="newMatchConfirmTitle">Perlawanan baharu?</string>
     <string id="settingWarmUpTitle">Pemanasan sebelum sepak mula</string>
     <string id="warmUpTitle">Pemanasan</string>
     <string id="warmUpKickOffHint">BACK: sepak mula</string>

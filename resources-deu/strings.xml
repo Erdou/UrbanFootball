@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Dauer der Zeitstrafe (min)</string>
     <string id="exclusionPickerLabel">Zeitstrafe</string>
     <string id="exclusionScoreAdjustHint">Zeitstrafe: START</string>
+    <string id="matchListTitle">Spiele</string>
+    <string id="newMatchConfirmTitle">Neues Spiel?</string>
     <string id="settingWarmUpTitle">Aufwärmen vor dem Anstoß</string>
     <string id="warmUpTitle">Aufwärmen</string>
     <string id="warmUpKickOffHint">BACK: Anstoß</string>
