@@ -677,7 +677,11 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
 
-        addSessionLap();
+        // The warm-up lap closes with 0-0 in its lap fields, held like a finished match's (see startNewMatch).
+        releaseLapFields();
+        if (addSessionLap()) {
+            _lapFieldsHeldUntil = System.getTimer() + LAP_FIELDS_HOLD_MS;
+        }
         _kickOffTimerMs = getSessionTimerMs(Activity.getActivityInfo());
         _warmUpActive = false;
         markActivityStarted();
