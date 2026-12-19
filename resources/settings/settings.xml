@@ -35,7 +35,7 @@
     <!-- Match timer -->
     <setting propertyKey="@Properties.matchLengthMinutes"
              title="@Strings.settingMatchLengthMinutesTitle">
-        <settingConfig type="numeric" min="1" max="99" />
+        <settingConfig type="numeric" min="1" max="120" />
     </setting>
     <setting propertyKey="@Properties.matchPreAlertMinutes"
              title="@Strings.settingMatchPreAlertMinutesTitle">

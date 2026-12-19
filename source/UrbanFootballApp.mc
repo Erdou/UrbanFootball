@@ -112,7 +112,7 @@ class UrbanFootballApp extends Application.AppBase {
             _matchTheme = MATCH_THEME_LIGHT;
         }
 
-        _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 99);
+        _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 120);
         _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
     }
 
@@ -178,8 +178,8 @@ class UrbanFootballApp extends Application.AppBase {
     function setMatchDurationMinutes(minutes) as Void {
         if (minutes < 1) {
             _matchDurationMinutes = 1;
-        } else if (minutes > 99) {
-            _matchDurationMinutes = 99;
+        } else if (minutes > 120) {
+            _matchDurationMinutes = 120;
         } else {
             _matchDurationMinutes = minutes;
         }
