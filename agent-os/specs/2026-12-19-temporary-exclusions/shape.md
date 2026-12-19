@@ -10,10 +10,16 @@ several at once, distinct vibration when each one ends. Optional and invisible b
 - **Settings (Garmin Connect):** `enableExclusions` (boolean, default `false`) and
   `exclusionDurationMinutes` (numeric 1–20, default 2). With the feature off, input handling,
   layout and vibrations are unchanged (`exclusionRows` is `null`, DOWN long press still scores).
-- **Command (buttons only):** long-press DOWN (≥ 550 ms, measured on release like UP) opens a
-  modal picker for 5 s. In the picker UP = left team, DOWN = right team (same mapping as scoring),
-  BACK or START close it (START never pauses there), long-press UP still enters Score Adjust Mode.
-  Opening the picker clears the score undo window and Score Adjust Mode.
+- **Command (buttons only):** hold UP (Score Adjust Mode, the long press that reaches the app on
+  every 5-button watch), then START opens a modal picker for 5 s. In the picker UP = left team,
+  DOWN = right team (same mapping as scoring), BACK or START close it (START never pauses there).
+  With the feature enabled, START in Score Adjust Mode no longer decreases the score (DOWN still
+  does) and the game line shows the reminder `Exclusion: START`. With it disabled, Score Adjust Mode
+  is unchanged.
+- **Rejected: holding DOWN.** On the owner's fenix 7 Pro it opens the watch's music controls before
+  the app gets the key (a ~0.5 s press reaches the app as a short press, ~1 s opens music). The
+  simulator does not reproduce this firmware hot key, and the SDK guidelines only document the
+  LIGHT and UP holds on 5-button watches.
 - **Touch:** holding the screen opens the same picker, then a tap on a half picks the team.
   This is the only path on two-button watches; it is disabled with the touchscreen setting.
 - **Limit:** 2 running exclusions per team (a five-a-side team keeps three players; two

@@ -54,7 +54,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `UP` short press: +1 left score
 - `UP` long press: enter Score Adjust Mode
 - `DOWN` short press: +1 right score
-- `DOWN` long press (exclusions enabled): open the exclusion picker, then `UP` = left team, `DOWN` = right team
+- `START` in Score Adjust Mode (exclusions enabled): open the exclusion picker, then `UP` = left team, `DOWN` = right team
 - `DOWN` in Score Adjust Mode: -1 selected score
 - `START` or `ENTER`: start/stop activity recording
 - `ESC` short press: reset goalie timer

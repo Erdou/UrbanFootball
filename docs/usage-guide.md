@@ -80,18 +80,20 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 
 | Action | How |
 |---|---|
-| Open the exclusion picker | **Hold DOWN** (about half a second, then release), or **hold the screen** (touchscreen) |
+| Open the exclusion picker | **Hold UP** (Score Adjust Mode), then press **START**; or **hold the screen** (touchscreen) |
 | Exclude a player from the **left** team | In the picker, press **UP** or tap the **left half** |
 | Exclude a player from the **right** team | In the picker, press **DOWN** or tap the **right half** |
 | Close the picker without excluding | **BACK**, **START**, or wait 5 seconds |
 
+- In Score Adjust Mode, the game line shows the reminder `Exclusion: START` while the feature is enabled. START opens the picker instead of decreasing the score there; DOWN still decreases it.
 - While the picker is open, the game line shows the exclusion length (for example `Exclusion 2:00`) and the teams that can still take an exclusion have their score highlighted in orange.
 - Each running exclusion shows its remaining time in red under the team's score, soonest first. When two countdowns do not fit side by side, they are stacked; when there is no room for that either (Venu Sq 2), the soonest one is shown with the number of other running exclusions, for example `0:32 +1`.
 - Up to **2 exclusions per team** run at the same time. A third one is refused with a double short buzz.
 - When an exclusion ends, the watch gives **three long buzzes**. Exclusions ending at nearly the same time are announced one after the other, and goalie overtime pulses wait until the alert is over.
 - Exclusions pause with the activity (like the goalie timer) and resume when you resume it. Saving or discarding the activity clears them.
-- Opening the picker does not score: holding DOWN no longer adds a right goal once the feature is enabled (a short press still does). While the picker is open, **START does not pause**; press it again once the picker is closed.
-- Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70, D2 Air X10) can only open the picker by holding the screen, so exclusions are not available there when the touchscreen is disabled.
+- While the picker is open, **START does not pause**; press it again once the picker is closed.
+- Holding DOWN is not used: on fenix, epix and Forerunner watches it opens the watch's own music controls.
+- Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70, D2 Air X10): hold the bottom button (Score Adjust Mode, where available), press the top button, then tap the team's half; or hold the screen, then tap. Exclusions are not available there when the touchscreen is disabled.
 
 ---
 
@@ -116,9 +118,10 @@ All five physical buttons on the watch:
 |---|---|---|
 | **START** (center) | Start / pause recording | — |
 | **UP** (top-left) | +1 left score | Enter Score Adjust Mode |
-| **DOWN** (bottom-left) | +1 right score | Open exclusion picker (when enabled) |
+| **DOWN** (bottom-left) | +1 right score | — |
 | **BACK** (bottom-right) | Reset goalie timer | Open goalie timer config |
 | **BACK** in pause menu | Resume activity | — |
+| **START** in Score Adjust Mode (exclusions enabled) | Open exclusion picker | — |
 | **UP / DOWN** in exclusion picker | Exclude left / right team | — |
 
 ---
