@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">להתעלם?</string>
     <string id="pauseSavedTitle">הפעילות נשמרה</string>
     <string id="pauseDiscardedTitle">הפעילות בוטלה</string>
+    <string id="goalTimelineTitle">שערים</string>
+    <string id="goalTimelineEmpty">אין שערים</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football אולם</string>
     <string id="sessionNameOutdoor">Urban Football חוץ</string>

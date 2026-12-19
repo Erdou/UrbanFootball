@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">ละทิ้ง?</string>
     <string id="pauseSavedTitle">บันทึกกิจกรรมแล้ว</string>
     <string id="pauseDiscardedTitle">ละทิ้งกิจกรรมแล้ว</string>
+    <string id="goalTimelineTitle">ประตู</string>
+    <string id="goalTimelineEmpty">ไม่มีประตู</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football ในร่ม</string>
     <string id="sessionNameOutdoor">Urban Football กลางแจ้ง</string>

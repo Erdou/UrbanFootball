@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Відхилити?</string>
     <string id="pauseSavedTitle">Активність збережено</string>
     <string id="pauseDiscardedTitle">Активність відхилено</string>
+    <string id="goalTimelineTitle">Голи</string>
+    <string id="goalTimelineEmpty">Немає голів</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football В приміщенні</string>
     <string id="sessionNameOutdoor">Urban Football Надворі</string>

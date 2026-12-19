@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">무시할까요?</string>
     <string id="pauseSavedTitle">활동이 저장되었습니다</string>
     <string id="pauseDiscardedTitle">활동이 무시되었습니다</string>
+    <string id="goalTimelineTitle">골</string>
+    <string id="goalTimelineEmpty">골 없음</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football 실내</string>
     <string id="sessionNameOutdoor">Urban Football 실외</string>

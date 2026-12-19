@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Zavrzi?</string>
     <string id="pauseSavedTitle">Dejavnost shranjena</string>
     <string id="pauseDiscardedTitle">Dejavnost zavržena</string>
+    <string id="goalTimelineTitle">Goli</string>
+    <string id="goalTimelineEmpty">Ni golov</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Notri</string>
     <string id="sessionNameOutdoor">Urban Football Zunaj</string>

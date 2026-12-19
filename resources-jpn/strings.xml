@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">破棄しますか？</string>
     <string id="pauseSavedTitle">アクティビティを保存しました</string>
     <string id="pauseDiscardedTitle">アクティビティを破棄しました</string>
+    <string id="goalTimelineTitle">得点</string>
+    <string id="goalTimelineEmpty">得点なし</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football 屋内</string>
     <string id="sessionNameOutdoor">Urban Football 屋外</string>

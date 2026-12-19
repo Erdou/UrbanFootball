@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Odbaciti?</string>
     <string id="pauseSavedTitle">Aktivnost spremljena</string>
     <string id="pauseDiscardedTitle">Aktivnost odbačena</string>
+    <string id="goalTimelineTitle">Golovi</string>
+    <string id="goalTimelineEmpty">Nema golova</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Unutra</string>
     <string id="sessionNameOutdoor">Urban Football Vani</string>

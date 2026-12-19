@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Απόρριψη;</string>
     <string id="pauseSavedTitle">Η δραστηριότητα αποθηκεύτηκε</string>
     <string id="pauseDiscardedTitle">Η δραστηριότητα απορρίφθηκε</string>
+    <string id="goalTimelineTitle">Γκολ</string>
+    <string id="goalTimelineEmpty">Κανένα γκολ</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Εσωτερικό</string>
     <string id="sessionNameOutdoor">Urban Football Εξωτερικό</string>

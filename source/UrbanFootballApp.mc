@@ -437,6 +437,18 @@ class UrbanFootballApp extends Application.AppBase {
         openPauseMenuViewWithSelection(2);
     }
 
+    function openGoalTimelineView() as Void {
+        ensureMainActivityComponents();
+        // Fresh view each time: the list opens at the first goal.
+        var view = new UrbanFootballGoalTimelineView(_mainView.goalTimeline);
+        var delegate = new UrbanFootballGoalTimelineDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function returnToPauseMenuFromGoalTimeline() as Void {
+        openPauseMenuViewWithSelection(3);
+    }
+
     function openMatchListView() as Void {
         ensureMainActivityComponents();
         // Fresh view each time: the list opens on the match being played. The score cannot change
@@ -452,7 +464,7 @@ class UrbanFootballApp extends Application.AppBase {
     }
 
     function returnToPauseMenuFromMatchList() as Void {
-        openPauseMenuViewWithSelection(3);
+        openPauseMenuViewWithSelection(4);
     }
 
     function openNewMatchConfirmView() as Void {
