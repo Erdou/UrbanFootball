@@ -47,6 +47,9 @@ like every other match screen color; renderers never hard-code them.
   ends sit inside the screen, a panel that reaches the gauge rows follows the gauge's inner circle
   along its whole outer edge. Edged and empty panels shrink the whole shape, steps included, so the
   edge is always closed.
+- If a layout leaves no room between the score and the exclusion countdowns (Venu Sq 2 with the
+  clock), `drawPanels` reports it and the countdowns on a colored side are outlined in the background
+  color; never recolor them (red is their meaning).
 - Low-power (AMOLED always-on) layouts never draw team panels.
 
 ## Devices
