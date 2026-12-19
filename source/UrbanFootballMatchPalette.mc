@@ -25,6 +25,8 @@ class UrbanFootballMatchPalette {
     var scoreAdjust;
     var goalie;
     var goalieOvertime;
+    // Running exclusion countdowns under each score.
+    var exclusionCountdown;
     // Heart rate gauge arcs; zones 2 to 5 also color the heart glyph.
     var heartRateZone1;
     var heartRateZone2;
@@ -48,6 +50,7 @@ class UrbanFootballMatchPalette {
         scoreAdjust = SCORE_ADJUST_ORANGE;
         goalie = Graphics.COLOR_YELLOW;
         goalieOvertime = Graphics.COLOR_RED;
+        exclusionCountdown = Graphics.COLOR_RED;
         recordingDot = Graphics.COLOR_GREEN;
         pausedDot = Graphics.COLOR_RED;
         pauseOverlay = Graphics.COLOR_RED;

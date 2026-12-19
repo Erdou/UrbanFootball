@@ -265,7 +265,8 @@ class UrbanFootballMainScreenRenderer {
                 gameTimeY,
                 Graphics.FONT_TINY,
                 exclusionRows[0],
-                exclusionRows[1]
+                exclusionRows[1],
+                palette.exclusionCountdown
             );
         }
 
