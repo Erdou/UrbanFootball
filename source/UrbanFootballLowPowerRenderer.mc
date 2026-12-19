@@ -15,10 +15,14 @@ class UrbanFootballLowPowerRenderer {
     const GAME_TIME_FONT = Graphics.FONT_TINY;
     const GOALIE_FONT = Graphics.FONT_SMALL;
     const CLOCK_FONT = Graphics.FONT_XTINY;
-    const SCORE_SEPARATOR_WIDTH = 16;
+    // Sizes in the 260 px reference layout, scaled through UrbanFootballLayout.
+    const LINE_GAP = 5;
+    const SCORE_SEPARATOR_WIDTH = 9;
+    const SCORE_SEPARATOR_GAP = 7;
+    // Kept thin on every screen: fewer lit pixels.
     const SCORE_SEPARATOR_HEIGHT = 2;
-    const SCORE_SEPARATOR_GAP = 12;
 
+    // Burn-in shift stays in real pixels whatever the screen size (Garmin suggests up to four).
     const SHIFT_STEPS = 8;
 
     function initialize() {
@@ -63,10 +67,9 @@ class UrbanFootballLowPowerRenderer {
         dc.setColor(BG_COLOR, BG_COLOR);
         dc.clear();
 
-        var gap = height * 2 / 100;
-        if (gap < 4) {
-            gap = 4;
-        }
+        var gap = UrbanFootballLayout.scaleY(LINE_GAP, height);
+        var separatorWidth = UrbanFootballLayout.scaleX(SCORE_SEPARATOR_WIDTH, width, height);
+        var separatorGap = UrbanFootballLayout.scaleX(SCORE_SEPARATOR_GAP, width, height);
 
         var topFont = showScore ? SCORE_FONT : TITLE_FONT;
         var topHeight = dc.getFontHeight(topFont);
@@ -86,38 +89,38 @@ class UrbanFootballLowPowerRenderer {
 
         dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
         if (showScore) {
-            // Centre each score so even two-digit scores keep SCORE_SEPARATOR_GAP around the dash.
-            var scoreOffset = (dc.getTextWidthInPixels("00", SCORE_FONT) / 2) + (SCORE_SEPARATOR_WIDTH / 2) + SCORE_SEPARATOR_GAP;
+            // Centre each score so even two-digit scores keep separatorGap around the dash.
+            var scoreOffset = (dc.getTextWidthInPixels("00", SCORE_FONT) / 2) + (separatorWidth / 2) + separatorGap;
             dc.drawText(centerX - scoreOffset, y, SCORE_FONT, scoreA.toString(), Graphics.TEXT_JUSTIFY_CENTER);
             dc.drawText(centerX + scoreOffset, y, SCORE_FONT, scoreB.toString(), Graphics.TEXT_JUSTIFY_CENTER);
             dc.fillRectangle(
-                centerX - (SCORE_SEPARATOR_WIDTH / 2),
+                centerX - (separatorWidth / 2),
                 y + (topHeight / 2) - (SCORE_SEPARATOR_HEIGHT / 2),
-                SCORE_SEPARATOR_WIDTH,
+                separatorWidth,
                 SCORE_SEPARATOR_HEIGHT
             );
         } else if (titleText != null) {
-            dc.drawText(centerX, y, TITLE_FONT, titleText, Graphics.TEXT_JUSTIFY_CENTER);
+            UrbanFootballLayout.drawFittedText(dc, centerX, y, TITLE_FONT, titleText, width, height);
         }
         y += topHeight;
 
         if (gameTimeText != null) {
             y += gap;
-            dc.drawText(centerX, y, GAME_TIME_FONT, gameTimeText, Graphics.TEXT_JUSTIFY_CENTER);
+            UrbanFootballLayout.drawFittedText(dc, centerX, y, GAME_TIME_FONT, gameTimeText, width, height);
             y += dc.getFontHeight(GAME_TIME_FONT);
         }
 
         if (goalieTimerEnabled) {
             y += gap;
             dc.setColor(goalieTimerOvertime ? ALERT_COLOR : TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(centerX, y, GOALIE_FONT, goalieTimeText, Graphics.TEXT_JUSTIFY_CENTER);
+            UrbanFootballLayout.drawFittedText(dc, centerX, y, GOALIE_FONT, goalieTimeText, width, height);
             y += dc.getFontHeight(GOALIE_FONT);
         }
 
         if (clockText != null) {
             y += gap;
             dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(centerX, y, CLOCK_FONT, clockText, Graphics.TEXT_JUSTIFY_CENTER);
+            UrbanFootballLayout.drawFittedText(dc, centerX, y, CLOCK_FONT, clockText, width, height);
         }
     }
 }
