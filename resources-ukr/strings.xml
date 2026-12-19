@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Показувати поточний час</string>
     <string id="fitScoreLeftLabel">Рахунок лівої команди</string>
     <string id="fitScoreRightLabel">Рахунок правої команди</string>
+    <string id="settingEnableExclusionsTitle">Тимчасові вилучення</string>
+    <string id="settingExclusionDurationTitle">Тривалість вилучення (хв)</string>
+    <string id="exclusionPickerLabel">Вилучення</string>
+    <string id="exclusionScoreAdjustHint">Вилучення: START</string>
     <string id="settingWarmUpTitle">Розминка перед початком матчу</string>
     <string id="warmUpTitle">Розминка</string>
     <string id="warmUpKickOffHint">BACK: початок матчу</string>

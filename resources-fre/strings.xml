@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Afficher l’heure</string>
     <string id="fitScoreLeftLabel">Score de l’équipe de gauche</string>
     <string id="fitScoreRightLabel">Score de l’équipe de droite</string>
+    <string id="settingEnableExclusionsTitle">Exclusions temporaires</string>
+    <string id="settingExclusionDurationTitle">Durée d’exclusion (min)</string>
+    <string id="exclusionPickerLabel">Exclusion</string>
+    <string id="exclusionScoreAdjustHint">Exclusion : START</string>
     <string id="settingWarmUpTitle">Échauffement avant le coup d’envoi</string>
     <string id="warmUpTitle">Échauffement</string>
     <string id="warmUpKickOffHint">BACK : coup d’envoi</string>

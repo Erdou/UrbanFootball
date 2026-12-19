@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">顯示目前時間</string>
     <string id="fitScoreLeftLabel">左側球隊得分</string>
     <string id="fitScoreRightLabel">右側球隊得分</string>
+    <string id="settingEnableExclusionsTitle">暫時罰下</string>
+    <string id="settingExclusionDurationTitle">罰下時長（分鐘）</string>
+    <string id="exclusionPickerLabel">罰下</string>
+    <string id="exclusionScoreAdjustHint">罰下: START</string>
     <string id="settingWarmUpTitle">開球前熱身</string>
     <string id="warmUpTitle">熱身</string>
     <string id="warmUpKickOffHint">BACK: 開球</string>

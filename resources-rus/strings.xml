@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Показывать текущее время</string>
     <string id="fitScoreLeftLabel">Счёт левой команды</string>
     <string id="fitScoreRightLabel">Счёт правой команды</string>
+    <string id="settingEnableExclusionsTitle">Временные удаления</string>
+    <string id="settingExclusionDurationTitle">Длительность удаления (мин)</string>
+    <string id="exclusionPickerLabel">Удаление</string>
+    <string id="exclusionScoreAdjustHint">Удаление: START</string>
     <string id="settingWarmUpTitle">Разминка перед началом матча</string>
     <string id="warmUpTitle">Разминка</string>
     <string id="warmUpKickOffHint">BACK: начало матча</string>

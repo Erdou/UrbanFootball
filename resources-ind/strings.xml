@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Tampilkan waktu saat ini</string>
     <string id="fitScoreLeftLabel">Skor tim kiri</string>
     <string id="fitScoreRightLabel">Skor tim kanan</string>
+    <string id="settingEnableExclusionsTitle">Pengusiran sementara</string>
+    <string id="settingExclusionDurationTitle">Durasi pengusiran (mnt)</string>
+    <string id="exclusionPickerLabel">Pengusiran</string>
+    <string id="exclusionScoreAdjustHint">Pengusiran: START</string>
     <string id="settingWarmUpTitle">Pemanasan sebelum sepak mula</string>
     <string id="warmUpTitle">Pemanasan</string>
     <string id="warmUpKickOffHint">BACK: sepak mula</string>

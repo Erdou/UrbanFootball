@@ -34,6 +34,10 @@
     <string id="settingShowTimeOfDayTitle">Prikaži trenutno vrijeme</string>
     <string id="fitScoreLeftLabel">Rezultat lijeve ekipe</string>
     <string id="fitScoreRightLabel">Rezultat desne ekipe</string>
+    <string id="settingEnableExclusionsTitle">Privremena isključenja</string>
+    <string id="settingExclusionDurationTitle">Trajanje isključenja (min)</string>
+    <string id="exclusionPickerLabel">Isključenje</string>
+    <string id="exclusionScoreAdjustHint">Isključenje: START</string>
     <string id="settingWarmUpTitle">Zagrijavanje prije početnog udarca</string>
     <string id="warmUpTitle">Zagrijavanje</string>
     <string id="warmUpKickOffHint">BACK: početni udarac</string>
