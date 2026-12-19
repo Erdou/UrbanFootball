@@ -38,4 +38,6 @@
     <string id="settingExclusionDurationTitle">Длительность удаления (мин)</string>
     <string id="exclusionPickerLabel">Удаление</string>
     <string id="exclusionScoreAdjustHint">Удаление: START</string>
+    <string id="matchListTitle">Матчи</string>
+    <string id="newMatchConfirmTitle">Новый матч?</string>
 </strings>

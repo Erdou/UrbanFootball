@@ -38,4 +38,6 @@
     <string id="settingExclusionDurationTitle">罚下时长（分钟）</string>
     <string id="exclusionPickerLabel">罚下</string>
     <string id="exclusionScoreAdjustHint">罚下: START</string>
+    <string id="matchListTitle">比赛列表</string>
+    <string id="newMatchConfirmTitle">新比赛？</string>
 </strings>

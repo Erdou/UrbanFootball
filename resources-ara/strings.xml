@@ -38,4 +38,6 @@
     <string id="settingExclusionDurationTitle">مدة الإيقاف (د)</string>
     <string id="exclusionPickerLabel">إيقاف</string>
     <string id="exclusionScoreAdjustHint">إيقاف: START</string>
+    <string id="matchListTitle">المباريات</string>
+    <string id="newMatchConfirmTitle">مباراة جديدة؟</string>
 </strings>
