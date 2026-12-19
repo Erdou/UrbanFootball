@@ -395,6 +395,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             if (_view.isRecording) {
                 _view.session.stop();
                 _view.pauseGoalieTimer();
+                _view.pauseMatchTimer();
                 _view.isRecording = false;
                 _view.clearScoreUndoWindow();
                 _view.clearScoreAdjustMode();
@@ -412,6 +413,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
                     playStartFeedback();
                 } else {
                     _view.resumeGoalieTimer();
+                    _view.resumeMatchTimer();
                     // Resume from an already-started activity should still use start cue/overlay.
                     _view.triggerStartAnimation();
                     playStartFeedback();

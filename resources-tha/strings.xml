@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football กลางแจ้ง</string>
     <string id="settingDisableTouchscreenTitle">ปิดใช้งานหน้าจอสัมผัส</string>
     <string id="settingShowTimeOfDayTitle">แสดงเวลาปัจจุบัน</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">ช่วง</string>
+    <string id="matchBreakLabel">พัก</string>
+    <string id="matchFullTimeLabel">จบการแข่งขัน</string>
+    <string id="settingMatchPeriodsTitle">ตัวจับเวลาการแข่งขัน</string>
+    <string id="settingMatchPeriodsOff">ปิด (เวลาเล่นนับขึ้น)</string>
+    <string id="settingMatchPeriodsOne">1 ช่วง</string>
+    <string id="settingMatchPeriodsTwo">2 ช่วง</string>
+    <string id="settingMatchPeriodsThree">3 ช่วง</string>
+    <string id="settingMatchPeriodsFour">4 ช่วง</string>
+    <string id="settingMatchPeriodMinutesTitle">ความยาวแต่ละช่วง (นาที)</string>
+    <string id="settingMatchBreakMinutesTitle">พักระหว่างช่วง (นาที)</string>
+    <string id="settingMatchPreAlertMinutesTitle">เตือนก่อนจบช่วง (นาที, 0 = ปิด)</string>
 </strings>

@@ -34,4 +34,18 @@
     <string id="sessionNameOutdoor">Urban Football Ext</string>
     <string id="settingDisableTouchscreenTitle">Disable touchscreen</string>
     <string id="settingShowTimeOfDayTitle">Show time of day</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Period</string>
+    <string id="matchBreakLabel">Break</string>
+    <string id="matchFullTimeLabel">Full time</string>
+    <string id="settingMatchPeriodsTitle">Match timer</string>
+    <string id="settingMatchPeriodsOff">Off (game time counts up)</string>
+    <string id="settingMatchPeriodsOne">1 period</string>
+    <string id="settingMatchPeriodsTwo">2 periods</string>
+    <string id="settingMatchPeriodsThree">3 periods</string>
+    <string id="settingMatchPeriodsFour">4 periods</string>
+    <string id="settingMatchPeriodMinutesTitle">Period length (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Break between periods (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Warning before period end (min, 0 = off)</string>
 </strings>

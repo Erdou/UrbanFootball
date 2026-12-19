@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football Zunaj</string>
     <string id="settingDisableTouchscreenTitle">Onemogoči zaslon na dotik</string>
     <string id="settingShowTimeOfDayTitle">Prikaži trenutni čas</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Del</string>
+    <string id="matchBreakLabel">Odmor</string>
+    <string id="matchFullTimeLabel">Konec tekme</string>
+    <string id="settingMatchPeriodsTitle">Časovnik tekme</string>
+    <string id="settingMatchPeriodsOff">Izklopljeno (čas igre teče naprej)</string>
+    <string id="settingMatchPeriodsOne">1 del</string>
+    <string id="settingMatchPeriodsTwo">2 dela</string>
+    <string id="settingMatchPeriodsThree">3 deli</string>
+    <string id="settingMatchPeriodsFour">4 deli</string>
+    <string id="settingMatchPeriodMinutesTitle">Dolžina dela (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Odmor med deli (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Opozorilo pred koncem dela (min, 0 = izklopljeno)</string>
 </strings>

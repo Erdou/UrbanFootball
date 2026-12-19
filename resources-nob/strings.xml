@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football Utendørs</string>
     <string id="settingDisableTouchscreenTitle">Deaktiver berøringsskjerm</string>
     <string id="settingShowTimeOfDayTitle">Vis klokkeslett</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Periode</string>
+    <string id="matchBreakLabel">Pause</string>
+    <string id="matchFullTimeLabel">Kampslutt</string>
+    <string id="settingMatchPeriodsTitle">Kamp-timer</string>
+    <string id="settingMatchPeriodsOff">Av (spilletiden teller opp)</string>
+    <string id="settingMatchPeriodsOne">1 periode</string>
+    <string id="settingMatchPeriodsTwo">2 perioder</string>
+    <string id="settingMatchPeriodsThree">3 perioder</string>
+    <string id="settingMatchPeriodsFour">4 perioder</string>
+    <string id="settingMatchPeriodMinutesTitle">Periodelengde (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Pause mellom perioder (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Varsel før periodeslutt (min, 0 = av)</string>
 </strings>

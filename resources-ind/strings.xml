@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football Luar</string>
     <string id="settingDisableTouchscreenTitle">Nonaktifkan layar sentuh</string>
     <string id="settingShowTimeOfDayTitle">Tampilkan waktu saat ini</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Babak</string>
+    <string id="matchBreakLabel">Jeda</string>
+    <string id="matchFullTimeLabel">Laga selesai</string>
+    <string id="settingMatchPeriodsTitle">Timer pertandingan</string>
+    <string id="settingMatchPeriodsOff">Mati (waktu permainan menghitung naik)</string>
+    <string id="settingMatchPeriodsOne">1 babak</string>
+    <string id="settingMatchPeriodsTwo">2 babak</string>
+    <string id="settingMatchPeriodsThree">3 babak</string>
+    <string id="settingMatchPeriodsFour">4 babak</string>
+    <string id="settingMatchPeriodMinutesTitle">Durasi babak (mnt)</string>
+    <string id="settingMatchBreakMinutesTitle">Jeda antarbabak (mnt)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Peringatan sebelum babak berakhir (mnt, 0 = mati)</string>
 </strings>

@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football Exterior</string>
     <string id="settingDisableTouchscreenTitle">Dezactivați ecranul tactil</string>
     <string id="settingShowTimeOfDayTitle">Afișează ora curentă</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Repriză</string>
+    <string id="matchBreakLabel">Pauză</string>
+    <string id="matchFullTimeLabel">Final de meci</string>
+    <string id="settingMatchPeriodsTitle">Cronometru meci</string>
+    <string id="settingMatchPeriodsOff">Oprit (timpul de joc crește)</string>
+    <string id="settingMatchPeriodsOne">1 repriză</string>
+    <string id="settingMatchPeriodsTwo">2 reprize</string>
+    <string id="settingMatchPeriodsThree">3 reprize</string>
+    <string id="settingMatchPeriodsFour">4 reprize</string>
+    <string id="settingMatchPeriodMinutesTitle">Durata reprizei (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Pauză între reprize (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Avertizare înainte de finalul reprizei (min, 0 = oprit)</string>
 </strings>

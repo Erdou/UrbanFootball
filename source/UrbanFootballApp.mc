@@ -29,6 +29,11 @@ class UrbanFootballApp extends Application.AppBase {
     var _goalieSettingsReturnToMain = false;
     var _touchscreenDisabled = false;
     var _timeOfDayVisible = false;
+    // Match timer format from Garmin Connect settings. 0 periods keeps the count-up game time.
+    var _matchPeriodCount = 0;
+    var _matchPeriodMinutes = 20;
+    var _matchBreakMinutes = 5;
+    var _matchPreAlertMinutes = 2;
 
     function initialize() {
         AppBase.initialize();
@@ -56,11 +61,43 @@ class UrbanFootballApp extends Application.AppBase {
         } catch (ex) {
             _timeOfDayVisible = false;
         }
+
+        _matchPeriodCount = readNumberSetting("matchPeriods", 0, 0, 4);
+        _matchPeriodMinutes = readNumberSetting("matchPeriodMinutes", 20, 1, 99);
+        _matchBreakMinutes = readNumberSetting("matchBreakMinutes", 5, 0, 30);
+        _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
+    }
+
+    function readNumberSetting(key, defaultValue, minValue, maxValue) {
+        try {
+            var value = Application.Properties.getValue(key);
+            if (value instanceof Toybox.Lang.Number || value instanceof Toybox.Lang.Long || value instanceof Toybox.Lang.Float || value instanceof Toybox.Lang.Double) {
+                var number = value.toNumber();
+                if (number < minValue) {
+                    return minValue;
+                }
+                if (number > maxValue) {
+                    return maxValue;
+                }
+                return number;
+            }
+        } catch (ex) {
+            // Fall back to the default when the property is missing or has another type.
+        }
+        return defaultValue;
     }
 
     function onSettingsChanged() as Void {
         loadSettings();
+        applyMatchTimerSettings();
         WatchUi.requestUpdate();
+    }
+
+    // The view ignores a new format once the match has kicked off.
+    function applyMatchTimerSettings() as Void {
+        if (_mainView != null) {
+            _mainView.configureMatchTimer(_matchPeriodCount, _matchPeriodMinutes, _matchBreakMinutes, _matchPreAlertMinutes);
+        }
     }
 
     function isTimeOfDayVisible() {
@@ -187,6 +224,7 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         _mainView.configureGoalieTimer(_goalieTimerEnabled, _goalieTimerDurationMinutes, shouldResetTimer);
+        applyMatchTimerSettings();
         WatchUi.switchToView(_mainView, _mainDelegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
@@ -271,6 +309,7 @@ class UrbanFootballApp extends Application.AppBase {
             _mainView.session = null;
             _mainView.isRecording = false;
             _mainView.activityStarted = false;
+            _mainView.resetMatchTimer();
         }
 
         if (_savedView == null || _savedDelegate == null) {
@@ -306,6 +345,7 @@ class UrbanFootballApp extends Application.AppBase {
             _mainView.session = null;
             _mainView.isRecording = false;
             _mainView.activityStarted = false;
+            _mainView.resetMatchTimer();
         }
 
         if (_discardedView == null || _discardedDelegate == null) {
@@ -340,6 +380,7 @@ class UrbanFootballApp extends Application.AppBase {
         }
         _mainView.isRecording = true;
         _mainView.resumeGoalieTimer();
+        _mainView.resumeMatchTimer();
         _mainView.triggerStartAnimation();
         _mainDelegate.playStartFeedback();
 

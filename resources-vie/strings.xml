@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football Ngoài trời</string>
     <string id="settingDisableTouchscreenTitle">Tắt màn hình cảm ứng</string>
     <string id="settingShowTimeOfDayTitle">Hiển thị giờ hiện tại</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Hiệp</string>
+    <string id="matchBreakLabel">Nghỉ</string>
+    <string id="matchFullTimeLabel">Hết giờ</string>
+    <string id="settingMatchPeriodsTitle">Hẹn giờ trận đấu</string>
+    <string id="settingMatchPeriodsOff">Tắt (thời gian thi đấu đếm lên)</string>
+    <string id="settingMatchPeriodsOne">1 hiệp</string>
+    <string id="settingMatchPeriodsTwo">2 hiệp</string>
+    <string id="settingMatchPeriodsThree">3 hiệp</string>
+    <string id="settingMatchPeriodsFour">4 hiệp</string>
+    <string id="settingMatchPeriodMinutesTitle">Thời lượng hiệp (phút)</string>
+    <string id="settingMatchBreakMinutesTitle">Nghỉ giữa các hiệp (phút)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Cảnh báo trước khi hết hiệp (phút, 0 = tắt)</string>
 </strings>

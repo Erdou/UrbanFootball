@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football Снаружи</string>
     <string id="settingDisableTouchscreenTitle">Отключить сенсорный экран</string>
     <string id="settingShowTimeOfDayTitle">Показывать текущее время</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Период</string>
+    <string id="matchBreakLabel">Перерыв</string>
+    <string id="matchFullTimeLabel">Конец матча</string>
+    <string id="settingMatchPeriodsTitle">Таймер матча</string>
+    <string id="settingMatchPeriodsOff">Выкл. (время игры растёт)</string>
+    <string id="settingMatchPeriodsOne">1 период</string>
+    <string id="settingMatchPeriodsTwo">2 периода</string>
+    <string id="settingMatchPeriodsThree">3 периода</string>
+    <string id="settingMatchPeriodsFour">4 периода</string>
+    <string id="settingMatchPeriodMinutesTitle">Длительность периода (мин)</string>
+    <string id="settingMatchBreakMinutesTitle">Перерыв между периодами (мин)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Предупреждение до конца периода (мин, 0 = выкл.)</string>
 </strings>

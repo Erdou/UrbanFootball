@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football Vonku</string>
     <string id="settingDisableTouchscreenTitle">Vypnúť dotykovú obrazovku</string>
     <string id="settingShowTimeOfDayTitle">Zobraziť aktuálny čas</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Časť</string>
+    <string id="matchBreakLabel">Prestávka</string>
+    <string id="matchFullTimeLabel">Koniec zápasu</string>
+    <string id="settingMatchPeriodsTitle">Časovač zápasu</string>
+    <string id="settingMatchPeriodsOff">Vypnuté (čas hry plynie nahor)</string>
+    <string id="settingMatchPeriodsOne">1 časť</string>
+    <string id="settingMatchPeriodsTwo">2 časti</string>
+    <string id="settingMatchPeriodsThree">3 časti</string>
+    <string id="settingMatchPeriodsFour">4 časti</string>
+    <string id="settingMatchPeriodMinutesTitle">Dĺžka časti (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Prestávka medzi časťami (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Upozornenie pred koncom časti (min, 0 = vyp.)</string>
 </strings>

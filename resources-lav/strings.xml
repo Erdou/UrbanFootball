@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football Ārā</string>
     <string id="settingDisableTouchscreenTitle">Atspējot skārienekrānu</string>
     <string id="settingShowTimeOfDayTitle">Rādīt pašreizējo laiku</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Periods</string>
+    <string id="matchBreakLabel">Pārtraukums</string>
+    <string id="matchFullTimeLabel">Spēles beigas</string>
+    <string id="settingMatchPeriodsTitle">Spēles taimeris</string>
+    <string id="settingMatchPeriodsOff">Izslēgts (spēles laiks skaitās uz augšu)</string>
+    <string id="settingMatchPeriodsOne">1 periods</string>
+    <string id="settingMatchPeriodsTwo">2 periodi</string>
+    <string id="settingMatchPeriodsThree">3 periodi</string>
+    <string id="settingMatchPeriodsFour">4 periodi</string>
+    <string id="settingMatchPeriodMinutesTitle">Perioda ilgums (min)</string>
+    <string id="settingMatchBreakMinutesTitle">Pārtraukums starp periodiem (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Brīdinājums pirms perioda beigām (min, 0 = izslēgts)</string>
 </strings>

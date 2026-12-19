@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football 屋外</string>
     <string id="settingDisableTouchscreenTitle">タッチスクリーンを無効にする</string>
     <string id="settingShowTimeOfDayTitle">現在時刻を表示</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">ピリオド</string>
+    <string id="matchBreakLabel">休憩</string>
+    <string id="matchFullTimeLabel">試合終了</string>
+    <string id="settingMatchPeriodsTitle">試合タイマー</string>
+    <string id="settingMatchPeriodsOff">オフ(試合時間をカウントアップ)</string>
+    <string id="settingMatchPeriodsOne">1ピリオド</string>
+    <string id="settingMatchPeriodsTwo">2ピリオド</string>
+    <string id="settingMatchPeriodsThree">3ピリオド</string>
+    <string id="settingMatchPeriodsFour">4ピリオド</string>
+    <string id="settingMatchPeriodMinutesTitle">ピリオドの長さ(分)</string>
+    <string id="settingMatchBreakMinutesTitle">ピリオド間の休憩(分)</string>
+    <string id="settingMatchPreAlertMinutesTitle">ピリオド終了前の通知(分、0 = オフ)</string>
 </strings>

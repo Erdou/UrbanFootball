@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football Εξωτερικό</string>
     <string id="settingDisableTouchscreenTitle">Απενεργοποίηση οθόνης αφής</string>
     <string id="settingShowTimeOfDayTitle">Εμφάνιση ώρας</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Περίοδος</string>
+    <string id="matchBreakLabel">Διάλειμμα</string>
+    <string id="matchFullTimeLabel">Τέλος αγώνα</string>
+    <string id="settingMatchPeriodsTitle">Χρονόμετρο αγώνα</string>
+    <string id="settingMatchPeriodsOff">Ανενεργό (ο χρόνος παιχνιδιού μετρά προς τα πάνω)</string>
+    <string id="settingMatchPeriodsOne">1 περίοδος</string>
+    <string id="settingMatchPeriodsTwo">2 περίοδοι</string>
+    <string id="settingMatchPeriodsThree">3 περίοδοι</string>
+    <string id="settingMatchPeriodsFour">4 περίοδοι</string>
+    <string id="settingMatchPeriodMinutesTitle">Διάρκεια περιόδου (λ)</string>
+    <string id="settingMatchBreakMinutesTitle">Διάλειμμα μεταξύ περιόδων (λ)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Ειδοποίηση πριν το τέλος της περιόδου (λ, 0 = ανενεργή)</string>
 </strings>

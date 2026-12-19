@@ -2,6 +2,7 @@ using Toybox.Activity;
 using Toybox.Application;
 using Toybox.Attention;
 using Toybox.Graphics;
+using Toybox.Lang;
 using Toybox.System;
 using Toybox.Timer;
 using Toybox.WatchUi;
@@ -15,6 +16,23 @@ class UrbanFootballActivityView extends WatchUi.View {
     const PAUSE_ANIMATION_DURATION_MS = 900;
     const SCORE_UNDO_WINDOW_MS = 3000;
     const SCORE_ADJUST_MODE_TIMEOUT_MS = 5000;
+    // Match alerts are a run of pulses, one per refresh tick, so they read the same on every device
+    // (some Forerunners ignore vibration patterns) and pre-empt goalie overtime pulses while they run.
+    // Levels rank the alerts when several transitions land on the same tick.
+    const MATCH_ALERT_NONE = 0;
+    const MATCH_ALERT_PRE = 1;
+    const MATCH_ALERT_PERIOD_START = 2;
+    const MATCH_ALERT_PERIOD_END = 3;
+    const MATCH_ALERT_FULL_TIME = 4;
+    const MATCH_ALERT_STRENGTH = 100;
+    const MATCH_PRE_ALERT_PULSES = 2;
+    const MATCH_PRE_ALERT_PULSE_MS = 300;
+    const MATCH_PERIOD_START_PULSES = 1;
+    const MATCH_PERIOD_START_PULSE_MS = 800;
+    const MATCH_PERIOD_END_PULSES = 3;
+    const MATCH_PERIOD_END_PULSE_MS = 600;
+    const MATCH_END_PULSES = 5;
+    const MATCH_END_PULSE_MS = 600;
 
     var scoreA = 0;
     var scoreB = 0;
@@ -31,6 +49,9 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _gameTimeSeparator = null;
     var _goalieTimePrefix = null;
     var _preStartTitle = null;
+    var _matchPeriodLabel = null;
+    var _matchBreakLabel = null;
+    var _matchFullTimeLabel = null;
     var _startAnimationUntil = null;
     var _pauseAnimationUntil = null;
     var _lastGoalieAlertAt = null;
@@ -39,6 +60,10 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _scoreUndoExpiresAt = null;
     var _scoreAdjustModeSide = null;
     var _scoreAdjustModeExpiresAt = null;
+    var _matchTimer;
+    var _matchAlertPulsesLeft = 0;
+    var _matchAlertPulseMs = 0;
+    var _requestedMatchAlert = MATCH_ALERT_NONE;
 
     var _refreshTimer;
     var _startAnimationTimer;
@@ -60,6 +85,10 @@ class UrbanFootballActivityView extends WatchUi.View {
         _gameTimeSeparator = WatchUi.loadResource(Rez.Strings.gameTimeSeparator);
         _goalieTimePrefix = WatchUi.loadResource(Rez.Strings.goalieTimePrefix);
         _preStartTitle = WatchUi.loadResource(Rez.Strings.preStartTitle);
+        _matchPeriodLabel = WatchUi.loadResource(Rez.Strings.matchPeriodLabel);
+        _matchBreakLabel = WatchUi.loadResource(Rez.Strings.matchBreakLabel);
+        _matchFullTimeLabel = WatchUi.loadResource(Rez.Strings.matchFullTimeLabel);
+        _matchTimer = new UrbanFootballMatchTimer();
 
         _heartRateRenderer = new UrbanFootballHeartRateRenderer();
         _preStartRenderer = new UrbanFootballPreStartRenderer();
@@ -76,11 +105,146 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function onTimerTick() as Void {
-        // Central heartbeat for time-based UI updates and goalie overtime vibration.
+        // Central heartbeat for time-based UI updates, match transitions and alert vibrations.
         maybeExpireScoreUndoWindow();
         maybeExpireScoreAdjustMode();
-        maybePulseGoalieAlert();
+        dispatchMatchEvents(_matchTimer.update(System.getTimer()));
+        if (!maybePulseMatchAlert()) {
+            maybePulseGoalieAlert();
+        }
         WatchUi.requestUpdate();
+    }
+
+    // Takes effect before kick-off only; a running match keeps the format it started with.
+    function configureMatchTimer(periodCount, periodMinutes, breakMinutes, preAlertMinutes) as Void {
+        _matchTimer.configure(periodCount, periodMinutes * 60, breakMinutes * 60, preAlertMinutes * 60);
+    }
+
+    function isMatchPeriodMode() {
+        return _matchTimer.isPeriodMode();
+    }
+
+    function kickOffMatch() as Void {
+        dispatchMatchEvents(_matchTimer.kickOff(System.getTimer()));
+    }
+
+    function pauseMatchTimer() as Void {
+        var now = System.getTimer();
+        // Settle a transition that is already due so it is not held until resume.
+        // Its alert pulses start on the next tick, after the pause cue.
+        dispatchMatchEvents(_matchTimer.update(now));
+        _matchTimer.pause(now);
+    }
+
+    function resumeMatchTimer() as Void {
+        _matchTimer.resume(System.getTimer());
+    }
+
+    function resetMatchTimer() as Void {
+        _matchTimer.reset();
+        _matchAlertPulsesLeft = 0;
+    }
+
+    function dispatchMatchEvents(events as Lang.Array<Lang.Array<Lang.Number> >) as Void {
+        _requestedMatchAlert = MATCH_ALERT_NONE;
+        for (var i = 0; i < events.size(); i += 1) {
+            var event = events[i];
+            var eventType = event[0];
+            var periodIndex = event[1];
+            if (eventType == UrbanFootballMatch.EVENT_PERIOD_START) {
+                onMatchPeriodStarted(periodIndex);
+            } else if (eventType == UrbanFootballMatch.EVENT_PRE_ALERT) {
+                onMatchPreAlert(periodIndex);
+            } else if (eventType == UrbanFootballMatch.EVENT_PERIOD_END) {
+                onMatchPeriodEnded(periodIndex, periodIndex >= _matchTimer.getPeriodCount());
+            } else if (eventType == UrbanFootballMatch.EVENT_MATCH_END) {
+                onMatchFinished();
+            }
+        }
+
+        // One alert per batch: the most important transition wins (a 0-minute break ends one period
+        // and starts the next on the same tick).
+        if (_requestedMatchAlert != MATCH_ALERT_NONE) {
+            startMatchAlert(_requestedMatchAlert);
+        }
+    }
+
+    // Match hooks, called in order for every transition. Features that act per period
+    // (laps, foul counts, side switch, end-of-match summary) belong here.
+    function onMatchPeriodStarted(periodIndex) as Void {
+        if (periodIndex > 1) {
+            requestMatchAlert(MATCH_ALERT_PERIOD_START);
+        }
+    }
+
+    function onMatchPreAlert(periodIndex) as Void {
+        requestMatchAlert(MATCH_ALERT_PRE);
+    }
+
+    function onMatchPeriodEnded(periodIndex, isFinalPeriod) as Void {
+        if (!isFinalPeriod) {
+            requestMatchAlert(MATCH_ALERT_PERIOD_END);
+        }
+    }
+
+    function onMatchFinished() as Void {
+        requestMatchAlert(MATCH_ALERT_FULL_TIME);
+    }
+
+    function requestMatchAlert(level) as Void {
+        if (level > _requestedMatchAlert) {
+            _requestedMatchAlert = level;
+        }
+    }
+
+    // Replaces an alert still running from an earlier tick. Pulses are played by onTimerTick().
+    function startMatchAlert(level) as Void {
+        if (level == MATCH_ALERT_PRE) {
+            _matchAlertPulsesLeft = MATCH_PRE_ALERT_PULSES;
+            _matchAlertPulseMs = MATCH_PRE_ALERT_PULSE_MS;
+        } else if (level == MATCH_ALERT_PERIOD_START) {
+            _matchAlertPulsesLeft = MATCH_PERIOD_START_PULSES;
+            _matchAlertPulseMs = MATCH_PERIOD_START_PULSE_MS;
+        } else if (level == MATCH_ALERT_PERIOD_END) {
+            _matchAlertPulsesLeft = MATCH_PERIOD_END_PULSES;
+            _matchAlertPulseMs = MATCH_PERIOD_END_PULSE_MS;
+        } else {
+            _matchAlertPulsesLeft = MATCH_END_PULSES;
+            _matchAlertPulseMs = MATCH_END_PULSE_MS;
+        }
+    }
+
+    // Fires the next pulse of the current match alert. Returns true when a pulse was played this tick.
+    function maybePulseMatchAlert() {
+        if (_matchAlertPulsesLeft <= 0) {
+            return false;
+        }
+
+        _matchAlertPulsesLeft -= 1;
+        if (Attention has :vibrate) {
+            Attention.vibrate([new Attention.VibeProfile(MATCH_ALERT_STRENGTH, _matchAlertPulseMs)]);
+        }
+        return true;
+    }
+
+    function formatMatchLine(nowMs) {
+        var phase = _matchTimer.getPhase();
+        if (phase == UrbanFootballMatch.PHASE_FINISHED) {
+            return _matchFullTimeLabel;
+        }
+
+        var label = _gameTimeLabel;
+        if (phase == UrbanFootballMatch.PHASE_BREAK) {
+            label = _matchBreakLabel;
+        } else if (_matchTimer.getPeriodCount() > 1) {
+            var periodIndex = _matchTimer.getPeriodIndex();
+            if (periodIndex < 1) {
+                periodIndex = 1;
+            }
+            label = _matchPeriodLabel + " " + periodIndex.toString() + "/" + _matchTimer.getPeriodCount().toString();
+        }
+
+        return formatTimeLine(label, formatGoalieTime(_matchTimer.getRemainingSeconds(nowMs)));
     }
 
     function configureGoalieTimer(enabled, durationMinutes, resetTimer) as Void {
@@ -325,9 +489,13 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function formatGameLine(gameTimeText) {
-        var label = "Game";
-        if (_gameTimeLabel != null) {
-            label = _gameTimeLabel;
+        return formatTimeLine(_gameTimeLabel, gameTimeText);
+    }
+
+    function formatTimeLine(label, timeText) {
+        var lineLabel = "Game";
+        if (label != null) {
+            lineLabel = label;
         }
 
         var separator = ": ";
@@ -335,7 +503,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             separator = _gameTimeSeparator;
         }
 
-        return label + separator + gameTimeText;
+        return lineLabel + separator + timeText;
     }
 
     function formatGoalieLine(goalieTimeText) {
@@ -384,6 +552,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         _lastGoalieAlertAt = null;
         clearScoreUndoWindow();
         clearScoreAdjustMode();
+        kickOffMatch();
         triggerStartAnimation();
     }
 
@@ -434,16 +603,20 @@ class UrbanFootballActivityView extends WatchUi.View {
         var remainingSeconds = getGoalieRemainingSeconds();
         var goalieTimeText = formatGoalieTime(remainingSeconds);
         var formattedGoalieTimeText = formatGoalieLine(goalieTimeText);
+        var matchLineText = isMatchPeriodMode() ? formatMatchLine(System.getTimer()) : null;
         // Pre-start layout stays visible during the start overlay to mimic Garmin flow.
         var showPreStartScreen = !activityStarted || isStartAnimationActive();
 
         if (showPreStartScreen) {
-            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, !activityStarted);
+            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, matchLineText, !activityStarted, clockTop);
         } else {
             var activityInfo = Activity.getActivityInfo();
             var hrValue = _heartRateRenderer.getHeartRateValue(activityInfo);
-            var gameTime = formatGameTime(activityInfo);
-            var gameTimeText = formatGameLine(gameTime);
+            // Period mode replaces the count-up game time with the match countdown, in the same slot.
+            var gameTimeText = matchLineText;
+            if (gameTimeText == null) {
+                gameTimeText = formatGameLine(formatGameTime(activityInfo));
+            }
             _mainScreenRenderer.drawScreen(
                 dc,
                 width,

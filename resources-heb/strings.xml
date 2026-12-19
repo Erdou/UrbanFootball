@@ -32,4 +32,18 @@
     <string id="sessionNameOutdoor">Urban Football חוץ</string>
     <string id="settingDisableTouchscreenTitle">השבת מסך מגע</string>
     <string id="settingShowTimeOfDayTitle">הצגת השעה</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">פרק</string>
+    <string id="matchBreakLabel">הפסקה</string>
+    <string id="matchFullTimeLabel">סיום המשחק</string>
+    <string id="settingMatchPeriodsTitle">טיימר משחק</string>
+    <string id="settingMatchPeriodsOff">כבוי (זמן המשחק עולה)</string>
+    <string id="settingMatchPeriodsOne">פרק אחד</string>
+    <string id="settingMatchPeriodsTwo">2 פרקים</string>
+    <string id="settingMatchPeriodsThree">3 פרקים</string>
+    <string id="settingMatchPeriodsFour">4 פרקים</string>
+    <string id="settingMatchPeriodMinutesTitle">אורך פרק (דק)</string>
+    <string id="settingMatchBreakMinutesTitle">הפסקה בין פרקים (דק)</string>
+    <string id="settingMatchPreAlertMinutesTitle">התראה לפני סוף הפרק (דק, 0 = כבוי)</string>
 </strings>
