@@ -196,7 +196,7 @@ class UrbanFootballGoalieDurationView extends WatchUi.View {
         drawCheckIcon(dc, getConfirmIconCenterX(width, height), getConfirmIconCenterY(height), width, height);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        UrbanFootballLayout.drawFittedTitle(dc, centerX, getTitleY(height), Graphics.FONT_MEDIUM, _title, width, height);
+        UrbanFootballLayout.drawFittedText(dc, centerX, getTitleY(height), Graphics.FONT_MEDIUM, _title, width, height);
 
         dc.drawText(centerX, valueTopY, valueFont, minuteText, Graphics.TEXT_JUSTIFY_CENTER);
 
