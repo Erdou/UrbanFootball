@@ -40,6 +40,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _exclusionsEnabled = false;
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     var _goaliePreAlertSeconds = 0;
+    var _matchTheme = MATCH_THEME_LIGHT;
     var _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
 
     function initialize() {
@@ -100,6 +101,13 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         try {
+            var theme = Application.Properties.getValue("matchTheme");
+            _matchTheme = (theme == MATCH_THEME_DARK) ? MATCH_THEME_DARK : MATCH_THEME_LIGHT;
+        } catch (ex) {
+            _matchTheme = MATCH_THEME_LIGHT;
+        }
+
+        try {
             var resetOnConcede = Application.Properties.getValue("goalieResetOnConcede");
             if ((resetOnConcede instanceof Toybox.Lang.Number)
                 && resetOnConcede >= GOALIE_RESET_ON_CONCEDE_OFF
@@ -140,6 +148,10 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getGoaliePreAlertSeconds() {
         return _goaliePreAlertSeconds;
+    }
+
+    function getMatchTheme() {
+        return _matchTheme;
     }
 
     // Goalie rotation rule: the wearer's team changes goalie after each goal it concedes,

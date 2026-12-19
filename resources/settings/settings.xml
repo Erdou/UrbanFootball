@@ -25,6 +25,13 @@
             <listEntry value="120">@Strings.settingGoaliePreAlert2min</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.matchTheme"
+             title="@Strings.settingMatchThemeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.settingMatchThemeLight</listEntry>
+            <listEntry value="1">@Strings.settingMatchThemeDark</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.goalieResetOnConcede"
              title="@Strings.settingGoalieResetOnConcedeTitle">
         <settingConfig type="list">

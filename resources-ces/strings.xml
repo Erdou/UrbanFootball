@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 s</string>
     <string id="settingGoaliePreAlert1min">1 min</string>
     <string id="settingGoaliePreAlert2min">2 min</string>
+    <string id="settingMatchThemeTitle">Motiv obrazovky zápasu</string>
+    <string id="settingMatchThemeLight">Světlý</string>
+    <string id="settingMatchThemeDark">Tmavý</string>
     <string id="settingGoalieResetOnConcedeTitle">Vynulovat časovač brankáře, když můj tým inkasuje gól</string>
     <string id="settingGoalieResetOnConcedeOff">Vypnuto</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Můj tým: skóre vlevo</string>

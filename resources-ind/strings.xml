@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30 dtk</string>
     <string id="settingGoaliePreAlert1min">1 mnt</string>
     <string id="settingGoaliePreAlert2min">2 mnt</string>
+    <string id="settingMatchThemeTitle">Tema layar pertandingan</string>
+    <string id="settingMatchThemeLight">Terang</string>
+    <string id="settingMatchThemeDark">Gelap</string>
     <string id="settingGoalieResetOnConcedeTitle">Atur ulang timer kiper saat tim saya kebobolan</string>
     <string id="settingGoalieResetOnConcedeOff">Nonaktif</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Tim saya: skor kiri</string>

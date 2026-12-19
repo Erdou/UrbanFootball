@@ -46,6 +46,9 @@
     <string id="settingGoaliePreAlert30s">30초</string>
     <string id="settingGoaliePreAlert1min">1분</string>
     <string id="settingGoaliePreAlert2min">2분</string>
+    <string id="settingMatchThemeTitle">경기 화면 테마</string>
+    <string id="settingMatchThemeLight">라이트</string>
+    <string id="settingMatchThemeDark">다크</string>
     <string id="settingGoalieResetOnConcedeTitle">우리 팀 실점 시 골키퍼 타이머 초기화</string>
     <string id="settingGoalieResetOnConcedeOff">끔</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">우리 팀: 왼쪽 점수</string>

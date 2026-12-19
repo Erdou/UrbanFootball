@@ -4,5 +4,6 @@
     <property id="enableExclusions" type="boolean">false</property>
     <property id="exclusionDurationMinutes" type="number">2</property>
     <property id="goaliePreAlertSeconds" type="number">0</property>
+    <property id="matchTheme" type="number">0</property>
     <property id="goalieResetOnConcede" type="number">0</property>
 </properties>
