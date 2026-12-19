@@ -24,18 +24,70 @@ class UrbanFootballMainScreenRenderer {
 
     function initialize() {
         _exclusionRenderer = new UrbanFootballExclusionRenderer();
-        _teamPanelRenderer = createTeamPanelRenderer();
     }
 
-    // Monochrome builds have no team colors, hence no panel renderer (see monkey.jungle).
+    // Team color panels under the score band. Monochrome builds have no team colors: they leave out
+    // the panel renderer and get the empty variant below (see monkey.jungle).
     (:colorDisplay)
-    function createTeamPanelRenderer() {
-        return new UrbanFootballTeamPanelRenderer();
+    function drawTeamPanels(
+        dc,
+        width,
+        height,
+        palette,
+        heartRateRenderer,
+        scoreFont,
+        scoreY,
+        gameTimeY,
+        hasExclusionRows,
+        iconWidth,
+        leftTeamColor,
+        rightTeamColor,
+        leftFilled,
+        rightFilled
+    ) as Void {
+        if (_teamPanelRenderer == null) {
+            _teamPanelRenderer = new UrbanFootballTeamPanelRenderer();
+        }
+        var scoreAscent = Graphics.getFontAscent(scoreFont);
+        var scoreBaseline = scoreY + scoreAscent;
+        var bottomLimit = _exclusionRenderer.getDigitTop(Graphics.FONT_TINY, gameTimeY);
+        if (hasExclusionRows) {
+            bottomLimit = _exclusionRenderer.getRowDigitTop(scoreBaseline, gameTimeY, Graphics.FONT_TINY);
+        }
+        _teamPanelRenderer.drawPanels(
+            dc,
+            width,
+            height,
+            palette,
+            heartRateRenderer,
+            scoreAscent,
+            scoreBaseline,
+            bottomLimit - UrbanFootballLayout.scaleY(TEAM_PANEL_BOTTOM_CLEARANCE, height),
+            iconWidth,
+            leftTeamColor,
+            rightTeamColor,
+            leftFilled,
+            rightFilled
+        );
     }
 
     (:monochromeDisplay)
-    function createTeamPanelRenderer() {
-        return null;
+    function drawTeamPanels(
+        dc,
+        width,
+        height,
+        palette,
+        heartRateRenderer,
+        scoreFont,
+        scoreY,
+        gameTimeY,
+        hasExclusionRows,
+        iconWidth,
+        leftTeamColor,
+        rightTeamColor,
+        leftFilled,
+        rightFilled
+    ) as Void {
     }
 
     // How far the score block must move up so its lowest line clears the time-of-day clock.
@@ -234,20 +286,16 @@ class UrbanFootballMainScreenRenderer {
 
         if (teamColors != null) {
             // Under the header, so the heart rate gauge always stays on top.
-            var scoreBaseline = scoreY + Graphics.getFontAscent(scoreFont);
-            var panelBottomLimit = _exclusionRenderer.getDigitTop(Graphics.FONT_TINY, gameTimeY);
-            if (exclusionRows != null) {
-                panelBottomLimit = _exclusionRenderer.getRowDigitTop(scoreBaseline, gameTimeY, Graphics.FONT_TINY);
-            }
-            _teamPanelRenderer.drawPanels(
+            drawTeamPanels(
                 dc,
                 width,
                 height,
                 palette,
                 heartRateRenderer,
-                Graphics.getFontAscent(scoreFont),
-                scoreBaseline,
-                panelBottomLimit - UrbanFootballLayout.scaleY(TEAM_PANEL_BOTTOM_CLEARANCE, height),
+                scoreFont,
+                scoreY,
+                gameTimeY,
+                exclusionRows != null,
                 iconWidth,
                 leftTeamColor,
                 rightTeamColor,

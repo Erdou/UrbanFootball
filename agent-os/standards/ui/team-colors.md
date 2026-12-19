@@ -54,6 +54,9 @@ like every other match screen color; renderers never hard-code them.
   **Add every new monochrome product of `manifest.xml` to that list.** There, the settings are shown
   by Garmin Connect but have no effect, and `UrbanFootballTeamPanelRenderer` and the palette's contrast
   code are left out of the build (`(:colorDisplay)`), since these watches have a 128 KB app memory limit.
+  Every call into excluded code must itself sit in `(:colorDisplay)` code, with a `(:monochromeDisplay)`
+  twin when the caller is shared (`drawTeamPanels`, `initTeamStyles`): the compiler rejects a method
+  symbol that no longer exists in the build, even on a branch that never runs.
 - Monochrome = `bitsPerPixel` 1 in the SDK's `compiler.json`. Today: instincte40mm, instincte45mm and
   instinct3solar45mm (complete for the 55 and 71-product manifests). Other 1 bpp devices to list if they
   join the manifest: descentg1, edge130, edge130plus, instinct2, instinct2s, instinct2x, instinctcrossover.

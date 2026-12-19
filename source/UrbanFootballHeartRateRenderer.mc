@@ -45,7 +45,8 @@ class UrbanFootballHeartRateRenderer {
         return textBottom;
     }
 
-    // Inner edge of the gauge ring; the cursor is its widest stroke.
+    // Inner edge of the gauge ring; the cursor is its widest stroke. Used by the team color panels.
+    (:colorDisplay)
     function getGaugeInnerRadius(width, height) {
         return (height / 2)
             - UrbanFootballLayout.scaleX(GAUGE_INSET, width, height)
@@ -53,6 +54,7 @@ class UrbanFootballHeartRateRenderer {
     }
 
     // Lowest row the gauge reaches: the inner corner of the cursor at either end of its travel.
+    (:colorDisplay)
     function getGaugeBottom(width, height) {
         var cursorReachDeg = CURSOR_HALF_SPAN_DEG + CURSOR_BORDER_DEG;
         var lowestDeg = HR_ZONE_5_END_DEG - cursorReachDeg;

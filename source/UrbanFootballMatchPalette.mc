@@ -160,6 +160,7 @@ class UrbanFootballMatchPalette {
         return false;
     }
 
+    (:colorDisplay)
     function getTeamFill(colorId) {
         return TEAM_COLOR_FILLS[colorId];
     }
@@ -168,11 +169,13 @@ class UrbanFootballMatchPalette {
         return _teamTexts[colorId];
     }
 
+    (:colorDisplay)
     function getTeamEdge(colorId) {
         return _teamEdges[colorId];
     }
 
     // True when the panel needs its edge drawn to stand out from the background.
+    (:colorDisplay)
     function isTeamPanelOutlined(colorId) {
         return _teamEdges[colorId] != TEAM_COLOR_FILLS[colorId];
     }

@@ -54,6 +54,7 @@ class UrbanFootballExclusionRenderer {
     }
 
     // Top of the digits of that single countdown line: team color panels stop above it.
+    (:colorDisplay)
     function getRowDigitTop(scoreBaseline, gameTimeY, gameTimeFont) {
         return getRowBaseline(scoreBaseline, getDigitTop(gameTimeFont, gameTimeY)) - getDigitHeight(ROW_FONT);
     }
