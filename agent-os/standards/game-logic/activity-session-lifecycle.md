@@ -42,5 +42,7 @@ if (firstStart) {
 - Session is created once per game, reused across pause/resume cycles
 - `activityStarted` flag is set once (first start) and never reset until save/discard
 - GPS mode is re-applied at session creation to ensure correct state
+- The session is attached with `_view.setRecordingSession()`, which also creates the FIT score fields (`UrbanFootballFitContributor`) before the first `start()`
+- Every score change (increment, undo, Score Adjust decrement) calls `syncScoreToFit()` so the FIT session fields always match the screen
 - View caching preserves scores, timers, and session across settings trips
-- Save/discard fully resets state: session = null, isRecording = false, activityStarted = false
+- Save/discard fully resets state through `clearRecordingSession()`: session = null, FIT contributor = null, isRecording = false, activityStarted = false

@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football خارجي</string>
     <string id="settingDisableTouchscreenTitle">تعطيل الشاشة اللمسية</string>
     <string id="settingShowTimeOfDayTitle">إظهار الوقت الحالي</string>
+    <string id="fitScoreLeftLabel">نتيجة الفريق الأيسر</string>
+    <string id="fitScoreRightLabel">نتيجة الفريق الأيمن</string>
     <string id="settingMatchThemeTitle">مظهر شاشة المباراة</string>
     <string id="settingMatchThemeLight">فاتح</string>
     <string id="settingMatchThemeDark">داكن</string>

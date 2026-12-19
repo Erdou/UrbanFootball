@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football 室外</string>
     <string id="settingDisableTouchscreenTitle">停用觸控螢幕</string>
     <string id="settingShowTimeOfDayTitle">顯示目前時間</string>
+    <string id="fitScoreLeftLabel">左側球隊得分</string>
+    <string id="fitScoreRightLabel">右側球隊得分</string>
     <string id="settingMatchThemeTitle">比賽畫面主題</string>
     <string id="settingMatchThemeLight">淺色</string>
     <string id="settingMatchThemeDark">深色</string>

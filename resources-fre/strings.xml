@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Extérieur</string>
     <string id="settingDisableTouchscreenTitle">Désactiver l'écran tactile</string>
     <string id="settingShowTimeOfDayTitle">Afficher l’heure</string>
+    <string id="fitScoreLeftLabel">Score de l’équipe de gauche</string>
+    <string id="fitScoreRightLabel">Score de l’équipe de droite</string>
     <string id="settingMatchThemeTitle">Thème de l’écran de match</string>
     <string id="settingMatchThemeLight">Clair</string>
     <string id="settingMatchThemeDark">Sombre</string>
