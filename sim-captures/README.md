@@ -107,3 +107,6 @@ venusq2. `touch`: Goals and Matches opened by taps on venu2 and venusq2 (rows lo
 rotation, head 0fd5bd5): 60 s goalie cycle, 30 s pre-alert, conceded goals undone before and after the pre-alert. PR #13 (match
 timer, head fda066e): a full 4-minute match with half-time (2 x 2 min, 1 min break), and a new match started during the second
 period. Durations and options were forced with local, uncommitted patches; every run started a fresh simulator.
+`D-*-dc511cc.png` in the same folder: dark theme with clock and exclusions on dc511cc (goalie timer set to 1 min, overtime shown in
+shot 08). `H12-*` / `H6-*-c502690-trial.png`: uncommitted trial that parks the Instinct Crossover AMOLED hands from the first
+view only; the hands return to the horizontal position on every later screen.
