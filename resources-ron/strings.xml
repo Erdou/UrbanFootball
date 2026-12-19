@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Ignori?</string>
     <string id="pauseSavedTitle">Activitate salvată</string>
     <string id="pauseDiscardedTitle">Activitate ignorată</string>
+    <string id="goalTimelineTitle">Goluri</string>
+    <string id="goalTimelineEmpty">Niciun gol</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Interior</string>
     <string id="sessionNameOutdoor">Urban Football Exterior</string>

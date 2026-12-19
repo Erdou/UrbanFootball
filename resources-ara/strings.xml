@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">تجاهل؟</string>
     <string id="pauseSavedTitle">تم حفظ النشاط</string>
     <string id="pauseDiscardedTitle">تم تجاهل النشاط</string>
+    <string id="goalTimelineTitle">الأهداف</string>
+    <string id="goalTimelineEmpty">لا أهداف</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football داخلي</string>
     <string id="sessionNameOutdoor">Urban Football خارجي</string>

@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Hylätäänkö?</string>
     <string id="pauseSavedTitle">Aktiviteetti tallennettu</string>
     <string id="pauseDiscardedTitle">Aktiviteetti hylätty</string>
+    <string id="goalTimelineTitle">Maalit</string>
+    <string id="goalTimelineEmpty">Ei maaleja</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Sisätila</string>
     <string id="sessionNameOutdoor">Urban Football Ulkona</string>

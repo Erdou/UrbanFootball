@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Ignorer ?</string>
     <string id="pauseSavedTitle">Activité enregistrée</string>
     <string id="pauseDiscardedTitle">Activité ignorée</string>
+    <string id="goalTimelineTitle">Buts</string>
+    <string id="goalTimelineEmpty">Aucun but</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Intérieur</string>
     <string id="sessionNameOutdoor">Urban Football Extérieur</string>
