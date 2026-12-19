@@ -65,3 +65,10 @@ installed here, shipped with the SDK 9.3.0 container image; the SDK 9.3.1 archiv
 (PR #9 exclusions merged): two running exclusions per team in light and dark on fenix7pro and fr965 and in dark on venusq2, the
 Score Adjust reminder, picker and countdowns typed in with the buttons (light and dark), and a native-size zoom on the
 countdown rows. Settings and the test exclusions were forced with local, uncommitted patches; every run started a fresh simulator.
+
+`after-master-885893f/` also holds the re-runs of PR #7 (goalie rotation, head 8262b02: scripted B1 run with the option forced
+to "left"), PR #6 (warm-up, head 54c2b0b: screen hold and long UP during the warm-up with exclusions enabled, then after
+kick-off, and the s1 recording run) and PR #11 (goal timeline, head b292ac9: X1, an exclusion started from Score Adjust with a
+2-1 score). `fenix7pro-goalie-menu-then-back.png` shows, row by row, master 885893f, PR #4 (314e1fb), PR #11 (b292ac9) and
+master 6706fa4 on three screens of the same scripted run: match, goalie menu after a long BACK, and the match again after BACK.
+The goalie timer reads 07:00 on the first and third rows and 06:58 on the others.
