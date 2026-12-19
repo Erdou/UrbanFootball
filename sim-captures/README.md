@@ -118,3 +118,5 @@ display-only 10-12 score were forced with local, uncommitted patches; every run 
 `*-3d08d7e.png`: the same mock-up and before/after sheets (top row e6e3230, bottom row 3d08d7e; in the corner zoom, left half
 e6e3230 and right half 3d08d7e, rows fenix7pro, fenix7s, fr965) after the panels were fitted to the score digits and the emptied
 Yellow and Blue panels gained a team-colour band.
+`monochrome-no-panels-*-2711f41.png`: fenix7pro on 3d08d7e then 2711f41 (same screens, only the clock differs), then Instinct E 45mm on
+2711f41 with the colours forced and on master 2ee56d6 with clock and exclusions on: no panels, pixel-identical to master.
