@@ -37,7 +37,7 @@ On watches with an AMOLED screen (for example Forerunner 965, 265 and 165, epix,
 - running temporary exclusions, as small red countdowns under each team's score (the exclusion picker is not shown);
 - the time of day, if **Show time of day** is enabled.
 
-The whole layout moves by a few pixels every minute so that no pixel stays lit in the same place. As soon as the watch brings the screen back to full brightness, the full match screen returns. Nothing changes on watches with a MIP screen (for example fēnix 7 or Forerunner 955).
+This reduced screen is the same whatever the **Match screen theme**: even with **Light**, it never uses the white background. The whole layout moves by a few pixels every minute so that no pixel stays lit in the same place. As soon as the watch brings the screen back to full brightness, the full match screen returns in the theme you chose. Nothing changes on watches with a MIP screen (for example fēnix 7 or Forerunner 955).
 
 ### Starting & Stopping
 
