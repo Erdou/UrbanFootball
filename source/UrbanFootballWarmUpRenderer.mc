@@ -27,7 +27,7 @@ class UrbanFootballWarmUpRenderer {
             gap = 3;
         }
 
-        var areaTop = heartRateRenderer.getHeaderBottom() + gap;
+        var areaTop = heartRateRenderer.getHeaderBottom(width, height) + gap;
         var areaBottom = height - (height * 12 / 100);
         if (clockTop != null && (clockTop - CLOCK_CLEARANCE) < areaBottom) {
             areaBottom = clockTop - CLOCK_CLEARANCE;

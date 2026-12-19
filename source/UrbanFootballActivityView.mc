@@ -533,7 +533,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         var showWarmUpScreen = !showPreStartScreen && _warmUpActive;
 
         if (showPreStartScreen) {
-            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, !activityStarted && !_warmUpActive);
+            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, !activityStarted && !_warmUpActive, clockTop);
         } else if (showWarmUpScreen) {
             var warmUpInfo = Activity.getActivityInfo();
             _warmUpRenderer.drawScreen(
