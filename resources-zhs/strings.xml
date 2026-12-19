@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football 室外</string>
     <string id="settingDisableTouchscreenTitle">禁用触摸屏</string>
     <string id="settingShowTimeOfDayTitle">显示当前时间</string>
+    <string id="settingWarmUpTitle">开球前热身</string>
+    <string id="warmUpTitle">热身</string>
+    <string id="warmUpKickOffHint">BACK: 开球</string>
 </strings>

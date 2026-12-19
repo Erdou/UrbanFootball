@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Dış</string>
     <string id="settingDisableTouchscreenTitle">Dokunmatik ekranı devre dışı bırak</string>
     <string id="settingShowTimeOfDayTitle">Günün saatini göster</string>
+    <string id="settingWarmUpTitle">Başlama vuruşundan önce ısınma</string>
+    <string id="warmUpTitle">Isınma</string>
+    <string id="warmUpKickOffHint">BACK: başlama vuruşu</string>
 </strings>

@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Снаружи</string>
     <string id="settingDisableTouchscreenTitle">Отключить сенсорный экран</string>
     <string id="settingShowTimeOfDayTitle">Показывать текущее время</string>
+    <string id="settingWarmUpTitle">Разминка перед началом матча</string>
+    <string id="warmUpTitle">Разминка</string>
+    <string id="warmUpKickOffHint">BACK: начало матча</string>
 </strings>

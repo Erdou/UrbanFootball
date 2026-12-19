@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football กลางแจ้ง</string>
     <string id="settingDisableTouchscreenTitle">ปิดใช้งานหน้าจอสัมผัส</string>
     <string id="settingShowTimeOfDayTitle">แสดงเวลาปัจจุบัน</string>
+    <string id="settingWarmUpTitle">วอร์มอัพก่อนเริ่มเกม</string>
+    <string id="warmUpTitle">วอร์มอัพ</string>
+    <string id="warmUpKickOffHint">BACK: เริ่มเกม</string>
 </strings>

@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Väljas</string>
     <string id="settingDisableTouchscreenTitle">Keela puuteekraan</string>
     <string id="settingShowTimeOfDayTitle">Näita kellaaega</string>
+    <string id="settingWarmUpTitle">Soojendus enne avalööki</string>
+    <string id="warmUpTitle">Soojendus</string>
+    <string id="warmUpKickOffHint">BACK: avalöök</string>
 </strings>

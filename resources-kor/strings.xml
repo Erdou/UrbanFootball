@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football 실외</string>
     <string id="settingDisableTouchscreenTitle">터치스크린 비활성화</string>
     <string id="settingShowTimeOfDayTitle">현재 시간 표시</string>
+    <string id="settingWarmUpTitle">킥오프 전 워밍업</string>
+    <string id="warmUpTitle">워밍업</string>
+    <string id="warmUpKickOffHint">BACK: 킥오프</string>
 </strings>

@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Udendørs</string>
     <string id="settingDisableTouchscreenTitle">Deaktiver touchscreen</string>
     <string id="settingShowTimeOfDayTitle">Vis klokkeslæt</string>
+    <string id="settingWarmUpTitle">Opvarmning før afspark</string>
+    <string id="warmUpTitle">Opvarmning</string>
+    <string id="warmUpKickOffHint">BACK: afspark</string>
 </strings>

@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Kültér</string>
     <string id="settingDisableTouchscreenTitle">Érintőképernyő letiltása</string>
     <string id="settingShowTimeOfDayTitle">Pontos idő megjelenítése</string>
+    <string id="settingWarmUpTitle">Bemelegítés a kezdőrúgás előtt</string>
+    <string id="warmUpTitle">Bemelegítés</string>
+    <string id="warmUpKickOffHint">BACK: kezdőrúgás</string>
 </strings>

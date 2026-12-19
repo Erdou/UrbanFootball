@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Extérieur</string>
     <string id="settingDisableTouchscreenTitle">Désactiver l'écran tactile</string>
     <string id="settingShowTimeOfDayTitle">Afficher l’heure</string>
+    <string id="settingWarmUpTitle">Échauffement avant le coup d’envoi</string>
+    <string id="warmUpTitle">Échauffement</string>
+    <string id="warmUpKickOffHint">BACK : coup d’envoi</string>
 </strings>
