@@ -5,11 +5,11 @@
     <string id="environmentTypeTitle">Τύπος</string>
     <string id="environmentIndoor">Εσωτερικού χώρου</string>
     <string id="environmentOutdoor">Εξωτερικού χώρου</string>
-    <string id="goalieModeTitle">Χρονόμετρο τερματοφύλακα</string>
+    <string id="goalieModeTitle">Χρονόμετρο πορτιέρο</string>
     <string id="goalieModeYes">Ναι</string>
     <string id="goalieModeNo">Όχι</string>
     <string id="goalieModeCancel">Ακύρωση</string>
-    <string id="goalieDurationTitle">Διάρκεια τερματοφύλακα</string>
+    <string id="goalieDurationTitle">Διάρκεια πορτιέρο</string>
     <string id="goalieDurationHint">Πατήστε START για επιβεβαίωση</string>
     <string id="goalieDurationValueFormat">%1$s λ</string>
     <string id="goalieDurationValueSuffix"> λ</string>
