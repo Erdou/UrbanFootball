@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football กลางแจ้ง</string>
     <string id="settingDisableTouchscreenTitle">ปิดใช้งานหน้าจอสัมผัส</string>
     <string id="settingShowTimeOfDayTitle">แสดงเวลาปัจจุบัน</string>
+    <string id="fitScoreLeftLabel">คะแนนทีมซ้าย</string>
+    <string id="fitScoreRightLabel">คะแนนทีมขวา</string>
+    <string id="fitScoreUnitLabel">ประตู</string>
 </strings>

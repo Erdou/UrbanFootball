@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Kültér</string>
     <string id="settingDisableTouchscreenTitle">Érintőképernyő letiltása</string>
     <string id="settingShowTimeOfDayTitle">Pontos idő megjelenítése</string>
+    <string id="fitScoreLeftLabel">Bal oldali csapat eredménye</string>
+    <string id="fitScoreRightLabel">Jobb oldali csapat eredménye</string>
+    <string id="fitScoreUnitLabel">gól</string>
 </strings>

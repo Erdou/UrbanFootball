@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football Ārā</string>
     <string id="settingDisableTouchscreenTitle">Atspējot skārienekrānu</string>
     <string id="settingShowTimeOfDayTitle">Rādīt pašreizējo laiku</string>
+    <string id="fitScoreLeftLabel">Kreisās komandas rezultāts</string>
+    <string id="fitScoreRightLabel">Labās komandas rezultāts</string>
+    <string id="fitScoreUnitLabel">vārti</string>
 </strings>

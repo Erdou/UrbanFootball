@@ -32,4 +32,7 @@
     <string id="sessionNameOutdoor">Urban Football 실외</string>
     <string id="settingDisableTouchscreenTitle">터치스크린 비활성화</string>
     <string id="settingShowTimeOfDayTitle">현재 시간 표시</string>
+    <string id="fitScoreLeftLabel">왼쪽 팀 점수</string>
+    <string id="fitScoreRightLabel">오른쪽 팀 점수</string>
+    <string id="fitScoreUnitLabel">골</string>
 </strings>
