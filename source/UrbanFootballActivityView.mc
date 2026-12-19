@@ -15,6 +15,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     const PAUSE_ANIMATION_DURATION_MS = 900;
     const SCORE_UNDO_WINDOW_MS = 3000;
     const SCORE_ADJUST_MODE_TIMEOUT_MS = 5000;
+    // How long the lap fields keep a closed match's score after its lap is closed (see startNewMatch).
+    const LAP_FIELDS_HOLD_MS = 2000;
 
     var scoreA = 0;
     var scoreB = 0;
@@ -32,6 +34,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Session timer value at the current match's kick-off; the game clock counts from here
     // (0 for the first match).
     var _kickOffTimerMs = 0;
+    // While set, the lap fields keep the score of the match whose lap was just closed.
+    var _lapFieldsHeldUntil = null;
 
     var _footIcon = null;
     var _gameTimeLabel = null;
@@ -87,6 +91,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         // Central heartbeat for time-based UI updates and goalie overtime vibration.
         maybeExpireScoreUndoWindow();
         maybeExpireScoreAdjustMode();
+        maybeReleaseLapFields();
         maybePulseGoalieAlert();
         WatchUi.requestUpdate();
     }
@@ -292,6 +297,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         activityStarted = false;
         matchHistory.clear();
         _kickOffTimerMs = 0;
+        _lapFieldsHeldUntil = null;
     }
 
     function syncScoreToFit() as Void {
@@ -300,7 +306,9 @@ class UrbanFootballActivityView extends WatchUi.View {
         // played, the session adds it to the matches already finished (just this match until the
         // first "New match").
         if (_fitContributor != null) {
-            _fitContributor.setMatchScore(scoreA, scoreB);
+            if (_lapFieldsHeldUntil == null) {
+                _fitContributor.setMatchScore(scoreA, scoreB);
+            }
             _fitContributor.setSessionScore(
                 matchHistory.getFinishedLeftTotal() + scoreA,
                 matchHistory.getFinishedRightTotal() + scoreB
@@ -321,9 +329,13 @@ class UrbanFootballActivityView extends WatchUi.View {
             return false;
         }
 
-        // The lap message takes the lap field values set when the lap is closed.
-        syncScoreToFit();
-        addSessionLap();
+        // The closed lap must carry this match's score. The SDK writes field data "at the next
+        // opportunity" and a later setData() replaces a value not yet written, so the lap fields
+        // keep this score for a moment after addLap() before following the new match.
+        releaseLapFields();
+        if (addSessionLap()) {
+            _lapFieldsHeldUntil = System.getTimer() + LAP_FIELDS_HOLD_MS;
+        }
         matchHistory.finishMatch(scoreA, scoreB);
 
         scoreA = 0;
@@ -341,6 +353,19 @@ class UrbanFootballActivityView extends WatchUi.View {
         _lastGoalieAlertAt = null;
         triggerStartAnimation();
         return true;
+    }
+
+    // Lets the lap fields follow the match being played again, and writes its score into them.
+    // Saving calls it too, so the last lap always gets the score on screen.
+    function releaseLapFields() as Void {
+        _lapFieldsHeldUntil = null;
+        syncScoreToFit();
+    }
+
+    function maybeReleaseLapFields() as Void {
+        if (_lapFieldsHeldUntil != null && System.getTimer() >= _lapFieldsHeldUntil) {
+            releaseLapFields();
+        }
     }
 
     // Single entry point for FIT laps: closes the current lap at the session's current time and opens

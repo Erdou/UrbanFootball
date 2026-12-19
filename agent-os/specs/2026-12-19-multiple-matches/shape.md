@@ -25,8 +25,11 @@ Out of scope: winner-stays rotation (it builds on the model below), per-period l
   session fields). Session fields 0/1 keep their ids and become the goals of all matches added up
   per side, so a single-match activity records the same values as before. No new session field:
   a "number of matches" field would change the single-match summary.
-- **Lap timing**: the lap message takes the lap field values set when the lap is closed, so
-  `startNewMatch()` writes the closing score, calls `addSessionLap()`, then resets the fields.
+- **Lap timing**: the SDK doc only says field data is written "at the next opportunity" and that
+  a later `setData()` replaces a value not yet written; it does not say whether `addLap()` writes
+  the lap message at once. So `startNewMatch()` writes the closing score, calls `addSessionLap()`,
+  and keeps that score in the lap fields for 2 s (session fields keep following the score);
+  saving releases the hold at once.
 - **Saving right after New match**: the last lap is the new match at 0-0 (a FIT lap cannot be
   removed); the totals are unchanged.
 - **Memory**: the list keeps the latest 99 finished matches, one packed Number each (< 1 KB);

@@ -7,8 +7,9 @@ using Toybox.FitContributor;
 // Session fields hold the score of the whole activity: in a single match, that match's score;
 // after "New match", the goals of all its matches added up per side. They are written once,
 // when the recording ends, using the last value passed to setData().
-// Lap fields hold the score of the match played in each lap. A lap message takes the values set
-// when the lap is closed (Session.addLap(), or the end of the recording for the last lap).
+// Lap fields hold the score of the match played in each lap. The SDK writes a value "at the next
+// opportunity" and a later setData() replaces a value not yet written, so a lap's score is set
+// before Session.addLap() closes it and kept for a moment afterwards (see the activity view).
 class UrbanFootballFitContributor {
 
     const FIELD_ID_SESSION_SCORE_LEFT = 0;

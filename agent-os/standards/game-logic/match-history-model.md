@@ -33,10 +33,10 @@ Storage: one packed Number per listed match (`left * 256 + right`), grown in ste
 Pause menu → Matches (list) → START → New match? → START
   → session.start() (App)
   → startNewMatch() (view):
-      syncScoreToFit()              // lap fields = score of the match being closed
-      addSessionLap()               // closes that match's lap
+      releaseLapFields()            // lap fields = score of the match being closed
+      addSessionLap()               // closes that match's lap; on success the lap fields are held 2 s
       matchHistory.finishMatch(scoreA, scoreB)
-      score = 0-0, undo / Score Adjust cleared, syncScoreToFit()
+      score = 0-0, undo / Score Adjust cleared, syncScoreToFit()  // session fields only while held
       _kickOffTimerMs = session timer  // game clock restarts at 00:00
       goalie timer restarted, start overlay
 ```
@@ -49,6 +49,6 @@ Pause menu → Matches (list) → START → New match? → START
 
 ## Rules
 
-- Never change the score or the lap fields between `syncScoreToFit()` and `addSessionLap()` in `startNewMatch()`.
+- The SDK writes field data "at the next opportunity" and a later `setData()` replaces a value not yet written (`FitContributor.Field.setData`). So after `addSessionLap()` the lap fields keep the closed match's score for `LAP_FIELDS_HOLD_MS` (2 s): `syncScoreToFit()` only updates the session fields while `_lapFieldsHeldUntil` is set, the refresh tick releases the hold, and saving releases it at once (`releaseLapFields()`).
 - Features that reset per match (goal timeline, match timer) hook into `startNewMatch()`; features that count across matches (winner stays) read the model.
 - A user who never starts a new match must see the same screens (except the extra pause-menu row) and get one lap with the same session fields.

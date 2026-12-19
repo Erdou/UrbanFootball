@@ -308,8 +308,8 @@ class UrbanFootballApp extends Application.AppBase {
 
     function saveFromPauseMenu() as Void {
         if (_mainView != null && _mainView.session != null) {
-            // Push the final score once more so the saved FIT session matches the screen.
-            _mainView.syncScoreToFit();
+            // Push the final score once more so the saved FIT session and last lap match the screen.
+            _mainView.releaseLapFields();
 
             try {
                 if (_mainView.isRecording) {
