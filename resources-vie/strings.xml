@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">Giao diện màn hình trận đấu</string>
     <string id="settingMatchThemeLight">Sáng</string>
     <string id="settingMatchThemeDark">Tối</string>
+    <string id="settingLeftTeamColorTitle">Màu đội bên trái</string>
+    <string id="settingRightTeamColorTitle">Màu đội bên phải</string>
+    <string id="settingTeamColorNone">Không</string>
+    <string id="settingTeamColorWhite">Trắng</string>
+    <string id="settingTeamColorBlack">Đen</string>
+    <string id="settingTeamColorRed">Đỏ</string>
+    <string id="settingTeamColorOrange">Cam</string>
+    <string id="settingTeamColorYellow">Vàng</string>
+    <string id="settingTeamColorGreen">Xanh lá</string>
+    <string id="settingTeamColorSkyBlue">Xanh da trời</string>
+    <string id="settingTeamColorBlue">Xanh dương</string>
+    <string id="settingTeamColorPurple">Tím</string>
+    <string id="settingTeamColorPink">Hồng</string>
 </strings>

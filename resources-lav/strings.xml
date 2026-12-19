@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">Spēles ekrāna motīvs</string>
     <string id="settingMatchThemeLight">Gaišs</string>
     <string id="settingMatchThemeDark">Tumšs</string>
+    <string id="settingLeftTeamColorTitle">Kreisās komandas krāsa</string>
+    <string id="settingRightTeamColorTitle">Labās komandas krāsa</string>
+    <string id="settingTeamColorNone">Nav</string>
+    <string id="settingTeamColorWhite">Balta</string>
+    <string id="settingTeamColorBlack">Melna</string>
+    <string id="settingTeamColorRed">Sarkana</string>
+    <string id="settingTeamColorOrange">Oranža</string>
+    <string id="settingTeamColorYellow">Dzeltena</string>
+    <string id="settingTeamColorGreen">Zaļa</string>
+    <string id="settingTeamColorSkyBlue">Gaiši zila</string>
+    <string id="settingTeamColorBlue">Zila</string>
+    <string id="settingTeamColorPurple">Violeta</string>
+    <string id="settingTeamColorPink">Rozā</string>
 </strings>

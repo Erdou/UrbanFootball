@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">Mänguekraani teema</string>
     <string id="settingMatchThemeLight">Hele</string>
     <string id="settingMatchThemeDark">Tume</string>
+    <string id="settingLeftTeamColorTitle">Vasaku meeskonna värv</string>
+    <string id="settingRightTeamColorTitle">Parema meeskonna värv</string>
+    <string id="settingTeamColorNone">Puudub</string>
+    <string id="settingTeamColorWhite">Valge</string>
+    <string id="settingTeamColorBlack">Must</string>
+    <string id="settingTeamColorRed">Punane</string>
+    <string id="settingTeamColorOrange">Oranž</string>
+    <string id="settingTeamColorYellow">Kollane</string>
+    <string id="settingTeamColorGreen">Roheline</string>
+    <string id="settingTeamColorSkyBlue">Helesinine</string>
+    <string id="settingTeamColorBlue">Sinine</string>
+    <string id="settingTeamColorPurple">Lilla</string>
+    <string id="settingTeamColorPink">Roosa</string>
 </strings>

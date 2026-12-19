@@ -37,6 +37,8 @@ class UrbanFootballApp extends Application.AppBase {
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     var _goaliePreAlertSeconds = 0;
     var _matchTheme = MATCH_THEME_LIGHT;
+    // TEAM_COLOR_* of team 0 (left at kick-off) and team 1 (right at kick-off).
+    var _teamColors = [TEAM_COLOR_NONE, TEAM_COLOR_NONE];
 
     function initialize() {
         AppBase.initialize();
@@ -101,6 +103,24 @@ class UrbanFootballApp extends Application.AppBase {
         } catch (ex) {
             _matchTheme = MATCH_THEME_LIGHT;
         }
+
+        _teamColors = [loadTeamColor("leftTeamColor"), loadTeamColor("rightTeamColor")];
+    }
+
+    // Monochrome watches ignore the setting: they cannot show the colors.
+    function loadTeamColor(propertyKey) {
+        if (!UrbanFootballMatchPalette.supportsTeamColors()) {
+            return TEAM_COLOR_NONE;
+        }
+        try {
+            var colorId = Application.Properties.getValue(propertyKey);
+            if ((colorId instanceof Toybox.Lang.Number) && colorId > TEAM_COLOR_NONE && colorId < TEAM_COLOR_COUNT) {
+                return colorId;
+            }
+        } catch (ex) {
+            // Missing or unreadable setting: no team color.
+        }
+        return TEAM_COLOR_NONE;
     }
 
     function onSettingsChanged() as Void {
@@ -134,6 +154,11 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getMatchTheme() {
         return _matchTheme;
+    }
+
+    // TEAM_COLOR_* chosen for a team (0 = left at kick-off, 1 = right at kick-off).
+    function getTeamColor(team) {
+        return _teamColors[team];
     }
 
     function onStop(state) {

@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">Tema zaslona tekme</string>
     <string id="settingMatchThemeLight">Svetla</string>
     <string id="settingMatchThemeDark">Temna</string>
+    <string id="settingLeftTeamColorTitle">Barva leve ekipe</string>
+    <string id="settingRightTeamColorTitle">Barva desne ekipe</string>
+    <string id="settingTeamColorNone">Brez barve</string>
+    <string id="settingTeamColorWhite">Bela</string>
+    <string id="settingTeamColorBlack">Črna</string>
+    <string id="settingTeamColorRed">Rdeča</string>
+    <string id="settingTeamColorOrange">Oranžna</string>
+    <string id="settingTeamColorYellow">Rumena</string>
+    <string id="settingTeamColorGreen">Zelena</string>
+    <string id="settingTeamColorSkyBlue">Svetlo modra</string>
+    <string id="settingTeamColorBlue">Modra</string>
+    <string id="settingTeamColorPurple">Vijolična</string>
+    <string id="settingTeamColorPink">Rožnata</string>
 </strings>

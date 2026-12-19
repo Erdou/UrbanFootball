@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">Тема экрана матча</string>
     <string id="settingMatchThemeLight">Светлая</string>
     <string id="settingMatchThemeDark">Тёмная</string>
+    <string id="settingLeftTeamColorTitle">Цвет левой команды</string>
+    <string id="settingRightTeamColorTitle">Цвет правой команды</string>
+    <string id="settingTeamColorNone">Нет</string>
+    <string id="settingTeamColorWhite">Белый</string>
+    <string id="settingTeamColorBlack">Чёрный</string>
+    <string id="settingTeamColorRed">Красный</string>
+    <string id="settingTeamColorOrange">Оранжевый</string>
+    <string id="settingTeamColorYellow">Жёлтый</string>
+    <string id="settingTeamColorGreen">Зелёный</string>
+    <string id="settingTeamColorSkyBlue">Голубой</string>
+    <string id="settingTeamColorBlue">Синий</string>
+    <string id="settingTeamColorPurple">Фиолетовый</string>
+    <string id="settingTeamColorPink">Розовый</string>
 </strings>

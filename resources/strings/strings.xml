@@ -52,4 +52,17 @@
     <string id="settingMatchThemeTitle">Match screen theme</string>
     <string id="settingMatchThemeLight">Light</string>
     <string id="settingMatchThemeDark">Dark</string>
+    <string id="settingLeftTeamColorTitle">Left team color</string>
+    <string id="settingRightTeamColorTitle">Right team color</string>
+    <string id="settingTeamColorNone">None</string>
+    <string id="settingTeamColorWhite">White</string>
+    <string id="settingTeamColorBlack">Black</string>
+    <string id="settingTeamColorRed">Red</string>
+    <string id="settingTeamColorOrange">Orange</string>
+    <string id="settingTeamColorYellow">Yellow</string>
+    <string id="settingTeamColorGreen">Green</string>
+    <string id="settingTeamColorSkyBlue">Sky blue</string>
+    <string id="settingTeamColorBlue">Blue</string>
+    <string id="settingTeamColorPurple">Purple</string>
+    <string id="settingTeamColorPink">Pink</string>
 </strings>

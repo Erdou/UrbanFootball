@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">Tema layar pertandingan</string>
     <string id="settingMatchThemeLight">Terang</string>
     <string id="settingMatchThemeDark">Gelap</string>
+    <string id="settingLeftTeamColorTitle">Warna tim kiri</string>
+    <string id="settingRightTeamColorTitle">Warna tim kanan</string>
+    <string id="settingTeamColorNone">Tidak ada</string>
+    <string id="settingTeamColorWhite">Putih</string>
+    <string id="settingTeamColorBlack">Hitam</string>
+    <string id="settingTeamColorRed">Merah</string>
+    <string id="settingTeamColorOrange">Oranye</string>
+    <string id="settingTeamColorYellow">Kuning</string>
+    <string id="settingTeamColorGreen">Hijau</string>
+    <string id="settingTeamColorSkyBlue">Biru muda</string>
+    <string id="settingTeamColorBlue">Biru</string>
+    <string id="settingTeamColorPurple">Ungu</string>
+    <string id="settingTeamColorPink">Merah muda</string>
 </strings>

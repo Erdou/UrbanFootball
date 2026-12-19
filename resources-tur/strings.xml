@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">Maç ekranı teması</string>
     <string id="settingMatchThemeLight">Açık</string>
     <string id="settingMatchThemeDark">Koyu</string>
+    <string id="settingLeftTeamColorTitle">Sol takımın rengi</string>
+    <string id="settingRightTeamColorTitle">Sağ takımın rengi</string>
+    <string id="settingTeamColorNone">Yok</string>
+    <string id="settingTeamColorWhite">Beyaz</string>
+    <string id="settingTeamColorBlack">Siyah</string>
+    <string id="settingTeamColorRed">Kırmızı</string>
+    <string id="settingTeamColorOrange">Turuncu</string>
+    <string id="settingTeamColorYellow">Sarı</string>
+    <string id="settingTeamColorGreen">Yeşil</string>
+    <string id="settingTeamColorSkyBlue">Açık mavi</string>
+    <string id="settingTeamColorBlue">Mavi</string>
+    <string id="settingTeamColorPurple">Mor</string>
+    <string id="settingTeamColorPink">Pembe</string>
 </strings>

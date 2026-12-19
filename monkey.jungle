@@ -1,1 +1,9 @@
 project.manifest = manifest.xml
+
+# Team colors need a color screen: monochrome watches build the variant of
+# UrbanFootballMatchPalette.supportsTeamColors() that turns them off.
+# Add every monochrome product of manifest.xml here.
+base.excludeAnnotations = monochromeDisplay
+instincte40mm.excludeAnnotations = colorDisplay
+instincte45mm.excludeAnnotations = colorDisplay
+instinct3solar45mm.excludeAnnotations = colorDisplay

@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">Žaidimo ekrano tema</string>
     <string id="settingMatchThemeLight">Šviesi</string>
     <string id="settingMatchThemeDark">Tamsi</string>
+    <string id="settingLeftTeamColorTitle">Kairės komandos spalva</string>
+    <string id="settingRightTeamColorTitle">Dešinės komandos spalva</string>
+    <string id="settingTeamColorNone">Nėra</string>
+    <string id="settingTeamColorWhite">Balta</string>
+    <string id="settingTeamColorBlack">Juoda</string>
+    <string id="settingTeamColorRed">Raudona</string>
+    <string id="settingTeamColorOrange">Oranžinė</string>
+    <string id="settingTeamColorYellow">Geltona</string>
+    <string id="settingTeamColorGreen">Žalia</string>
+    <string id="settingTeamColorSkyBlue">Žydra</string>
+    <string id="settingTeamColorBlue">Mėlyna</string>
+    <string id="settingTeamColorPurple">Violetinė</string>
+    <string id="settingTeamColorPink">Rožinė</string>
 </strings>

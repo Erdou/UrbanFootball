@@ -1,4 +1,5 @@
 using Toybox.Graphics;
+using Toybox.Math;
 
 // Values stored by the "matchTheme" app setting.
 enum {
@@ -6,12 +7,52 @@ enum {
     MATCH_THEME_DARK = 1
 }
 
+// Values stored by the "leftTeamColor" and "rightTeamColor" app settings.
+// Keep them stable: they are saved in the user's settings.
+enum {
+    TEAM_COLOR_NONE = 0,
+    TEAM_COLOR_WHITE = 1,
+    TEAM_COLOR_BLACK = 2,
+    TEAM_COLOR_RED = 3,
+    TEAM_COLOR_ORANGE = 4,
+    TEAM_COLOR_YELLOW = 5,
+    TEAM_COLOR_GREEN = 6,
+    TEAM_COLOR_SKY_BLUE = 7,
+    TEAM_COLOR_BLUE = 8,
+    TEAM_COLOR_PURPLE = 9,
+    TEAM_COLOR_PINK = 10
+}
+
+// Number of TEAM_COLOR_* values, "None" included.
+const TEAM_COLOR_COUNT = 11;
+
 // Every color drawn on the live match screen, for one theme.
 // Renderers read colors from here instead of hard-coding them, so a new theme
 // (or per-team colors) only has to supply a different set of values.
 class UrbanFootballMatchPalette {
 
     const SCORE_ADJUST_ORANGE = 0xFF8C00;
+
+    // Team panel fills, indexed by TEAM_COLOR_*. Every channel is 0x00, 0x55, 0xAA or 0xFF so the
+    // 64-color MIP screens show exactly the same color as AMOLED ones (other values get rounded,
+    // e.g. 0x87CEEB sky blue turns lavender). Score digits on each fill are black or white, whichever
+    // contrasts more; every fill must reach 4.5:1 with one of them (see the team-colors standard).
+    const TEAM_COLOR_FILLS = [
+        null,
+        0xFFFFFF,
+        0x000000,
+        0xFF0000,
+        0xFF5500,
+        0xFFFF00,
+        0x00AA00,
+        0x00AAFF,
+        0x0000FF,
+        0xAA00FF,
+        0xFF00FF
+    ];
+    // Below this contrast with the background (WCAG minimum for non-text elements), a team panel
+    // gets an edge in the secondary text color so it still stands out (white on light, black on dark).
+    const TEAM_PANEL_MIN_CONTRAST = 3.0;
 
     var theme;
     var background;
@@ -42,6 +83,10 @@ class UrbanFootballMatchPalette {
     var recordingDot;
     var pausedDot;
     var pauseOverlay;
+    // Per TEAM_COLOR_*: score digits drawn on the team panel, and the panel edge color
+    // (the fill itself, or secondaryText when the fill is too close to the background).
+    var _teamTexts;
+    var _teamEdges;
 
     function initialize(themeId) {
         theme = (themeId == MATCH_THEME_DARK) ? MATCH_THEME_DARK : MATCH_THEME_LIGHT;
@@ -80,5 +125,69 @@ class UrbanFootballMatchPalette {
             heartRateCursorBorder = null;
             timeOfDay = Graphics.COLOR_BLACK;
         }
+
+        _teamTexts = new [TEAM_COLOR_COUNT];
+        _teamEdges = new [TEAM_COLOR_COUNT];
+        for (var i = 1; i < TEAM_COLOR_COUNT; i += 1) {
+            var fill = TEAM_COLOR_FILLS[i];
+            var onBlack = getContrastRatio(fill, Graphics.COLOR_BLACK);
+            var onWhite = getContrastRatio(fill, Graphics.COLOR_WHITE);
+            _teamTexts[i] = (onBlack >= onWhite) ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
+            _teamEdges[i] = (getContrastRatio(fill, background) >= TEAM_PANEL_MIN_CONTRAST) ? fill : secondaryText;
+        }
+    }
+
+    // Watches with a color screen; monochrome ones are built with the other variant (see monkey.jungle).
+    (:colorDisplay)
+    static function supportsTeamColors() {
+        return true;
+    }
+
+    (:monochromeDisplay)
+    static function supportsTeamColors() {
+        return false;
+    }
+
+    function getTeamFill(colorId) {
+        return TEAM_COLOR_FILLS[colorId];
+    }
+
+    function getTeamText(colorId) {
+        return _teamTexts[colorId];
+    }
+
+    function getTeamEdge(colorId) {
+        return _teamEdges[colorId];
+    }
+
+    // True when the panel needs its edge drawn to stand out from the background.
+    function isTeamPanelOutlined(colorId) {
+        return _teamEdges[colorId] != TEAM_COLOR_FILLS[colorId];
+    }
+
+    // WCAG 2 contrast ratio between two 0xRRGGBB colors, from 1 (same) to 21 (black on white).
+    function getContrastRatio(colorA, colorB) {
+        var lumA = getRelativeLuminance(colorA);
+        var lumB = getRelativeLuminance(colorB);
+        if (lumA < lumB) {
+            var swap = lumA;
+            lumA = lumB;
+            lumB = swap;
+        }
+        return (lumA + 0.05) / (lumB + 0.05);
+    }
+
+    function getRelativeLuminance(color) {
+        return (0.2126 * getLinearChannel((color >> 16) & 0xFF))
+            + (0.7152 * getLinearChannel((color >> 8) & 0xFF))
+            + (0.0722 * getLinearChannel(color & 0xFF));
+    }
+
+    function getLinearChannel(value) {
+        var channel = value / 255.0;
+        if (channel <= 0.04045) {
+            return channel / 12.92;
+        }
+        return Math.pow((channel + 0.055) / 1.055, 2.4);
     }
 }

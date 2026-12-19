@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">ธีมหน้าจอการแข่งขัน</string>
     <string id="settingMatchThemeLight">สว่าง</string>
     <string id="settingMatchThemeDark">มืด</string>
+    <string id="settingLeftTeamColorTitle">สีทีมซ้าย</string>
+    <string id="settingRightTeamColorTitle">สีทีมขวา</string>
+    <string id="settingTeamColorNone">ไม่มี</string>
+    <string id="settingTeamColorWhite">สีขาว</string>
+    <string id="settingTeamColorBlack">สีดำ</string>
+    <string id="settingTeamColorRed">สีแดง</string>
+    <string id="settingTeamColorOrange">สีส้ม</string>
+    <string id="settingTeamColorYellow">สีเหลือง</string>
+    <string id="settingTeamColorGreen">สีเขียว</string>
+    <string id="settingTeamColorSkyBlue">สีฟ้า</string>
+    <string id="settingTeamColorBlue">สีน้ำเงิน</string>
+    <string id="settingTeamColorPurple">สีม่วง</string>
+    <string id="settingTeamColorPink">สีชมพู</string>
 </strings>

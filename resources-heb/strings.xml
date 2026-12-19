@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">ערכת נושא למסך המשחק</string>
     <string id="settingMatchThemeLight">בהירה</string>
     <string id="settingMatchThemeDark">כהה</string>
+    <string id="settingLeftTeamColorTitle">צבע הקבוצה השמאלית</string>
+    <string id="settingRightTeamColorTitle">צבע הקבוצה הימנית</string>
+    <string id="settingTeamColorNone">ללא</string>
+    <string id="settingTeamColorWhite">לבן</string>
+    <string id="settingTeamColorBlack">שחור</string>
+    <string id="settingTeamColorRed">אדום</string>
+    <string id="settingTeamColorOrange">כתום</string>
+    <string id="settingTeamColorYellow">צהוב</string>
+    <string id="settingTeamColorGreen">ירוק</string>
+    <string id="settingTeamColorSkyBlue">תכלת</string>
+    <string id="settingTeamColorBlue">כחול</string>
+    <string id="settingTeamColorPurple">סגול</string>
+    <string id="settingTeamColorPink">ורוד</string>
 </strings>

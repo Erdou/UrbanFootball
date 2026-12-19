@@ -49,4 +49,17 @@
     <string id="settingMatchThemeTitle">Tema della schermata partita</string>
     <string id="settingMatchThemeLight">Chiaro</string>
     <string id="settingMatchThemeDark">Scuro</string>
+    <string id="settingLeftTeamColorTitle">Colore squadra di sinistra</string>
+    <string id="settingRightTeamColorTitle">Colore squadra di destra</string>
+    <string id="settingTeamColorNone">Nessuno</string>
+    <string id="settingTeamColorWhite">Bianco</string>
+    <string id="settingTeamColorBlack">Nero</string>
+    <string id="settingTeamColorRed">Rosso</string>
+    <string id="settingTeamColorOrange">Arancione</string>
+    <string id="settingTeamColorYellow">Giallo</string>
+    <string id="settingTeamColorGreen">Verde</string>
+    <string id="settingTeamColorSkyBlue">Azzurro</string>
+    <string id="settingTeamColorBlue">Blu</string>
+    <string id="settingTeamColorPurple">Viola</string>
+    <string id="settingTeamColorPink">Rosa</string>
 </strings>
