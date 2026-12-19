@@ -34,7 +34,7 @@ Enable **Warm-up before kick-off** in Urban Football's app settings in Connect I
 
 With the setting on:
 
-1. Press **START** on the pre-start screen. Recording begins (GPS, heart rate) and the **Warm-up** screen shows your heart rate and how long you have been warming up. The game clock and goalie timer do not run, and the score cannot change.
+1. Press **START** on the pre-start screen. Recording begins (GPS, heart rate) and the **Warm-up** screen shows your heart rate and how long you have been warming up. The game clock and goalie timer do not run, the score cannot change, and no exclusion can be started.
 2. Short-press **BACK** to kick off. A green arc next to the BACK button reminds you. The match starts from 00:00 with the usual start cue, exactly as if you had pressed START without a warm-up.
 
 | Action during the warm-up | How |

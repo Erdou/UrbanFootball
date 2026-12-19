@@ -42,7 +42,7 @@ if (firstStart) {
 
 ## Warm-up and laps
 
-- `activityStarted` means "match kicked off". During the warm-up it stays `false`, so scoring, the goalie timer and the game clock stay idle with no extra guard; `isWarmUpActive()` tells the warm-up apart from the pre-start screen.
+- `activityStarted` means "match kicked off". During the warm-up it stays `false`, so scoring, the goalie timer, the game clock and exclusions (`canStartExclusionCommand()`, `shouldExclusionClockRun()`) stay idle with no extra guard; `kickOff()` also clears exclusions so the match starts clean; `isWarmUpActive()` tells the warm-up apart from the pre-start screen.
 - The game clock is the session timer minus `_kickOffTimerMs` (the timer value at kick-off, 0 without a warm-up).
 - `UrbanFootballActivityView.addSessionLap()` is the only place that calls `session.addLap()`. It returns `false` (no lap) without a session or while paused. Any feature that splits the recording (kick-off, periods, several matches) goes through it.
 

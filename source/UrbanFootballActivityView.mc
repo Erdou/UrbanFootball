@@ -592,6 +592,9 @@ class UrbanFootballActivityView extends WatchUi.View {
         _kickOffTimerMs = getSessionTimerMs(Activity.getActivityInfo());
         _warmUpActive = false;
         markActivityStarted();
+        // The match starts clean: exclusions cannot start before kick-off, and none may carry over.
+        clearExclusions();
+        syncExclusionClock();
     }
 
     function clearWarmUp() as Void {
