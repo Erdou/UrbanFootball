@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Eemaldamise kestus (min)</string>
     <string id="exclusionPickerLabel">Eemaldamine</string>
     <string id="exclusionScoreAdjustHint">Eemaldamine: START</string>
+    <string id="matchListTitle">Mängud</string>
+    <string id="newMatchConfirmTitle">Uus mäng?</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Periood</string>

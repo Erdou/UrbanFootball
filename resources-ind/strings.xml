@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Durasi pengusiran (mnt)</string>
     <string id="exclusionPickerLabel">Pengusiran</string>
     <string id="exclusionScoreAdjustHint">Pengusiran: START</string>
+    <string id="matchListTitle">Pertandingan</string>
+    <string id="newMatchConfirmTitle">Pertandingan baru?</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Babak</string>

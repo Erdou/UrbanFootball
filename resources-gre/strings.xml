@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Διάρκεια αποβολής (λ)</string>
     <string id="exclusionPickerLabel">Αποβολή</string>
     <string id="exclusionScoreAdjustHint">Αποβολή: START</string>
+    <string id="matchListTitle">Αγώνες</string>
+    <string id="newMatchConfirmTitle">Νέος αγώνας;</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Περίοδος</string>

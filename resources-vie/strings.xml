@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Thời gian truất quyền (phút)</string>
     <string id="exclusionPickerLabel">Truất quyền</string>
     <string id="exclusionScoreAdjustHint">Truất quyền: START</string>
+    <string id="matchListTitle">Các trận đấu</string>
+    <string id="newMatchConfirmTitle">Trận đấu mới?</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Hiệp</string>

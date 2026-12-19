@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Noraidīšanas ilgums (min)</string>
     <string id="exclusionPickerLabel">Noraidīšana</string>
     <string id="exclusionScoreAdjustHint">Noraidīšana: START</string>
+    <string id="matchListTitle">Spēles</string>
+    <string id="newMatchConfirmTitle">Jauna spēle?</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Periods</string>

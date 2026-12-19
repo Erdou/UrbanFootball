@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">ระยะเวลาพักการเล่น (นาที)</string>
     <string id="exclusionPickerLabel">พักการเล่น</string>
     <string id="exclusionScoreAdjustHint">พักการเล่น: START</string>
+    <string id="matchListTitle">รายการแมตช์</string>
+    <string id="newMatchConfirmTitle">แมตช์ใหม่?</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">ช่วง</string>

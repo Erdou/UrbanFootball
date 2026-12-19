@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">일시 퇴장 시간(분)</string>
     <string id="exclusionPickerLabel">퇴장</string>
     <string id="exclusionScoreAdjustHint">퇴장: START</string>
+    <string id="matchListTitle">경기 목록</string>
+    <string id="newMatchConfirmTitle">새 경기?</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">피리어드</string>

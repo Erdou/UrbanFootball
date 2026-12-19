@@ -38,6 +38,8 @@
     <string id="settingExclusionDurationTitle">Trajanje isključenja (min)</string>
     <string id="exclusionPickerLabel">Isključenje</string>
     <string id="exclusionScoreAdjustHint">Isključenje: START</string>
+    <string id="matchListTitle">Utakmice</string>
+    <string id="newMatchConfirmTitle">Nova utakmica?</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Dio</string>
