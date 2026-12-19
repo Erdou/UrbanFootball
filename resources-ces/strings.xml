@@ -34,4 +34,8 @@
     <string id="settingShowTimeOfDayTitle">Zobrazit aktuální čas</string>
     <string id="fitScoreLeftLabel">Skóre levého týmu</string>
     <string id="fitScoreRightLabel">Skóre pravého týmu</string>
+    <string id="settingEnableExclusionsTitle">Dočasná vyloučení</string>
+    <string id="settingExclusionDurationTitle">Délka vyloučení (min)</string>
+    <string id="exclusionPickerLabel">Vyloučení</string>
+    <string id="exclusionScoreAdjustHint">Vyloučení: START</string>
 </strings>

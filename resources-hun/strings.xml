@@ -34,4 +34,8 @@
     <string id="settingShowTimeOfDayTitle">Pontos idő megjelenítése</string>
     <string id="fitScoreLeftLabel">Bal oldali csapat eredménye</string>
     <string id="fitScoreRightLabel">Jobb oldali csapat eredménye</string>
+    <string id="settingEnableExclusionsTitle">Ideiglenes kiállítások</string>
+    <string id="settingExclusionDurationTitle">Kiállítás hossza (perc)</string>
+    <string id="exclusionPickerLabel">Kiállítás</string>
+    <string id="exclusionScoreAdjustHint">Kiállítás: START</string>
 </strings>
