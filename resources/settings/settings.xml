@@ -32,8 +32,4 @@
             <listEntry value="1">@Strings.settingMatchThemeDark</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.enableWarmUp"
-             title="@Strings.settingWarmUpTitle">
-        <settingConfig type="boolean" />
-    </setting>
 </settings>

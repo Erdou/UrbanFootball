@@ -52,7 +52,7 @@
     <string id="settingMatchThemeTitle">Match screen theme</string>
     <string id="settingMatchThemeLight">Light</string>
     <string id="settingMatchThemeDark">Dark</string>
-    <string id="settingWarmUpTitle">Warm-up before kick-off</string>
+    <string id="warmUpModeTitle">Warm-up?</string>
     <string id="warmUpTitle">Warm-up</string>
     <string id="warmUpKickOffHint">BACK: kick-off</string>
 </strings>

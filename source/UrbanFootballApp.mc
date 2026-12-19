@@ -37,6 +37,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     var _goaliePreAlertSeconds = 0;
     var _matchTheme = MATCH_THEME_LIGHT;
+    // Answer to the "Warm-up?" setup question (No by default); read at the first START.
     var _warmUpEnabled = false;
 
     function initialize() {
@@ -102,13 +103,6 @@ class UrbanFootballApp extends Application.AppBase {
         } catch (ex) {
             _matchTheme = MATCH_THEME_LIGHT;
         }
-
-        try {
-            var warmUp = Application.Properties.getValue("enableWarmUp");
-            _warmUpEnabled = (warmUp instanceof Toybox.Lang.Boolean) && warmUp;
-        } catch (ex) {
-            _warmUpEnabled = false;
-        }
     }
 
     function onSettingsChanged() as Void {
@@ -146,6 +140,35 @@ class UrbanFootballApp extends Application.AppBase {
 
     function isWarmUpEnabled() {
         return _warmUpEnabled;
+    }
+
+    function setWarmUpEnabled(enabled) as Void {
+        _warmUpEnabled = enabled;
+    }
+
+    function openWarmUpModeView() as Void {
+        var view = new UrbanFootballWarmUpModeView(_warmUpEnabled);
+        var delegate = new UrbanFootballWarmUpModeDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // Back to the previous setup question.
+    function handleBackFromWarmUpMode() as Void {
+        if (_goalieTimerEnabled) {
+            openGoalieDurationView();
+        } else {
+            openGoalieModeView(false);
+        }
+    }
+
+    // Goalie settings confirmed: the initial setup goes on to the warm-up question, while settings
+    // opened from the activity (long-press BACK) return straight to it.
+    function finishGoalieSettings() as Void {
+        if (_goalieSettingsReturnToMain) {
+            openMainView();
+        } else {
+            openWarmUpModeView();
+        }
     }
 
     function onStop(state) {

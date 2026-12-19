@@ -5,5 +5,4 @@
     <property id="exclusionDurationMinutes" type="number">2</property>
     <property id="goaliePreAlertSeconds" type="number">0</property>
     <property id="matchTheme" type="number">0</property>
-    <property id="enableWarmUp" type="boolean">false</property>
 </properties>
