@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Zobraziť aktuálny čas</string>
     <string id="fitScoreLeftLabel">Skóre ľavého tímu</string>
     <string id="fitScoreRightLabel">Skóre pravého tímu</string>
+    <string id="matchListTitle">Zápasy</string>
+    <string id="newMatchConfirmTitle">Nový zápas?</string>
 </strings>

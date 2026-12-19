@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Günün saatini göster</string>
     <string id="fitScoreLeftLabel">Sol takımın skoru</string>
     <string id="fitScoreRightLabel">Sağ takımın skoru</string>
+    <string id="matchListTitle">Maçlar</string>
+    <string id="newMatchConfirmTitle">Yeni maç?</string>
 </strings>

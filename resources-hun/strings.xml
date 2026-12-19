@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Pontos idő megjelenítése</string>
     <string id="fitScoreLeftLabel">Bal oldali csapat eredménye</string>
     <string id="fitScoreRightLabel">Jobb oldali csapat eredménye</string>
+    <string id="matchListTitle">Meccsek</string>
+    <string id="newMatchConfirmTitle">Új meccs?</string>
 </strings>

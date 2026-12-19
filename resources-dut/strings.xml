@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Tijdstip weergeven</string>
     <string id="fitScoreLeftLabel">Score linkerteam</string>
     <string id="fitScoreRightLabel">Score rechterteam</string>
+    <string id="matchListTitle">Wedstrijden</string>
+    <string id="newMatchConfirmTitle">Nieuwe wedstrijd?</string>
 </strings>

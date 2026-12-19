@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">顯示目前時間</string>
     <string id="fitScoreLeftLabel">左側球隊得分</string>
     <string id="fitScoreRightLabel">右側球隊得分</string>
+    <string id="matchListTitle">比賽列表</string>
+    <string id="newMatchConfirmTitle">新比賽？</string>
 </strings>

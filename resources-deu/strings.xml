@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Uhrzeit anzeigen</string>
     <string id="fitScoreLeftLabel">Ergebnis linkes Team</string>
     <string id="fitScoreRightLabel">Ergebnis rechtes Team</string>
+    <string id="matchListTitle">Spiele</string>
+    <string id="newMatchConfirmTitle">Neues Spiel?</string>
 </strings>

@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Afișează ora curentă</string>
     <string id="fitScoreLeftLabel">Scorul echipei din stânga</string>
     <string id="fitScoreRightLabel">Scorul echipei din dreapta</string>
+    <string id="matchListTitle">Meciuri</string>
+    <string id="newMatchConfirmTitle">Meci nou?</string>
 </strings>

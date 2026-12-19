@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Εμφάνιση ώρας</string>
     <string id="fitScoreLeftLabel">Σκορ αριστερής ομάδας</string>
     <string id="fitScoreRightLabel">Σκορ δεξιάς ομάδας</string>
+    <string id="matchListTitle">Αγώνες</string>
+    <string id="newMatchConfirmTitle">Νέος αγώνας;</string>
 </strings>

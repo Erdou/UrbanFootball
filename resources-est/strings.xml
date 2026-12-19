@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Näita kellaaega</string>
     <string id="fitScoreLeftLabel">Vasaku meeskonna skoor</string>
     <string id="fitScoreRightLabel">Parema meeskonna skoor</string>
+    <string id="matchListTitle">Mängud</string>
+    <string id="newMatchConfirmTitle">Uus mäng?</string>
 </strings>

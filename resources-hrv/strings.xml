@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Prikaži trenutno vrijeme</string>
     <string id="fitScoreLeftLabel">Rezultat lijeve ekipe</string>
     <string id="fitScoreRightLabel">Rezultat desne ekipe</string>
+    <string id="matchListTitle">Utakmice</string>
+    <string id="newMatchConfirmTitle">Nova utakmica?</string>
 </strings>

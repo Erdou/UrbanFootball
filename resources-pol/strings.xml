@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Pokaż aktualną godzinę</string>
     <string id="fitScoreLeftLabel">Wynik lewej drużyny</string>
     <string id="fitScoreRightLabel">Wynik prawej drużyny</string>
+    <string id="matchListTitle">Mecze</string>
+    <string id="newMatchConfirmTitle">Nowy mecz?</string>
 </strings>

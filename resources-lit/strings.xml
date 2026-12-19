@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Rodyti dabartinį laiką</string>
     <string id="fitScoreLeftLabel">Kairės komandos rezultatas</string>
     <string id="fitScoreRightLabel">Dešinės komandos rezultatas</string>
+    <string id="matchListTitle">Rungtynės</string>
+    <string id="newMatchConfirmTitle">Naujos rungtynės?</string>
 </strings>

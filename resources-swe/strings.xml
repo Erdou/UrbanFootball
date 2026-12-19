@@ -34,4 +34,6 @@
     <string id="settingShowTimeOfDayTitle">Visa klockslag</string>
     <string id="fitScoreLeftLabel">Vänster lags resultat</string>
     <string id="fitScoreRightLabel">Höger lags resultat</string>
+    <string id="matchListTitle">Matcher</string>
+    <string id="newMatchConfirmTitle">Ny match?</string>
 </strings>
