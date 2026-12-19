@@ -234,6 +234,18 @@ class UrbanFootballApp extends Application.AppBase {
         openPauseMenuViewWithSelection(2);
     }
 
+    function openGoalTimelineView() as Void {
+        ensureMainActivityComponents();
+        // Fresh view each time: the list opens at the first goal.
+        var view = new UrbanFootballGoalTimelineView(_mainView.goalTimeline);
+        var delegate = new UrbanFootballGoalTimelineDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function returnToPauseMenuFromGoalTimeline() as Void {
+        openPauseMenuViewWithSelection(3);
+    }
+
     function playConfirmationFeedback(tone, vibeDurationMs, vibeStrength) as Void {
         if (Attention has :playTone) {
             try {

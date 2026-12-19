@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Yok sayılsın mı?</string>
     <string id="pauseSavedTitle">Etkinlik kaydedildi</string>
     <string id="pauseDiscardedTitle">Etkinlik yok sayıldı</string>
+    <string id="goalTimelineTitle">Goller</string>
+    <string id="goalTimelineEmpty">Gol yok</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football İç</string>
     <string id="sessionNameOutdoor">Urban Football Dış</string>

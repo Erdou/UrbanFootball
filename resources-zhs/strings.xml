@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">忽略？</string>
     <string id="pauseSavedTitle">活动已保存</string>
     <string id="pauseDiscardedTitle">活动已忽略</string>
+    <string id="goalTimelineTitle">进球</string>
+    <string id="goalTimelineEmpty">无进球</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football 室内</string>
     <string id="sessionNameOutdoor">Urban Football 室外</string>

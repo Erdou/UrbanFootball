@@ -10,7 +10,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const RING_PEN_WIDTH = 6;
     const RING_EDGE_BLEED = 2;
     const CLOCK_RING_CLEARANCE = 2;
-    const MENU_ITEM_COUNT = 3;
+    const MENU_ITEM_COUNT = 4;
     const ITEM_START_Y = 98;
     const ITEM_SPACING = 40;
     const VISIBLE_ITEM_COUNT = 3;
@@ -19,6 +19,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     var _resumeLabel = null;
     var _saveLabel = null;
     var _discardLabel = null;
+    var _goalsLabel = null;
     var _timerTitle = null;
     var _clockRenderer;
 
@@ -28,6 +29,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         _resumeLabel = WatchUi.loadResource(Rez.Strings.pauseMenuResume);
         _saveLabel = WatchUi.loadResource(Rez.Strings.pauseMenuSave);
         _discardLabel = WatchUi.loadResource(Rez.Strings.pauseMenuDiscard);
+        _goalsLabel = WatchUi.loadResource(Rez.Strings.goalTimelineTitle);
         _timerTitle = WatchUi.loadResource(Rez.Strings.pauseMenuTimerTitle);
         _clockRenderer = new UrbanFootballClockRenderer();
     }
@@ -95,6 +97,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         return _selectedIndex == 2;
     }
 
+    function isGoalsSelection() {
+        return _selectedIndex == 3;
+    }
+
     function setSelectionIndex(index) as Void {
         if (index == null || index < 0) {
             _selectedIndex = 0;
@@ -110,8 +116,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             return _resumeLabel;
         } else if (index == 1) {
             return _saveLabel;
+        } else if (index == 2) {
+            return _discardLabel;
         }
-        return _discardLabel;
+        return _goalsLabel;
     }
 
     function getScrollOffset() {
@@ -186,6 +194,17 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         dc.setPenWidth(1);
     }
 
+    // Timeline glyph: a spine with goals ticked on alternating sides.
+    function drawGoalsIcon(dc, x, y, size) as Void {
+        var half = size / 2;
+        var tickLength = half - 1;
+        var step = size / 3;
+        dc.fillRectangle(x - 1, y - half, 3, size);
+        dc.fillRectangle(x - tickLength - 1, y - half + 1, tickLength, 3);
+        dc.fillRectangle(x + 2, y - half + 1 + step, tickLength, 3);
+        dc.fillRectangle(x - tickLength - 1, y - half + 1 + (step * 2), tickLength, 3);
+    }
+
     function drawMenuRow(dc, textX, iconX, rowY, rowFont, rowHeight, label, isSelected, iconType) as Void {
         if (isSelected) {
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
@@ -199,8 +218,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             drawPlayIcon(dc, iconX, iconCenterY, 18);
         } else if (iconType == 1) {
             drawSaveIcon(dc, iconX, iconCenterY, 18);
-        } else {
+        } else if (iconType == 2) {
             drawDiscardIcon(dc, iconX, iconCenterY, 16);
+        } else {
+            drawGoalsIcon(dc, iconX, iconCenterY, 18);
         }
 
         dc.drawText(textX, rowY, rowFont, label, Graphics.TEXT_JUSTIFY_LEFT);
@@ -242,6 +263,15 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         dc.drawText(centerX, 18, Graphics.FONT_XTINY, _timerTitle, Graphics.TEXT_JUSTIFY_CENTER);
         dc.drawText(centerX, 36, Graphics.FONT_LARGE, timerText, Graphics.TEXT_JUSTIFY_CENTER);
 
+        var app = Application.getApp() as UrbanFootballApp;
+        var timeText = null;
+        var clockTop = null;
+        if (app.isTimeOfDayVisible()) {
+            timeText = _clockRenderer.formatClockTime(System.getClockTime(), System.getDeviceSettings().is24Hour);
+            var clockRadius = getRingRadius(width, height) - (RING_PEN_WIDTH / 2) - CLOCK_RING_CLEARANCE;
+            clockTop = _clockRenderer.getTopInsideCircle(dc, height, clockRadius, timeText);
+        }
+
         var iconX = 52;
         var textX = 78;
         for (var i = 0; i < VISIBLE_ITEM_COUNT; i += 1) {
@@ -257,14 +287,15 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         if (scrollOffset < maxOffset) {
             var peekIndex = scrollOffset + VISIBLE_ITEM_COUNT;
             var peekY = ITEM_START_Y + (VISIBLE_ITEM_COUNT * ITEM_SPACING);
+            if (clockTop != null) {
+                // Crop the preview above the time of day so the two never overlap.
+                dc.setClip(0, 0, width, clockTop - CLOCK_RING_CLEARANCE);
+            }
             drawMenuRow(dc, textX, iconX, peekY, rowFont, rowHeight, getLabelForIndex(peekIndex), false, peekIndex);
+            dc.clearClip();
         }
 
-        var app = Application.getApp() as UrbanFootballApp;
-        if (app.isTimeOfDayVisible()) {
-            var timeText = _clockRenderer.formatClockTime(System.getClockTime(), System.getDeviceSettings().is24Hour);
-            var clockRadius = getRingRadius(width, height) - (RING_PEN_WIDTH / 2) - CLOCK_RING_CLEARANCE;
-            var clockTop = _clockRenderer.getTopInsideCircle(dc, height, clockRadius, timeText);
+        if (clockTop != null) {
             _clockRenderer.drawFooter(dc, width, clockTop, timeText, Graphics.COLOR_WHITE);
         }
 
