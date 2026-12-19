@@ -38,4 +38,6 @@
     <string id="settingExclusionDurationTitle">Tempoh penyingkiran (min)</string>
     <string id="exclusionPickerLabel">Penyingkiran</string>
     <string id="exclusionScoreAdjustHint">Penyingkiran: START</string>
+    <string id="matchListTitle">Perlawanan</string>
+    <string id="newMatchConfirmTitle">Perlawanan baharu?</string>
 </strings>

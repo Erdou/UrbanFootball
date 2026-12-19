@@ -38,4 +38,6 @@
     <string id="settingExclusionDurationTitle">Utvisningstid (min)</string>
     <string id="exclusionPickerLabel">Utvisning</string>
     <string id="exclusionScoreAdjustHint">Utvisning: START</string>
+    <string id="matchListTitle">Matcher</string>
+    <string id="newMatchConfirmTitle">Ny match?</string>
 </strings>

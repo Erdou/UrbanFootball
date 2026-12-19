@@ -38,4 +38,6 @@
     <string id="settingExclusionDurationTitle">Duur tijdstraf (min)</string>
     <string id="exclusionPickerLabel">Tijdstraf</string>
     <string id="exclusionScoreAdjustHint">Tijdstraf: START</string>
+    <string id="matchListTitle">Wedstrijden</string>
+    <string id="newMatchConfirmTitle">Nieuwe wedstrijd?</string>
 </strings>

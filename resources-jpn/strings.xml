@@ -38,4 +38,6 @@
     <string id="settingExclusionDurationTitle">一時退場の時間（分）</string>
     <string id="exclusionPickerLabel">退場</string>
     <string id="exclusionScoreAdjustHint">退場: START</string>
+    <string id="matchListTitle">試合一覧</string>
+    <string id="newMatchConfirmTitle">新しい試合？</string>
 </strings>

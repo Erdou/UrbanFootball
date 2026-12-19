@@ -22,6 +22,8 @@ class UrbanFootballApp extends Application.AppBase {
     var _saveConfirmDelegate = null;
     var _discardConfirmView = null;
     var _discardConfirmDelegate = null;
+    var _newMatchConfirmView = null;
+    var _newMatchConfirmDelegate = null;
     var _savedView = null;
     var _savedDelegate = null;
     var _discardedView = null;
@@ -279,6 +281,58 @@ class UrbanFootballApp extends Application.AppBase {
         openPauseMenuViewWithSelection(2);
     }
 
+    function openMatchListView() as Void {
+        ensureMainActivityComponents();
+        // Fresh view each time: the list opens on the match being played. The score cannot change
+        // while the activity is paused, so the view takes a snapshot of it.
+        var view = new UrbanFootballMatchListView(
+            _mainView.matchHistory,
+            _mainView.scoreA,
+            _mainView.scoreB,
+            _mainView.canStartNewMatch()
+        );
+        var delegate = new UrbanFootballMatchListDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function returnToPauseMenuFromMatchList() as Void {
+        openPauseMenuViewWithSelection(3);
+    }
+
+    function openNewMatchConfirmView() as Void {
+        if (_mainView == null || !_mainView.canStartNewMatch()) {
+            return;
+        }
+
+        if (_newMatchConfirmView == null || _newMatchConfirmDelegate == null) {
+            _newMatchConfirmView = new UrbanFootballNewMatchConfirmView();
+            _newMatchConfirmDelegate = new UrbanFootballNewMatchConfirmDelegate(self, _newMatchConfirmView);
+        }
+
+        WatchUi.switchToView(_newMatchConfirmView, _newMatchConfirmDelegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function returnToMatchListFromNewMatchConfirm() as Void {
+        openMatchListView();
+    }
+
+    // Confirmed "New match": the recording resumes, the finished match keeps its own lap, and the
+    // next match starts at 0-0 with the game clock and the goalie timer restarted.
+    function startNewMatchFromPauseMenu() as Void {
+        if (_mainView == null || _mainDelegate == null || !_mainView.canStartNewMatch()) {
+            return;
+        }
+
+        if (!_mainView.isRecording) {
+            _mainView.session.start();
+            _mainView.isRecording = true;
+        }
+        _mainView.startNewMatch();
+        _mainDelegate.playStartFeedback();
+
+        WatchUi.switchToView(_mainView, _mainDelegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
     function playConfirmationFeedback(tone, vibeDurationMs, vibeStrength) as Void {
         if (Attention has :playTone) {
             try {
@@ -299,8 +353,8 @@ class UrbanFootballApp extends Application.AppBase {
 
     function saveFromPauseMenu() as Void {
         if (_mainView != null && _mainView.session != null) {
-            // Push the final score once more so the saved FIT session matches the screen.
-            _mainView.syncScoreToFit();
+            // Push the final score once more so the saved FIT session and last lap match the screen.
+            _mainView.releaseLapFields();
 
             try {
                 if (_mainView.isRecording) {
