@@ -130,6 +130,8 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             return;
         }
 
+        _view.syncScoreToFit();
+
         if (delta > 0) {
             _view.startScoreUndoWindow(isLeft);
         }
@@ -207,10 +209,11 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             app.applyGpsMode();
         }
 
-        _view.session = ActivityRecording.createSession({
+        // The FIT score fields are created with the session, before it is first started.
+        _view.setRecordingSession(ActivityRecording.createSession({
             :name => sessionName,
             :sport => Activity.SPORT_SOCCER
-        });
+        }));
     }
 
     function openGoalieConfiguration() as Void {

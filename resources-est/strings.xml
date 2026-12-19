@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Väljas</string>
     <string id="settingDisableTouchscreenTitle">Keela puuteekraan</string>
     <string id="settingShowTimeOfDayTitle">Näita kellaaega</string>
+    <string id="fitScoreLeftLabel">Vasaku meeskonna skoor</string>
+    <string id="fitScoreRightLabel">Parema meeskonna skoor</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Periood</string>

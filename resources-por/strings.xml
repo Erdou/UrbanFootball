@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Exterior</string>
     <string id="settingDisableTouchscreenTitle">Desativar ecrã tátil</string>
     <string id="settingShowTimeOfDayTitle">Mostrar hora atual</string>
+    <string id="fitScoreLeftLabel">Placar do time da esquerda</string>
+    <string id="fitScoreRightLabel">Placar do time da direita</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Período</string>

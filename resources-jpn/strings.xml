@@ -32,6 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football 屋外</string>
     <string id="settingDisableTouchscreenTitle">タッチスクリーンを無効にする</string>
     <string id="settingShowTimeOfDayTitle">現在時刻を表示</string>
+    <string id="fitScoreLeftLabel">左チームのスコア</string>
+    <string id="fitScoreRightLabel">右チームのスコア</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">ピリオド</string>
