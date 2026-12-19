@@ -95,3 +95,10 @@ does not change, as on `master`). `match-4min*`: a full match with the default l
 to 1 min (two 2-min periods, 1-min break; clock on for fr965). `single-period-2min`: Half-time answered No.
 `new-match-during-break`: pause during the break, Matches, New match. Only `resources/settings/properties.xml` was changed
 locally for the short lengths; every run started a fresh simulator.
+
+`after-master-ebc54b4/pr11-goal-timeline-c917af7-*.png`: PR #11 (goal timeline, head c917af7) on top of `master` ebc54b4,
+where the pause menu has five rows (Resume, Save, Discard, Goals, Matches). `fenix7pro` and `fenix7s`: three rows plus an
+arrow, scrolling with UP/DOWN, the arrow tap and a swipe, the timeline, the match list, a new match and the emptied timeline,
+with and without the time of day. `fr965-venu2-venusq2`: four rows plus an arrow on fr965 and venu2, three plus an arrow on
+venusq2. `touch`: Goals and Matches opened by taps on venu2 and venusq2 (rows located on the first screenshot).
+`clock-zoom`: bottom of the pause menu with the time of day on, at 3x.
