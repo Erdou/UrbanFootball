@@ -60,3 +60,8 @@ fenix7s and instincte45mm to check the longest hint.
 `pr-recent-watches/`: material for the branch `claude/add-recent-watches` (new products in the manifest). `devinfo-output.jsonl`,
 `devices-touch-keys.jsonl` and `alldevs-output.txt` are raw read-only dumps of the Connect IQ device files (the single device set
 installed here, shipped with the SDK 9.3.0 container image; the SDK 9.3.1 archive carries no device files).
+
+`after-master-885893f/pr5-dark-theme-0402bd5-*.png`: PR #5 (dark theme, head 0402bd5) re-run after `master` reached 885893f
+(PR #9 exclusions merged): two running exclusions per team in light and dark on fenix7pro and fr965 and in dark on venusq2, the
+Score Adjust reminder, picker and countdowns typed in with the buttons (light and dark), and a native-size zoom on the
+countdown rows. Settings and the test exclusions were forced with local, uncommitted patches; every run started a fresh simulator.
