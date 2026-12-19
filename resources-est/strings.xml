@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Väljas</string>
     <string id="settingDisableTouchscreenTitle">Keela puuteekraan</string>
     <string id="settingShowTimeOfDayTitle">Näita kellaaega</string>
+    <string id="settingGoalieResetOnConcedeTitle">Lähtesta väravavahi taimer, kui mu meeskond laseb värava sisse</string>
+    <string id="settingGoalieResetOnConcedeOff">Väljas</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Minu meeskond: vasak skoor</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Minu meeskond: parem skoor</string>
 </strings>

@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Venku</string>
     <string id="settingDisableTouchscreenTitle">Vypnout dotykový displej</string>
     <string id="settingShowTimeOfDayTitle">Zobrazit aktuální čas</string>
+    <string id="settingGoalieResetOnConcedeTitle">Vynulovat časovač brankáře, když můj tým inkasuje gól</string>
+    <string id="settingGoalieResetOnConcedeOff">Vypnuto</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Můj tým: skóre vlevo</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Můj tým: skóre vpravo</string>
 </strings>

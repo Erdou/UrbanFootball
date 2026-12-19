@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Ulkona</string>
     <string id="settingDisableTouchscreenTitle">Poista kosketusnäyttö käytöstä</string>
     <string id="settingShowTimeOfDayTitle">Näytä kellonaika</string>
+    <string id="settingGoalieResetOnConcedeTitle">Nollaa maalivahtiajastin, kun joukkueeni päästää maalin</string>
+    <string id="settingGoalieResetOnConcedeOff">Pois</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Oma joukkue: vasen tulos</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Oma joukkue: oikea tulos</string>
 </strings>

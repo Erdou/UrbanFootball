@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Utomhus</string>
     <string id="settingDisableTouchscreenTitle">Inaktivera pekskärm</string>
     <string id="settingShowTimeOfDayTitle">Visa klockslag</string>
+    <string id="settingGoalieResetOnConcedeTitle">Nollställ målvaktstimer när mitt lag släpper in ett mål</string>
+    <string id="settingGoalieResetOnConcedeOff">Av</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: resultat till vänster</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mitt lag: resultat till höger</string>
 </strings>

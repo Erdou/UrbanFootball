@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football 屋外</string>
     <string id="settingDisableTouchscreenTitle">タッチスクリーンを無効にする</string>
     <string id="settingShowTimeOfDayTitle">現在時刻を表示</string>
+    <string id="settingGoalieResetOnConcedeTitle">自チームの失点時にキーパータイマーをリセット</string>
+    <string id="settingGoalieResetOnConcedeOff">オフ</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">自チーム: 左のスコア</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">自チーム: 右のスコア</string>
 </strings>

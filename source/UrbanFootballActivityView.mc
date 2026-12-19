@@ -37,6 +37,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _goaliePausedRemainingSeconds = null;
     var _scoreUndoSide = null;
     var _scoreUndoExpiresAt = null;
+    // Goalie clock reference before the goal under undo restarted it; null if that goal did not.
+    var _scoreUndoGoalieTimerStart = null;
     var _scoreAdjustModeSide = null;
     var _scoreAdjustModeExpiresAt = null;
 
@@ -100,6 +102,7 @@ class UrbanFootballActivityView extends WatchUi.View {
                 _goaliePausedRemainingSeconds = goalieTimerDurationSeconds;
             }
             _lastGoalieAlertAt = null;
+            _scoreUndoGoalieTimerStart = null;
         }
     }
 
@@ -147,17 +150,40 @@ class UrbanFootballActivityView extends WatchUi.View {
             _goaliePausedRemainingSeconds = goalieTimerDurationSeconds;
         }
         _lastGoalieAlertAt = null;
+        // Once the countdown is restarted by hand, undoing the last goal keeps the new countdown.
+        _scoreUndoGoalieTimerStart = null;
+    }
+
+    function resetGoalieTimerForConcededGoal() as Void {
+        // Same restart as a manual reset, but remember the previous countdown for the score undo.
+        // Goals only count while recording and pausing closes the undo window,
+        // so the running clock reference is all the undo needs to put back.
+        var startBeforeGoal = goalieTimerStart;
+        resetGoalieTimer();
+        _scoreUndoGoalieTimerStart = startBeforeGoal;
+    }
+
+    function restoreGoalieTimerBeforeUndoneGoal() as Void {
+        if (_scoreUndoGoalieTimerStart == null) {
+            return;
+        }
+
+        goalieTimerStart = _scoreUndoGoalieTimerStart;
+        _scoreUndoGoalieTimerStart = null;
+        _lastGoalieAlertAt = null;
     }
 
     function startScoreUndoWindow(isLeft) as Void {
         _scoreUndoSide = isLeft;
         _scoreUndoExpiresAt = System.getTimer() + SCORE_UNDO_WINDOW_MS;
+        _scoreUndoGoalieTimerStart = null;
         _scoreUndoTimer.start(method(:onScoreUndoEndTick), SCORE_UNDO_WINDOW_MS + 30, false);
     }
 
     function clearScoreUndoWindow() as Void {
         _scoreUndoSide = null;
         _scoreUndoExpiresAt = null;
+        _scoreUndoGoalieTimerStart = null;
         _scoreUndoTimer.stop();
     }
 
@@ -263,6 +289,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             }
         }
 
+        restoreGoalieTimerBeforeUndoneGoal();
         clearScoreUndoWindow();
         return true;
     }

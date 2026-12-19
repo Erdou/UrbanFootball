@@ -85,6 +85,22 @@ The goalie timer counts down from the configured duration while recording.
 
 When the timer reaches zero it enters **overtime** and a **vibration pulse** repeats every ~1 second until you reset the timer or pause the activity.
 
+### Reset on Conceded Goal
+
+A common rule between friends: the team that concedes a goal changes goalie. To have the goalie timer follow it, set **Reset goalie timer when my team concedes** in Urban Football's app settings in Connect IQ and pick which score on the watch is your team's:
+
+| Setting | Goalie timer restarts when |
+|---|---|
+| **Off** (default) | Never on a goal — reset it by hand as before |
+| **My team: left score** | The **right** score goes up |
+| **My team: right score** | The **left** score goes up |
+
+- The countdown restarts from the full duration, exactly like a manual reset, and any overtime vibration stops.
+- Goals scored by your own team leave the goalie timer alone.
+- Undoing the goal within the 3-second undo window also puts the goalie timer back where it was. If you reset the timer by hand after the goal, that reset is kept.
+- Lowering a score in Score Adjust Mode does not change the goalie timer.
+- The setting has no effect when the goalie timer is turned off.
+
 ---
 
 ## Button Reference

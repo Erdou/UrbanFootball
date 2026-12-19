@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Ārā</string>
     <string id="settingDisableTouchscreenTitle">Atspējot skārienekrānu</string>
     <string id="settingShowTimeOfDayTitle">Rādīt pašreizējo laiku</string>
+    <string id="settingGoalieResetOnConcedeTitle">Atiestatīt vārtsarga taimeri, kad mana komanda ielaiž vārtus</string>
+    <string id="settingGoalieResetOnConcedeOff">Izslēgts</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mana komanda: kreisais rezultāts</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mana komanda: labais rezultāts</string>
 </strings>

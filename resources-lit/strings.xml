@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Lauke</string>
     <string id="settingDisableTouchscreenTitle">Išjungti jutiklinį ekraną</string>
     <string id="settingShowTimeOfDayTitle">Rodyti dabartinį laiką</string>
+    <string id="settingGoalieResetOnConcedeTitle">Iš naujo paleisti vartininko laikmatį, kai mano komanda praleidžia įvartį</string>
+    <string id="settingGoalieResetOnConcedeOff">Išjungta</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mano komanda: kairysis rezultatas</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mano komanda: dešinysis rezultatas</string>
 </strings>

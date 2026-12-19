@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football 실외</string>
     <string id="settingDisableTouchscreenTitle">터치스크린 비활성화</string>
     <string id="settingShowTimeOfDayTitle">현재 시간 표시</string>
+    <string id="settingGoalieResetOnConcedeTitle">우리 팀 실점 시 골키퍼 타이머 초기화</string>
+    <string id="settingGoalieResetOnConcedeOff">끔</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">우리 팀: 왼쪽 점수</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">우리 팀: 오른쪽 점수</string>
 </strings>

@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football חוץ</string>
     <string id="settingDisableTouchscreenTitle">השבת מסך מגע</string>
     <string id="settingShowTimeOfDayTitle">הצגת השעה</string>
+    <string id="settingGoalieResetOnConcedeTitle">איפוס טיימר השוער כשהקבוצה שלי סופגת שער</string>
+    <string id="settingGoalieResetOnConcedeOff">כבוי</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">הקבוצה שלי: התוצאה משמאל</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">הקבוצה שלי: התוצאה מימין</string>
 </strings>

@@ -7,4 +7,12 @@
              title="@Strings.settingShowTimeOfDayTitle">
         <settingConfig type="boolean" />
     </setting>
+    <setting propertyKey="@Properties.goalieResetOnConcede"
+             title="@Strings.settingGoalieResetOnConcedeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.settingGoalieResetOnConcedeOff</listEntry>
+            <listEntry value="1">@Strings.settingGoalieResetOnConcedeMyTeamLeft</listEntry>
+            <listEntry value="2">@Strings.settingGoalieResetOnConcedeMyTeamRight</listEntry>
+        </settingConfig>
+    </setting>
 </settings>

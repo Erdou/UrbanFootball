@@ -34,4 +34,8 @@
     <string id="sessionNameOutdoor">Urban Football Ext</string>
     <string id="settingDisableTouchscreenTitle">Disable touchscreen</string>
     <string id="settingShowTimeOfDayTitle">Show time of day</string>
+    <string id="settingGoalieResetOnConcedeTitle">Reset goalie timer when my team concedes</string>
+    <string id="settingGoalieResetOnConcedeOff">Off</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">My team: left score</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">My team: right score</string>
 </strings>

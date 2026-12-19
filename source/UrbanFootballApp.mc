@@ -8,6 +8,10 @@ using Toybox.WatchUi;
 class UrbanFootballApp extends Application.AppBase {
 
     const DISCARD_EXIT_DELAY_MS = 2000;
+    // Values of the goalieResetOnConcede setting: which score is the wearer's team.
+    const GOALIE_RESET_ON_CONCEDE_OFF = 0;
+    const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
+    const GOALIE_RESET_ON_CONCEDE_MY_TEAM_RIGHT = 2;
 
     var _gpsEnabled = false;
     var _goalieTimerEnabled = true;
@@ -29,6 +33,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _goalieSettingsReturnToMain = false;
     var _touchscreenDisabled = false;
     var _timeOfDayVisible = false;
+    var _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
 
     function initialize() {
         AppBase.initialize();
@@ -56,6 +61,19 @@ class UrbanFootballApp extends Application.AppBase {
         } catch (ex) {
             _timeOfDayVisible = false;
         }
+
+        try {
+            var resetOnConcede = Application.Properties.getValue("goalieResetOnConcede");
+            if ((resetOnConcede instanceof Toybox.Lang.Number)
+                && resetOnConcede >= GOALIE_RESET_ON_CONCEDE_OFF
+                && resetOnConcede <= GOALIE_RESET_ON_CONCEDE_MY_TEAM_RIGHT) {
+                _goalieResetOnConcede = resetOnConcede;
+            } else {
+                _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
+            }
+        } catch (ex) {
+            _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
+        }
     }
 
     function onSettingsChanged() as Void {
@@ -69,6 +87,18 @@ class UrbanFootballApp extends Application.AppBase {
 
     function isTouchscreenDisabled() {
         return _touchscreenDisabled;
+    }
+
+    // Goalie rotation rule: the wearer's team changes goalie after each goal it concedes,
+    // so only a goal for the other side restarts the goalie countdown.
+    function doesGoalResetGoalieTimer(scorerIsLeft) {
+        if (_goalieResetOnConcede == GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT) {
+            return !scorerIsLeft;
+        }
+        if (_goalieResetOnConcede == GOALIE_RESET_ON_CONCEDE_MY_TEAM_RIGHT) {
+            return scorerIsLeft;
+        }
+        return false;
     }
 
     function onStop(state) {

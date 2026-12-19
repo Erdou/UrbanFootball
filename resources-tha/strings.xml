@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football กลางแจ้ง</string>
     <string id="settingDisableTouchscreenTitle">ปิดใช้งานหน้าจอสัมผัส</string>
     <string id="settingShowTimeOfDayTitle">แสดงเวลาปัจจุบัน</string>
+    <string id="settingGoalieResetOnConcedeTitle">รีเซ็ตตัวจับเวลาผู้รักษาประตูเมื่อทีมของฉันเสียประตู</string>
+    <string id="settingGoalieResetOnConcedeOff">ปิด</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">ทีมของฉัน: คะแนนฝั่งซ้าย</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">ทีมของฉัน: คะแนนฝั่งขวา</string>
 </strings>

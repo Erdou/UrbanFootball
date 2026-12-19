@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Utendørs</string>
     <string id="settingDisableTouchscreenTitle">Deaktiver berøringsskjerm</string>
     <string id="settingShowTimeOfDayTitle">Vis klokkeslett</string>
+    <string id="settingGoalieResetOnConcedeTitle">Nullstill keeper-timer når laget mitt slipper inn mål</string>
+    <string id="settingGoalieResetOnConcedeOff">Av</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: venstre poengsum</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mitt lag: høyre poengsum</string>
 </strings>

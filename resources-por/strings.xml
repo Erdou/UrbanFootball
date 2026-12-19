@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Exterior</string>
     <string id="settingDisableTouchscreenTitle">Desativar ecrã tátil</string>
     <string id="settingShowTimeOfDayTitle">Mostrar hora atual</string>
+    <string id="settingGoalieResetOnConcedeTitle">Reiniciar o cronômetro do goleiro quando meu time sofrer gol</string>
+    <string id="settingGoalieResetOnConcedeOff">Desativado</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Meu time: placar da esquerda</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Meu time: placar da direita</string>
 </strings>

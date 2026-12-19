@@ -32,4 +32,8 @@
     <string id="sessionNameOutdoor">Urban Football Εξωτερικό</string>
     <string id="settingDisableTouchscreenTitle">Απενεργοποίηση οθόνης αφής</string>
     <string id="settingShowTimeOfDayTitle">Εμφάνιση ώρας</string>
+    <string id="settingGoalieResetOnConcedeTitle">Μηδενισμός χρονομέτρου τερματοφύλακα όταν η ομάδα μου δέχεται γκολ</string>
+    <string id="settingGoalieResetOnConcedeOff">Ανενεργό</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Η ομάδα μου: σκορ αριστερά</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Η ομάδα μου: σκορ δεξιά</string>
 </strings>
