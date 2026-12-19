@@ -59,6 +59,24 @@ class UrbanFootballPauseMenuDelegate extends WatchUi.BehaviorDelegate {
         return false;
     }
 
+    // Touch-only watches have no UP/DOWN buttons: let a swipe scroll the list, but only when some rows
+    // are hidden (very tall fonts). Otherwise the input keeps its default handling.
+    function onNextPage() {
+        if (!_view.hasHiddenItems()) {
+            return false;
+        }
+        _view.moveSelection(1);
+        return true;
+    }
+
+    function onPreviousPage() {
+        if (!_view.hasHiddenItems()) {
+            return false;
+        }
+        _view.moveSelection(-1);
+        return true;
+    }
+
     function onBack() {
         if (_consumeNextOnBack) {
             _consumeNextOnBack = false;
