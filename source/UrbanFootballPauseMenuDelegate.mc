@@ -28,6 +28,11 @@ class UrbanFootballPauseMenuDelegate extends WatchUi.BehaviorDelegate {
             return;
         }
 
+        if (_view.isGoalsSelection()) {
+            _app.openGoalTimelineView();
+            return;
+        }
+
         if (_view.isMatchesSelection()) {
             _app.openMatchListView();
             return;
@@ -98,8 +103,9 @@ class UrbanFootballPauseMenuDelegate extends WatchUi.BehaviorDelegate {
         }
         var coords = clickEvent.getCoordinates();
         var y = coords[1];
-        _view.selectFromTap(y);
-        confirmSelection();
+        if (_view.selectFromTap(y)) {
+            confirmSelection();
+        }
         return true;
     }
 }

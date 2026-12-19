@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Отменить?</string>
     <string id="pauseSavedTitle">Активность сохранена</string>
     <string id="pauseDiscardedTitle">Активность отменена</string>
+    <string id="goalTimelineTitle">Голы</string>
+    <string id="goalTimelineEmpty">Нет голов</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Внутри</string>
     <string id="sessionNameOutdoor">Urban Football Снаружи</string>

@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Отхвърляне?</string>
     <string id="pauseSavedTitle">Активността е запазена</string>
     <string id="pauseDiscardedTitle">Активността е отхвърлена</string>
+    <string id="goalTimelineTitle">Голове</string>
+    <string id="goalTimelineEmpty">Няма голове</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Закрито</string>
     <string id="sessionNameOutdoor">Urban Football Открито</string>

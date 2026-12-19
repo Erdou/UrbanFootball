@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Elvetés?</string>
     <string id="pauseSavedTitle">Tevékenység mentve</string>
     <string id="pauseDiscardedTitle">Tevékenység elvetve</string>
+    <string id="goalTimelineTitle">Gólok</string>
+    <string id="goalTimelineEmpty">Nincs gól</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Beltér</string>
     <string id="sessionNameOutdoor">Urban Football Kültér</string>

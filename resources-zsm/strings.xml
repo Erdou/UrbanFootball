@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Buang?</string>
     <string id="pauseSavedTitle">Aktiviti disimpan</string>
     <string id="pauseDiscardedTitle">Aktiviti dibuang</string>
+    <string id="goalTimelineTitle">Gol</string>
+    <string id="goalTimelineEmpty">Tiada gol</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Dalam</string>
     <string id="sessionNameOutdoor">Urban Football Luar</string>

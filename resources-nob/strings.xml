@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Forkaste?</string>
     <string id="pauseSavedTitle">Aktivitet lagret</string>
     <string id="pauseDiscardedTitle">Aktivitet forkastet</string>
+    <string id="goalTimelineTitle">Mål</string>
+    <string id="goalTimelineEmpty">Ingen mål</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Innendørs</string>
     <string id="sessionNameOutdoor">Urban Football Utendørs</string>

@@ -27,6 +27,8 @@
     <string id="pauseDiscardConfirmTitle">Bỏ?</string>
     <string id="pauseSavedTitle">Đã lưu hoạt động</string>
     <string id="pauseDiscardedTitle">Đã bỏ hoạt động</string>
+    <string id="goalTimelineTitle">Bàn thắng</string>
+    <string id="goalTimelineEmpty">Không có bàn thắng</string>
     <string id="sessionNameGeneric">Urban Football</string>
     <string id="sessionNameIndoor">Urban Football Trong nhà</string>
     <string id="sessionNameOutdoor">Urban Football Ngoài trời</string>
