@@ -13,6 +13,8 @@ app-lifecycle:
 game-logic:
   activity-session-lifecycle:
     description: Session persists across settings trips; first-start vs resume behaviors
+  goalie-pre-alert:
+    description: One-shot double vibration before goalie time runs out, re-armed per cycle
   goalie-timer-state-machine:
     description: Clock-reference countdown that survives app suspend/resume
   overtime-pulse-alert:
