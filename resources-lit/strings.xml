@@ -40,4 +40,10 @@
     <string id="exclusionScoreAdjustHint">Pašalinimas: START</string>
     <string id="matchListTitle">Rungtynės</string>
     <string id="newMatchConfirmTitle">Naujos rungtynės?</string>
+    <string id="settingGoaliePreAlertTitle">Išankstinis vartininko įspėjimas</string>
+    <string id="settingGoaliePreAlertOff">Išjungta</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
 </strings>
