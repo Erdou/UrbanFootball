@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Truất quyền: START</string>
     <string id="matchListTitle">Các trận đấu</string>
     <string id="newMatchConfirmTitle">Trận đấu mới?</string>
+    <string id="settingGoaliePreAlertTitle">Cảnh báo sớm thủ môn</string>
+    <string id="settingGoaliePreAlertOff">Tắt</string>
+    <string id="settingGoaliePreAlert15s">15 giây</string>
+    <string id="settingGoaliePreAlert30s">30 giây</string>
+    <string id="settingGoaliePreAlert1min">1 phút</string>
+    <string id="settingGoaliePreAlert2min">2 phút</string>
     <string id="settingWarmUpTitle">Khởi động trước khi giao bóng</string>
     <string id="warmUpTitle">Khởi động</string>
     <string id="warmUpKickOffHint">BACK: giao bóng</string>

@@ -126,6 +126,16 @@ The goalie timer counts down from the configured duration while recording.
 
 When the timer reaches zero it enters **overtime** and a **vibration pulse** repeats every ~1 second until you reset the timer or pause the activity.
 
+### Early Warning
+
+Set **Goalie early warning** in Urban Football's app settings in Connect IQ to **15 s**, **30 s**, **1 min** or **2 min** to feel one short **double vibration** when that much goalie time is left. It is **off by default**.
+
+- It fires once per goalie turn; resetting the timer or starting a new match re-arms it.
+- It is skipped when the warning is as long as the goalie duration or longer (for example **1 min** with a 1-minute timer), so it never buzzes right after a reset.
+- Pausing does not trigger or repeat it: after you resume, it still fires when the countdown reaches the chosen time, if it has not fired yet.
+- Changing the setting during a match takes effect for the countdown in progress only if the new time is still ahead; otherwise it applies from the next goalie turn.
+- If an exclusion ends at the same moment, its three long buzzes play first and the early warning follows a couple of seconds later.
+
 ---
 
 ## Button Reference

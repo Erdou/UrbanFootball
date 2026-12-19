@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">พักการเล่น: START</string>
     <string id="matchListTitle">รายการแมตช์</string>
     <string id="newMatchConfirmTitle">แมตช์ใหม่?</string>
+    <string id="settingGoaliePreAlertTitle">แจ้งเตือนล่วงหน้าผู้รักษาประตู</string>
+    <string id="settingGoaliePreAlertOff">ปิด</string>
+    <string id="settingGoaliePreAlert15s">15 วินาที</string>
+    <string id="settingGoaliePreAlert30s">30 วินาที</string>
+    <string id="settingGoaliePreAlert1min">1 นาที</string>
+    <string id="settingGoaliePreAlert2min">2 นาที</string>
     <string id="settingWarmUpTitle">วอร์มอัพก่อนเริ่มเกม</string>
     <string id="warmUpTitle">วอร์มอัพ</string>
     <string id="warmUpKickOffHint">BACK: เริ่มเกม</string>

@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Kiállítás: START</string>
     <string id="matchListTitle">Meccsek</string>
     <string id="newMatchConfirmTitle">Új meccs?</string>
+    <string id="settingGoaliePreAlertTitle">Kapus előzetes figyelmeztetés</string>
+    <string id="settingGoaliePreAlertOff">Ki</string>
+    <string id="settingGoaliePreAlert15s">15 mp</string>
+    <string id="settingGoaliePreAlert30s">30 mp</string>
+    <string id="settingGoaliePreAlert1min">1 perc</string>
+    <string id="settingGoaliePreAlert2min">2 perc</string>
     <string id="settingWarmUpTitle">Bemelegítés a kezdőrúgás előtt</string>
     <string id="warmUpTitle">Bemelegítés</string>
     <string id="warmUpKickOffHint">BACK: kezdőrúgás</string>

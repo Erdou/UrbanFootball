@@ -12,6 +12,11 @@ class UrbanFootballActivityView extends WatchUi.View {
     const GOALIE_ALERT_PULSE_INTERVAL_MS = 900;
     const GOALIE_ALERT_PULSE_DURATION_MS = 80;
     const GOALIE_ALERT_PULSE_STRENGTH = 30;
+    // VibeProfile takes (duty cycle %, length ms): two firm buzzes played once,
+    // unlike the short repeating overtime tick.
+    const GOALIE_PRE_ALERT_DUTY_CYCLE = 100;
+    const GOALIE_PRE_ALERT_BUZZ_MS = 150;
+    const GOALIE_PRE_ALERT_GAP_MS = 100;
     const START_ANIMATION_DURATION_MS = 1400;
     const PAUSE_ANIMATION_DURATION_MS = 900;
     const SCORE_UNDO_WINDOW_MS = 3000;
@@ -55,6 +60,9 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _startAnimationUntil = null;
     var _pauseAnimationUntil = null;
     var _lastGoalieAlertAt = null;
+    var _goaliePreAlertArmed = false;
+    var _goaliePreAlertFired = false;
+    var _goaliePreAlertThresholdSeconds = 0;
     var _goaliePausedRemainingSeconds = null;
     var _scoreUndoSide = null;
     var _scoreUndoExpiresAt = null;
@@ -114,14 +122,15 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function onTimerTick() as Void {
-        // Central heartbeat for time-based UI updates and goalie overtime vibration.
+        // Central heartbeat for time-based UI updates and goalie pre-alert/overtime vibrations.
         maybeExpireScoreUndoWindow();
         maybeExpireScoreAdjustMode();
         maybeExpireExclusionPicker();
         syncExclusionClock();
-        // Exclusion alerts go first so goalie overtime pulses never cut them short.
+        // Exclusion alerts go first so goalie pre-alerts and overtime pulses never cut them short.
         maybeAlertExclusionEnd();
         maybeReleaseLapFields();
+        maybeGoaliePreAlert();
         maybePulseGoalieAlert();
         WatchUi.requestUpdate();
     }
@@ -143,6 +152,7 @@ class UrbanFootballActivityView extends WatchUi.View {
                 _goaliePausedRemainingSeconds = goalieTimerDurationSeconds;
             }
             _lastGoalieAlertAt = null;
+            rearmGoaliePreAlert();
         }
     }
 
@@ -190,6 +200,13 @@ class UrbanFootballActivityView extends WatchUi.View {
             _goaliePausedRemainingSeconds = goalieTimerDurationSeconds;
         }
         _lastGoalieAlertAt = null;
+        rearmGoaliePreAlert();
+    }
+
+    function rearmGoaliePreAlert() as Void {
+        // Each goalie cycle warns at most once, and only after its countdown is seen above the threshold.
+        _goaliePreAlertArmed = false;
+        _goaliePreAlertFired = false;
     }
 
     function startScoreUndoWindow(isLeft) as Void {
@@ -386,6 +403,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             _goaliePausedRemainingSeconds = goalieTimerDurationSeconds;
         }
         _lastGoalieAlertAt = null;
+        rearmGoaliePreAlert();
         triggerStartAnimation();
         return true;
     }
@@ -415,6 +433,48 @@ class UrbanFootballActivityView extends WatchUi.View {
         } catch (ex) {
             return false;
         }
+    }
+
+    function maybeGoaliePreAlert() as Void {
+        if (!goalieTimerEnabled || !isRecording || !(Attention has :vibrate)) {
+            return;
+        }
+
+        var app = Application.getApp() as UrbanFootballApp;
+        var thresholdSeconds = app.getGoaliePreAlertSeconds();
+        if (thresholdSeconds != _goaliePreAlertThresholdSeconds) {
+            // A threshold changed mid-cycle only warns if the countdown later crosses it.
+            _goaliePreAlertThresholdSeconds = thresholdSeconds;
+            _goaliePreAlertArmed = false;
+        }
+
+        if (thresholdSeconds <= 0) {
+            return;
+        }
+
+        var remainingSeconds = getGoalieRemainingSeconds();
+        if (remainingSeconds > thresholdSeconds) {
+            _goaliePreAlertArmed = true;
+            return;
+        }
+
+        // Zero and below belong to the overtime pulse; never stack the warning on it.
+        if (!_goaliePreAlertArmed || _goaliePreAlertFired || remainingSeconds <= 0) {
+            return;
+        }
+
+        // A playing or queued exclusion end alert keeps priority; warn on a later tick, once it is over.
+        if (isExclusionEndAlertPlaying() || _pendingExclusionEndAlerts > 0) {
+            return;
+        }
+
+        var vibeData = [
+            new Attention.VibeProfile(GOALIE_PRE_ALERT_DUTY_CYCLE, GOALIE_PRE_ALERT_BUZZ_MS),
+            new Attention.VibeProfile(0, GOALIE_PRE_ALERT_GAP_MS),
+            new Attention.VibeProfile(GOALIE_PRE_ALERT_DUTY_CYCLE, GOALIE_PRE_ALERT_BUZZ_MS)
+        ];
+        Attention.vibrate(vibeData);
+        _goaliePreAlertFired = true;
     }
 
     function maybePulseGoalieAlert() as Void {
@@ -653,6 +713,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         goalieTimerStart = System.getTimer();
         _goaliePausedRemainingSeconds = null;
         _lastGoalieAlertAt = null;
+        rearmGoaliePreAlert();
         clearScoreUndoWindow();
         clearScoreAdjustMode();
         triggerStartAnimation();

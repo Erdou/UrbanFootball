@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Jäähy: START</string>
     <string id="matchListTitle">Ottelut</string>
     <string id="newMatchConfirmTitle">Uusi ottelu?</string>
+    <string id="settingGoaliePreAlertTitle">Maalivahdin ennakkovaroitus</string>
+    <string id="settingGoaliePreAlertOff">Pois</string>
+    <string id="settingGoaliePreAlert15s">15 s</string>
+    <string id="settingGoaliePreAlert30s">30 s</string>
+    <string id="settingGoaliePreAlert1min">1 min</string>
+    <string id="settingGoaliePreAlert2min">2 min</string>
     <string id="settingWarmUpTitle">Lämmittely ennen aloituspotkua</string>
     <string id="warmUpTitle">Lämmittely</string>
     <string id="warmUpKickOffHint">BACK: aloituspotku</string>

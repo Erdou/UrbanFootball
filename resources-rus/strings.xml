@@ -40,6 +40,12 @@
     <string id="exclusionScoreAdjustHint">Удаление: START</string>
     <string id="matchListTitle">Матчи</string>
     <string id="newMatchConfirmTitle">Новый матч?</string>
+    <string id="settingGoaliePreAlertTitle">Предупреждение вратарю</string>
+    <string id="settingGoaliePreAlertOff">Выкл.</string>
+    <string id="settingGoaliePreAlert15s">15 сек</string>
+    <string id="settingGoaliePreAlert30s">30 сек</string>
+    <string id="settingGoaliePreAlert1min">1 мин</string>
+    <string id="settingGoaliePreAlert2min">2 мин</string>
     <string id="settingWarmUpTitle">Разминка перед началом матча</string>
     <string id="warmUpTitle">Разминка</string>
     <string id="warmUpKickOffHint">BACK: начало матча</string>
