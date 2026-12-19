@@ -48,6 +48,16 @@ class UrbanFootballExclusionRenderer {
         return lift;
     }
 
+    // Baseline of one countdown line centred between the score digits and the game line digits.
+    function getRowBaseline(scoreBaseline, bandBottom) {
+        return (scoreBaseline + bandBottom + getDigitHeight(ROW_FONT)) / 2;
+    }
+
+    // Top of the digits of that single countdown line: team color panels stop above it.
+    function getRowDigitTop(scoreBaseline, gameTimeY, gameTimeFont) {
+        return getRowBaseline(scoreBaseline, getDigitTop(gameTimeFont, gameTimeY)) - getDigitHeight(ROW_FONT);
+    }
+
     function drawRows(
         dc,
         width,
@@ -81,7 +91,7 @@ class UrbanFootballExclusionRenderer {
         }
 
         // Preferred: one line centred between the score and the game line.
-        var baseline = (scoreBaseline + bandBottom + digitHeight) / 2;
+        var baseline = getRowBaseline(scoreBaseline, bandBottom);
         var span = getSideSpan(width, height, isLeft, baseline - digitHeight, baseline);
         var textWidth = dc.getTextWidthInPixels(text, ROW_FONT);
         if (count == 1 || textWidth <= (span[1] - span[0])) {

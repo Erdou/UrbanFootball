@@ -16,10 +16,15 @@ class UrbanFootballMainScreenRenderer {
     const GAME_TIME_TO_GOALIE_GAP = 7;
     const BOTTOM_MARGIN = 24;
 
+    // Free space kept between the team color panels and the line below the score.
+    const TEAM_PANEL_BOTTOM_CLEARANCE = 2;
+
     var _exclusionRenderer;
+    var _teamPanelRenderer;
 
     function initialize() {
         _exclusionRenderer = new UrbanFootballExclusionRenderer();
+        _teamPanelRenderer = new UrbanFootballTeamPanelRenderer();
     }
 
     // How far the score block must move up so its lowest line clears the time-of-day clock.
@@ -134,7 +139,8 @@ class UrbanFootballMainScreenRenderer {
         isRecording,
         activityStarted,
         clockTop,
-        exclusionRows as Array<Array<String>> or Null
+        exclusionRows as Array<Array<String>> or Null,
+        teamColors as Array<Number> or Null
     ) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
@@ -197,12 +203,55 @@ class UrbanFootballMainScreenRenderer {
             scoreY -= _exclusionRenderer.getScoreLift(scoreY + scoreAscent, gameTimeY, Graphics.FONT_TINY, scoreY - minScoreY);
         }
 
+        var iconWidth = 40;
+        var iconHeight = 40;
+        if (footIcon != null) {
+            iconWidth = footIcon.getWidth();
+            iconHeight = footIcon.getHeight();
+        }
+
+        // Team colors: [left, right] TEAM_COLOR_* values, or null when neither team has one.
+        var leftTeamColor = TEAM_COLOR_NONE;
+        var rightTeamColor = TEAM_COLOR_NONE;
+        if (teamColors != null) {
+            leftTeamColor = teamColors[0];
+            rightTeamColor = teamColors[1];
+        }
+
         dc.setColor(palette.background, palette.background);
         dc.clear();
 
+        if (teamColors != null) {
+            // Under the header, so the heart rate gauge always stays on top.
+            var scoreBaseline = scoreY + Graphics.getFontAscent(scoreFont);
+            var panelBottomLimit = _exclusionRenderer.getDigitTop(Graphics.FONT_TINY, gameTimeY);
+            if (exclusionRows != null) {
+                panelBottomLimit = _exclusionRenderer.getRowDigitTop(scoreBaseline, gameTimeY, Graphics.FONT_TINY);
+            }
+            _teamPanelRenderer.drawPanels(
+                dc,
+                width,
+                height,
+                palette,
+                heartRateRenderer,
+                _exclusionRenderer.getDigitTop(scoreFont, scoreY),
+                scoreBaseline,
+                panelBottomLimit - UrbanFootballLayout.scaleY(TEAM_PANEL_BOTTOM_CLEARANCE, height),
+                iconWidth,
+                leftTeamColor,
+                rightTeamColor,
+                !(highlightLeftScore || toggleLeftScore),
+                !(highlightRightScore || toggleRightScore)
+            );
+        }
+
         heartRateRenderer.drawHeader(dc, width, height, hrValue, palette);
 
+        // Undo and Score Adjust colors win over the team text color: their panel is drawn empty.
         var leftScoreColor = palette.primaryText;
+        if (leftTeamColor != TEAM_COLOR_NONE) {
+            leftScoreColor = palette.getTeamText(leftTeamColor);
+        }
         if (highlightLeftScore) {
             leftScoreColor = palette.scoreUndo;
         }
@@ -212,6 +261,9 @@ class UrbanFootballMainScreenRenderer {
         dc.setColor(leftScoreColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX - scoreXOffset, scoreY, scoreFont, scoreA.toString(), Graphics.TEXT_JUSTIFY_CENTER);
         var rightScoreColor = palette.primaryText;
+        if (rightTeamColor != TEAM_COLOR_NONE) {
+            rightScoreColor = palette.getTeamText(rightTeamColor);
+        }
         if (highlightRightScore) {
             rightScoreColor = palette.scoreUndo;
         }
@@ -221,12 +273,6 @@ class UrbanFootballMainScreenRenderer {
         dc.setColor(rightScoreColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX + scoreXOffset, scoreY, scoreFont, scoreB.toString(), Graphics.TEXT_JUSTIFY_CENTER);
 
-        var iconWidth = 40;
-        var iconHeight = 40;
-        if (footIcon != null) {
-            iconWidth = footIcon.getWidth();
-            iconHeight = footIcon.getHeight();
-        }
         var iconX = centerX - (iconWidth / 2);
         var iconY = scoreY + ((scoreHeight - iconHeight) / 2);
 
