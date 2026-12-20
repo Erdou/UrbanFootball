@@ -47,14 +47,17 @@ mode (3 teams or more, queue), which is not coded here: the end of a match is ma
   due transitions first), `reopen(now)`, `canReopen()`, `getEndReason()`, `EVENT_MATCH_REOPEN`.
 - Activity view: `maybeEndMatchAtGoalLimit()` on each tick and when the undo window or Score Adjust
   Mode expires; `maybeReopenMatchAfterCorrection()` after a score goes down; `onMatchReopened()` hook;
-  `getUndoableGoalSide()` is the only reader of the undo state (the undo-last-action branch moves it to
-  `UrbanFootballUndoModel`).
+  `getUndoableGoalSide()` is the only reader of the undo state (the goal record of
+  `UrbanFootballUndoModel`, since #21).
 
 ## Compatibility with other branches
 
 - Match clock stoppage (claude/match-clock-stoppage) adds stop/restart functions to the timer and a
   goalie freeze at the exact instant; `finishEarly` / `reopen` are separate functions.
-- Undo last action (claude/undo-last-action): only `getUndoableGoalSide()` has to read the new model.
+- Undo last action (#21, merged): `getUndoableGoalSide()` reads the goal record of the undo model, and
+  the undo timer's expiry (`onUndoTimerTick()`) checks the limit. A goalie reset or an exclusion made
+  before a goal-limit end stays undoable after it, as after a time end: the goalie timer keeps the
+  restored value frozen.
 - Big timer layout (#19): the match line is chosen by `showsMatchLine()`.
 
 ## Standards Applied
