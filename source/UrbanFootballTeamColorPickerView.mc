@@ -23,11 +23,11 @@ class UrbanFootballTeamColorPickerView extends WatchUi.View {
         View.initialize();
         _isLeftSide = isLeftSide;
         _focusId = currentColorId;
-        _renderer = new UrbanFootballTeamColorsRenderer();
+        _renderer = new UrbanFootballSettingsRenderer();
         _palette = new UrbanFootballMatchPalette(MATCH_THEME_DARK);
         _lowPowerRenderer = new UrbanFootballLowPowerRenderer();
         _title = WatchUi.loadResource(isLeftSide ? Rez.Strings.teamColorsLeft : Rez.Strings.teamColorsRight).toUpper();
-        _colorNames = UrbanFootballTeamColorsRenderer.loadColorNames();
+        _colorNames = UrbanFootballSettingsRenderer.loadColorNames();
 
         var deviceSettings = System.getDeviceSettings();
         if (deviceSettings has :requiresBurnInProtection) {

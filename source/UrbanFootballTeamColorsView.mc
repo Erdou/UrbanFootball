@@ -23,7 +23,7 @@ class UrbanFootballTeamColorsView extends WatchUi.View {
     function initialize(leftSelected) {
         View.initialize();
         _leftSelected = leftSelected;
-        _renderer = new UrbanFootballTeamColorsRenderer();
+        _renderer = new UrbanFootballSettingsRenderer();
         // Pause screens are always dark: swatches use the dark theme edges.
         _palette = new UrbanFootballMatchPalette(MATCH_THEME_DARK);
         _lowPowerRenderer = new UrbanFootballLowPowerRenderer();
@@ -32,7 +32,7 @@ class UrbanFootballTeamColorsView extends WatchUi.View {
             WatchUi.loadResource(Rez.Strings.teamColorsLeft),
             WatchUi.loadResource(Rez.Strings.teamColorsRight)
         ] as Array<String>;
-        _colorNames = UrbanFootballTeamColorsRenderer.loadColorNames();
+        _colorNames = UrbanFootballSettingsRenderer.loadColorNames();
 
         var deviceSettings = System.getDeviceSettings();
         if (deviceSettings has :requiresBurnInProtection) {

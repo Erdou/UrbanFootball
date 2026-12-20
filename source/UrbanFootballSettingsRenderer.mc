@@ -2,16 +2,17 @@ import Toybox.Lang;
 using Toybox.Graphics;
 using Toybox.WatchUi;
 
-// Draws the team color screens opened from the pause menu: the two sides with their color
-// ("Colors"), and the list of colors to pick from for one side. Holds no state: the views own the
-// selection and keep the rows drawn last for taps.
+// Draws the screens behind the pause menu's Settings row: the Settings menu itself (team colors and
+// goalie timer, with their current values), the two sides with their color ("Colors"), and the list
+// of colors to pick from for one side. Holds no state: the views own the selection and keep the rows
+// drawn last for taps.
 //
 // Like the other pause screens these are always dark. Swatches use the team fills of
 // UrbanFootballMatchPalette (dark theme edges, so Black and Blue get a light gray ring). In the AMOLED
 // low-power (always-on) mode everything is drawn dim, swatches become thin rings and the layout
 // shifts with the minute, as on the match screen, so the screen stays far below Garmin's 10 % limit.
 (:colorDisplay)
-class UrbanFootballTeamColorsRenderer {
+class UrbanFootballSettingsRenderer {
 
     // 260 px reference values, scaled like the pause menu: same marker, icon and text columns.
     const TITLE_Y = 18;
@@ -26,6 +27,9 @@ class UrbanFootballTeamColorsRenderer {
     const SMALL_SWATCH_SIZE = 18;
     const SWATCH_EDGE = 3;
     const SIDE_ROW_GAP = 14;
+    const ICON_SIZE = 18;
+    const VALUE_SWATCH_SIZE = 12;
+    const VALUE_SWATCH_GAP = 4;
     const LIST_ROW_GAP = 6;
     const EDGE_MARGIN = 6;
     // A list never shows a color twice: the selected row and up to five on each side.
@@ -98,13 +102,13 @@ class UrbanFootballTeamColorsRenderer {
         return swatchLeft >= (width / 2) - getRowHalfWidth(width, height, top, bottom);
     }
 
-    // Top of the centred title: TITLE_Y, lowered until the text fits inside the round edge.
+    // Top of the centred title: TITLE_Y, lowered until the text fits the visible width. Titles use the
+    // smallest font already, so unlike drawFittedTitle they move down instead of shrinking.
     function getTitleTop(dc, width, height, title) {
         var top = UrbanFootballLayout.scaleY(TITLE_Y, height);
         var textHeight = dc.getFontHeight(TITLE_FONT);
-        var halfText = (dc.getTextWidthInPixels(title, TITLE_FONT) / 2) + UrbanFootballLayout.scaleX(TITLE_PADDING, width, height);
-        // Letters start about a quarter of the line height below its top (see drawFittedText).
-        while (top < (height / 2) && UrbanFootballLayout.getVisibleHalfWidth(width, height, top + (textHeight / 4)) < halfText) {
+        var textWidth = dc.getTextWidthInPixels(title, TITLE_FONT) + (2 * UrbanFootballLayout.scaleX(TITLE_PADDING, width, height));
+        while (top < (height / 2) && UrbanFootballLayout.getVisibleLineWidth(width, height, top, textHeight) < textWidth) {
             top += 2;
         }
         return top;
@@ -194,6 +198,97 @@ class UrbanFootballTeamColorsRenderer {
             text,
             Graphics.TEXT_JUSTIFY_LEFT
         );
+    }
+
+    // Jersey glyph (18 px reference): two sleeves and two body halves, each a convex polygon, with a
+    // V neck between them.
+    function drawJerseyIcon(dc, x, y, size) as Void {
+        var u = size / 18.0;
+        dc.fillPolygon([iconPoint(x, y, u, -3, -9), iconPoint(x, y, u, -9, -6), iconPoint(x, y, u, -9, -1), iconPoint(x, y, u, -5, -1)]);
+        dc.fillPolygon([iconPoint(x, y, u, 3, -9), iconPoint(x, y, u, 9, -6), iconPoint(x, y, u, 9, -1), iconPoint(x, y, u, 5, -1)]);
+        dc.fillPolygon([iconPoint(x, y, u, -3, -9), iconPoint(x, y, u, 0, -6), iconPoint(x, y, u, 0, 9), iconPoint(x, y, u, -5, 9), iconPoint(x, y, u, -5, -1)]);
+        dc.fillPolygon([iconPoint(x, y, u, 3, -9), iconPoint(x, y, u, 0, -6), iconPoint(x, y, u, 0, 9), iconPoint(x, y, u, 5, 9), iconPoint(x, y, u, 5, -1)]);
+    }
+
+    // Stopwatch glyph (18 px reference): dial, crown and one hand.
+    function drawStopwatchIcon(dc, x, y, size) as Void {
+        var u = size / 18.0;
+        var radius = (7 * u).toNumber();
+        var centerY = y + (2 * u).toNumber();
+        var stroke = (2 * u).toNumber();
+        if (stroke < 2) {
+            stroke = 2;
+        }
+        dc.setPenWidth(stroke);
+        dc.drawCircle(x, centerY, radius - (stroke / 2));
+        dc.drawLine(x, centerY, x + (3 * u).toNumber(), centerY - (3 * u).toNumber());
+        dc.setPenWidth(1);
+        dc.fillRectangle(x - (2 * u).toNumber(), y - (9 * u).toNumber(), (4 * u).toNumber(), stroke);
+        dc.fillRectangle(x - (stroke / 2), y - (9 * u).toNumber(), stroke, (3 * u).toNumber());
+    }
+
+    // Point (px, py) of an 18-unit icon grid centred on (x, y).
+    function iconPoint(x, y, unit, px, py) {
+        return [x + (px * unit).toNumber(), y + (py * unit).toNumber()];
+    }
+
+    // Settings menu: "Colors" (the two team colors as small swatches under it) and "Goalie timer"
+    // (its duration, or No, under it). Rows are drawn like the Colors screen rows, label first.
+    // Returns [firstRowTop, rowSpacing, rowHeight] for taps.
+    function drawSettingsScreen(
+        dc,
+        width,
+        height,
+        palette,
+        title,
+        labels as Array<String>,
+        sideColors as Array<Number>,
+        goalieValue,
+        selectedIndex,
+        lowPower,
+        shiftX,
+        shiftY
+    ) as Array<Number> {
+        clearScreen(dc);
+        var contentTop = drawTitle(dc, width, height, title, lowPower, shiftX, shiftY);
+        var layout = getSidesLayout(dc, width, height, contentTop);
+        var valueHeight = dc.getFontHeight(LABEL_FONT);
+        var iconX = UrbanFootballLayout.scaleX(SWATCH_X, width, height) + shiftX;
+        var iconSize = UrbanFootballLayout.scaleX(ICON_SIZE, width, height);
+        var textX = UrbanFootballLayout.scaleX(TEXT_X, width, height) + shiftX;
+
+        for (var i = 0; i < 2; i += 1) {
+            var top = layout[0] + (i * layout[1]);
+            var rowHeight = layout[2];
+            var isSelected = (i == selectedIndex);
+            var maxWidth = getTextMaxWidth(width, height, top, top + rowHeight);
+            var drawTop = top + shiftY;
+            var color = isSelected ? getPrimaryColor(lowPower) : getSecondaryColor(lowPower);
+
+            if (isSelected) {
+                drawMarker(dc, width, height, drawTop, rowHeight, lowPower, shiftX);
+            }
+            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+            if (i == 0) {
+                drawJerseyIcon(dc, iconX, drawTop + (rowHeight / 2), iconSize);
+            } else {
+                drawStopwatchIcon(dc, iconX, drawTop + (rowHeight / 2), iconSize);
+            }
+
+            var labelSlotHeight = rowHeight - valueHeight;
+            drawRowText(dc, width, height, labels[i], NAME_FONT, maxWidth, drawTop + (labelSlotHeight / 2), color, shiftX);
+            var valueCenterY = drawTop + labelSlotHeight + (valueHeight / 2);
+            if (i == 0) {
+                var swatchSize = UrbanFootballLayout.scaleX(VALUE_SWATCH_SIZE, width, height);
+                var swatchStep = swatchSize + UrbanFootballLayout.scaleX(VALUE_SWATCH_GAP, width, height);
+                for (var side = 0; side < 2; side += 1) {
+                    drawSwatch(dc, width, height, palette, sideColors[side], textX + (swatchSize / 2) + (side * swatchStep), valueCenterY, swatchSize, lowPower);
+                }
+            } else {
+                drawRowText(dc, width, height, goalieValue, LABEL_FONT, maxWidth, valueCenterY, getSecondaryColor(lowPower), shiftX);
+            }
+        }
+        return layout;
     }
 
     // [firstRowTop, rowSpacing, rowHeight] of the two side rows (left team first), centred on the screen.

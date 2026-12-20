@@ -18,7 +18,7 @@ class UrbanFootballTeamColorsDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function handleBackAction() as Void {
-        _app.returnToPauseMenuFromTeamColors();
+        _app.returnToSettingsFromTeamColors();
     }
 
     function onKey(keyEvent) {
