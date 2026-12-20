@@ -65,12 +65,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _goaliePreAlertFired = false;
     var _goaliePreAlertThresholdSeconds = 0;
     var _goaliePausedRemainingSeconds = null;
-    var _scoreUndoSide = null;
-    var _scoreUndoExpiresAt = null;
-    // Goalie clock reference before the goal under undo restarted it; null if that goal did not.
-    var _scoreUndoGoalieTimerStart = null;
-    var _scoreUndoGoaliePreAlertArmed = false;
-    var _scoreUndoGoaliePreAlertFired = false;
+    // Goal, exclusion and goalie reset that can still be undone, with what undoing them puts back.
+    var _undo as UrbanFootballUndoModel;
     var _scoreAdjustModeSide = null;
     var _scoreAdjustModeExpiresAt = null;
     var _exclusionPickerExpiresAt = null;
@@ -113,6 +109,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         _exclusionPickerLabel = WatchUi.loadResource(Rez.Strings.exclusionPickerLabel);
         _exclusionScoreAdjustHint = WatchUi.loadResource(Rez.Strings.exclusionScoreAdjustHint);
         _exclusions = new UrbanFootballExclusionModel();
+        _undo = new UrbanFootballUndoModel();
         _warmUpTitle = WatchUi.loadResource(Rez.Strings.warmUpTitle);
         _warmUpKickOffHint = WatchUi.loadResource(Rez.Strings.warmUpKickOffHint);
 
@@ -139,7 +136,7 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function onTimerTick() as Void {
         // Central heartbeat for time-based UI updates and goalie pre-alert/overtime vibrations.
-        maybeExpireScoreUndoWindow();
+        maybeExpireUndoRecords();
         maybeExpireScoreAdjustMode();
         maybeExpireExclusionPicker();
         syncExclusionClock();
@@ -169,7 +166,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             }
             _lastGoalieAlertAt = null;
             rearmGoaliePreAlert();
-            _scoreUndoGoalieTimerStart = null;
+            // Neither a goal nor a reset may move this new countdown back.
+            _undo.dropGoalieCycles();
         }
     }
 
@@ -210,7 +208,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         _lastGoalieAlertAt = null;
     }
 
-    function resetGoalieTimer() as Void {
+    // Starts a new goalie cycle: the countdown restarts from the full duration.
+    function restartGoalieCycle() as Void {
         goalieTimerStart = System.getTimer();
         _goaliePausedRemainingSeconds = null;
         if (activityStarted && !isRecording) {
@@ -218,8 +217,27 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
         _lastGoalieAlertAt = null;
         rearmGoaliePreAlert();
+    }
+
+    // Manual reset (BACK, bottom of the screen).
+    function resetGoalieTimer() as Void {
+        restartGoalieCycle();
         // Once the countdown is restarted by hand, undoing the last goal keeps the new countdown.
-        _scoreUndoGoalieTimerStart = null;
+        _undo.dropGoalieCycles();
+    }
+
+    // Puts back a goalie cycle that had run for offsetMs when the cycle in progress replaced it.
+    // Overtime needs nothing more: it follows from the countdown, and so do its pulses.
+    function restoreGoalieCycle(offsetMs, preAlertArmed, preAlertFired) as Void {
+        if (!isRecording && _goaliePausedRemainingSeconds != null) {
+            _goaliePausedRemainingSeconds -= offsetMs / 1000;
+        } else {
+            goalieTimerStart -= offsetMs;
+        }
+        // Keep the pre-alert where that cycle left it: no second warning, none skipped.
+        _goaliePreAlertArmed = preAlertArmed;
+        _goaliePreAlertFired = preAlertFired;
+        _lastGoalieAlertAt = null;
     }
 
     function rearmGoaliePreAlert() as Void {
@@ -230,56 +248,57 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function resetGoalieTimerForConcededGoal() as Void {
         // Same restart as a manual reset, but remember the previous goalie cycle for the score undo.
-        // Goals only count while recording and pausing closes the undo window, so the running
-        // clock reference and the pre-alert state are all the undo needs to put back.
+        // Goals only count while recording and pausing closes the undo window.
         var startBeforeGoal = goalieTimerStart;
         var preAlertArmedBeforeGoal = _goaliePreAlertArmed;
         var preAlertFiredBeforeGoal = _goaliePreAlertFired;
-        resetGoalieTimer();
-        _scoreUndoGoalieTimerStart = startBeforeGoal;
-        _scoreUndoGoaliePreAlertArmed = preAlertArmedBeforeGoal;
-        _scoreUndoGoaliePreAlertFired = preAlertFiredBeforeGoal;
+        restartGoalieCycle();
+        // A manual reset made before this goal no longer points at the cycle in progress.
+        _undo.clearGoalieReset();
+        _undo.setGoalGoalieCycle(goalieTimerStart - startBeforeGoal, preAlertArmedBeforeGoal, preAlertFiredBeforeGoal);
     }
 
     function restoreGoalieTimerBeforeUndoneGoal() as Void {
-        if (_scoreUndoGoalieTimerStart == null) {
+        if (!_undo.hasGoalGoalieCycle()) {
             return;
         }
 
-        goalieTimerStart = _scoreUndoGoalieTimerStart;
-        // Keep the pre-alert where that cycle left it: no second warning, none skipped.
-        _goaliePreAlertArmed = _scoreUndoGoaliePreAlertArmed;
-        _goaliePreAlertFired = _scoreUndoGoaliePreAlertFired;
-        _scoreUndoGoalieTimerStart = null;
-        _lastGoalieAlertAt = null;
+        restoreGoalieCycle(
+            _undo.getGoalGoalieOffsetMs(),
+            _undo.getGoalGoaliePreAlertArmed(),
+            _undo.getGoalGoaliePreAlertFired()
+        );
+        _undo.dropGoalGoalieCycle();
+    }
+
+    // The team record expires with this timer.
+    function startTeamUndoTimer(durationMs) as Void {
+        _scoreUndoTimer.stop();
+        _scoreUndoTimer.start(method(:onScoreUndoEndTick), durationMs + 30, false);
     }
 
     function startScoreUndoWindow(isLeft) as Void {
-        _scoreUndoSide = isLeft;
-        _scoreUndoExpiresAt = System.getTimer() + SCORE_UNDO_WINDOW_MS;
-        _scoreUndoGoalieTimerStart = null;
-        _scoreUndoTimer.start(method(:onScoreUndoEndTick), SCORE_UNDO_WINDOW_MS + 30, false);
+        _undo.recordGoal(isLeft, System.getTimer() + SCORE_UNDO_WINDOW_MS);
+        startTeamUndoTimer(SCORE_UNDO_WINDOW_MS);
     }
 
     function clearScoreUndoWindow() as Void {
-        _scoreUndoSide = null;
-        _scoreUndoExpiresAt = null;
-        _scoreUndoGoalieTimerStart = null;
+        _undo.clearTeam();
         _scoreUndoTimer.stop();
     }
 
-    function maybeExpireScoreUndoWindow() as Void {
-        if (_scoreUndoExpiresAt == null) {
-            return;
-        }
+    // Nothing done so far can be undone any more.
+    function clearUndoRecords() as Void {
+        clearScoreUndoWindow();
+        _undo.clearGoalieReset();
+    }
 
-        if (!isScoreUndoWindowActive()) {
-            clearScoreUndoWindow();
-        }
+    function maybeExpireUndoRecords() as Void {
+        _undo.expire(System.getTimer());
     }
 
     function enterScoreAdjustMode(isLeft) as Void {
-        clearScoreUndoWindow();
+        clearUndoRecords();
         clearExclusionPicker();
 
         var selectedSide = isLeft;
@@ -341,27 +360,27 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function isScoreUndoWindowActive() {
-        return (_scoreUndoExpiresAt != null) && (System.getTimer() < _scoreUndoExpiresAt);
+        return _undo.getTeamKind(System.getTimer()) == UNDO_TEAM_GOAL;
     }
 
     function shouldHighlightLeftScore() {
-        return isScoreUndoWindowActive() && (_scoreUndoSide != null) && _scoreUndoSide;
+        return isScoreUndoSide(true);
     }
 
     function shouldHighlightRightScore() {
-        return isScoreUndoWindowActive() && (_scoreUndoSide != null) && !_scoreUndoSide;
+        return isScoreUndoSide(false);
     }
 
     function isScoreUndoSide(isLeft) {
-        return isScoreUndoWindowActive() && (_scoreUndoSide != null) && (_scoreUndoSide == isLeft);
+        return _undo.isTeamAction(UNDO_TEAM_GOAL, isLeft, System.getTimer());
     }
 
     function undoLastScoreIncrease() {
-        if (!isScoreUndoWindowActive() || _scoreUndoSide == null) {
+        if (!isScoreUndoWindowActive()) {
             return false;
         }
 
-        if (_scoreUndoSide) {
+        if (_undo.isTeamLeft()) {
             if (scoreA > 0) {
                 scoreA -= 1;
                 goalTimeline.removeLatestGoal(true);
@@ -375,7 +394,8 @@ class UrbanFootballActivityView extends WatchUi.View {
 
         syncScoreToFit();
         restoreGoalieTimerBeforeUndoneGoal();
-        clearScoreUndoWindow();
+        _undo.finishGoalUndo();
+        _scoreUndoTimer.stop();
         return true;
     }
 
@@ -410,6 +430,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         activityStarted = false;
         matchHistory.clear();
         goalTimeline.clear();
+        _undo.clear();
         _kickOffTimerMs = 0;
         _lapFieldsHeldUntil = null;
         clearWarmUp();
@@ -456,7 +477,7 @@ class UrbanFootballActivityView extends WatchUi.View {
 
         scoreA = 0;
         scoreB = 0;
-        clearScoreUndoWindow();
+        clearUndoRecords();
         clearScoreAdjustMode();
         // Exclusions belong to the match: running countdowns and their pending end alerts are dropped.
         clearExclusions();
@@ -582,7 +603,7 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function openExclusionPicker() as Void {
         // Modal like Score Adjust Mode: the next UP/DOWN chooses the team instead of scoring.
-        clearScoreUndoWindow();
+        clearUndoRecords();
         clearScoreAdjustMode();
         _exclusionPickerExpiresAt = System.getTimer() + EXCLUSION_PICKER_TIMEOUT_MS;
         WatchUi.requestUpdate();
@@ -782,7 +803,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         _goaliePausedRemainingSeconds = null;
         _lastGoalieAlertAt = null;
         rearmGoaliePreAlert();
-        clearScoreUndoWindow();
+        clearUndoRecords();
         clearScoreAdjustMode();
         triggerStartAnimation();
     }
@@ -833,7 +854,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function onScoreUndoEndTick() as Void {
-        maybeExpireScoreUndoWindow();
+        maybeExpireUndoRecords();
         WatchUi.requestUpdate();
     }
 
@@ -964,7 +985,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function onUpdate(dc) {
-        maybeExpireScoreUndoWindow();
+        maybeExpireUndoRecords();
         maybeExpireScoreAdjustMode();
         maybeExpireExclusionPicker();
         var width = dc.getWidth();
