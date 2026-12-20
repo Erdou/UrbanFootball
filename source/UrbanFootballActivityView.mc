@@ -555,7 +555,6 @@ class UrbanFootballActivityView extends WatchUi.View {
         _goaliePreAlertFired = preAlertFired;
         _lastGoalieAlertAt = null;
     }
-    }
 
     function rearmGoaliePreAlert() as Void {
         // Each goalie cycle warns at most once, and only after its countdown is seen above the threshold.
