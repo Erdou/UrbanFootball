@@ -17,6 +17,13 @@
 - **Optional warm-up phase** — answer **Yes** to the new **Warm-up?** question at the end of the setup on the watch: START then begins recording (GPS, heart rate) without starting the match, and a short press on **BACK** kicks off. The warm-up is saved as its own lap, so the match lap in Garmin Connect only covers the match. **No** is preselected; with it, START kicks off directly as before.
 - **Match timer** — a new setup question before the goalie timer lets you count the match down instead of up: pick the total duration (default 90 min, up to 120, 5-minute steps above 10), whether to play two halves, and the half-time break (in proportion to the match, 15 min for 90). A warning a few minutes before each half ends and vibration alerts at half-time and full time follow; the warning and the default duration are in app settings. Temporary exclusions and the goalie timer stop during the break and after full time, goal minutes count play time only, and a new match in the same activity starts the timer again. Off by default, which keeps the count-up game time.
 
+### Changed
+- **Holding BACK no longer opens the goalie timer settings** — on some watches (fēnix 7 Pro) the watch itself uses a BACK hold to show its glances, so Urban Football no longer uses a long BACK press at all: a BACK hold that reaches the app does nothing, during the match and the warm-up. The goalie timer settings are reached from the pause menu (**Settings** → **Goalie**).
+
+### Fixed
+- **BACK no longer resets the goalie timer by mistake** — leaving Score Adjust Mode with BACK, and coming back to the match from the goalie timer settings or the pause menu with BACK, could also restart the goalie countdown. Only a short BACK press on the match screen itself resets it now.
+- **Score Adjust Mode stays open on Venu 2-style watches** — on two-button watches where holding the bottom button opens Score Adjust Mode, releasing that same button no longer closes it straight away.
+
 ## [1.0.2] - 2026-04-06
 
 ### Added

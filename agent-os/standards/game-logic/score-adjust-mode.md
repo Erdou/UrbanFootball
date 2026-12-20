@@ -15,7 +15,7 @@ A modal decrement mode activated by long-press, designed so score corrections wo
 - DOWN release in adjust mode decrements the selected side
 - Each adjustment refreshes the 5-second timeout
 - Entering adjust mode clears any active undo window (mutually exclusive)
-- Back button or timeout exits adjust mode
+- Back button or timeout exits adjust mode; a BACK press that exits it never also resets the goalie timer (see ui/input-state-machine)
 
 ## State transitions
 
@@ -25,7 +25,7 @@ Normal mode
        ├─ UP tap → switch to right side (timeout refreshed)
        ├─ DOWN tap → decrement selected side (timeout refreshed)
        ├─ 5s inactivity → exit to normal mode
-       └─ Back button → exit to normal mode
+       └─ Back button → exit to normal mode (goalie timer untouched)
 ```
 
 ## Implementation

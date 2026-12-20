@@ -16,7 +16,7 @@ Initial setup:
   (back returns to previous config screen; the match screens only appear when Match Timer is Yes,
    Break Duration only when Half-time is Yes; finishGoalieSettings() leads on to Warm-up?)
 
-In-activity settings (long-press back):
+In-activity settings (from the pause menu; no longer a long BACK press, which the app never uses):
   Main Activity → Goalie Mode → Goalie Duration → Main Activity
   (back returns to main activity, preserving timer)
 ```

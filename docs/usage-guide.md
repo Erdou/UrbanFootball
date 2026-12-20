@@ -78,8 +78,10 @@ With the [match timer](#match-timer) on, its countdown starts at this kick-off, 
 |---|---|
 | Kick off the match | Short-press **BACK** (physical button only; swipes and taps do nothing) |
 | Pause / Save / Discard | Press **START**, as during the match |
-| Change goalie timer settings | Long-press **BACK** |
+| Change goalie timer settings | Pause menu → **Settings** → **Goalie** |
 | Matches (pause menu) | Shows match 1 at 0 – 0; a new match can only be started after kick-off |
+
+Only a short BACK press made on the **Warm-up** screen itself kicks off. Holding BACK does not, and neither does coming back to the warm-up with BACK from the pause menu or its settings.
 
 On AMOLED watches, when the screen dims into its always-on mode during the warm-up, it shows only **Warm-up**, the warm-up time and, if enabled, the time of day.
 
@@ -127,7 +129,7 @@ For correcting scores downward:
 1. **Long-press UP** to enter Score Adjust Mode (left side selected).
 2. **Release UP** to toggle between left and right side.
 3. **Press DOWN** to decrease the selected side by 1.
-4. **Short-press BACK** or wait 5 seconds to exit.
+4. **Short-press BACK** or wait 5 seconds to exit. Leaving with BACK does not reset the goalie timer. Holding BACK does not close the mode.
 
 ---
 
@@ -230,7 +232,11 @@ The goalie timer counts down from the configured duration while recording.
 | Action | How |
 |---|---|
 | Reset timer | **Short-press BACK** or tap the **bottom of the screen** |
-| Change timer settings | **Long-press BACK** (opens configuration) |
+| Change timer settings | Pause menu → **Settings** → **Goalie** |
+
+Only a short BACK press made on the match screen itself resets the goalie timer. It keeps running when BACK closes Score Adjust Mode or the exclusion picker, and when BACK brings you back to the match from the pause menu or from another screen.
+
+Holding BACK does nothing in Urban Football: on some watches, such as the fēnix 7 Pro, the watch itself uses a BACK hold (to show its glances). A BACK press counts as short when it is released within 0.7 s; a slightly longer press is ignored, without any vibration, so press and release BACK briskly.
 
 When the timer reaches zero it enters **overtime** and a **vibration pulse** repeats every ~1 second until you reset the timer or pause the activity.
 
@@ -273,8 +279,8 @@ All five physical buttons on the watch:
 | **START** (center) | Start / pause recording | — |
 | **UP** (top-left) | +1 left score | Enter Score Adjust Mode |
 | **DOWN** (bottom-left) | +1 right score | — |
-| **BACK** (bottom-right) | Reset goalie timer | Open goalie timer config |
-| **BACK** during the warm-up | Kick off the match | Open goalie timer config |
+| **BACK** (bottom-right) | Reset goalie timer | — |
+| **BACK** during the warm-up | Kick off the match | — |
 | **BACK** in pause menu | Resume activity | — |
 | **START** in Score Adjust Mode (exclusions enabled) | Open exclusion picker | — |
 | **UP / DOWN** in exclusion picker | Exclude left / right team | — |
