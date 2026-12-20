@@ -9,7 +9,19 @@ When you launch the app, these configuration screens appear before the main acti
 3. **Goalie Timer** — Choose **Yes** to enable or **No** to disable. If enabled, pick a duration (1–99 minutes, default 7).
 4. **Warm-up?** — Choose **Yes** to record a warm-up before kick-off (see [Warm-up Phase](#warm-up-phase-optional)), or keep **No** (preselected) to start the match directly.
 
-Navigate these screens with the **UP/DOWN** buttons to move between options and **START** to confirm. You can also tap an option directly on the touchscreen. **BACK** returns to the previous screen.
+Navigate these screens with the **UP/DOWN** buttons to move between options and **START** to confirm. You can also tap an option directly on the touchscreen. **BACK** (or a swipe right on touchscreen watches) returns to the previous screen, with the answer you gave there selected.
+
+### Changing an Answer Before the Start
+
+After the last question, the pre-start screen waits for **START**. Until you press it, nothing is recorded and you can still change any answer:
+
+1. Short-press **BACK** (or swipe right) on the pre-start screen: the **Warm-up?** question comes back, with your answer selected.
+2. Press **BACK** again to go further back, one question at a time, up to **Environment**. Every question shows the answer you gave.
+3. Change what you need and confirm each question with **START** (or a tap) to reach the pre-start screen again. The match uses the answers you confirmed last: environment (GPS on or off), match timer, duration, half-time and break, goalie timer and its duration, warm-up.
+
+**BACK** on the **Environment** question closes the app. Holding BACK on the pre-start screen does nothing, as on the match screen: press and release it briskly (within 0.7 s).
+
+Once you have pressed **START**, BACK goes back to its usual job: it kicks off the match after a [warm-up](#warm-up-phase-optional) and resets the [goalie timer](#goalie-timer) during the match.
 
 ---
 
@@ -32,7 +44,7 @@ Only the live match screen changes: the setup, pre-start, and pause screens are 
 
 ### Team Colors
 
-Set **Left team color** and **Right team color** in Urban Football's app settings in Connect IQ to see at a glance which team plays on which side. Each list offers **None** (default), **White**, **Black**, **Red**, **Orange**, **Yellow**, **Green**, **Sky blue**, **Blue**, **Purple**, and **Pink**.
+Give each team a color to see at a glance which team plays on which side: on the watch, from **Settings** → **Colors** in the pause menu (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch)), or with **Left team color** and **Right team color** in Urban Football's app settings in Connect IQ. Both places offer **None** (default), **White**, **Black**, **Red**, **Orange**, **Yellow**, **Green**, **Sky blue**, **Blue**, **Purple**, and **Pink**, and they share the same setting: a color chosen on the watch shows in the phone settings, and the other way round.
 
 - On the live match screen, each team's half of the score area, from the edge of the screen to the ball icon, takes the team's color. The score is drawn in black or white, whichever reads best on that color.
 - On the light theme, white, yellow, and sky blue get a gray edge; on the dark theme, black and blue get a light gray edge, so every color stands out from the background.
@@ -40,8 +52,23 @@ Set **Left team color** and **Right team color** in Urban Football's app setting
 - The heart rate gauge, ball icon, game time, goalie timer, exclusion countdowns, and clock keep the theme's colors.
 - With **None** on both sides, the screen looks exactly as before. You can also color one team only.
 - The watch applies new colors as soon as it receives the updated settings, even mid-match. Colors appear on the live match screen only.
-- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) cannot show colors: the settings have no effect there.
+- Colors are remembered from one session to the next.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) cannot show colors: their **Settings** row has no **Colors** entry, and the Connect IQ settings have no effect there.
 - The reduced always-on screen of AMOLED watches (see below) never shows team colors.
+
+#### Choosing Colors on the Watch
+
+1. Pause the activity (**START**), select **Settings**, the last row of the pause menu (one **UP** press from **Resume**), and press **START**, or tap it. The **Settings** menu opens on **Colors**, which shows the two current colors: press **START**, or tap it.
+2. The **Colors** screen shows two rows: **Left** and **Right**, each with the team's color and its name. Press **UP**/**DOWN** (or swipe up/down) to choose a side and **START** to change it, or tap the side.
+3. The list of colors opens on the team's current color, in the middle of the screen, with the colors before and after it above and below. Press **UP**/**DOWN**, or swipe up/down, to move through the list (it loops: after **Pink** comes **None**). Press **START** to pick the color in the middle, or tap any color shown.
+4. Back on the **Colors** screen, the right side is selected, so setting both teams reads left then right. Press **BACK** (or swipe right) to return to the **Settings** menu, and **BACK** again for the pause menu.
+
+- **BACK** in the list of colors keeps the team's color as it was.
+- The new colors show on the match screen as soon as you resume, in the light or dark theme.
+- **Left** and **Right** are the sides of the match screen: the color belongs to the team playing on that side.
+- On watches without UP/DOWN buttons (Venu, vívoactive, Approach S70/S72…), tap the side, then tap the color, or swipe to it and press the top button.
+- During the optional [warm-up](#warm-up-phase-optional), **START** opens the same pause menu: colors chosen there show on the match screen from kick-off.
+- On AMOLED watches, if the screen dims into its always-on mode while the **Settings**, **Colors** or color list screen is open, the screen turns dim gray with thin color rings, like the reduced match screen.
 
 ### Always-On Screen (AMOLED Watches)
 
@@ -62,7 +89,7 @@ This reduced screen is the same whatever the **Match screen theme**: even with *
 | Start recording | Press **START** (center button) |
 | Pause recording | Press **START** again while recording |
 
-On pause, a menu appears with five options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)) and **Matches**. Use UP/DOWN to navigate and START to confirm, or tap an option. **Matches** is the last row: one **UP** press from **Resume** reaches it, and a second one reaches **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
+On pause, a menu appears with six options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)), **Matches** and **Settings** ([team colors](#choosing-colors-on-the-watch) and [goalie timer](#changing-the-goalie-timer-from-the-pause-menu)). Use UP/DOWN to navigate and START to confirm, or tap an option. **Settings** is the last row: one **UP** press from **Resume** reaches it, a second one reaches **Matches**, and a third one **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
 
 ### Warm-up Phase (optional)
 
@@ -79,7 +106,8 @@ With the [match timer](#match-timer) on, its countdown starts at this kick-off, 
 |---|---|
 | Kick off the match | Short-press **BACK** (physical button only; swipes and taps do nothing) |
 | Pause / Save / Discard | Press **START**, as during the match |
-| Change goalie timer settings | Pause menu → **Settings** → **Goalie** |
+| Change goalie timer settings | Pause menu → **Settings** → **Goalie timer** (the new duration applies from kick-off) |
+| Team colors | Pause menu → **Settings** → **Colors** (they show from kick-off) |
 | Matches (pause menu) | Shows match 1 at 0 – 0; a new match can only be started after kick-off |
 
 Only a short BACK press made on the **Warm-up** screen itself kicks off. Holding BACK does not, and neither does coming back to the warm-up with BACK from the pause menu or its settings.
@@ -272,7 +300,7 @@ By default the game time counts up from kick-off, exactly as before. To count th
 - **Match duration** is the total length of the match, 1–120 minutes: UP/DOWN (or + / −) move by 1 minute up to 10, then by 5 minutes. It starts at 90, or at **Default match length** from the app settings.
 - **Half-time: Yes** splits it into two equal halves (90 → 2 × 45:00, 45 → 2 × 22:30), then **Break duration** sets the half-time break (1–30 minutes): 15 minutes for a 90-minute match, in proportion otherwise (match length ÷ 6, rounded to the nearest minute: 60 → 10, 45 → 8, 30 → 5), at least 1 minute. **No** plays a single period of the full length.
 
-Your answers are kept while the app stays open (going back through setup shows them again) and reset to the defaults the next time it starts. If you go back and change the match duration, the proposed break follows it, unless you had set a different break yourself.
+Your answers are kept while the app stays open (going back through setup, including from the pre-start screen, shows them again) and reset to the defaults the next time it starts. If you go back and change the match duration, the proposed break follows it, unless you had set a different break yourself.
 
 Two options live in Urban Football's app settings in Connect IQ (Garmin Connect app or Garmin Express):
 
@@ -315,13 +343,25 @@ The goalie timer counts down from the configured duration while recording.
 |---|---|
 | Reset timer | **Short-press BACK** or tap the **bottom of the screen** |
 | Undo the reset | Within 3 seconds, the same again: **short-press BACK**, tap the **bottom of the screen**, or swipe right (see [Undo](#undo)) |
-| Change timer settings | Pause menu → **Settings** → **Goalie** |
+| Change timer settings | Pause menu → **Settings** → **Goalie timer** (see [below](#changing-the-goalie-timer-from-the-pause-menu)) |
 
-Only a short BACK press made on the match screen itself resets the goalie timer. It keeps running when BACK closes Score Adjust Mode or the exclusion picker, and when BACK brings you back to the match from the pause menu or from another screen.
+Only a short BACK press made on the match screen itself resets the goalie timer. It keeps running when BACK closes Score Adjust Mode or the exclusion picker, and when BACK brings you back to the match from the pause menu or from another screen. Before the first **START**, BACK on the pre-start screen goes back to the setup questions instead (see [Changing an Answer Before the Start](#changing-an-answer-before-the-start)).
 
 Holding BACK does nothing in Urban Football: on some watches, such as the fēnix 7 Pro, the watch itself uses a BACK hold (to show its glances). A BACK press counts as short when it is released within 0.7 s; a slightly longer press is ignored, without any vibration, so press and release BACK briskly.
 
 When the timer reaches zero it enters **overtime** and a **vibration pulse** repeats every ~1 second until you reset the timer or pause the activity.
+
+### Changing the Goalie Timer from the Pause Menu
+
+1. Pause the activity (**START**), select **Settings** (the last row) and press **START**.
+2. Select **Goalie timer**, which shows the current duration (or **No**), and press **START**. On monochrome Instinct watches, **Settings** opens it directly.
+3. Answer **Yes** or **No**, as in the setup. After **Yes**, set the duration with **UP**/**DOWN** and press **START**.
+
+- Confirming works like a reset: when you resume, the countdown restarts from the full duration, any overtime vibration stops and the early warning is re-armed. Pausing has already ended the [undo](#undo) windows, so no earlier goal or goalie reset can bring the previous countdown back, and nothing stays gray.
+- **No** turns the goalie timer off; **Yes** turns it back on.
+- **BACK** on these screens goes back one screen and changes nothing.
+- During the optional warm-up the same menu is available; the new setting applies from kick-off.
+- With the [match timer](#match-timer), a change made during the half-time break or after full time leaves the goalie timer stopped, showing the new full duration, until the next half kicks off; Resume does not start it earlier.
 
 ### Early Warning
 
@@ -363,6 +403,7 @@ All five physical buttons on the watch:
 | **UP** (top-left) | +1 left score (within 3 s of a left goal or exclusion: undo it) | Enter Score Adjust Mode |
 | **DOWN** (bottom-left) | +1 right score (within 3 s of a right goal or exclusion: undo it) | — |
 | **BACK** (bottom-right) | Reset goalie timer (within 3 s of a reset: undo it) | — |
+| **BACK** on the pre-start screen | Back to the setup questions (**Warm-up?** first) | — |
 | **BACK** during the warm-up | Kick off the match | — |
 | **BACK** in pause menu | Resume activity | — |
 | **START** in Score Adjust Mode (exclusions or foul counter enabled) | Open the referee picker | — |
@@ -370,6 +411,14 @@ All five physical buttons on the watch:
 | **START** in the referee picker | Next action (foul, exclusion, foul taken back), or close it when there is only one | — |
 | **UP/DOWN** in goal timeline | Scroll one page | — |
 | **BACK/START** in goal timeline | Back to pause menu | — |
+| **UP/DOWN** in Settings | Choose Colors or Goalie timer | — |
+| **START** in Settings | Open the selected entry | — |
+| **BACK** in Settings | Back to the pause menu | — |
+| **UP/DOWN** in Colors | Choose the left or right side | — |
+| **START** in Colors | Open the list of colors of that side | — |
+| **UP/DOWN** in the list of colors | Previous / next color | — |
+| **START** in the list of colors | Pick the color in the middle | — |
+| **BACK** in Colors / list of colors | Back to Settings / to Colors (no change) | — |
 
 ---
 
@@ -378,12 +427,36 @@ All five physical buttons on the watch:
 After pausing, the pause menu offers:
 
 - **Resume** — Continue recording.
-- **Save** — Save the activity session to Garmin. A confirmation screen appears; press START to confirm.
+- **Save** — Save the activity session to Garmin. A confirmation screen appears with the [summary of the match](#end-of-match-summary); press START to confirm.
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
 - **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 - **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
+- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches) and change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)).
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
+
+### End-of-Match Summary
+
+The **Save?** confirmation shows, under its question, the summary of the match you are about to save:
+
+```
+     Save?
+    3  -  2
+  Game: 90:00
+ Period 1  2 - 1
+ Period 2  1 - 1
+```
+
+- **Score** — the score on the match screen, left team on the left. With [team colors](#team-colors), a bar of each team's color sits under its score (black and blue get a light gray edge so they show on the black background; no bars on monochrome Instinct watches).
+- **Time played** — the game time of the match, pauses excluded. With the [match timer](#match-timer), the half-time break is not counted: a full 2 × 45 match reads **90:00**; saved during the second half, it shows the time played so far.
+- **Goals per half** — with a two-half match timer, one row per half played: the goals each team scored in it. A goal entered during the break counts in the first half, one entered after full time in the second, as on the [goal timeline](#goal-timeline). During the break only the first half is listed. Without the match timer, or with a single period, there are no rows.
+- **Several matches** — when the activity holds more than one match, the time line names the match, for example **Match 3 · 52:13**: the summary covers the match being played, which is the last lap. The other matches are in **Matches**. On some watches (fēnix 7 Pro) the time line and the period rows then use a smaller font, so the match name fits next to the save icon; the question and the score stay where they are.
+
+The buttons do not change: **START** (or the download icon) saves, **DOWN** or **BACK** (or the arrow) goes back to the pause menu. Nothing opens by itself at full time, and no extra press is needed.
+
+The summary follows the score: undone goals and corrections made in Score Adjust Mode are already taken into account. If you save before kicking off (warm-up only), the confirmation shows the plain **Save?** question.
+
+On small screens the rows are left out when they do not fit next to the icons and the Instinct's round subscreen (Instinct watches, very long translations): the score and the time played stay, the time alone if its label does not fit. If even they cannot fit, the confirmation shows the plain **Save?** question. On AMOLED watches in always-on mode, the summary is reduced to the score and the time played, in dim text that moves a few pixels every minute.
 
 ### Final Score in Garmin Connect
 
@@ -404,9 +477,9 @@ Play several matches in a row without stopping the recording: each match keeps i
 ### Starting a New Match
 
 1. At the end of a match, press **START** to pause.
-2. Select **Matches** (one **UP** press from **Resume**) and press **START**, or tap it.
+2. Select **Matches** (two **UP** presses from **Resume**) and press **START**, or tap it.
 3. The match list opens. Press **START**, or tap the green **+** next to it.
-4. The **New match?** screen asks for confirmation. Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
+4. The **New match?** screen asks for confirmation, with the [summary](#end-of-match-summary) of the match it closes (score, time played, goals per half). Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
 
 The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. With the match timer on, it starts again from the first half with the same duration, half-time and break. Running temporary exclusions are cleared, without their end-of-exclusion buzz, and the [goal timeline](#goal-timeline) starts empty. The match you just finished is closed with its score.
 

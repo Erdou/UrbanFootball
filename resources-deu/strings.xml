@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Fouls rechtes Team</string>
     <string id="matchListTitle">Spiele</string>
     <string id="newMatchConfirmTitle">Neues Spiel?</string>
+    <string id="matchSummaryMatchFormat">Spiel %1$s</string>
     <string id="settingGoaliePreAlertTitle">Torwart-Vorwarnung</string>
     <string id="settingGoaliePreAlertOff">Aus</string>
     <string id="settingGoaliePreAlert15s">15 s</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Pausendauer</string>
     <string id="settingMatchLengthMinutesTitle">Standard-Spieldauer (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Warnung vor Abschnittsende (min, 0 = aus)</string>
+    <string id="settingsMenuTitle">Einstellungen</string>
+    <string id="teamColorsTitle">Farben</string>
+    <string id="teamColorsLeft">Links</string>
+    <string id="teamColorsRight">Rechts</string>
 </strings>

@@ -1,8 +1,10 @@
 using Toybox.Graphics;
+using Toybox.Lang;
 using Toybox.WatchUi;
 
 // "New match?" confirmation, laid out like the Save and Discard confirmations:
 // START (or the "+" icon) confirms, DOWN / BACK (or the arrow) go back to the match list.
+// Under the question, the end-of-match summary of the match it closes, as on "Save?".
 class UrbanFootballNewMatchConfirmView extends WatchUi.View {
 
     const ACTION_INDICATOR_PEN_WIDTH = 6;
@@ -18,11 +20,47 @@ class UrbanFootballNewMatchConfirmView extends WatchUi.View {
 
     var _title = null;
     var _iconRenderer;
+    var _summary = null;
+    var _teamColors = null;
+    var _summaryRenderer;
 
     function initialize() {
         View.initialize();
         _title = WatchUi.loadResource(Rez.Strings.newMatchConfirmTitle);
         _iconRenderer = new UrbanFootballMatchListRenderer();
+        // Redrawn every second by the match view's refresh tick, like the pause menu: the always-on
+        // layout follows the minute shift without a timer of its own.
+        _summaryRenderer = new UrbanFootballMatchSummaryRenderer();
+    }
+
+    // summary: UrbanFootballMatchSummaryModel of the match being closed, or null.
+    // teamColors: [left, right] TEAM_COLOR_* or null.
+    function setSummary(summary, teamColors) as Void {
+        _summary = summary;
+        _teamColors = teamColors;
+    }
+
+    function hasSummary() {
+        return _summary != null && _summary.hasKickedOff();
+    }
+
+    // "+" and back icons, [left, top, right, bottom], kept clear by the summary lines.
+    function getSummaryObstacles(width, height) as Lang.Array<Lang.Array<Lang.Number> > {
+        var plusX = getNewMatchIconCenterX(width).toNumber();
+        var plusY = getNewMatchIconCenterY(height).toNumber();
+        var plusHalf = UrbanFootballLayout.scaleX(PLUS_ICON_SIZE, width, height) / 2;
+        var backX = getBackIconCenterX(width).toNumber();
+        var backY = getBackIconCenterY(height).toNumber();
+        var pen = UrbanFootballLayout.scaleX(2, width, height);
+        return [
+            [plusX - plusHalf, plusY - plusHalf, plusX + plusHalf, plusY + plusHalf] as Lang.Array<Lang.Number>,
+            [
+                backX - UrbanFootballLayout.scaleX(8, width, height) - pen,
+                backY - UrbanFootballLayout.scaleX(10, width, height) - pen,
+                backX + UrbanFootballLayout.scaleX(16, width, height) + pen,
+                backY + UrbanFootballLayout.scaleX(10, width, height) + pen
+            ] as Lang.Array<Lang.Number>
+        ] as Lang.Array<Lang.Array<Lang.Number> >;
     }
 
     function getBackIconCenterX(width) {
@@ -103,6 +141,12 @@ class UrbanFootballNewMatchConfirmView extends WatchUi.View {
         var width = dc.getWidth();
         var height = dc.getHeight();
         var centerX = width / 2;
+        var showSummary = hasSummary();
+
+        if (showSummary && _summaryRenderer.isLowPowerDisplay()) {
+            _summaryRenderer.drawLowPower(dc, width, height, _summary);
+            return;
+        }
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
@@ -110,8 +154,11 @@ class UrbanFootballNewMatchConfirmView extends WatchUi.View {
         drawActionIndicators(dc, width, height);
         drawNewMatchIcon(dc, getNewMatchIconCenterX(width), getNewMatchIconCenterY(height), width, height);
 
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        UrbanFootballLayout.drawFittedText(dc, centerX, getTitleY(height), Graphics.FONT_MEDIUM, _title, width, height);
+        // A summary that does not fit beside the icons (very tall fonts) leaves the plain question.
+        if (!showSummary || !_summaryRenderer.drawSummary(dc, width, height, _title, _summary, _teamColors, getSummaryObstacles(width, height))) {
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            UrbanFootballLayout.drawFittedText(dc, centerX, getTitleY(height), Graphics.FONT_MEDIUM, _title, width, height);
+        }
 
         drawBackIcon(dc, getBackIconCenterX(width), getBackIconCenterY(height), width, height);
     }

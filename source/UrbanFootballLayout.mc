@@ -144,6 +144,16 @@ module UrbanFootballLayout {
         return fitted;
     }
 
+    // Largest font, from the preferred one down, that draws text within maxWidth, on every layout:
+    // a text that already fits keeps the preferred font (XTINY at the smallest).
+    function fitFontToWidth(dc, text, font, maxWidth) {
+        var fitted = font;
+        while (fitted != Graphics.FONT_XTINY && dc.getTextWidthInPixels(text, fitted) > maxWidth) {
+            fitted = getSmallerFont(fitted);
+        }
+        return fitted;
+    }
+
     // Draws one centred line in a slot sized for the preferred font. On scaled screens the font steps
     // down when the text would be cut by the screen edge, and the smaller text stays centred in the slot.
     function drawFittedText(dc, centerX, y, font, text, width, height) as Void {
@@ -177,23 +187,38 @@ module UrbanFootballLayout {
         return maxWidth;
     }
 
-    // Screen titles (setup questions). Scaled screens: same as drawFittedText. Fixed-layout screens
-    // keep the preferred font whenever the title fits, so they stay pixel-identical; only a title
-    // that would be cut by the round edge (long translations) steps down a font size, centred in
-    // the same slot.
+    // Screen titles (setup questions), on every layout. A title that fits in the preferred font is
+    // drawn in it, in its slot, exactly as before. Otherwise each smaller font is checked where it
+    // would be drawn, not against the preferred font's rows: centred in the slot first, then lower
+    // in the slot (never below it), where a round screen is wider. The first font that fits wins,
+    // at the highest of those rows; a title that fits nowhere, even in XTINY, is drawn in XTINY,
+    // centred in the slot.
     function drawFittedTitle(dc, centerX, y, font, text, width, height) as Void {
-        if (isScaled(height)) {
-            drawFittedText(dc, centerX, y, font, text, width, height);
-            return;
-        }
-
         var slotHeight = dc.getFontHeight(font);
-        var maxWidth = getVisibleLineWidth(width, height, y, slotHeight);
         var drawFont = font;
-        while (drawFont != Graphics.FONT_XTINY && dc.getTextWidthInPixels(text, drawFont) > maxWidth) {
+        var drawY = getFittedTitleY(dc, text, drawFont, y, slotHeight, width, height);
+        while (drawY < 0 && drawFont != Graphics.FONT_XTINY) {
             drawFont = getSmallerFont(drawFont);
+            drawY = getFittedTitleY(dc, text, drawFont, y, slotHeight, width, height);
         }
-        var drawY = y + ((slotHeight - dc.getFontHeight(drawFont)) / 2);
+        if (drawY < 0) {
+            drawY = y + ((slotHeight - dc.getFontHeight(drawFont)) / 2);
+        }
         dc.drawText(centerX, drawY, drawFont, text, Graphics.TEXT_JUSTIFY_CENTER);
+    }
+
+    // Highest row, from centred in the slot [y, y + slotHeight) down to its bottom, where text in
+    // font fits the visible width; -1 when it fits on none of them. The preferred font fills the
+    // slot, so it is only checked at y.
+    function getFittedTitleY(dc, text, font, y, slotHeight, width, height) {
+        var fontHeight = dc.getFontHeight(font);
+        var textWidth = dc.getTextWidthInPixels(text, font);
+        var lowestY = y + slotHeight - fontHeight;
+        for (var drawY = y + ((slotHeight - fontHeight) / 2); drawY <= lowestY; drawY += 1) {
+            if (textWidth <= getVisibleLineWidth(width, height, drawY, fontHeight)) {
+                return drawY;
+            }
+        }
+        return -1;
     }
 }

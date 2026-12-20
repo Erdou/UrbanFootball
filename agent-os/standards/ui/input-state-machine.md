@@ -39,7 +39,7 @@ Apply this pattern in every delegate that overrides both `onKey` and `onBack`.
 
 The match screen delegate (`UrbanFootballActivityDelegate`) handles `onKeyPressed`/`onKeyReleased(KEY_ESC)` to know how long BACK was held. One physical press then reaches it as `onKeyPressed(ESC)`, followed by `onBack()` **and** `onKeyReleased(ESC)` in either order (in the simulator, `onBack` comes with the key-down). Both must never act: the second one would no longer see the mode the first one closed and would reset the goalie timer.
 
-- A short press acts once, on `onKeyReleased`, which knows its duration. `handleBackCommand()` is the single action: close Score Adjust Mode or the referee picker (exclusions, fouls); otherwise kick off during the warm-up, or reset the goalie timer (or undo that reset when it is less than 3 s old, see score-undo-window).
+- A short press acts once, on `onKeyReleased`, which knows its duration. `handleBackCommand()` is the single action: on the pre-start screen (`isPreStart()`: no session yet), go back to the setup questions (checked first, so it never resets the goalie timer nor opens its undo window); otherwise close Score Adjust Mode or the referee picker (exclusions, fouls), kick off during the warm-up, or reset the goalie timer (or undo that reset when it is less than 3 s old, see score-undo-window).
 - `onBack()` while the press is still down (`_backButtonDownAt != null`) only records that it came; the release decides for the whole press.
 - `onBack()` right after the release of a press whose `onBack` had not come yet (`BACK_PRESS_ON_BACK_AFTER_RELEASE_MS`) is swallowed.
 - `onKeyReleased(ESC)` without a press seen on this screen is ignored: the press went down on another screen (pause menu, goalie settings) whose BACK brought the match screen back. Otherwise it would reset the goalie timer, or kick off during the warm-up.
@@ -49,6 +49,14 @@ The match screen delegate (`UrbanFootballActivityDelegate`) handles `onKeyPresse
 - Score Adjust Mode cannot be entered before kick-off (pre-start screen or warm-up): a hold there would otherwise leave an invisible mode that swallows START.
 
 Do not add per-mode consume flags for BACK on the match screen: every BACK use (new modes included) goes through `handleBackCommand`.
+
+## Leaving the Match Screen with BACK
+
+When `handleBackCommand` switches to another screen (the pre-start screen's BACK opens the **Warm-up?** question), the press acted on its release; on watches whose `onBack` (or BACK key action) only follows the release, that rest of the press reaches the new screen's delegate. The new screen must not take it for a second BACK (two questions up at once):
+
+- The App opens the question with `delegate.ignoreBackPressInProgress()`: for `LEFTOVER_BACK_WINDOW_MS` (500 ms, the same window as `BACK_PRESS_ON_BACK_AFTER_RELEASE_MS`), `handleBackAction()` ignores a BACK that did not go down on that screen.
+- `onKeyPressed(ESC)` on the question ends the window at once: a press that goes down there is a new press and acts normally. A swipe right within the window is ignored.
+- The reverse direction needs nothing new: a BACK release whose press went down on a question is ignored by the match screen (`_backButtonDownAt == null`).
 
 ## Long-Press Detection
 

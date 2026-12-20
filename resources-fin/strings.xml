@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Oikean joukkueen virheet</string>
     <string id="matchListTitle">Ottelut</string>
     <string id="newMatchConfirmTitle">Uusi ottelu?</string>
+    <string id="matchSummaryMatchFormat">Ottelu %1$s</string>
     <string id="settingGoaliePreAlertTitle">Maalivahdin ennakkovaroitus</string>
     <string id="settingGoaliePreAlertOff">Pois</string>
     <string id="settingGoaliePreAlert15s">15 s</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Tauon kesto</string>
     <string id="settingMatchLengthMinutesTitle">Ottelun oletuskesto (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Varoitus ennen erän loppua (min, 0 = pois)</string>
+    <string id="settingsMenuTitle">Asetukset</string>
+    <string id="teamColorsTitle">Värit</string>
+    <string id="teamColorsLeft">Vasen</string>
+    <string id="teamColorsRight">Oikea</string>
 </strings>

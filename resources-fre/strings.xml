@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Fautes de l’équipe de droite</string>
     <string id="matchListTitle">Matchs</string>
     <string id="newMatchConfirmTitle">Nouveau match ?</string>
+    <string id="matchSummaryMatchFormat">Match %1$s</string>
     <string id="settingGoaliePreAlertTitle">Pré-alerte chrono gardien</string>
     <string id="settingGoaliePreAlertOff">Désactivée</string>
     <string id="settingGoaliePreAlert15s">15 s</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Durée de la pause</string>
     <string id="settingMatchLengthMinutesTitle">Durée de match par défaut (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Alerte avant la fin de période (min, 0 = désactivée)</string>
+    <string id="settingsMenuTitle">Réglages</string>
+    <string id="teamColorsTitle">Couleurs</string>
+    <string id="teamColorsLeft">Gauche</string>
+    <string id="teamColorsRight">Droite</string>
 </strings>

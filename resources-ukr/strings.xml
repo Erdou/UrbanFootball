@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Фоли правої команди</string>
     <string id="matchListTitle">Матчі</string>
     <string id="newMatchConfirmTitle">Новий матч?</string>
+    <string id="matchSummaryMatchFormat">Матч %1$s</string>
     <string id="settingGoaliePreAlertTitle">Попередження воротарю</string>
     <string id="settingGoaliePreAlertOff">Вимк.</string>
     <string id="settingGoaliePreAlert15s">15 с</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Тривалість перерви</string>
     <string id="settingMatchLengthMinutesTitle">Тривалість матчу за замовчуванням (хв)</string>
     <string id="settingMatchPreAlertMinutesTitle">Попередження до кінця періоду (хв, 0 = вимк.)</string>
+    <string id="settingsMenuTitle">Налаштування</string>
+    <string id="teamColorsTitle">Кольори</string>
+    <string id="teamColorsLeft">Ліворуч</string>
+    <string id="teamColorsRight">Праворуч</string>
 </strings>

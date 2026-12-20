@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Pelanggaran tim kanan</string>
     <string id="matchListTitle">Pertandingan</string>
     <string id="newMatchConfirmTitle">Pertandingan baru?</string>
+    <string id="matchSummaryMatchFormat">Pertandingan %1$s</string>
     <string id="settingGoaliePreAlertTitle">Peringatan awal kiper</string>
     <string id="settingGoaliePreAlertOff">Mati</string>
     <string id="settingGoaliePreAlert15s">15 dtk</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Durasi jeda</string>
     <string id="settingMatchLengthMinutesTitle">Durasi pertandingan bawaan (mnt)</string>
     <string id="settingMatchPreAlertMinutesTitle">Peringatan sebelum babak berakhir (mnt, 0 = mati)</string>
+    <string id="settingsMenuTitle">Pengaturan</string>
+    <string id="teamColorsTitle">Warna</string>
+    <string id="teamColorsLeft">Kiri</string>
+    <string id="teamColorsRight">Kanan</string>
 </strings>

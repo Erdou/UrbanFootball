@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Lỗi của đội bên phải</string>
     <string id="matchListTitle">Các trận đấu</string>
     <string id="newMatchConfirmTitle">Trận đấu mới?</string>
+    <string id="matchSummaryMatchFormat">Trận %1$s</string>
     <string id="settingGoaliePreAlertTitle">Cảnh báo sớm thủ môn</string>
     <string id="settingGoaliePreAlertOff">Tắt</string>
     <string id="settingGoaliePreAlert15s">15 giây</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Thời gian nghỉ</string>
     <string id="settingMatchLengthMinutesTitle">Thời lượng trận mặc định (phút)</string>
     <string id="settingMatchPreAlertMinutesTitle">Cảnh báo trước khi hết hiệp (phút, 0 = tắt)</string>
+    <string id="settingsMenuTitle">Cài đặt</string>
+    <string id="teamColorsTitle">Màu sắc</string>
+    <string id="teamColorsLeft">Bên trái</string>
+    <string id="teamColorsRight">Bên phải</string>
 </strings>

@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">أخطاء الفريق الأيمن</string>
     <string id="matchListTitle">المباريات</string>
     <string id="newMatchConfirmTitle">مباراة جديدة؟</string>
+    <string id="matchSummaryMatchFormat">المباراة %1$s</string>
     <string id="settingGoaliePreAlertTitle">تنبيه مسبق لمؤقت الحارس</string>
     <string id="settingGoaliePreAlertOff">إيقاف</string>
     <string id="settingGoaliePreAlert15s">15 ث</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">مدة الاستراحة</string>
     <string id="settingMatchLengthMinutesTitle">مدة المباراة الافتراضية (د)</string>
     <string id="settingMatchPreAlertMinutesTitle">تنبيه قبل نهاية الفترة (د، 0 = إيقاف)</string>
+    <string id="settingsMenuTitle">الإعدادات</string>
+    <string id="teamColorsTitle">الألوان</string>
+    <string id="teamColorsLeft">اليسار</string>
+    <string id="teamColorsRight">اليمين</string>
 </strings>

@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Fauly pravého týmu</string>
     <string id="matchListTitle">Zápasy</string>
     <string id="newMatchConfirmTitle">Nový zápas?</string>
+    <string id="matchSummaryMatchFormat">Zápas %1$s</string>
     <string id="settingGoaliePreAlertTitle">Předběžné upozornění brankáře</string>
     <string id="settingGoaliePreAlertOff">Vypnuto</string>
     <string id="settingGoaliePreAlert15s">15 s</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Délka přestávky</string>
     <string id="settingMatchLengthMinutesTitle">Výchozí délka zápasu (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Upozornění před koncem periody (min, 0 = vyp.)</string>
+    <string id="settingsMenuTitle">Nastavení</string>
+    <string id="teamColorsTitle">Barvy</string>
+    <string id="teamColorsLeft">Vlevo</string>
+    <string id="teamColorsRight">Vpravo</string>
 </strings>

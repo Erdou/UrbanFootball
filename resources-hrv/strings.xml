@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Prekršaji desne ekipe</string>
     <string id="matchListTitle">Utakmice</string>
     <string id="newMatchConfirmTitle">Nova utakmica?</string>
+    <string id="matchSummaryMatchFormat">Utakmica %1$s</string>
     <string id="settingGoaliePreAlertTitle">Rano upozorenje za golmana</string>
     <string id="settingGoaliePreAlertOff">Isključeno</string>
     <string id="settingGoaliePreAlert15s">15 s</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Trajanje odmora</string>
     <string id="settingMatchLengthMinutesTitle">Zadano trajanje utakmice (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Upozorenje prije kraja dijela (min, 0 = isključeno)</string>
+    <string id="settingsMenuTitle">Postavke</string>
+    <string id="teamColorsTitle">Boje</string>
+    <string id="teamColorsLeft">Lijevo</string>
+    <string id="teamColorsRight">Desno</string>
 </strings>

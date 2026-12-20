@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Фолы правой команды</string>
     <string id="matchListTitle">Матчи</string>
     <string id="newMatchConfirmTitle">Новый матч?</string>
+    <string id="matchSummaryMatchFormat">Матч %1$s</string>
     <string id="settingGoaliePreAlertTitle">Предупреждение вратарю</string>
     <string id="settingGoaliePreAlertOff">Выкл.</string>
     <string id="settingGoaliePreAlert15s">15 сек</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Длительность перерыва</string>
     <string id="settingMatchLengthMinutesTitle">Длительность матча по умолчанию (мин)</string>
     <string id="settingMatchPreAlertMinutesTitle">Предупреждение до конца периода (мин, 0 = выкл.)</string>
+    <string id="settingsMenuTitle">Настройки</string>
+    <string id="teamColorsTitle">Цвета</string>
+    <string id="teamColorsLeft">Слева</string>
+    <string id="teamColorsRight">Справа</string>
 </strings>

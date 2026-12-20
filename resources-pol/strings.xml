@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Faule prawej drużyny</string>
     <string id="matchListTitle">Mecze</string>
     <string id="newMatchConfirmTitle">Nowy mecz?</string>
+    <string id="matchSummaryMatchFormat">Mecz %1$s</string>
     <string id="settingGoaliePreAlertTitle">Wczesne ostrzeżenie bramkarza</string>
     <string id="settingGoaliePreAlertOff">Wył.</string>
     <string id="settingGoaliePreAlert15s">15 s</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Czas przerwy</string>
     <string id="settingMatchLengthMinutesTitle">Domyślny czas meczu (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Ostrzeżenie przed końcem części (min, 0 = wył.)</string>
+    <string id="settingsMenuTitle">Ustawienia</string>
+    <string id="teamColorsTitle">Kolory</string>
+    <string id="teamColorsLeft">Lewa</string>
+    <string id="teamColorsRight">Prawa</string>
 </strings>

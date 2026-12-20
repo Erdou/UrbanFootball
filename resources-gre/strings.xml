@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Φάουλ δεξιάς ομάδας</string>
     <string id="matchListTitle">Αγώνες</string>
     <string id="newMatchConfirmTitle">Νέος αγώνας;</string>
+    <string id="matchSummaryMatchFormat">Αγώνας %1$s</string>
     <string id="settingGoaliePreAlertTitle">Προειδοποίηση τερματοφύλακα</string>
     <string id="settingGoaliePreAlertOff">Ανενεργή</string>
     <string id="settingGoaliePreAlert15s">15 δ</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Διάρκεια διαλείμματος</string>
     <string id="settingMatchLengthMinutesTitle">Προεπιλεγμένη διάρκεια αγώνα (λ)</string>
     <string id="settingMatchPreAlertMinutesTitle">Ειδοποίηση πριν το τέλος της περιόδου (λ, 0 = ανενεργή)</string>
+    <string id="settingsMenuTitle">Ρυθμίσεις</string>
+    <string id="teamColorsTitle">Χρώματα</string>
+    <string id="teamColorsLeft">Αριστερά</string>
+    <string id="teamColorsRight">Δεξιά</string>
 </strings>

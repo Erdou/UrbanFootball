@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Falli squadra di destra</string>
     <string id="matchListTitle">Partite</string>
     <string id="newMatchConfirmTitle">Nuova partita?</string>
+    <string id="matchSummaryMatchFormat">Partita %1$s</string>
     <string id="settingGoaliePreAlertTitle">Preavviso portiere</string>
     <string id="settingGoaliePreAlertOff">Disattivato</string>
     <string id="settingGoaliePreAlert15s">15 s</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Durata intervallo</string>
     <string id="settingMatchLengthMinutesTitle">Durata partita predefinita (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Avviso prima della fine del tempo (min, 0 = disattivato)</string>
+    <string id="settingsMenuTitle">Impostazioni</string>
+    <string id="teamColorsTitle">Colori</string>
+    <string id="teamColorsLeft">Sinistra</string>
+    <string id="teamColorsRight">Destra</string>
 </strings>

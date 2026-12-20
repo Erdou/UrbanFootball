@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Højre holds forseelser</string>
     <string id="matchListTitle">Kampe</string>
     <string id="newMatchConfirmTitle">Ny kamp?</string>
+    <string id="matchSummaryMatchFormat">Kamp %1$s</string>
     <string id="settingGoaliePreAlertTitle">Tidlig advarsel til målmand</string>
     <string id="settingGoaliePreAlertOff">Fra</string>
     <string id="settingGoaliePreAlert15s">15 sek.</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Pausens længde</string>
     <string id="settingMatchLengthMinutesTitle">Standard kamplængde (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Advarsel før periodens slutning (min, 0 = fra)</string>
+    <string id="settingsMenuTitle">Indstillinger</string>
+    <string id="teamColorsTitle">Farver</string>
+    <string id="teamColorsLeft">Venstre</string>
+    <string id="teamColorsRight">Højre</string>
 </strings>

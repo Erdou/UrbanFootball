@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">右侧球队犯规</string>
     <string id="matchListTitle">比赛列表</string>
     <string id="newMatchConfirmTitle">新比赛？</string>
+    <string id="matchSummaryMatchFormat">第%1$s场</string>
     <string id="settingGoaliePreAlertTitle">守门员提前提醒</string>
     <string id="settingGoaliePreAlertOff">关闭</string>
     <string id="settingGoaliePreAlert15s">15秒</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">休息时长</string>
     <string id="settingMatchLengthMinutesTitle">默认比赛时长(分钟)</string>
     <string id="settingMatchPreAlertMinutesTitle">时段结束前提醒(分钟,0 = 关闭)</string>
+    <string id="settingsMenuTitle">设置</string>
+    <string id="teamColorsTitle">颜色</string>
+    <string id="teamColorsLeft">左侧</string>
+    <string id="teamColorsRight">右侧</string>
 </strings>

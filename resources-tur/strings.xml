@@ -49,6 +49,7 @@
     <string id="fitFoulsRightLabel">Sağ takımın faulleri</string>
     <string id="matchListTitle">Maçlar</string>
     <string id="newMatchConfirmTitle">Yeni maç?</string>
+    <string id="matchSummaryMatchFormat">%1$s. maç</string>
     <string id="settingGoaliePreAlertTitle">Kaleci ön uyarısı</string>
     <string id="settingGoaliePreAlertOff">Kapalı</string>
     <string id="settingGoaliePreAlert15s">15 sn</string>
@@ -89,4 +90,8 @@
     <string id="matchBreakDurationTitle">Ara süresi</string>
     <string id="settingMatchLengthMinutesTitle">Varsayılan maç süresi (dk)</string>
     <string id="settingMatchPreAlertMinutesTitle">Devre bitmeden uyarı (dk, 0 = kapalı)</string>
+    <string id="settingsMenuTitle">Ayarlar</string>
+    <string id="teamColorsTitle">Renkler</string>
+    <string id="teamColorsLeft">Sol</string>
+    <string id="teamColorsRight">Sağ</string>
 </strings>

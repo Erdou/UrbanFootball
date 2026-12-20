@@ -1,14 +1,14 @@
 ---
 name: Configuration Flow with Return Flag
-description: App-level flag determines back navigation target for goalie settings
+description: App-level flags determine back navigation target for goalie settings
 type: standard
 ---
 
 # Configuration Flow with Return Flag
 
-A simple boolean flag (`_goalieSettingsReturnToMain`) determines where back navigation goes from goalie settings. Simpler than a navigation stack for the current use case, though may evolve for robustness.
+Two boolean flags (`_goalieSettingsReturnToMain`, `_goalieSettingsFromPause`) determine where back navigation goes from goalie settings. Simpler than a navigation stack for the current use case, though may evolve for robustness.
 
-## Two entry points, different return targets
+## Three entry points, different return targets
 
 ```
 Initial setup:
@@ -16,9 +16,23 @@ Initial setup:
   (back returns to previous config screen; the match screens only appear when Match Timer is Yes,
    Break Duration only when Half-time is Yes; finishGoalieSettings() leads on to Warm-up?)
 
-In-activity settings (from the pause menu; no longer a long BACK press, which the app never uses):
-  Main Activity → Goalie Mode → Goalie Duration → Main Activity
+Back from the pre-start screen (Main Activity before the first START, no session):
+  Main Activity → Warm-up? → … (same chain as above) … → Environment → BACK closes the app
+  (returnToSetupFromPreStart() clears both flags; every question opens with the answer already given,
+   the environment included; confirming forward again goes through openMainView(), which applies
+   the goalie and match timer answers to the cached main view)
+
+In-activity settings, openGoalieModeView(true) — no caller since the long BACK press was removed (#17);
+the pause menu entry below replaces it:
+  Main Activity → Goalie Mode (with Cancel) → Goalie Duration → Main Activity
   (back returns to main activity, preserving timer)
+
+Pause menu settings (match or warm-up), openGoalieSettingsFromPause():
+  Pause Menu → Settings → Goalie Mode → Goalie Duration → Settings
+  (monochrome watches: Pause Menu → Goalie Mode → … → Pause Menu)
+  (confirm applies configureGoalieTimer(..., reset) like the in-activity flow, then returns;
+   back changes nothing and goes up one screen; with the match timer in its break or after full
+   time, the reset leaves the goalie timer frozen at the new duration until the next period)
 ```
 
 ## Implementation
@@ -48,7 +62,15 @@ function handleBackFromGoalieMode() {
 
 ## Rules
 
-- Set flag to `true` when entering settings from main activity (in-game)
-- Set flag to `false` when entering from initial configuration flow
+- Set `_goalieSettingsReturnToMain` to `true` when entering settings from main activity (in-game)
+- Set it to `false` when entering from initial configuration flow, from the pause menu, or when BACK on the
+  pre-start screen reopens the setup (`returnToSetupFromPreStart()`)
+- `_goalieSettingsFromPause` is set only by `openGoalieSettingsFromPause()` and cleared by every other
+  entry point (`returnToSetupFromPreStart()` included); `finishGoalieSettings()` and
+  `handleBackFromGoalieMode()` check it first
+- Back from the duration screen reopens the mode screen with `showGoalieModeView()`, which keeps both flags
+- "Yes" sets the enabled flag before the duration screen: a back out of the pause flow restores it from
+  the match view (`_mainView.goalieTimerEnabled`), so nothing changes
 - `preserveGoalieTimer` is only `true` when returning from in-activity settings
-- Cancel option in goalie mode view is only shown when flag is `true`
+- Cancel option in goalie mode view is only shown when `_goalieSettingsReturnToMain` is `true` (the pause
+  flow has BACK and the Settings menu instead)
