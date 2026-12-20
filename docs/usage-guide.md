@@ -342,7 +342,7 @@ The buttons do not change: **START** (or the download icon) saves, **DOWN** or *
 
 The summary follows the score: undone goals and corrections made in Score Adjust Mode are already taken into account. If you save before kicking off (warm-up only), the confirmation shows the plain **Save?** question.
 
-On small screens the rows are left out when they do not fit next to the icons and the Instinct's round subscreen (Instinct watches, very long translations): the score and the time played stay. If even they cannot fit, the confirmation shows the plain **Save?** question. On AMOLED watches in always-on mode, the summary is reduced to the score and the time played, in dim text that moves a few pixels every minute.
+On small screens the rows are left out when they do not fit next to the icons and the Instinct's round subscreen (Instinct watches, very long translations): the score and the time played stay, the time alone if its label does not fit. If even they cannot fit, the confirmation shows the plain **Save?** question. On AMOLED watches in always-on mode, the summary is reduced to the score and the time played, in dim text that moves a few pixels every minute.
 
 ### Final Score in Garmin Connect
 

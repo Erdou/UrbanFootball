@@ -38,13 +38,16 @@ are separate:
   played; the summary never listens to match events, it reads state when the confirmation opens.
 - Left and right are the screen sides for the whole match: goals are counted by the side stamped in the timeline. A future side swap would have to keep the timeline consistent with the scores it moves.
 - Lines are stacked by visible glyphs. Each line forbids the stack tops where it would cross the
-  round edge, an icon or the Instinct subscreen (a circle, not its bounding box); the allowed tops are
+  round edge, an icon or the Instinct subscreen (a circle of 1.4 times the window's radius: its bezel
+  hides the screen too; not its bounding box); the allowed tops are
   intervals, and the highest wins. Never scan every position: it runs in one onUpdate on slow watches.
-- Keep the layout stable: always reserve two period rows, size the time line for at least
-  "Match 9 · 00:00" and anchor the stack at the top, so a watch shows the question, score and time
-  line at the same place and in the same fonts on every summary.
-- Period rows go first when space runs out. If even the smallest fonts do not fit, draw the plain
-  question (the master screen): never a line under an icon or the subscreen.
+- Keep the layout stable: always reserve two period rows and anchor the stack at the top, so a
+  watch shows the question, score and time line at the same place and in the same fonts on every
+  summary. Do not size lines for texts wider than the ones shown: a wider time line no longer fits
+  beside the save icon and costs the period rows.
+- Period rows go first when space runs out, then the time line's label (time played alone). If even
+  the smallest fonts do not fit, draw the plain question (the master screen): never a line under an
+  icon or the subscreen.
 - Team colors: a bar under each score, colors from `UrbanFootballMatchPalette(MATCH_THEME_DARK)` (black
   and blue get the light gray edge); `(:colorDisplay)` only, with a `(:monochromeDisplay)` twin.
 - AMOLED low power: reuse `UrbanFootballLowPowerRenderer` (score and time line only); the view redraws

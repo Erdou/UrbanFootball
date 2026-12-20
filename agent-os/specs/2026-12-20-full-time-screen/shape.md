@@ -45,20 +45,27 @@ already has it), a screen that opens by itself at full time.
 - Lines are stacked by their visible glyphs (80 % of the ascent, half the descent), not by font
   cells. Each line forbids the stack tops where it would cross the round edge (the goal timeline's
   `getRadius` / `isRectangleScreen`), the confirmation's action and back icons, or the Instinct
-  subscreen, seen as its round window (its bounding box blocked the free corner below it). The
+  subscreen, seen as its round window plus the bezel ring around it, which hides the screen up to
+  about 1.4 times the window's radius (measured on the simulator's Instinct E / Instinct 3 images:
+  43 px for the 31 px window of the 45 mm, 35 px for the 26 px window of the 40 mm). The
   allowed tops are kept as intervals and the highest wins: a few operations per line, no scan of
   every position (watchdog on slow watches).
 - Stable layout: room for two period rows is always reserved and the stack is anchored at the top,
   so on one watch the question, the score and the time line keep the same place and fonts on every
   summary (count-up match, break, full time, New match?); the reserved rows stay empty when there is
-  nothing to show; the time line is sized for the wider of itself and "Match 9 · 00:00", so later
-  matches keep the fonts of the first one. The first render centred the stack and sized it for the rows present: the title
+  nothing to show. The first render centred the stack and sized it for the rows present: the title
   was tiny with two periods, and without periods the stack sat mid-screen next to the save icon.
 - Font sets are tried best first ([question, score, small]): the question keeps FONT_TINY longest,
-  then the score shrinks (NUMBER_MILD, LARGE, MEDIUM), then the small lines (TINY, XTINY), last the
-  question (XTINY). Gaps scale with the screen below 260 px too. Period rows are dropped only when
-  no set fits them. If nothing fits even without rows, the confirmation shows its plain question,
-  never lines under an icon or the subscreen.
+  then the small lines (TINY before XTINY, they carry the period rows), the score shrinking first
+  within each (NUMBER_MILD, LARGE, MEDIUM). Gaps scale with the screen below 260 px too. Period rows
+  are dropped only when no set fits them; then, on the smallest screens, the time line keeps only
+  the time played. If nothing fits even so, the confirmation shows its plain question, never lines
+  under an icon or the subscreen.
+- Second render (04dec5d): the time line was sized for "Match 9 · 00:00" so later matches keep the
+  first one's fonts; that wider line no longer fitted beside the save icon, which shrank the small
+  lines on fenix 7 Pro and dropped the period rows on Venu Sq 2. The template is gone: "Match 2 ·
+  00:09" fits beside the icon on the 260 px screens anyway. On the Instinct 45 mm the lines sat
+  under the subscreen's bezel (the window alone had been modelled).
 - First render (3f7ee2e): on Instinct E and Instinct 3 no set fitted with the bounding box and only
   two positions tried (centred, highest), and the old fallback drew the score and the time line under
   the subscreen. Fixed by the round window, the interval search and the plain-question fallback.
