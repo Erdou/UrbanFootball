@@ -224,6 +224,39 @@ class UrbanFootballActivityView extends WatchUi.View {
         _matchTimer.resume(System.getTimer());
     }
 
+    // True during a stoppage: the match clock is stopped while the activity keeps recording.
+    function isMatchClockStopped() {
+        return _matchTimer.isClockStopped();
+    }
+
+    // True when the match clock can be stopped now: recording, and a period being played.
+    function canStopMatchClock() {
+        return activityStarted && isRecording && _matchTimer.canStopClock(System.getTimer());
+    }
+
+    // Starts a stoppage. A transition already due is settled first, so a period that has just ended
+    // is not stopped; then the match clock, the goalie timer and the exclusions stop at the same instant.
+    // Returns false (nothing stopped) when no period is being played.
+    function stopMatchClock() {
+        var now = System.getTimer();
+        dispatchMatchEvents(_matchTimer.update(now));
+        if (!activityStarted || !isRecording || !_matchTimer.stopClock(now)) {
+            return false;
+        }
+        onMatchClockStopped(now);
+        return true;
+    }
+
+    // Ends the stoppage: everything it stopped goes on from the same instant. Returns false when none is on.
+    function restartMatchClock() {
+        var now = System.getTimer();
+        if (!isRecording || !_matchTimer.restartClock(now)) {
+            return false;
+        }
+        onMatchClockRestarted(now);
+        return true;
+    }
+
     function resetMatchTimer() as Void {
         _matchTimer.reset();
         _matchAlertPulsesLeft = 0;
@@ -289,6 +322,20 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function onMatchFinished() as Void {
         requestMatchAlert(MATCH_ALERT_FULL_TIME);
+    }
+
+    // Stoppage hooks: the ball is out of play, like during the half-time break. The goalie timer and
+    // the exclusions stop and restart at the exact instant of the command.
+    function onMatchClockStopped(nowMs) as Void {
+        if (_goaliePausedRemainingSeconds == null) {
+            freezeGoalieTimerAt(nowMs);
+        }
+        syncExclusionClockAt(nowMs);
+    }
+
+    function onMatchClockRestarted(nowMs) as Void {
+        releaseGoalieTimerAt(nowMs);
+        syncExclusionClockAt(nowMs);
     }
 
     function requestMatchAlert(level) as Void {
@@ -417,7 +464,12 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
 
-        var endedAt = getMatchPhaseStartedAt(System.getTimer());
+        freezeGoalieTimerAt(getMatchPhaseStartedAt(System.getTimer()));
+    }
+
+    // Snapshots the goalie time the clock reached at endedAt, to the millisecond (end of a period,
+    // or the instant of a stoppage).
+    function freezeGoalieTimerAt(endedAt) as Void {
         if (endedAt < goalieTimerStart) {
             // Goalie timer restarted after the end of the period, before the refresh noticed it.
             endedAt = goalieTimerStart;
@@ -440,6 +492,12 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (_matchTimer.getPhase() == UrbanFootballMatch.PHASE_PLAYING) {
             startedAt = getMatchPhaseStartedAt(now);
         }
+        releaseGoalieTimerAt(startedAt);
+    }
+
+    // Restarts a frozen goalie timer as if it had run since startedAt (kick-off of a period, or the
+    // end of a stoppage), keeping its millisecond phase.
+    function releaseGoalieTimerAt(startedAt) as Void {
         if (_goalieFrozenElapsedMs != null && _goaliePausedRemainingSeconds != null) {
             goalieTimerStart = startedAt - _goalieFrozenElapsedMs;
             _goaliePausedRemainingSeconds = null;
@@ -448,7 +506,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
         if (_goaliePausedRemainingSeconds != null) {
-            // A whole-second snapshot: the goalie timer was reset or reconfigured during the break.
+            // A whole-second snapshot: the goalie timer was reset or reconfigured during the break or the stoppage.
             var elapsedSeconds = goalieTimerDurationSeconds - _goaliePausedRemainingSeconds;
             goalieTimerStart = startedAt - (elapsedSeconds * 1000);
             _goaliePausedRemainingSeconds = null;
@@ -919,21 +977,28 @@ class UrbanFootballActivityView extends WatchUi.View {
         return _exclusions.add(isLeft, durationMs, System.getTimer());
     }
 
-    // Single place deciding whether exclusion countdowns run (match clock stoppages can join here).
+    // Single place deciding whether exclusion countdowns run.
     // Exclusions only run while the ball is in play: like temporary dismissals in the laws of the game,
-    // the rest is served after half-time, and nothing counts after full time.
+    // the rest is served after half-time or after a stoppage, and nothing counts after full time.
     function shouldExclusionClockRun() {
         return activityStarted && isRecording && isMatchInPlay();
     }
 
-    // False during the half-time break and after full time; always true in count-up mode once started.
+    // False during the half-time break, a stoppage and after full time; always true in count-up mode
+    // once started (a stoppage needs the match timer).
     function isMatchInPlay() {
         var phase = _matchTimer.getPhase();
-        return phase != UrbanFootballMatch.PHASE_BREAK && phase != UrbanFootballMatch.PHASE_FINISHED;
+        return phase != UrbanFootballMatch.PHASE_BREAK
+            && phase != UrbanFootballMatch.PHASE_FINISHED
+            && !_matchTimer.isClockStopped();
     }
 
     function syncExclusionClock() as Void {
-        var now = System.getTimer();
+        syncExclusionClockAt(System.getTimer());
+    }
+
+    // Starts or stops every exclusion countdown at the given instant.
+    function syncExclusionClockAt(now) as Void {
         if (shouldExclusionClockRun()) {
             _exclusions.resumeAll(now);
         } else {
