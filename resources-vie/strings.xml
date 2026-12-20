@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Xanh dương</string>
     <string id="settingTeamColorPurple">Tím</string>
     <string id="settingTeamColorPink">Hồng</string>
+    <string id="warmUpModeTitle">Khởi động?</string>
+    <string id="warmUpTitle">Khởi động</string>
+    <string id="warmUpKickOffHint">BACK: giao bóng</string>
     <string id="teamColorsTitle">Màu sắc</string>
     <string id="teamColorsLeft">Bên trái</string>
     <string id="teamColorsRight">Bên phải</string>

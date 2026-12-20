@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Синий</string>
     <string id="settingTeamColorPurple">Фиолетовый</string>
     <string id="settingTeamColorPink">Розовый</string>
+    <string id="warmUpModeTitle">Разминка?</string>
+    <string id="warmUpTitle">Разминка</string>
+    <string id="warmUpKickOffHint">BACK: начало матча</string>
     <string id="teamColorsTitle">Цвета</string>
     <string id="teamColorsLeft">Слева</string>
     <string id="teamColorsRight">Справа</string>

@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Bleu</string>
     <string id="settingTeamColorPurple">Violet</string>
     <string id="settingTeamColorPink">Rose</string>
+    <string id="warmUpModeTitle">Échauffement ?</string>
+    <string id="warmUpTitle">Échauffement</string>
+    <string id="warmUpKickOffHint">BACK : coup d’envoi</string>
     <string id="teamColorsTitle">Couleurs</string>
     <string id="teamColorsLeft">Gauche</string>
     <string id="teamColorsRight">Droite</string>

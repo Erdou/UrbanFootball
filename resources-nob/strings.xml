@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Blå</string>
     <string id="settingTeamColorPurple">Lilla</string>
     <string id="settingTeamColorPink">Rosa</string>
+    <string id="warmUpModeTitle">Oppvarming?</string>
+    <string id="warmUpTitle">Oppvarming</string>
+    <string id="warmUpKickOffHint">BACK: avspark</string>
     <string id="teamColorsTitle">Farger</string>
     <string id="teamColorsLeft">Venstre</string>
     <string id="teamColorsRight">Høyre</string>

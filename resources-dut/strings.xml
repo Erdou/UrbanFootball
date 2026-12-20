@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Blauw</string>
     <string id="settingTeamColorPurple">Paars</string>
     <string id="settingTeamColorPink">Roze</string>
+    <string id="warmUpModeTitle">Warming-up?</string>
+    <string id="warmUpTitle">Warming-up</string>
+    <string id="warmUpKickOffHint">BACK: aftrap</string>
     <string id="teamColorsTitle">Kleuren</string>
     <string id="teamColorsLeft">Links</string>
     <string id="teamColorsRight">Rechts</string>

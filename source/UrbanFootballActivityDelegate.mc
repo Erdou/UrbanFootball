@@ -27,6 +27,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     var _consumeNextUpRelease = false;
     var _suppressNextOnBack = false;
     var _lastBackResetAt = -BACK_RESET_DEDUPE_MS;
+    var _lastKickOffAt = -BACK_RESET_DEDUPE_MS;
     var _pauseMenuTimer = null;
     var _sessionNameGeneric = null;
     var _sessionNameIndoor = null;
@@ -163,6 +164,11 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function handleToggleModeLongPress() {
+        // No score to adjust before kick-off.
+        if (_view.isWarmUpActive()) {
+            return;
+        }
+
         var now = System.getTimer();
         // Ignore repeated key-repeat events while the same long press is held.
         if ((now - _lastLeftLongPressAt) < LONG_PRESS_DEDUPE_MS) {
@@ -297,6 +303,26 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             :name => sessionName,
             :sport => Activity.SPORT_SOCCER
         }));
+    }
+
+    function isWarmUpEnabled() {
+        var baseApp = Application.getApp();
+        return (baseApp instanceof UrbanFootballApp) && (baseApp as UrbanFootballApp).isWarmUpEnabled();
+    }
+
+    // BACK during the warm-up: the warm-up keeps its own lap and the match starts.
+    function kickOff() as Void {
+        if (!_view.isWarmUpActive() || !_view.isRecording) {
+            return;
+        }
+        if (_view.isStartAnimationActive() || _view.isPauseAnimationActive()) {
+            return;
+        }
+
+        _lastKickOffAt = System.getTimer();
+        _view.kickOff();
+        playStartFeedback();
+        WatchUi.requestUpdate();
     }
 
     function openGoalieConfiguration() as Void {
@@ -477,6 +503,8 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
                 // Consume the paired onBack callback after opening settings.
                 _suppressNextOnBack = true;
                 openGoalieConfiguration();
+            } else if (_view.isWarmUpActive()) {
+                kickOff();
             } else {
                 handleBackReset();
             }
@@ -518,6 +546,12 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             if (closedSameBackPress) {
                 return true;
             }
+        }
+
+        // Kick-off only comes from the physical BACK key, never from a swipe; and the same press
+        // must not also reset the goalie timer that kick-off has just started.
+        if (_view.isWarmUpActive() || ((System.getTimer() - _lastKickOffAt) < BACK_RESET_DEDUPE_MS)) {
+            return true;
         }
 
         handleBackReset();
@@ -575,13 +609,17 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
                 playPauseFeedback();
                 showPauseMenuAfterOverlay();
             } else {
-                var firstStart = !_view.activityStarted;
+                var firstStart = !_view.activityStarted && !_view.isWarmUpActive();
                 _view.session.start();
                 _view.isRecording = true;
                 _view.clearScoreAdjustMode();
                 if (firstStart) {
                     // First start initializes runtime counters and launch overlay once.
-                    _view.markActivityStarted();
+                    if (isWarmUpEnabled()) {
+                        _view.startWarmUp();
+                    } else {
+                        _view.markActivityStarted();
+                    }
                     playStartFeedback();
                 } else {
                     _view.resumeGoalieTimer();

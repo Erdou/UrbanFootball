@@ -2,10 +2,13 @@
 
 ## Setup Flow
 
-When you launch the app, two configuration screens appear before the main activity screen:
+When you launch the app, these configuration screens appear before the main activity screen:
 
 1. **Environment** — Choose **Outdoor** (GPS enabled) or **Indoor** (GPS off).
 2. **Goalie Timer** — Choose **Yes** to enable or **No** to disable. If enabled, pick a duration (1–99 minutes, default 7).
+3. **Warm-up?** — Choose **Yes** to record a warm-up before kick-off (see [Warm-up Phase](#warm-up-phase-optional)), or keep **No** (preselected) to start the match directly.
+
+BACK returns to the previous screen.
 
 Navigate these screens with the **UP/DOWN** buttons to move between options and **START** to confirm. You can also tap an option directly on the touchscreen.
 
@@ -74,6 +77,26 @@ This reduced screen is the same whatever the **Match screen theme**: even with *
 | Pause recording | Press **START** again while recording |
 
 On pause, a menu appears with six options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)), **Matches** and **Colors** (the [team colors](#choosing-colors-on-the-watch)). Use UP/DOWN to navigate and START to confirm, or tap an option. **Colors** is the last row: one **UP** press from **Resume** reaches it, a second one reaches **Matches**, and a third one **Goals**. Monochrome Instinct watches have no **Colors** row: there **Matches** is the last row, one **UP** press from **Resume**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
+
+### Warm-up Phase (optional)
+
+Answer **Yes** to the **Warm-up?** question at the end of the setup to record your warm-up before the match. **No** is preselected: with it, START on the pre-start screen kicks off the match directly, exactly as before.
+
+With **Yes**:
+
+1. Press **START** on the pre-start screen. Recording begins (GPS, heart rate) and the **Warm-up** screen shows your heart rate and how long you have been warming up. The game clock and goalie timer do not run, the score cannot change, and no exclusion can be started.
+2. Short-press **BACK** to kick off. A green arc next to the BACK button reminds you. The match starts from 00:00 with the usual start cue, exactly as if you had pressed START without a warm-up.
+
+| Action during the warm-up | How |
+|---|---|
+| Kick off the match | Short-press **BACK** (physical button only; swipes and taps do nothing) |
+| Pause / Save / Discard | Press **START**, as during the match |
+| Change goalie timer settings | Long-press **BACK** |
+| Matches (pause menu) | Shows match 1 at 0 – 0; a new match can only be started after kick-off |
+
+On AMOLED watches, when the screen dims into its always-on mode during the warm-up, it shows only **Warm-up**, the warm-up time and, if enabled, the time of day.
+
+In Garmin Connect the warm-up is saved as its own lap, and the match starts a new lap at kick-off, so the match lap's time, distance and heart rate only cover the match. The activity totals still include the warm-up. The warm-up lap carries a 0 – 0 match score and is not counted as a match. If you save without kicking off, the activity contains only the warm-up lap.
 
 ### Scoring
 
@@ -222,6 +245,7 @@ All five physical buttons on the watch:
 | **UP** (top-left) | +1 left score | Enter Score Adjust Mode |
 | **DOWN** (bottom-left) | +1 right score | — |
 | **BACK** (bottom-right) | Reset goalie timer | Open goalie timer config |
+| **BACK** during the warm-up | Kick off the match | Open goalie timer config |
 | **BACK** in pause menu | Resume activity | — |
 | **START** in Score Adjust Mode (exclusions enabled) | Open exclusion picker | — |
 | **UP / DOWN** in exclusion picker | Exclude left / right team | — |
