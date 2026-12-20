@@ -134,6 +134,7 @@ A goal, an exclusion and a goalie timer reset can each be undone for **3 seconds
 - Only the latest goal or exclusion can be undone: a new goal or exclusion takes its place. After an exclusion, the other team's button scores as usual.
 - The goalie reset has its own 3 seconds: after a goal followed by a reset, both can still be undone.
 - Pausing, opening Score Adjust Mode or the exclusion picker, and starting a new match end every undo window.
+- With the match timer, the half-time break and full time change nothing: a reset or an exclusion made there is undone the same way, and the goalie timer and exclusion countdowns stay stopped until the next half. A reset undone just after the half-time whistle or the kick-off of the second half gives back exactly the goalie time of the replaced countdown.
 - Starting a new match cannot be undone (its confirmation screen is there for that), and neither can the kick-off after the warm-up.
 - Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no gray: the countdown and the **Goalie** line stay as they are, and the vibration is the only cue. Undoing works the same.
 
