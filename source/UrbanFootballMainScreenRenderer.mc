@@ -1,6 +1,12 @@
 import Toybox.Lang;
 using Toybox.Graphics;
 
+// Values stored by the "matchLayout" app setting.
+enum {
+    MATCH_LAYOUT_SCORE = 0,
+    MATCH_LAYOUT_TIMER = 1
+}
+
 class UrbanFootballMainScreenRenderer {
 
     const SCORE_SINGLE_DIGIT_X_OFFSET = 62;
@@ -21,6 +27,24 @@ class UrbanFootballMainScreenRenderer {
     // Free space kept between the team color panels and the line below the score.
     const TEAM_PANEL_BOTTOM_CLEARANCE = 2;
 
+    // Timer layout (match clock large, score reduced). Gaps of the 260 px reference between the ink of
+    // consecutive lines: digit or capital tops, baselines, and the descent of text lines.
+    const TIMER_SCORE_TO_LABEL_GAP = 8;
+    const TIMER_LABEL_TO_TIME_GAP = 2;
+    const TIMER_TIME_TO_GOALIE_GAP = 8;
+    const TIMER_EDGE_MARGIN = 4;
+    const TIMER_LABEL_FONT = Graphics.FONT_XTINY;
+    // Text drawn in the time slot when the clock has no time to show.
+    const TIMER_TEXT_FONT = Graphics.FONT_LARGE;
+    // [time font, score font] pairs, largest first: the first stack that fits the screen is used,
+    // and the time always stays at least as large as the score.
+    const TIMER_LAYOUT_FONTS = [
+        Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM,
+        Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MILD,
+        Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD,
+        Graphics.FONT_NUMBER_MILD, Graphics.FONT_MEDIUM
+    ];
+
     var _exclusionRenderer;
     var _teamPanelRenderer;
 
@@ -28,8 +52,9 @@ class UrbanFootballMainScreenRenderer {
         _exclusionRenderer = new UrbanFootballExclusionRenderer();
     }
 
-    // Team color panels under the score band. Monochrome builds have no team colors: they leave out
-    // the panel renderer and get the empty variant below (see monkey.jungle).
+    // Team color panels under the score band. gameTimeY and lineFont place the line drawn under the score
+    // (the game line, or the clock label of the timer layout). Monochrome builds have no team colors: they
+    // leave out the panel renderer and get the empty variant below (see monkey.jungle).
     (:colorDisplay)
     function drawTeamPanels(
         dc,
@@ -40,6 +65,7 @@ class UrbanFootballMainScreenRenderer {
         scoreFont,
         scoreY,
         gameTimeY,
+        lineFont,
         hasExclusionRows,
         iconWidth,
         leftTeamColor,
@@ -52,9 +78,9 @@ class UrbanFootballMainScreenRenderer {
         }
         var scoreAscent = Graphics.getFontAscent(scoreFont);
         var scoreBaseline = scoreY + scoreAscent;
-        var bottomLimit = _exclusionRenderer.getDigitTop(Graphics.FONT_TINY, gameTimeY);
+        var bottomLimit = _exclusionRenderer.getDigitTop(lineFont, gameTimeY);
         if (hasExclusionRows) {
-            bottomLimit = _exclusionRenderer.getRowDigitTop(scoreBaseline, gameTimeY, Graphics.FONT_TINY);
+            bottomLimit = _exclusionRenderer.getRowDigitTop(scoreBaseline, gameTimeY, lineFont);
         }
         return _teamPanelRenderer.drawPanels(
             dc,
@@ -83,6 +109,7 @@ class UrbanFootballMainScreenRenderer {
         scoreFont,
         scoreY,
         gameTimeY,
+        lineFont,
         hasExclusionRows,
         iconWidth,
         leftTeamColor,
@@ -184,6 +211,116 @@ class UrbanFootballMainScreenRenderer {
         return [scoreY, gameTimeY, gameTimeY + gameTimeHeight + lineGap];
     }
 
+    // Height of a text line from the top of its capitals to the bottom of its descent.
+    function getTextInkHeight(font) {
+        return Graphics.getFontHeight(font) - Graphics.getFontAscent(font) + _exclusionRenderer.getDigitHeight(font);
+    }
+
+    // Timer layout, as [scoreFont, scoreY, labelY, timeFont, timeY, goalieY]. From the top: the score,
+    // reduced, under the heart rate header; the exclusion countdowns; the clock label; the match time, large;
+    // the goalie line. Fonts step down (TIMER_LAYOUT_FONTS) until the stack and the time fit, then the
+    // stack is centred between the header and the bottom margin or the clock. Positions come from the font
+    // metrics on every screen, so fixed and scaled layouts share this code.
+    function getTimerLayout(dc, width, height, heartRateRenderer, goalieTimerEnabled, clockTop, hasExclusionRows, timeText, minGap) as Array<Number> {
+        var top = heartRateRenderer.getHeaderBottom(width, height) + minGap;
+        var bottom = height - UrbanFootballLayout.scaleY(BOTTOM_MARGIN, height);
+        if (clockTop != null && (clockTop - CLOCK_CLEARANCE) < bottom) {
+            bottom = clockTop - CLOCK_CLEARANCE;
+        }
+
+        var scoreGap = UrbanFootballLayout.scaleY(TIMER_SCORE_TO_LABEL_GAP, height);
+        if (hasExclusionRows) {
+            // One countdown line between the score and the label, as in the score layout.
+            scoreGap = _exclusionRenderer.getRowBandHeight();
+        }
+        var labelGap = UrbanFootballLayout.scaleY(TIMER_LABEL_TO_TIME_GAP, height);
+        var goalieGap = 0;
+        var goalieInk = 0;
+        if (goalieTimerEnabled) {
+            goalieGap = UrbanFootballLayout.scaleY(TIMER_TIME_TO_GOALIE_GAP, height);
+            goalieInk = getTextInkHeight(Graphics.FONT_SMALL);
+        }
+        var labelInk = getTextInkHeight(TIMER_LABEL_FONT);
+        var edgeMargin = UrbanFootballLayout.scaleX(TIMER_EDGE_MARGIN, width, height);
+
+        var timeFont = Graphics.FONT_NUMBER_MILD;
+        var scoreFont = Graphics.FONT_MEDIUM;
+        var scoreDigits = 0;
+        var timeDigits = 0;
+        var overflow = 0;
+        var start = top;
+        for (var i = 0; i < TIMER_LAYOUT_FONTS.size(); i += 2) {
+            timeFont = TIMER_LAYOUT_FONTS[i];
+            scoreFont = TIMER_LAYOUT_FONTS[i + 1];
+            scoreDigits = _exclusionRenderer.getDigitHeight(scoreFont);
+            timeDigits = _exclusionRenderer.getDigitHeight(timeFont);
+            overflow = scoreDigits + scoreGap + labelInk + labelGap + timeDigits + goalieGap + goalieInk - (bottom - top);
+            start = top - (overflow / 2);
+            if (overflow > 0) {
+                continue;
+            }
+            if (timeText == null) {
+                break;
+            }
+            // The time must also fit across the screen at its own rows (round screens narrow off centre).
+            var timeTop = start + scoreDigits + scoreGap + labelInk + labelGap;
+            var halfWidth = _exclusionRenderer.getVisibleHalfWidth(width, height, timeTop, timeTop + timeDigits);
+            if (dc.getTextWidthInPixels(timeText, timeFont) <= (2 * (halfWidth - edgeMargin))) {
+                break;
+            }
+        }
+
+        if (overflow > 0) {
+            // Even the smallest fonts do not fit: tighten the gaps that hold nothing, then start right
+            // under the header. Whatever is left runs into the bottom margin.
+            var cut = (goalieGap < overflow) ? goalieGap : overflow;
+            goalieGap -= cut;
+            overflow -= cut;
+            cut = (labelGap < overflow) ? labelGap : overflow;
+            labelGap -= cut;
+            overflow -= cut;
+            if (!hasExclusionRows) {
+                cut = (scoreGap < overflow) ? scoreGap : overflow;
+                scoreGap -= cut;
+                overflow -= cut;
+            }
+            start = top - minGap;
+            if (overflow <= 0) {
+                start = top;
+            }
+        }
+
+        var scoreBaseline = start + scoreDigits;
+        var labelTop = scoreBaseline + scoreGap;
+        var labelY = labelTop - Graphics.getFontAscent(TIMER_LABEL_FONT) + _exclusionRenderer.getDigitHeight(TIMER_LABEL_FONT);
+        var timeBaseline = labelTop + labelInk + labelGap + timeDigits;
+        var goalieY = timeBaseline + goalieGap - Graphics.getFontAscent(Graphics.FONT_SMALL) + _exclusionRenderer.getDigitHeight(Graphics.FONT_SMALL);
+        return [
+            scoreFont,
+            scoreBaseline - Graphics.getFontAscent(scoreFont),
+            labelY,
+            timeFont,
+            timeBaseline - Graphics.getFontAscent(timeFont),
+            goalieY
+        ];
+    }
+
+    // Clock of the timer layout: the label (or the exclusion prompt) small, the time large under it.
+    // Without a time to show, the label alone takes the time slot. The current color is the label's.
+    function drawTimerClock(dc, width, height, palette, labelY, timeFont, timeY, labelText, timeText) as Void {
+        var centerX = width / 2;
+        if (timeText == null) {
+            dc.setColor(palette.primaryText, Graphics.COLOR_TRANSPARENT);
+            UrbanFootballLayout.drawFittedTitle(dc, centerX, timeY + ((dc.getFontHeight(timeFont) - dc.getFontHeight(TIMER_TEXT_FONT)) / 2), TIMER_TEXT_FONT, labelText, width, height);
+            return;
+        }
+        if (labelText != null) {
+            UrbanFootballLayout.drawFittedTitle(dc, centerX, labelY, TIMER_LABEL_FONT, labelText, width, height);
+        }
+        dc.setColor(palette.primaryText, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(centerX, timeY, timeFont, timeText, Graphics.TEXT_JUSTIFY_CENTER);
+    }
+
     function drawScreen(
         dc,
         width,
@@ -206,7 +343,8 @@ class UrbanFootballMainScreenRenderer {
         activityStarted,
         clockTop,
         exclusionRows as Array<Array<String>> or Null,
-        teamColors as Array<Number> or Null
+        teamColors as Array<Number> or Null,
+        timerClock as Array<String or Null> or Null
     ) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
@@ -223,50 +361,68 @@ class UrbanFootballMainScreenRenderer {
 
         var gameTimeY = centerY + 38;
         var goalieY = centerY + 74;
-        if (UrbanFootballLayout.isScaled(height)) {
-            var positions = getScaledBlockPositions(width, height, heartRateRenderer, goalieTimerEnabled, clockTop, minGap) as Lang.Array;
-            scoreY = positions[0];
-            gameTimeY = positions[1];
-            goalieY = positions[2];
+        // Font of the line right under the score: the game line, or the clock label of the timer layout.
+        var lineFont = Graphics.FONT_TINY;
+        var timeFont = null;
+        var timeY = 0;
+        if (timerClock != null) {
+            // Timer layout: [label or prompt, time]; the time is drawn large and the score shrinks.
+            var timerLayout = getTimerLayout(dc, width, height, heartRateRenderer, goalieTimerEnabled, clockTop, exclusionRows != null, timerClock[1], minGap);
+            scoreFont = timerLayout[0];
+            scoreY = timerLayout[1];
+            gameTimeY = timerLayout[2];
+            timeFont = timerLayout[3];
+            timeY = timerLayout[4];
+            goalieY = timerLayout[5];
+            lineFont = TIMER_LABEL_FONT;
+            scoreHeight = dc.getFontHeight(scoreFont);
             scoreXOffset = UrbanFootballLayout.scaleX(scoreXOffset, width, height);
         } else {
-            var goalieMaxY = height - goalieFontHeight - 24;
-            if (goalieY > goalieMaxY) {
-                goalieY = goalieMaxY;
-            }
-        }
-
-        if (clockTop != null && !UrbanFootballLayout.isScaled(height)) {
-            // Move the whole score block up rather than pushing the goalie line onto the game time.
-            var lift = getClockLift(
-                scoreY,
-                gameTimeY,
-                gameTimeFontHeight,
-                goalieY,
-                goalieFontHeight,
-                goalieTimerEnabled,
-                clockTop,
-                heartRateRenderer.getHeaderBottom(width, height) + minGap
-            );
-            scoreY -= lift;
-            gameTimeY -= lift;
-            goalieY -= lift;
-
-            var clockSafeMaxY = clockTop - goalieFontHeight - CLOCK_CLEARANCE;
-            if (goalieY > clockSafeMaxY) {
-                goalieY = clockSafeMaxY;
-            }
-        }
-
-        // Exclusions enabled: [left countdown texts, right countdown texts]; null keeps the classic layout.
-        if (exclusionRows != null) {
-            var scoreAscent = Graphics.getFontAscent(scoreFont);
-            var minScoreY = heartRateRenderer.getHeaderBottom(width, height) + minGap;
             if (UrbanFootballLayout.isScaled(height)) {
-                // Same limit as the scaled block: the empty band above the digits may reach the header.
-                minScoreY -= scoreAscent / 5;
+                var positions = getScaledBlockPositions(width, height, heartRateRenderer, goalieTimerEnabled, clockTop, minGap) as Lang.Array;
+                scoreY = positions[0];
+                gameTimeY = positions[1];
+                goalieY = positions[2];
+                scoreXOffset = UrbanFootballLayout.scaleX(scoreXOffset, width, height);
+            } else {
+                var goalieMaxY = height - goalieFontHeight - 24;
+                if (goalieY > goalieMaxY) {
+                    goalieY = goalieMaxY;
+                }
             }
-            scoreY -= _exclusionRenderer.getScoreLift(scoreY + scoreAscent, gameTimeY, Graphics.FONT_TINY, scoreY - minScoreY);
+
+            if (clockTop != null && !UrbanFootballLayout.isScaled(height)) {
+                // Move the whole score block up rather than pushing the goalie line onto the game time.
+                var lift = getClockLift(
+                    scoreY,
+                    gameTimeY,
+                    gameTimeFontHeight,
+                    goalieY,
+                    goalieFontHeight,
+                    goalieTimerEnabled,
+                    clockTop,
+                    heartRateRenderer.getHeaderBottom(width, height) + minGap
+                );
+                scoreY -= lift;
+                gameTimeY -= lift;
+                goalieY -= lift;
+
+                var clockSafeMaxY = clockTop - goalieFontHeight - CLOCK_CLEARANCE;
+                if (goalieY > clockSafeMaxY) {
+                    goalieY = clockSafeMaxY;
+                }
+            }
+
+            // Exclusions enabled: [left countdown texts, right countdown texts]; null keeps the classic layout.
+            if (exclusionRows != null) {
+                var scoreAscent = Graphics.getFontAscent(scoreFont);
+                var minScoreY = heartRateRenderer.getHeaderBottom(width, height) + minGap;
+                if (UrbanFootballLayout.isScaled(height)) {
+                    // Same limit as the scaled block: the empty band above the digits may reach the header.
+                    minScoreY -= scoreAscent / 5;
+                }
+                scoreY -= _exclusionRenderer.getScoreLift(scoreY + scoreAscent, gameTimeY, Graphics.FONT_TINY, scoreY - minScoreY);
+            }
         }
 
         var iconWidth = 40;
@@ -299,6 +455,7 @@ class UrbanFootballMainScreenRenderer {
                 scoreFont,
                 scoreY,
                 gameTimeY,
+                lineFont,
                 exclusionRows != null,
                 iconWidth,
                 leftTeamColor,
@@ -338,6 +495,11 @@ class UrbanFootballMainScreenRenderer {
 
         var iconX = centerX - (iconWidth / 2);
         var iconY = scoreY + ((scoreHeight - iconHeight) / 2);
+        if (timerClock != null) {
+            // Centred on the digits of the smaller score font rather than on its whole line.
+            var digitHeight = _exclusionRenderer.getDigitHeight(scoreFont);
+            iconY = scoreY + Graphics.getFontAscent(scoreFont) - digitHeight + ((digitHeight - iconHeight) / 2);
+        }
 
         if (footIcon != null) {
             dc.drawBitmap(iconX, iconY, footIcon);
@@ -346,7 +508,9 @@ class UrbanFootballMainScreenRenderer {
         }
 
         dc.setColor(palette.secondaryText, Graphics.COLOR_TRANSPARENT);
-        if (exclusionRows != null && !UrbanFootballLayout.isScaled(height)) {
+        if (timerClock != null) {
+            drawTimerClock(dc, width, height, palette, gameTimeY, timeFont, timeY, timerClock[0], timerClock[1]);
+        } else if (exclusionRows != null && !UrbanFootballLayout.isScaled(height)) {
             // The exclusion prompt and reminder can be wider than a game time, and fixed layouts never shrink text.
             _exclusionRenderer.drawFittedLine(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
         } else {
@@ -384,7 +548,7 @@ class UrbanFootballMainScreenRenderer {
                 centerX + scoreXOffset,
                 scoreY + Graphics.getFontAscent(scoreFont),
                 gameTimeY,
-                Graphics.FONT_TINY,
+                lineFont,
                 exclusionRows[0],
                 exclusionRows[1],
                 palette.exclusionCountdown,

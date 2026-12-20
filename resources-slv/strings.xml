@@ -51,6 +51,9 @@
     <string id="settingMatchThemeTitle">Tema zaslona tekme</string>
     <string id="settingMatchThemeLight">Svetla</string>
     <string id="settingMatchThemeDark">Temna</string>
+    <string id="settingMatchLayoutTitle">Postavitev zaslona tekme</string>
+    <string id="settingMatchLayoutScore">Velik rezultat</string>
+    <string id="settingMatchLayoutTimer">Velik čas</string>
     <string id="settingGoalieResetOnConcedeTitle">Ponastavi časovnik vratarja, ko moja ekipa prejme gol</string>
     <string id="settingGoalieResetOnConcedeOff">Izklopljeno</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Moja ekipa: rezultat levo</string>

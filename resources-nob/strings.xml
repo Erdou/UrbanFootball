@@ -51,6 +51,9 @@
     <string id="settingMatchThemeTitle">Tema for kampskjerm</string>
     <string id="settingMatchThemeLight">Lys</string>
     <string id="settingMatchThemeDark">Mørk</string>
+    <string id="settingMatchLayoutTitle">Oppsett for kampskjerm</string>
+    <string id="settingMatchLayoutScore">Stor stilling</string>
+    <string id="settingMatchLayoutTimer">Stor tid</string>
     <string id="settingGoalieResetOnConcedeTitle">Nullstill keeper-timer når laget mitt slipper inn mål</string>
     <string id="settingGoalieResetOnConcedeOff">Av</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: venstre poengsum</string>

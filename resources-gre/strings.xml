@@ -51,6 +51,9 @@
     <string id="settingMatchThemeTitle">Θέμα οθόνης αγώνα</string>
     <string id="settingMatchThemeLight">Φωτεινό</string>
     <string id="settingMatchThemeDark">Σκούρο</string>
+    <string id="settingMatchLayoutTitle">Διάταξη οθόνης αγώνα</string>
+    <string id="settingMatchLayoutScore">Μεγάλο σκορ</string>
+    <string id="settingMatchLayoutTimer">Μεγάλος χρόνος</string>
     <string id="settingGoalieResetOnConcedeTitle">Μηδενισμός χρονομέτρου τερματοφύλακα όταν η ομάδα μου δέχεται γκολ</string>
     <string id="settingGoalieResetOnConcedeOff">Ανενεργό</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Η ομάδα μου: σκορ αριστερά</string>

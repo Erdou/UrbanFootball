@@ -34,11 +34,16 @@ class UrbanFootballExclusionRenderer {
         return y + Graphics.getFontAscent(font) - getDigitHeight(font);
     }
 
+    // Space wanted between the score digits and the digits of the line below for one countdown line.
+    function getRowBandHeight() {
+        return getDigitHeight(ROW_FONT) + (2 * ROW_CLEARANCE);
+    }
+
     // How far the score must move up so one countdown line fits between the score digits
     // (which end on their baseline) and the game line digits, with ROW_CLEARANCE on each side.
     function getScoreLift(scoreBaseline, gameTimeY, gameTimeFont, maxLift) {
         var available = getDigitTop(gameTimeFont, gameTimeY) - scoreBaseline;
-        var lift = getDigitHeight(ROW_FONT) + (2 * ROW_CLEARANCE) - available;
+        var lift = getRowBandHeight() - available;
         if (lift > maxLift) {
             lift = maxLift;
         }

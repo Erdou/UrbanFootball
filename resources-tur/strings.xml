@@ -51,6 +51,9 @@
     <string id="settingMatchThemeTitle">Maç ekranı teması</string>
     <string id="settingMatchThemeLight">Açık</string>
     <string id="settingMatchThemeDark">Koyu</string>
+    <string id="settingMatchLayoutTitle">Maç ekranı düzeni</string>
+    <string id="settingMatchLayoutScore">Büyük skor</string>
+    <string id="settingMatchLayoutTimer">Büyük süre</string>
     <string id="settingGoalieResetOnConcedeTitle">Takımım gol yediğinde kaleci zamanlayıcısını sıfırla</string>
     <string id="settingGoalieResetOnConcedeOff">Kapalı</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Takımım: soldaki skor</string>

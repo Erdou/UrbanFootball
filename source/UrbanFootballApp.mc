@@ -41,6 +41,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     var _goaliePreAlertSeconds = 0;
     var _matchTheme = MATCH_THEME_LIGHT;
+    var _matchLayout = MATCH_LAYOUT_SCORE;
     var _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
     // TEAM_COLOR_* of team 0 (left at kick-off) and team 1 (right at kick-off).
     var _team0Color = TEAM_COLOR_NONE;
@@ -113,6 +114,13 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         try {
+            var layout = Application.Properties.getValue("matchLayout");
+            _matchLayout = (layout == MATCH_LAYOUT_TIMER) ? MATCH_LAYOUT_TIMER : MATCH_LAYOUT_SCORE;
+        } catch (ex) {
+            _matchLayout = MATCH_LAYOUT_SCORE;
+        }
+
+        try {
             var resetOnConcede = Application.Properties.getValue("goalieResetOnConcede");
             if ((resetOnConcede instanceof Toybox.Lang.Number)
                 && resetOnConcede >= GOALIE_RESET_ON_CONCEDE_OFF
@@ -182,6 +190,11 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getMatchTheme() {
         return _matchTheme;
+    }
+
+    // MATCH_LAYOUT_SCORE (default) or MATCH_LAYOUT_TIMER: what the live match screen shows large.
+    function getMatchLayout() {
+        return _matchLayout;
     }
 
     // Goalie rotation rule: the wearer's team changes goalie after each goal it concedes,

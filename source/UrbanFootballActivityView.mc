@@ -1016,6 +1016,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             var hrValue = _heartRateRenderer.getHeartRateValue(activityInfo);
             var clockParts = getMatchClockParts(activityInfo);
             var gameTimeText = formatTimeLine(clockParts[0], clockParts[1]);
+            // Prompt shown instead of the clock label in the timer layout (exclusion picker, Score Adjust).
+            var clockPrompt = null;
             var toggleLeftScore = isScoreAdjustModeLeftSide();
             var toggleRightScore = isScoreAdjustModeRightSide();
             var exclusionRows = null;
@@ -1028,12 +1030,19 @@ class UrbanFootballActivityView extends WatchUi.View {
                 if (isExclusionPickerActive()) {
                     // Teams that can still take an exclusion are highlighted; the prompt replaces the game line.
                     gameTimeText = formatExclusionPickerLine(app.getExclusionDurationMs());
+                    clockPrompt = gameTimeText;
                     toggleLeftScore = _exclusions.canAdd(true);
                     toggleRightScore = _exclusions.canAdd(false);
                 } else if (isScoreAdjustModeActive() && _exclusionScoreAdjustHint != null) {
                     // Reminder: in Score Adjust Mode, START opens the exclusion picker.
                     gameTimeText = _exclusionScoreAdjustHint;
+                    clockPrompt = gameTimeText;
                 }
+            }
+            // Timer layout: the clock stays on screen, large; a prompt only replaces its label.
+            var timerClock = null;
+            if (app.getMatchLayout() == MATCH_LAYOUT_TIMER) {
+                timerClock = [(clockPrompt != null) ? clockPrompt : clockParts[0], clockParts[1]] as Array<String or Null>;
             }
             _mainScreenRenderer.drawScreen(
                 dc,
@@ -1057,7 +1066,8 @@ class UrbanFootballActivityView extends WatchUi.View {
                 activityStarted,
                 clockTop,
                 exclusionRows,
-                getSideTeamColors(app)
+                getSideTeamColors(app),
+                timerClock
             );
         }
 
