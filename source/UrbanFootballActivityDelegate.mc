@@ -545,7 +545,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (_backButtonDownAt != null) {
-            // The release of this press has not been handled yet: it acts for the whole press.
+            // The release of this press has not been handled yet: it decides for the whole press.
             _backPressOnBackSeen = true;
             return true;
         }
