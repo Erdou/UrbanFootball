@@ -59,18 +59,22 @@ maybeResetGoalieTimerOnGoal(isLeft);  // -> _view.resetGoalieTimerForConcededGoa
 
 // View: same restart as the manual reset (pre-alert re-armed), plus a snapshot of the goalie cycle
 function resetGoalieTimerForConcededGoal() {
-    var startBeforeGoal = goalieTimerStart;
+    var elapsedBeforeGoal = getGoalieElapsedMs(System.getTimer());
     var preAlertArmedBeforeGoal = _goaliePreAlertArmed;
     var preAlertFiredBeforeGoal = _goaliePreAlertFired;
     resetGoalieTimer();
-    _scoreUndoGoalieTimerStart = startBeforeGoal;
+    _scoreUndoGoalieElapsedMs = elapsedBeforeGoal;
     _scoreUndoGoaliePreAlertArmed = preAlertArmedBeforeGoal;
     _scoreUndoGoaliePreAlertFired = preAlertFiredBeforeGoal;
 }
+
+// Undo: the new cycle's elapsed time plus the old one's, applied to whatever state the clock is in now
+setGoalieElapsedMs(now, getGoalieElapsedMs(now) + _scoreUndoGoalieElapsedMs);
 ```
 
 - The automatic restart goes through `resetGoalieTimer()` so it is a new goalie cycle like a manual reset (overtime pulse stops)
-- The snapshot lives exactly as long as the score undo window; undoing that goal restores `goalieTimerStart` and both pre-alert flags, so a warning already played is not repeated and a warning still due is not lost
+- The snapshot lives exactly as long as the score undo window; undoing that goal restores the elapsed time of the previous cycle and both pre-alert flags, so a warning already played is not repeated and a warning still due is not lost
+- The snapshot is an elapsed time, not a clock reference, because the match timer can freeze or release the goalie clock inside the 3-second window. `getGoalieElapsedMs` / `setGoalieElapsedMs` read and write either the running clock or the frozen snapshot (`_goalieFrozenElapsedMs` with its millisecond phase), never switching between them: a goal in the half-time break or after full time leaves the goalie frozen at the full duration and its undo puts the frozen value back; a goal just before half-time undone in the break restores the half-time value, which the second half resumes from
 - A manual reset, a goalie reconfiguration or a new match drops the snapshot: the undo then keeps the new countdown
 - Score Adjust Mode decrements never touch the goalie timer
 - No effect when the goalie timer is disabled

@@ -211,6 +211,7 @@ A common rule between friends: the team that concedes a goal changes goalie. To 
 - Goals scored by your own team leave the goalie timer alone.
 - Undoing the goal within the 3-second undo window also puts the goalie timer back where it was. If you reset the timer by hand after the goal, that reset is kept.
 - The early warning follows the goalie timer: it is re-armed when the goal restarts the timer, and undoing the goal brings its state back, so a warning you already felt does not repeat and a warning still to come is not lost.
+- With the [match timer](#match-timer) on, a goal your team concedes during the half-time break or after full time also restarts the goalie timer, which then shows the full duration and stays still until the second half kicks off. Undoing it puts back the time shown before, still stopped. If a goal comes just before the end of the first half and you undo it during the break, the goalie timer goes back to the time it had at half-time and continues from there in the second half.
 - Lowering a score in Score Adjust Mode does not change the goalie timer.
 - The setting has no effect when the goalie timer is turned off.
 

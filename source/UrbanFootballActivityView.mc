@@ -89,8 +89,9 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _goalieFrozenElapsedMs = null;
     var _scoreUndoSide = null;
     var _scoreUndoExpiresAt = null;
-    // Goalie clock reference before the goal under undo restarted it; null if that goal did not.
-    var _scoreUndoGoalieTimerStart = null;
+    // Goalie time the cycle had run (ms) when the goal under undo restarted it; null if that goal did not.
+    // Elapsed time rather than a clock reference, so the undo also works across a match timer freeze.
+    var _scoreUndoGoalieElapsedMs = null;
     var _scoreUndoGoaliePreAlertArmed = false;
     var _scoreUndoGoaliePreAlertFired = false;
     var _scoreAdjustModeSide = null;
@@ -349,7 +350,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             }
             _lastGoalieAlertAt = null;
             rearmGoaliePreAlert();
-            _scoreUndoGoalieTimerStart = null;
+            _scoreUndoGoalieElapsedMs = null;
         }
     }
 
@@ -391,19 +392,28 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     // Match hook side: the goalie timer runs again when the next period kicks off.
     function releaseGoalieTimerForMatch() as Void {
-        if (!isRecording) {
+        if (!activityStarted || !isRecording) {
             return;
         }
 
+        var now = System.getTimer();
         if (_goalieFrozenElapsedMs != null && _goaliePausedRemainingSeconds != null) {
             // Whole-second snapshots would make the countdown skip or repeat a second after the break.
-            goalieTimerStart = System.getTimer() - _goalieFrozenElapsedMs;
+            goalieTimerStart = now - _goalieFrozenElapsedMs;
             _goaliePausedRemainingSeconds = null;
             _goalieFrozenElapsedMs = null;
             _lastGoalieAlertAt = null;
             return;
         }
-        resumeGoalieTimer();
+        if (_goaliePausedRemainingSeconds != null) {
+            // A whole-second snapshot (goalie reset during the break): count from the period's own
+            // kick-off, which the refresh tick sees a little late. Starting on the tick itself would
+            // put the second boundaries on the ticks and make the countdown skip or repeat a second.
+            var elapsedSeconds = goalieTimerDurationSeconds - _goaliePausedRemainingSeconds;
+            goalieTimerStart = (now - _matchTimer.getPhaseElapsedMs(now)) - (elapsedSeconds * 1000);
+            _goaliePausedRemainingSeconds = null;
+            _lastGoalieAlertAt = null;
+        }
     }
 
     function pauseGoalieTimer() as Void {
@@ -442,7 +452,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         _lastGoalieAlertAt = null;
         rearmGoaliePreAlert();
         // Once the countdown is restarted by hand, undoing the last goal keeps the new countdown.
-        _scoreUndoGoalieTimerStart = null;
+        _scoreUndoGoalieElapsedMs = null;
     }
 
     function rearmGoaliePreAlert() as Void {
@@ -451,43 +461,72 @@ class UrbanFootballActivityView extends WatchUi.View {
         _goaliePreAlertFired = false;
     }
 
+    // Goalie time run in the current cycle, whether the clock runs or holds a snapshot
+    // (paused activity, half-time break, full time).
+    function getGoalieElapsedMs(nowMs) {
+        if (!isGoalieClockRunning() && _goaliePausedRemainingSeconds != null) {
+            if (_goalieFrozenElapsedMs != null) {
+                return _goalieFrozenElapsedMs;
+            }
+            return (goalieTimerDurationSeconds - _goaliePausedRemainingSeconds) * 1000;
+        }
+        return nowMs - goalieTimerStart;
+    }
+
+    // Moves the current cycle to the given elapsed time without starting or stopping the clock:
+    // a snapshot stays a snapshot, and one taken by the match timer keeps its millisecond phase.
+    function setGoalieElapsedMs(nowMs, elapsedMs) as Void {
+        if (!isGoalieClockRunning() && _goaliePausedRemainingSeconds != null) {
+            _goaliePausedRemainingSeconds = goalieTimerDurationSeconds - (elapsedMs / 1000);
+            if (!isMatchInPlay()) {
+                _goalieFrozenElapsedMs = elapsedMs;
+            }
+            return;
+        }
+        goalieTimerStart = nowMs - elapsedMs;
+    }
+
     function resetGoalieTimerForConcededGoal() as Void {
         // Same restart as a manual reset, but remember the previous goalie cycle for the score undo.
-        // Goals only count while recording and pausing closes the undo window, so the running
-        // clock reference and the pre-alert state are all the undo needs to put back.
-        var startBeforeGoal = goalieTimerStart;
+        // A goal in the half-time break or after full time restarts the cycle without starting
+        // the clock: the goalie timer shows the full duration until the next period kicks off.
+        var elapsedBeforeGoal = getGoalieElapsedMs(System.getTimer());
         var preAlertArmedBeforeGoal = _goaliePreAlertArmed;
         var preAlertFiredBeforeGoal = _goaliePreAlertFired;
         resetGoalieTimer();
-        _scoreUndoGoalieTimerStart = startBeforeGoal;
+        _scoreUndoGoalieElapsedMs = elapsedBeforeGoal;
         _scoreUndoGoaliePreAlertArmed = preAlertArmedBeforeGoal;
         _scoreUndoGoaliePreAlertFired = preAlertFiredBeforeGoal;
     }
 
     function restoreGoalieTimerBeforeUndoneGoal() as Void {
-        if (_scoreUndoGoalieTimerStart == null) {
+        if (_scoreUndoGoalieElapsedMs == null) {
             return;
         }
 
-        goalieTimerStart = _scoreUndoGoalieTimerStart;
+        // The goal restarted the cycle at zero; whatever ran since (nothing while frozen) adds up
+        // with what the previous cycle had run. The clock keeps its state: a period that ended inside
+        // the undo window stays frozen and restarts after the break with the restored time.
+        var now = System.getTimer();
+        setGoalieElapsedMs(now, getGoalieElapsedMs(now) + _scoreUndoGoalieElapsedMs);
         // Keep the pre-alert where that cycle left it: no second warning, none skipped.
         _goaliePreAlertArmed = _scoreUndoGoaliePreAlertArmed;
         _goaliePreAlertFired = _scoreUndoGoaliePreAlertFired;
-        _scoreUndoGoalieTimerStart = null;
+        _scoreUndoGoalieElapsedMs = null;
         _lastGoalieAlertAt = null;
     }
 
     function startScoreUndoWindow(isLeft) as Void {
         _scoreUndoSide = isLeft;
         _scoreUndoExpiresAt = System.getTimer() + SCORE_UNDO_WINDOW_MS;
-        _scoreUndoGoalieTimerStart = null;
+        _scoreUndoGoalieElapsedMs = null;
         _scoreUndoTimer.start(method(:onScoreUndoEndTick), SCORE_UNDO_WINDOW_MS + 30, false);
     }
 
     function clearScoreUndoWindow() as Void {
         _scoreUndoSide = null;
         _scoreUndoExpiresAt = null;
-        _scoreUndoGoalieTimerStart = null;
+        _scoreUndoGoalieElapsedMs = null;
         _scoreUndoTimer.stop();
     }
 
