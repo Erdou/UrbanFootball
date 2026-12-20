@@ -4,8 +4,9 @@
 
 Setup question titles (Type, Match timer and its sub-questions, Goalie timer, Goalie duration, Warm-up?)
 are drawn by `UrbanFootballLayout.drawFittedTitle`. PR #6 made a title that would be cut by the round
-edge step down a font size. Two problems remained: long translations fell to a much smaller font than
-needed, and on Instinct watches the subscreen window covered the right end of every title.
+edge step down a font size. Long translations still fell to a much smaller font than needed. The
+subscreen of Instinct watches, which hides part of every title there, was looked at and left as it is
+(see Instinct below).
 
 ## Measurements (simulator, fēnix 7 Pro, title at y = 20)
 
@@ -36,24 +37,28 @@ needed, and on Instinct watches the subscreen window covered the right end of ev
   `drawFittedText`, which has the same over-prudence.
 - **No extra margin**: the row estimate and the whole-pixel rounding leave about 1 px at the cap line
   for the smaller fonts (1.2 px for MEDIUM at its limit), plus the side bearing of the end glyphs.
-- **Instinct (needs the owner's go-ahead)**: when a subscreen (`WatchUi.getSubscreen()`) is over the
-  title's rows, the usable width ends at its left edge minus 4 % of the width (the goal timeline
-  title's clearance). The title moves left just enough to clear it, in a smaller font if needed; one
-  that cannot clear it even in XTINY starts at the left edge of the screen and only its end is
-  hidden. Semi-octagonal screens count their cut corners: a circle of 9/16 of the width in radius
-  (measured 99–101 px on 176 px simulators).
+- **Instinct: unchanged (decision of 20/12/2026).** Watches with a subscreen draw their titles as
+  before: on a semi-octagonal screen the visible width is the full width at every row, so the rule
+  picks the same font at the same, centred row.
 - The gap between TINY and XTINY stays: a title too wide for TINY even lower in the slot gets XTINY
   with room on both sides ("Cronômetro do goleiro" needs about 210 px in TINY on a fēnix 7 Pro,
   where at most 178 px are visible at the lowest TINY position).
 
-## Alternatives considered (Instinct)
+## Instinct: what was tried and why it was dropped
 
-- Shrink only, kept centred: the free width around the centre is about 36 px. Rejected.
-- Move the title below the subscreen: the subscreen reaches row 63, the divider is at 60 and the
-  option rows already reach the bottom edge; needs a separate Instinct layout. Rejected for now.
-- Cut cleanly with an ellipsis before the subscreen: the cut becomes explicit, but the end of the
-  word is lost even when a smaller font would show it all; kept as an option for the titles that do
-  not fit even in XTINY (about one in five list titles outside English).
+- In the simulator the subscreen window (`getSubscreen()`: 113,0,62,62 on 176 px watches, 113,0,52,52
+  on the Instinct E 40 mm) shows the main screen's pixels: a title running into it stays readable,
+  only the ring around the window hides a band of about 12 px (45 mm) or 9 px (40 mm), so one or two
+  letters disappear ("Match t▮ner").
+- Tried (commit 7c689c1, reverted): move the title left of the subscreen, in a smaller font if
+  needed. With the clearance of the goal timeline title (4 % of the width) titles still ended 5 to
+  10 px under the ring. With the ring measured, the width left of it on the title rows is about
+  88 px on a 45 mm: "Match timer" (88 px) and "Goalie timer" (90 px) do not fit even in XTINY, and 75
+  of 140 list titles (Latin, Cyrillic, Greek) would not either. The cut only moved to the end of the
+  title, in a smaller font.
+- Not tried: shrink only, kept centred (about 36 px free around the centre); an ellipsis before the
+  ring; a title below the subscreen, which needs a separate Instinct layout (ring down to row 74,
+  divider at 60, option rows already at the bottom edge).
 
 ## Related
 
@@ -64,4 +69,4 @@ needed, and on Instinct watches the subscreen window covered the right end of ev
 
 ## Standards Applied
 
-- ui/responsive-layout — title fit, visible width, semi-octagonal screens and subscreen.
+- ui/responsive-layout — title fit and visible width.

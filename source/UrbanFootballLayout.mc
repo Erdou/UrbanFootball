@@ -181,7 +181,8 @@ module UrbanFootballLayout {
     // drawn in it, in its slot, exactly as before. Otherwise each smaller font is checked where it
     // would be drawn, not against the preferred font's rows: centred in the slot first, then lower
     // in the slot (never below it), where a round screen is wider. The first font that fits wins,
-    // at the highest of those rows; XTINY is the last resort, centred in the slot.
+    // at the highest of those rows; a title that fits nowhere, even in XTINY, is drawn in XTINY,
+    // centred in the slot.
     function drawFittedTitle(dc, centerX, y, font, text, width, height) as Void {
         var slotHeight = dc.getFontHeight(font);
         var drawFont = font;
