@@ -918,6 +918,16 @@ class UrbanFootballActivityView extends WatchUi.View {
             clockText = _clockRenderer.formatClockTime(clockTime, System.getDeviceSettings().is24Hour);
         }
 
+        // Warm-up: its title and running duration instead of the pre-start title; no goalie line,
+        // since the goalie timer only starts at kick-off (and fewer lit pixels).
+        var titleText = _preStartTitle;
+        var showGoalieLine = goalieTimerEnabled;
+        if (_warmUpActive) {
+            titleText = _warmUpTitle;
+            gameTimeText = formatDuration(getSessionTimerMs(Activity.getActivityInfo()) / 1000);
+            showGoalieLine = false;
+        }
+
         _lowPowerRenderer.drawScreen(
             dc,
             width,
@@ -928,9 +938,9 @@ class UrbanFootballActivityView extends WatchUi.View {
             scoreB,
             leftExclusionText,
             rightExclusionText,
-            _preStartTitle,
+            titleText,
             gameTimeText,
-            goalieTimerEnabled,
+            showGoalieLine,
             formatGoalieLine(formatGoalieTime(remainingSeconds)),
             remainingSeconds < 0,
             clockText

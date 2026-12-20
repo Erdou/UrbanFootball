@@ -67,6 +67,8 @@ With **Yes**:
 | Change goalie timer settings | Long-press **BACK** |
 | Matches (pause menu) | Shows match 1 at 0 – 0; a new match can only be started after kick-off |
 
+On AMOLED watches, when the screen dims into its always-on mode during the warm-up, it shows only **Warm-up**, the warm-up time and, if enabled, the time of day.
+
 In Garmin Connect the warm-up is saved as its own lap, and the match starts a new lap at kick-off, so the match lap's time, distance and heart rate only cover the match. The activity totals still include the warm-up. The warm-up lap carries a 0 – 0 match score and is not counted as a match. If you save without kicking off, the activity contains only the warm-up lap.
 
 ### Scoring
