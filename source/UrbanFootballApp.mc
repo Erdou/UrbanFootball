@@ -57,6 +57,8 @@ class UrbanFootballApp extends Application.AppBase {
     var _matchBreakMinutes = null;
     var _matchDefaultMinutes = 90;
     var _matchPreAlertMinutes = 2;
+    // "First to N goals": goals a team needs to end the match, 0 = off (default).
+    var _goalLimit = 0;
 
     function initialize() {
         AppBase.initialize();
@@ -140,6 +142,7 @@ class UrbanFootballApp extends Application.AppBase {
 
         _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 120);
         _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
+        _goalLimit = readNumberSetting("goalLimit", 0, 0, UrbanFootballGoalLimit.MAX_GOALS);
     }
 
     // Monochrome watches ignore the setting: they cannot show the colors.
@@ -180,6 +183,7 @@ class UrbanFootballApp extends Application.AppBase {
     function onSettingsChanged() as Void {
         loadSettings();
         applyMatchTimerSettings();
+        applyGoalLimit();
         if (!_exclusionsEnabled && _mainView != null) {
             // Turning the feature off mid-match drops running exclusions and their alerts.
             _mainView.clearExclusions();
@@ -217,6 +221,17 @@ class UrbanFootballApp extends Application.AppBase {
             }
         }
         _mainView.configureMatchTimer(periodCount, getMatchDurationMinutes(), breakMinutes, _matchPreAlertMinutes);
+    }
+
+    // Unlike the match format, the goal limit applies to the match being played at once.
+    function applyGoalLimit() as Void {
+        if (_mainView != null) {
+            _mainView.configureGoalLimit(_goalLimit);
+        }
+    }
+
+    function getGoalLimit() {
+        return _goalLimit;
     }
 
     function setMatchTimerEnabled(enabled) as Void {
@@ -488,6 +503,7 @@ class UrbanFootballApp extends Application.AppBase {
 
         _mainView.configureGoalieTimer(_goalieTimerEnabled, _goalieTimerDurationMinutes, shouldResetTimer);
         applyMatchTimerSettings();
+        applyGoalLimit();
         WatchUi.switchToView(_mainView, _mainDelegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
