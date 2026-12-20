@@ -1,0 +1,19 @@
+load
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key up 0.6
+shot w00_warmup_yes
+key enter 0.8
+key enter 2.5
+sleep 4
+shot w01_warmup
+key esc 0.6
+shot w02_after_kickoff
+sleep 4
+shot w03_kickoff_plus4
+key esc 0.4
+shot w04_reset_gray
+key esc 0.6
+shot w05_reset_undone

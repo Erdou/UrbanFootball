@@ -1,0 +1,33 @@
+load
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 2.5
+sleep 26
+key esc 0.4
+shot m01_reset_before_whistle
+sleep 2.0
+key esc 0.6
+shot m02_undo_in_break
+sleep 1.4
+key esc 0.4
+shot m03_reset_in_break
+key esc 0.6
+shot m04_undo_in_break
+sleep 9.6
+key esc 0.4
+sleep 1.9
+key esc 0.6
+shot m05_undo_after_kickoff
+sleep 24.6
+key esc 0.4
+sleep 2.2
+key esc 0.6
+shot m06_undo_after_fulltime
+sleep 1.4
+key esc 0.4
+shot m07_reset_fulltime
+key esc 0.6
+shot m08_undo_fulltime

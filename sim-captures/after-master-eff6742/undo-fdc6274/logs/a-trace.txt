@@ -1,0 +1,21 @@
+TRACE exclusion isLeft=true started=true left=1 right=0
+TRACE undoExclusion removed=true left=0 right=0
+TRACE exclusion isLeft=false started=true left=0 right=1
+TRACE score 1-0 change=1
+TRACE exclusion isLeft=true started=true left=1 right=1
+TRACE score 2-0 change=1
+TRACE exclusion isLeft=true started=true left=2 right=1
+TRACE undoExclusion removed=true left=1 right=1
+TRACE exclusion isLeft=true started=true left=2 right=1
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE undoReset remaining=382 armed=false fired=false
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE score 3-0 change=1
+TRACE score 4-0 change=1
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE newMatch score=0-0 finished=1
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE score 1-0 change=1

@@ -1,0 +1,30 @@
+load
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 2.5
+sleep 12
+key esc 0.4
+key esc 0.6
+shot c01_undo_after_alert
+sleep 8
+key esc 0.4
+sleep 4
+key esc 0.4
+key esc 0.6
+sleep 8
+shot c02_alert_after_undo
+key esc 0.4
+sleep 4
+key down 0.4
+key esc 0.4
+key esc 0.4
+key down 0.6
+shot c03_rotation_undone
+sleep 38
+shot c04_overtime
+key esc 0.4
+key esc 0.6
+shot c05_overtime_restored

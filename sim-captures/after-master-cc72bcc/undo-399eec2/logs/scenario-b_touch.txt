@@ -1,0 +1,31 @@
+load
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 2.5
+taphold 160 150 1
+sleep 0.8
+tap 80 150 0.4
+shot b01_excl_gray
+tap 80 150 0.6
+shot b02_excl_undone
+taphold 160 150 1
+sleep 0.8
+tap 240 150 0.4
+tap 80 150 0.6
+shot b03_goal_left_in_right_window
+sleep 6
+shot b04_before_reset
+tap 160 320 0.4
+shot b05_tap_reset_gray
+tap 160 320 0.6
+shot b06_tap_reset_undone
+sleep 2
+swipe 40 180 280 180
+sleep 0.4
+shot b07_swipe_reset_gray
+swipe 40 180 280 180
+sleep 0.6
+shot b08_swipe_reset_undone

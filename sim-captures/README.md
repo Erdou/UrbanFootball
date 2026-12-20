@@ -436,3 +436,38 @@ BACK held 0.05, 0.2, 0.35, 0.5 and 0.6 s: the match resumes each time and the go
 06:26), no reset in the trace. K3: after a new duration (5 min) set from Settings and Resume, one short BACK gives one reset (one
 trace line); BACK held 1 s then does nothing. K4: during the warm-up, Settings then BACK twice returns to the warm-up without
 kick-off; after Settings and Resume, one short BACK gives a single kick-off (one trace line) and no goalie reset after it.
+
+`undo-fdc6274/`: "Undo the last action" branch (not a PR yet) at fdc6274, its merge of master eff6742 plus the delegate wiring
+(the team's control again within 3 s takes an exclusion back; BACK, bottom tap or right swipe again within 3 s takes a goalie
+reset back). SDK 9.3.0, one fresh simulator per run, no error in any app log. All 71 targets compile with master eff6742's
+warnings, target by target. Builds carry test-only patches (exclusions forced on, trace lines, 40 s goalie timer with a 30 s
+pre-alert and rotation, dark theme), never committed; `logs/` holds the TRACE lines of each run.
+`a` buttons fenix7pro, `b` touch venusq2 (the simulator's right swipe does arrive as onBack), `c` pre-alert and rotation,
+`e` dark theme fr965: every capture and every trace line as the branch expected, apart from three goalie values one second off
+its estimates. `d_identity-head`: unpatched head against master eff6742, 8/8 captures pixel-identical.
+`x12`: a goal scored inside a reset's window leaves the reset undoable by BACK; a BACK inside an exclusion's window resets the
+goalie timer and leaves the exclusion undoable by its team's control (two independent records, as the branch's standard says).
+`x3`: during the warm-up one short BACK gives a single kick-off, no reset or undo trace; reset and undo work after it.
+`master-walk-*`: the 21-screen reference walk on master eff6742 (the long-BACK goalie menu screen is now the match screen).
+
+## after-master-cc72bcc
+
+Master cc72bcc = PR #13 (match timer). The set-up now has five screens when the match timer is declined (type, "Match timer?",
+goalie, duration, "Warm-up?"); `master-walk-scenario.txt` is the reference walk with the extra press, `master-walk-*` its 22
+screens on master cc72bcc.
+
+`undo-399eec2/`: "Undo the last action" branch at 399eec2 (not a PR yet). Its previous head 18a0e69, the merge of master cc72bcc,
+did not compile: a stray closing brace at line 558 of UrbanFootballActivityView.mc, removed by 399eec2 (the only change). Every
+run below used a tree identical to 399eec2, plus the branch's regenerated test-only patches. SDK 9.3.0, one fresh simulator per
+run, no error in any app log. All 71 targets compile; warnings identical target by target to a 71-target build of the same source
+tree as master cc72bcc.
+`m1`, `m1b` (match build: 2 x 30 s, 15 s break): a goalie reset before the half-time whistle undone during the break gives
+remaining=390 and a frozen 06:30; reset and undo during the break return to 06:30; a reset in the break undone after the second
+kick-off gives 388 and a running timer; reset and undo after full time return to a frozen 06:00. In `m1` the last reset before the
+final whistle landed after it (press delays); `m1b` moves it 2.4 s earlier: reset, periodEnded 2, undoReset remaining=360.
+`m2`: a conceded goal just before the whistle undone during the break (goalieRemaining=390); an exclusion started and undone
+during the break; a second one stays frozen at 2:00 until the kick-off; conceded goal, reset, undo of the reset (420), undo of the
+goal (390) during the break; in the second half the goalie timer and the exclusion both run.
+`d_identity-head`: unpatched head against master cc72bcc, 8/8 pixel-identical. `a`, `b`, `c`, `e`, `x12`, `x3`: same scenarios
+as on fdc6274 with the fifth set-up press; same trace lines, captures pixel-identical apart from running digits.
+`fr` and `owner-sheet-fenix7pro-francais.png`: French with the clock, fenix7pro (French strings through a second jungle file).

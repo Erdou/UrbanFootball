@@ -1,0 +1,26 @@
+load
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 2.5
+sleep 6
+shot x01_before
+key esc 0.4
+key up 0.5
+shot x02_goal_in_reset_window
+key esc 0.6
+shot x03_back_after_goal
+sleep 4
+shot x03b_later
+hold up 0.8
+key enter 0.4
+key up 0.4
+shot x04_excl_gray
+key esc 0.5
+shot x05_back_in_excl_window
+key up 0.6
+shot x06_up_after_back
+sleep 4
+shot x07_later

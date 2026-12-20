@@ -1,0 +1,33 @@
+load
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 2.5
+sleep 6
+shot f01_avant
+hold up 0.8
+key enter 0.4
+key up 0.4
+shot f02_excl_grise
+key up 0.6
+shot f03_excl_annulee
+hold up 0.8
+key enter 0.4
+key up 0.4
+sleep 3.5
+shot f04_excl_rouge
+key up 0.6
+shot f05_but_apres_3s
+sleep 4
+shot f06_avant_reset
+key esc 0.4
+shot f07_reset_gris
+key esc 0.6
+shot f08_reset_annule
+key esc 0.4
+sleep 3.5
+shot f09_apres_3s
+key esc 0.6
+shot f10_nouveau_reset

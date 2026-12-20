@@ -1,0 +1,2 @@
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE undoReset remaining=415 armed=false fired=false

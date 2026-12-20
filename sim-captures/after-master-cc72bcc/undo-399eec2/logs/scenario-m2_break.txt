@@ -1,0 +1,30 @@
+load
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 2.5
+sleep 25.8
+key down 0.4
+sleep 2.0
+key down 0.6
+shot n01_goal_undone_in_break
+hold up 0.8
+key enter 0.4
+key up 0.4
+shot n02_excl_in_break
+key up 0.6
+shot n03_excl_undone
+hold up 0.8
+key enter 0.4
+key down 0.4
+sleep 3.5
+shot n04_excl_frozen
+key down 0.4
+key esc 0.4
+key esc 0.4
+key down 0.6
+shot n05_rotation_in_break
+sleep 8
+shot n06_second_half

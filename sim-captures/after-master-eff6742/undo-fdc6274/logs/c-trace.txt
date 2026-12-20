@@ -1,0 +1,16 @@
+TRACE prealert fired remaining=30
+TRACE reset remaining=40 undoOpen=true armed=false fired=false
+TRACE undoReset remaining=25 armed=true fired=true
+TRACE reset remaining=40 undoOpen=true armed=false fired=false
+TRACE reset remaining=40 undoOpen=true armed=false fired=false
+TRACE undoReset remaining=35 armed=true fired=false
+TRACE prealert fired remaining=30
+TRACE reset remaining=40 undoOpen=true armed=false fired=false
+TRACE score 0-1 change=1
+TRACE concededReset remaining=40
+TRACE reset remaining=40 undoOpen=true armed=false fired=false
+TRACE undoReset remaining=39 armed=false fired=false
+TRACE undoGoal score=0-0 goalieRemaining=34 armed=true fired=false
+TRACE prealert fired remaining=30
+TRACE reset remaining=40 undoOpen=true armed=false fired=false
+TRACE undoReset remaining=-5 armed=true fired=true

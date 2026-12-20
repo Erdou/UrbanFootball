@@ -1,0 +1,74 @@
+load
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 2.5
+hold up 0.8
+key enter 0.4
+key up 0.4
+shot a01_excl_left_gray
+key up 0.6
+shot a02_excl_undone
+hold up 0.8
+key enter 0.4
+key down 0.4
+key up 0.6
+shot a03_goal_in_excl_window
+sleep 3.5
+hold up 0.8
+key enter 0.4
+key up 0.4
+sleep 3.5
+key up 0.6
+shot a04_expired_then_goal
+sleep 3.5
+hold up 0.8
+key enter 0.4
+key up 0.4
+key up 0.6
+hold up 0.8
+key enter 0.4
+key up 0.4
+shot a05_limit_freed
+sleep 7.5
+shot a06_before_reset
+key esc 0.4
+shot a07_reset_gray
+key esc 0.6
+shot a08_reset_undone
+key esc 0.4
+sleep 3.5
+key esc 0.6
+shot a09_reset_after_expiry
+sleep 4
+key esc 0.4
+hold esc 1.0
+shot a10_hold_in_window
+sleep 3
+hold esc 1.0
+sleep 2
+shot a11_hold_no_window
+key up 0.2
+key enter 1.1
+key enter 0.3
+key up 1.8
+shot a12_goal_after_pause
+sleep 3.5
+key esc 0.2
+key enter 1.1
+key enter 0.3
+key esc 1.8
+shot a13_reset_after_pause
+sleep 3.5
+key enter 1.2
+key up 0.4
+key enter 0.8
+key enter 0.8
+key enter 2.5
+shot a14_new_match
+key esc 0.6
+shot a15_back_after_new_match
+key up 0.6
+shot a16_goal_after_new_match

@@ -1,0 +1,14 @@
+TRACE periodStarted 1
+TRACE score 0-1 change=1
+TRACE concededReset remaining=420
+TRACE periodEnded 1 final=false
+TRACE undoGoal score=0-0 goalieRemaining=390 armed=false fired=false
+TRACE exclusion isLeft=true started=true left=1 right=0
+TRACE undoExclusion removed=true left=0 right=0
+TRACE exclusion isLeft=false started=true left=0 right=1
+TRACE score 0-1 change=1
+TRACE concededReset remaining=420
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE undoReset remaining=420 armed=false fired=false
+TRACE undoGoal score=0-0 goalieRemaining=390 armed=false fired=false
+TRACE periodStarted 2

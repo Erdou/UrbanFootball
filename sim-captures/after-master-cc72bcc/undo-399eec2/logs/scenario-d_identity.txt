@@ -1,0 +1,27 @@
+load
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 2.5
+key up 0.4
+shot d01_goal_window
+key up 0.6
+shot d02_goal_undone
+key down 0.4
+key up 0.4
+shot d03_other_side_ignored
+sleep 3.5
+shot d04_after_window
+hold up 0.8
+shot d05_score_adjust
+key down 0.4
+shot d06_decrement
+key esc 0.6
+key enter 2
+shot d07_pause_menu
+key up 0.3
+key up 0.3
+key enter 1
+shot d08_goals

@@ -1,0 +1,6 @@
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE score 1-0 change=1
+TRACE undoReset remaining=411 armed=false fired=false
+TRACE exclusion isLeft=true started=true left=1 right=0
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE undoExclusion removed=true left=0 right=0

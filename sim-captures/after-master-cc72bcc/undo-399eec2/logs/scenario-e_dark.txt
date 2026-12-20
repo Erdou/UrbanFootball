@@ -1,0 +1,16 @@
+load
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 0.8
+key enter 2.5
+sleep 3
+key esc 0.4
+shot e01_reset_gray_dark
+hold up 0.8
+key enter 0.4
+key up 0.4
+shot e02_excl_gray_dark
+sleep 3.5
+shot e03_excl_red_dark

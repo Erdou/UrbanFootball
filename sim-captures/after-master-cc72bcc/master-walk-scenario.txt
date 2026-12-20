@@ -1,0 +1,55 @@
+load
+shot 01-type
+key enter
+shot 01b-match-timer-question
+key enter
+shot 02-goalie-mode
+key enter
+shot 03-goalie-duration
+key enter
+shot 03q-warmup-question
+key enter
+shot 04-prestart-goalie
+key enter
+sleep 6
+shot 05-match-goalie
+hold esc
+shot 06-goalie-mode-3opt
+key esc
+shot 06b-after-back
+key enter 1.8
+shot 07-pause-resume
+key down
+shot 08-pause-save
+key down
+shot 09-pause-discard
+key up
+key enter
+shot 10-save-confirm
+key esc
+shot 10b-after-back
+key down
+key enter
+shot 11-discard-confirm
+key enter 0.35
+shot 12-discarded
+sleep 3
+load
+key enter
+key enter
+key down
+shot 13-goalie-mode-no
+key enter
+shot 13q-warmup-question
+key enter
+shot 14-prestart-nogoalie
+key enter
+sleep 6
+shot 15-match-nogoalie
+key enter 1.8
+key down
+key enter
+shot 16-save-confirm-nogoalie
+key enter 0.35
+shot 17-saved
+sleep 3

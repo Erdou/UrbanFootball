@@ -1,0 +1,14 @@
+TRACE periodStarted 1
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE periodEnded 1 final=false
+TRACE undoReset remaining=390 armed=false fired=false
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE undoReset remaining=390 armed=false fired=false
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE periodStarted 2
+TRACE undoReset remaining=388 armed=false fired=false
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE periodEnded 2 final=true
+TRACE undoReset remaining=360 armed=false fired=false
+TRACE reset remaining=420 undoOpen=true armed=false fired=false
+TRACE undoReset remaining=360 armed=false fired=false
