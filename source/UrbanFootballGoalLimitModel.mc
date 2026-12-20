@@ -20,8 +20,9 @@ module UrbanFootballGoalLimit {
 //   the mode closes, with the corrected score.
 // - Only a match in play or in its half-time break can end early; before kick-off nothing counts,
 //   and a match already over (time or limit) stays over.
-// - A match ended by the limit starts again only when a correction brings both scores back under N
-//   (goal disallowed). A match that ran its time never starts again.
+// - A match ended by the limit starts again when no team has N goals any more: a score correction
+//   (goal disallowed), or N raised above the score or turned off. A match that ran its time never
+//   starts again.
 class UrbanFootballGoalLimitModel {
 
     // Goals a team needs to end the match; 0 = off.
@@ -85,12 +86,15 @@ class UrbanFootballGoalLimitModel {
         return isReached(leftScore, rightScore, undoableGoalSide);
     }
 
-    // Should a match that is over start again? Only one ended by this rule, once both scores are back
-    // under the limit. Turning the limit off or raising it does not start a match again by itself:
-    // the view asks only after a score goes down.
+    // Should a match that is over start again? Only one ended by this rule, once no team has reached
+    // the limit any more: both scores under it, or the limit turned off. The view asks after a score
+    // goes down and after the limit changes.
     function shouldReopen(matchEndReason as Number, leftScore as Number, rightScore as Number) as Boolean {
-        if (!isEnabled() || matchEndReason != UrbanFootballMatch.END_REASON_GOAL_LIMIT) {
+        if (matchEndReason != UrbanFootballMatch.END_REASON_GOAL_LIMIT) {
             return false;
+        }
+        if (!isEnabled()) {
+            return true;
         }
         return leftScore < _goals && rightScore < _goals;
     }

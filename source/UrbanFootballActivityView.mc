@@ -232,9 +232,12 @@ class UrbanFootballActivityView extends WatchUi.View {
         return _matchTimer.isPeriodMode() || _matchTimer.isFinished();
     }
 
-    // Goals a team needs to end the match (0 = off). Applies to the match being played at once.
+    // Goals a team needs to end the match (0 = off). Applies to the match being played at once: a
+    // limit already reached ends it at the next check (same rule as a goal), and a limit raised above
+    // the score or turned off after a goal-limit end puts the match back on, like a score correction.
     function configureGoalLimit(goals) as Void {
         _goalLimit.setGoals(goals);
+        maybeReopenMatchAfterCorrection();
     }
 
     function getGoalLimit() {
@@ -279,8 +282,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         syncExclusionClock();
     }
 
-    // After a score goes down: a match the goal limit had ended goes on if both scores are now under
-    // the limit (goal disallowed), from where it stopped.
+    // After a score goes down or the limit changes: a match the goal limit had ended goes on if no
+    // team has reached the limit any more (goal disallowed, limit raised or off), from where it stopped.
     function maybeReopenMatchAfterCorrection() as Void {
         if (!_goalLimit.shouldReopen(_matchTimer.getEndReason(), scoreA, scoreB)) {
             return;
