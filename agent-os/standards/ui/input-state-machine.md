@@ -1,6 +1,6 @@
 ---
 name: Input State Machine
-description: Long-press detection, ESC/onBack consume flags, one action per short BACK press (no BACK hold), and dedupe patterns for Garmin key input
+description: Long-press detection, ESC/onBack consume flags, one action per short BACK press (no BACK hold), START on release during a timed period (hold = clock stoppage), and dedupe patterns for Garmin key input
 type: standard
 ---
 
@@ -49,6 +49,17 @@ The match screen delegate (`UrbanFootballActivityDelegate`) handles `onKeyPresse
 - Score Adjust Mode cannot be entered before kick-off (pre-start screen or warm-up): a hold there would otherwise leave an invisible mode that swallows START.
 
 Do not add per-mode consume flags for BACK on the match screen: every BACK use (new modes included) goes through `handleBackCommand`.
+
+## START on the Match Screen (clock stoppage)
+
+START keeps acting on its `onKey(PRESS_TYPE_ACTION)` everywhere, as it always has, except while a period of the match timer is played or stopped (`canStopMatchClock()` or a stoppage, recording, no Score Adjust Mode, no exclusion picker, no start or pause overlay). Then one press acts once, on its release, with the same rules as BACK:
+
+- `onKeyPressed(START)` records the press only when `shouldStartActOnRelease()`; otherwise it returns false and the press follows the usual path. A repeated `onKeyPressed` while the press is held keeps the first press time.
+- `onKey(START action)` while that press is down only records that it came; one right after its release (`START_ACTION_AFTER_RELEASE_MS`) is swallowed.
+- `onKeyReleased(START)`: under `START_SHORT_PRESS_MAX_MS` (700 ms) the usual START command runs (`runStartAction()` replays it as a `KeyEvent(KEY_ENTER, PRESS_TYPE_ACTION)`, so its code is not duplicated); from 700 ms it is a hold: stop or restart the match clock (`handleStartHold()`).
+- A release without a press seen on this screen (START pressed on the pause menu) does nothing; a press is lost when the screen was hidden since it went down or after `BACK_PRESS_MAX_MS`.
+- Without the match timer, nothing changes: a slow START press still pauses at once.
+- Unverified on hardware: whether the fenix 7 Pro lets a START hold reach the app; two-button touch watches likely keep the top-button hold for their controls menu.
 
 ## Long-Press Detection
 

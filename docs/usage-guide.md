@@ -47,7 +47,7 @@ Set **Left team color** and **Right team color** in Urban Football's app setting
 
 On watches with an AMOLED screen (for example Forerunner 965, 265 and 165, epix, Venu, fēnix 8 AMOLED), the watch can dim the screen into a low-power always-on mode. In that mode Garmin turns the screen off if an app lights up too much of it, so Urban Football switches the pre-start and match screens to a reduced black layout instead:
 
-- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey; with the [match timer](#match-timer) on, its line (period, break or full time, with the time left) replaces the game time, before kickoff too;
+- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey; with the [match timer](#match-timer) on, its line (period, break or full time, with the time left) replaces the game time, before kickoff too, and turns red while the [clock is stopped](#stopping-the-clock);
 - the goalie timer turns red in overtime;
 - running temporary exclusions, as small red countdowns under each team's score (the exclusion picker is not shown);
 - the time of day, if **Show time of day** is enabled.
@@ -60,6 +60,7 @@ This reduced screen is the same whatever the **Match screen theme**: even with *
 |---|---|
 | Start recording | Press **START** (center button) |
 | Pause recording | Press **START** again while recording |
+| Stop the match clock, keep recording | Hold **START** about 1 s during a half (match timer on, see [Stopping the Clock](#stopping-the-clock)) |
 
 On pause, a menu appears with five options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)) and **Matches**. Use UP/DOWN to navigate and START to confirm, or tap an option. **Matches** is the last row: one **UP** press from **Resume** reaches it, and a second one reaches **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
 
@@ -149,7 +150,7 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 - Each running exclusion shows its remaining time in red under the team's score, soonest first. When two countdowns do not fit side by side, they are stacked; when there is no room for that either (Venu Sq 2), the soonest one is shown with the number of other running exclusions, for example `0:32 +1`.
 - Up to **2 exclusions per team** run at the same time. A third one is refused with a double short buzz.
 - When an exclusion ends, the watch gives **three long buzzes**. Exclusions ending at nearly the same time are announced one after the other, and goalie overtime pulses wait until the alert is over.
-- Exclusions pause with the activity (like the goalie timer) and resume when you resume it. With the match timer on, they also stop during the half-time break and after full time. Saving or discarding the activity clears them, and so does starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
+- Exclusions pause with the activity (like the goalie timer) and resume when you resume it. With the match timer on, they also stop during the half-time break, while the [clock is stopped](#stopping-the-clock) and after full time. Saving or discarding the activity clears them, and so does starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 - While the picker is open, **START does not pause**; press it again once the picker is closed.
 - Holding DOWN is not used: on fenix, epix and Forerunner watches it opens the watch's own music controls.
 - Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10): hold the bottom button (Score Adjust Mode, where available), press the top button, then tap the team's half; or hold the screen, then tap. Exclusions are not available there when the touchscreen is disabled.
@@ -171,7 +172,7 @@ To review it, pause the activity and choose **Goals** in the pause menu:
 
 - One row per goal, oldest first. The **centre column** is the score after that goal; the **minute** sits on the side that scored (left team on the left, as on the match screen), and the scorer's number is brighter.
 - Minutes follow the football convention: the minute being played, so a goal at **12:03** on the game clock is shown as **13'**.
-- With the [match timer](#match-timer) on, minutes count the time played in the match, half-time break excluded: a goal 1:30 into the second half of a 2 × 45 match is **47'**. A goal entered during the break or after full time gets the last minute of the half or of the match (**45'**, **90'**).
+- With the [match timer](#match-timer) on, minutes count the time played in the match, half-time break excluded: a goal 1:30 into the second half of a 2 × 45 match is **47'**. A goal entered during the break or after full time gets the last minute of the half or of the match (**45'**, **90'**), and one entered while the [clock is stopped](#stopping-the-clock) gets the minute at which it stopped.
 - Scroll with **UP/DOWN** or by **swiping up/down**: each step moves one page and keeps the last row of the previous page on screen. A bar on the right edge shows where you are in a long list.
 - Press **BACK** or **START** (or swipe right) to go back to the pause menu.
 
@@ -208,9 +209,28 @@ With the match timer on, the game time line counts down instead:
 - During the break the line shows **Break** and the time left; the second half starts on its own when the break ends.
 - When the last period reaches zero the line shows **Full time**. The activity keeps recording and scores can still be changed until you pause and save.
 
-The match timer does not depend on the goalie timer: resetting or reconfiguring the goalie timer never touches it. The goalie timer, however, stops with the ball: it is frozen during the half-time break and after full time (no early warning or overtime pulse then), and runs again when the second half kicks off. Pausing the activity pauses the match timer (half or break), and resuming continues it where it stopped. Settings changed during a match apply to the next match.
+The match timer does not depend on the goalie timer: resetting or reconfiguring the goalie timer never touches it. The goalie timer, however, stops with the ball: it is frozen during the half-time break, while the [clock is stopped](#stopping-the-clock) and after full time (no early warning or overtime pulse then), and runs again when play does. Pausing the activity pauses the match timer (half or break), and resuming continues it where it stopped. Settings changed during a match apply to the next match.
 
 Temporary exclusions stop counting during the half-time break and after full time: the rest of an exclusion is served at the start of the second half, as with temporary dismissals in the laws of the game.
+
+### Stopping the Clock
+
+For an injury, a lost ball or a discussion, stop the match clock without pausing the activity:
+
+| Action | How |
+|---|---|
+| Stop the match clock | Hold **START** about 1 s during a half, then release it: one long vibration |
+| Restart it | Hold **START** about 1 s again: one shorter vibration |
+| Pause the activity | Press **START** briefly, as always (during a stoppage too) |
+
+- A press counts as a hold from 0.7 s. During a half, START acts when you release it, so the watch can tell a press from a hold: a short press pauses as soon as you let go. Everywhere else (no match timer, before kick-off, warm-up, half-time break, full time, Score Adjust Mode, exclusion picker) START acts as soon as you press it, as before.
+- While the clock is stopped, the match line reads **Stopped** with the time where it stopped, on an orange band (black band on monochrome Instinct watches); on the always-on screen of AMOLED watches it is red. The period number comes back when the clock restarts.
+- The activity keeps recording: time, distance and heart rate go on in Garmin Connect.
+- What follows play stops too: the [temporary exclusion](#temporary-exclusions) countdowns and the [goalie timer](#goalie-timer) (no early warning or overtime pulse meanwhile), to the millisecond, and they restart with the clock. The warning before the end of the half and the end-of-half alerts come later by as long as the stoppage lasted.
+- Goals still count during a stoppage, with the minute at which the clock stopped, and do not restart it. Undo, Score Adjust Mode, the exclusion picker and a goalie reset (**BACK**) work as usual; a goalie timer reset during the stoppage shows the full duration and starts when the clock restarts.
+- Pausing during a stoppage keeps it: after **Resume** the clock is still stopped until you hold START again. Starting a new match, saving or discarding ends it.
+- The clock can only be stopped during a half: not during the half-time break, after full time, before kick-off, or without the match timer (the count-up game time is the activity's own time). If the half ends while you are holding START, nothing happens (double short vibration).
+- Touchscreen watches with two buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10) may use a hold of the top button themselves (controls menu): there the stoppage may not be available.
 
 ### Match Alerts
 
@@ -276,7 +296,7 @@ All five physical buttons on the watch:
 
 | Button | Short Press | Long Press |
 |---|---|---|
-| **START** (center) | Start / pause recording | — |
+| **START** (center) | Start / pause recording | With the match timer, during a half: stop / restart the match clock |
 | **UP** (top-left) | +1 left score | Enter Score Adjust Mode |
 | **DOWN** (bottom-left) | +1 right score | — |
 | **BACK** (bottom-right) | Reset goalie timer | — |
@@ -359,4 +379,5 @@ For the full Garmin store listing with features and controls, see the [Store Lis
 - Touchscreen input can be disabled in the app settings if you prefer buttons only.
 - Button-triggered scores give a short vibration; screen taps do not.
 - The goalie timer pauses automatically when the activity is paused and resumes when you continue. The match timer does the same.
+- To stop only the match clock (injury, lost ball) and keep recording, hold START during a half instead of pressing it.
 - Maximum score per side is 99 in each match.
