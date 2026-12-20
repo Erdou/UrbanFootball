@@ -387,13 +387,14 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getInitialView() {
         _goalieSettingsReturnToMain = false;
-        var selectorView = new UrbanFootballEnvironmentView();
+        var selectorView = new UrbanFootballEnvironmentView(true);
         return [ selectorView, new UrbanFootballEnvironmentDelegate(self, selectorView) ];
     }
 
+    // Back from the next question: the environment already chosen is preselected.
     function openEnvironmentView() as Void {
         _goalieSettingsReturnToMain = false;
-        var selectorView = new UrbanFootballEnvironmentView();
+        var selectorView = new UrbanFootballEnvironmentView(_gpsEnabled);
         var selectorDelegate = new UrbanFootballEnvironmentDelegate(self, selectorView);
         WatchUi.switchToView(selectorView, selectorDelegate, WatchUi.SLIDE_IMMEDIATE);
     }
