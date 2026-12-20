@@ -1,0 +1,18 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+shot pre
+key enter
+sleep 3
+tap 80 150
+sleep 4
+tap 240 150
+sleep 4
+shot match
+key enter
+sleep 2
+shot pause

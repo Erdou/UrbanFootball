@@ -1,0 +1,19 @@
+load
+sleep 1
+shot s8v-no
+tap 256 240
+sleep 0.5
+shot s8v-1
+tap 256 240
+tap 256 240
+sleep 0.5
+shot s8v-3
+tap 64 240
+sleep 0.5
+shot s8v-2
+tap 260 102
+sleep 1
+shot s8v-pausemenu
+load
+sleep 1
+shot s8v-reload-2

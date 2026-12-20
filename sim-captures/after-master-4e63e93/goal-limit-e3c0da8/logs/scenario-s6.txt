@@ -1,0 +1,19 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 3
+key up
+sleep 4
+key up
+key enter
+sleep 4
+shot s6-pause
+key enter
+sleep 2
+shot s6-resumed
+sleep 3
+shot s6-resumed-b

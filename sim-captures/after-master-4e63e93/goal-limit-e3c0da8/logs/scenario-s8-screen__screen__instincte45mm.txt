@@ -1,0 +1,6 @@
+load
+sleep 1
+shot s8-no
+key up
+key up
+shot s8-2

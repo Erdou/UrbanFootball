@@ -1,0 +1,27 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+key enter
+sleep 3
+key up
+sleep 4
+key up
+sleep 5
+shot x2-fulltime
+key up
+sleep 4
+shot x2-third-goal
+hold up 1
+sleep 0.5
+key down
+sleep 7
+shot x2-still-over
+hold up 1
+sleep 0.5
+key down
+sleep 2
+shot x2-reopen

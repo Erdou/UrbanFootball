@@ -1,0 +1,23 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+key enter
+sleep 3
+key up
+sleep 62
+key down
+sleep 4
+shot idg-match
+key enter 2.5
+key up 1
+key up 1
+key enter 1.5
+shot idg-goals
+key esc 1.5
+key down 1
+key enter 1.5
+shot idg-matches

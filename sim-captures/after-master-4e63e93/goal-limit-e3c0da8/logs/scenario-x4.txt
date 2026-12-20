@@ -1,0 +1,21 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+shot x4-pre
+key enter
+sleep 64
+shot x4-overtime
+key up
+sleep 4
+key up
+sleep 14
+shot x4-fulltime
+hold up 1
+sleep 0.5
+key down
+sleep 6
+shot x4-reopened

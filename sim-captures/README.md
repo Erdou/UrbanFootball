@@ -523,3 +523,35 @@ head and on master 4e63e93, played one after the other on a loaded machine: goal
 within 3 s restoring the countdown (PR #21), later reset kept, Score Adjust, pause menu, "Save?". 4/10 captures pixel-identical;
 5 differ only inside the two running time lines (0 px elsewhere) and the reset capture by the simulator's 5 px shift while it
 vibrates. One lap on both. `owner-check`: the owner build offers 4 min, half-time, a 1 min break, then "Period 1/2: 02:00".
+
+`goal-limit-e3c0da8/`: "Goal limit" branch (claude/goal-limit, not a PR yet) at e3c0da8, up to date with master 4e63e93: the match
+ends when a team reaches N goals (No or 1 to 20, off by default). SDK 9.3.0, fresh simulator per run, no error in any app log.
+The four test-only patches (2-goal limit with traces, dark/low-power variant, limit screen at launch, owner default; never
+committed) match their checksums and each applies alone. All 71 targets compile; warnings 71 x fitScoreUnitLabel and 54 x launcher
+icon, identical target by target to the 71-target build of master eff6742's tree and to master 4e63e93 on the 4 targets built at
+the time (fenix7pro, fr965, instincte45mm, venusq2). `logs/` holds the scenarios as played and the condensed traces.
+Not conforming on instincte45mm (176 px) with the time of day shown: `instinct-pre-start-with-and-without-limit` shows the
+pre-start with 2 periods, the limit and the goalie timer (three lines plus the clock): the clock is drawn over the limit and goalie
+lines. With the limit alone (count-up) the goalie line and the clock touch, as they already do with 2 periods and the limit off;
+with the limit off in count-up the clock already overlaps the goalie line. instincte40mm and instinct3solar45mm were not rendered.
+Conforming elsewhere. `s1` (English and French): "Goal limit: 2" on the pre-start, 2nd goal gray for 3 s, then "Full time" with
+the goalie timer frozen, a goal entered after the end stamped at the end time, Score Adjust bringing both teams under 2 reopens
+the match (goalie resumes from its frozen value), next 2nd goal ends it again. `s2`: 2nd goal undone in its window, no end.
+`s3` (replayed as `s3c` with a shorter delay so that the second capture falls inside Score Adjust): no end while Score Adjust is
+open, end right after it closes; `s3b`: goal removed there, no end. `s4` (2 x 1:00, English and French): the reopened period
+resumes at 00:46 (finished time not counted), break, a goal during the break ends the match, no 2nd period afterwards. `s5`: time
+runs out inside the undo window: end by time, never reopened (first run: the goal landed 35 ms after the 60 s mark; replayed as
+`s5b` with the goal at 58.0 s). `s6`: pausing closes the window, the end arrives during the pause. `s7`: "New match" after the
+end restarts at 0-0 and ends again at 2-0. `s8`: the limit screen (same layout as "Goalie duration"; No, 1..20, floor and
+ceiling, START stores, BACK does not, value reloaded) on fenix7pro English/French, fr965, instincte45mm and by touch on venusq2.
+`s9`: fr965, venusq2, fenix7s (four lines plus the clock fit on 240 px). `s10`: dark theme; forced low-power drawing on fr965
+(no limit line on the pre-start, "Full time" in gray). `s11` (replayed as `s11c`: the request's delays put the second BACK 3.4 s
+after the first, outside the 3 s window): goalie reset undone across the end restores 408 s, frozen, then resumes after reopening.
+`id-*`: unpatched head against master 4e63e93, runs started together: fenix7pro and fr965 3/3 pixel-identical, 2 periods 2/2;
+instincte45mm and venusq2 2/3, the match capture differing only in the running seconds (`id-countup-differing-seconds`); `idg`:
+Goals and Matches screens after two goals, 3/3 in count-up and with 2 periods.
+`x1`: "Save?" opened during "Full time" and left: nothing resumes. `x2`: a 3rd goal for the team at the limit, then one removed
+(still 2): no reopening; a second removal reopens. `x3`: limit reached 2.4 s before the end of the 1st period: the break starts
+at 60 s, then the match ends 0.7 s later when the window closes. `x4` (vibration trace added locally, 1 min goalie timer): five
+600 ms pulses once after the end, no goalie overtime pulse during "Full time", one 800 ms pulse and the overtime pulses back
+after reopening. `owner-sheet`: French walk on fenix7pro for the owner build (head + limit 2 by default).

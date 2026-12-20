@@ -1,0 +1,3 @@
+71 × WARNING: <dev>: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+54 × WARNING: <dev>: The launcher icon (NxN) isn't compatible with the specified launcher icon size of the device '<dev>' (NxN). The image will be scaled to the target size.
+targets with no warning/error line: -
