@@ -4,7 +4,7 @@ app-lifecycle:
   app-as-coordinator:
     description: App owns all navigation and settings state; delegates communicate through it
   config-flow-return-flag:
-    description: Boolean flag determines back navigation target for goalie settings
+    description: Boolean flags determine back navigation target for goalie settings (setup, activity, pause menu)
   defensive-gps-mode:
     description: Double-applied GPS with capability checks, try/catch, SDK callback
   haptic-feedback-conventions:
