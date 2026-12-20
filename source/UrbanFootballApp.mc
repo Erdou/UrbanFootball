@@ -42,6 +42,9 @@ class UrbanFootballApp extends Application.AppBase {
     var _goaliePreAlertSeconds = 0;
     var _matchTheme = MATCH_THEME_LIGHT;
     var _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
+    // TEAM_COLOR_* of team 0 (left at kick-off) and team 1 (right at kick-off).
+    var _team0Color = TEAM_COLOR_NONE;
+    var _team1Color = TEAM_COLOR_NONE;
     // Answer to the "Warm-up?" setup question (No by default); read at the first START.
     var _warmUpEnabled = false;
 
@@ -121,6 +124,25 @@ class UrbanFootballApp extends Application.AppBase {
         } catch (ex) {
             _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
         }
+
+        _team0Color = loadTeamColor("leftTeamColor");
+        _team1Color = loadTeamColor("rightTeamColor");
+    }
+
+    // Monochrome watches ignore the setting: they cannot show the colors.
+    function loadTeamColor(propertyKey) {
+        if (!UrbanFootballMatchPalette.supportsTeamColors()) {
+            return TEAM_COLOR_NONE;
+        }
+        try {
+            var colorId = Application.Properties.getValue(propertyKey);
+            if ((colorId instanceof Toybox.Lang.Number) && colorId > TEAM_COLOR_NONE && colorId < TEAM_COLOR_COUNT) {
+                return colorId;
+            }
+        } catch (ex) {
+            // Missing or unreadable setting: no team color.
+        }
+        return TEAM_COLOR_NONE;
     }
 
     function onSettingsChanged() as Void {
@@ -172,6 +194,11 @@ class UrbanFootballApp extends Application.AppBase {
             return scorerIsLeft;
         }
         return false;
+    }
+
+    // TEAM_COLOR_* chosen for a team (0 = left at kick-off, 1 = right at kick-off).
+    function getTeamColor(team) {
+        return (team == 0) ? _team0Color : _team1Color;
     }
 
     function isWarmUpEnabled() {
