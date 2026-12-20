@@ -7,11 +7,13 @@ ball, discussion). Internal idea, no user request. Needs the match timer (#13).
 
 ## Decisions
 
-- **Gesture (owner's choice): hold START.** About a second (from 0.7 s) stops the clock, the same
-  again restarts it; a short press still pauses the activity. To be confirmed on the owner's
-  fēnix 7 Pro with a test build first: nothing proved yet that a START hold reaches the app. If it
-  does not, the fallback is Score Adjust Mode then START when no referee picker exists, or a
-  "Stop" entry at the end of the referee picker's START cycle (fouls card), confirmed by UP or DOWN.
+- **Gesture (owner's choice): hold START.** At 0.7 s, while START is still held, the clock stops
+  with one long buzz (so you know when to let go); the same again restarts it; a short press still
+  pauses the activity. Checked on the owner's fēnix 7 Pro with a test build: the hold reaches the
+  app (key pressed, then key released, nothing in between, no system menu even after 10 s) — « ça
+  m'a l'air nickel ». Two-button touch watches, whose top-button hold likely opens the controls
+  menu, get a fallback: a "Stop" entry at the end of the referee picker's START cycle (fouls card),
+  confirmed by UP, DOWN or a tap.
 - **Rejected:**
   - Score Adjust Mode then START (first proposal): START there is taken by the referee picker
     (fouls and exclusions) and its hint is invisible once the picker is open.

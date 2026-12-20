@@ -53,6 +53,12 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     var _startActionSeen = false;
     var _startReleasedAt = null;
     var _replayingStartAction = false;
+    // A hold acts as soon as it reaches START_SHORT_PRESS_MAX_MS, while START is still down: no key event
+    // comes during a hold, so a one-shot timer marks the threshold (the release still acts if it does not
+    // fire). Timer budget: with the refresh tick and the 3 s goal undo timer, at most 3 run at once
+    // (Score Adjust Mode and the start and pause overlays keep START on its usual path).
+    var _startHoldTimer = null;
+    var _startHoldActed = false;
     var _sessionNameGeneric = null;
     var _sessionNameIndoor = null;
     var _sessionNameOutdoor = null;
@@ -61,6 +67,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         BehaviorDelegate.initialize();
         _view = view;
         _pauseMenuTimer = new Timer.Timer();
+        _startHoldTimer = new Timer.Timer();
         _sessionNameGeneric = WatchUi.loadResource(Rez.Strings.sessionNameGeneric);
         _sessionNameIndoor = WatchUi.loadResource(Rez.Strings.sessionNameIndoor);
         _sessionNameOutdoor = WatchUi.loadResource(Rez.Strings.sessionNameOutdoor);
@@ -293,6 +300,15 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         var hiddenAt = _view.lastHiddenAt;
         return ((now - _startButtonDownAt) > BACK_PRESS_MAX_MS)
             || ((hiddenAt != null) && (hiddenAt >= _startButtonDownAt));
+    }
+
+    // START still down at the threshold: the hold acts now, so the vibration tells when to let go.
+    function onStartHoldThreshold() as Void {
+        if (_startButtonDownAt == null || _startHoldActed || isStartPressLost(System.getTimer())) {
+            return;
+        }
+        _startHoldActed = true;
+        handleStartHold();
     }
 
     // The usual START command, run on the release of a short press.
@@ -533,6 +549,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             }
             _startButtonDownAt = now;
             _startActionSeen = false;
+            _startHoldActed = false;
+            _startHoldTimer.stop();
+            _startHoldTimer.start(method(:onStartHoldThreshold), START_SHORT_PRESS_MAX_MS, false);
             return true;
         }
 
@@ -589,6 +608,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
                 // START acted on its onKey action (no period being played when it went down).
                 return false;
             }
+            _startHoldTimer.stop();
             if (isStartPressLost(now)) {
                 _startButtonDownAt = null;
                 return true;
@@ -597,7 +617,10 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             _startButtonDownAt = null;
             // If this press's onKey action has not come yet, it must not act again.
             _startReleasedAt = _startActionSeen ? null : now;
-            if (startShortPress) {
+            if (_startHoldActed) {
+                // The hold already acted when it reached the threshold.
+                _startHoldActed = false;
+            } else if (startShortPress) {
                 runStartAction();
             } else {
                 handleStartHold();

@@ -60,7 +60,7 @@ This reduced screen is the same whatever the **Match screen theme**: even with *
 |---|---|
 | Start recording | Press **START** (center button) |
 | Pause recording | Press **START** again while recording |
-| Stop the match clock, keep recording | Hold **START** about 1 s during a half (match timer on, see [Stopping the Clock](#stopping-the-clock)) |
+| Stop the match clock, keep recording | Hold **START** until it vibrates during a half (match timer on, see [Stopping the Clock](#stopping-the-clock)) |
 
 On pause, a menu appears with five options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)) and **Matches**. Use UP/DOWN to navigate and START to confirm, or tap an option. **Matches** is the last row: one **UP** press from **Resume** reaches it, and a second one reaches **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
 
@@ -219,11 +219,11 @@ For an injury, a lost ball or a discussion, stop the match clock without pausing
 
 | Action | How |
 |---|---|
-| Stop the match clock | Hold **START** about 1 s during a half, then release it: one long vibration |
-| Restart it | Hold **START** about 1 s again: one shorter vibration |
+| Stop the match clock | Hold **START** during a half until the watch vibrates (one long vibration, after 0.7 s), then let go |
+| Restart it | Hold **START** again until it vibrates (one shorter vibration) |
 | Pause the activity | Press **START** briefly, as always (during a stoppage too) |
 
-- A press counts as a hold from 0.7 s. During a half, START acts when you release it, so the watch can tell a press from a hold: a short press pauses as soon as you let go. Everywhere else (no match timer, before kick-off, warm-up, half-time break, full time, Score Adjust Mode, exclusion picker) START acts as soon as you press it, as before.
+- A press counts as a hold from 0.7 s: the clock stops (or restarts) at that moment, while you still hold START, and letting go afterwards does nothing more. During a half, a short press pauses as soon as you let go, so the watch can tell a press from a hold. Everywhere else (no match timer, before kick-off, warm-up, half-time break, full time, Score Adjust Mode, exclusion picker) START acts as soon as you press it, as before.
 - While the clock is stopped, the match line reads **Stopped** with the time where it stopped, on an orange band (black band on monochrome Instinct watches); on the always-on screen of AMOLED watches it is red. The period number comes back when the clock restarts.
 - The activity keeps recording: time, distance and heart rate go on in Garmin Connect.
 - What follows play stops too: the [temporary exclusion](#temporary-exclusions) countdowns and the [goalie timer](#goalie-timer) (no early warning or overtime pulse meanwhile), to the millisecond, and they restart with the clock. The warning before the end of the half and the end-of-half alerts come later by as long as the stoppage lasted.
