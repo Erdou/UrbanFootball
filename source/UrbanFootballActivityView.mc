@@ -49,6 +49,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     const MATCH_END_PULSES = 5;
     const MATCH_END_PULSE_MS = 600;
 
+    // Scores belong to teams: scoreA is team A, the team that kicks off on the left; scoreB is team B.
+    // Screen sides only come in through isTeamAOnSide() (see there).
     var scoreA = 0;
     var scoreB = 0;
     var goalieTimerStart = 0;
@@ -70,6 +72,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _lapFieldsHeldUntil = null;
     // Warm-up: the session records but the match (game clock, goalie timer, scoring) waits for kick-off.
     var _warmUpActive = false;
+    // True while team A plays on the right of the screen (half-time side switch); never set yet.
+    var _sidesSwitched = false;
     // When the view last left the screen (another screen, or a system overlay on top): a key press
     // that went down before then is no longer the match screen's.
     var lastHiddenAt = null;
@@ -92,14 +96,16 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Goalie time already run when a period ended, to the millisecond, so the countdown restarts
     // with the same sub-second phase after the break. Null unless frozen by the match timer.
     var _goalieFrozenElapsedMs = null;
-    var _scoreUndoSide = null;
+    // Team (true = team A) whose goal can still be undone; it keeps its score wherever it is drawn.
+    var _scoreUndoTeamA = null;
     var _scoreUndoExpiresAt = null;
     // Goalie time the cycle had run (ms) when the goal under undo restarted it; null if that goal did not.
     // Elapsed time rather than a clock reference, so the undo also works across a match timer freeze.
     var _scoreUndoGoalieElapsedMs = null;
     var _scoreUndoGoaliePreAlertArmed = false;
     var _scoreUndoGoaliePreAlertFired = false;
-    var _scoreAdjustModeSide = null;
+    // Team (true = team A) whose score Score Adjust Mode lowers.
+    var _scoreAdjustModeTeamA = null;
     var _scoreAdjustModeExpiresAt = null;
     var _exclusionPickerExpiresAt = null;
     var _pendingExclusionEndAlerts = 0;
@@ -556,15 +562,15 @@ class UrbanFootballActivityView extends WatchUi.View {
         _lastGoalieAlertAt = null;
     }
 
-    function startScoreUndoWindow(isLeft) as Void {
-        _scoreUndoSide = isLeft;
+    function startScoreUndoWindow(isTeamA) as Void {
+        _scoreUndoTeamA = isTeamA;
         _scoreUndoExpiresAt = System.getTimer() + SCORE_UNDO_WINDOW_MS;
         _scoreUndoGoalieElapsedMs = null;
         _scoreUndoTimer.start(method(:onScoreUndoEndTick), SCORE_UNDO_WINDOW_MS + 30, false);
     }
 
     function clearScoreUndoWindow() as Void {
-        _scoreUndoSide = null;
+        _scoreUndoTeamA = null;
         _scoreUndoExpiresAt = null;
         _scoreUndoGoalieElapsedMs = null;
         _scoreUndoTimer.stop();
@@ -580,23 +586,23 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
     }
 
-    function enterScoreAdjustMode(isLeft) as Void {
+    function enterScoreAdjustMode(isTeamA) as Void {
         clearScoreUndoWindow();
         clearExclusionPicker();
 
-        var selectedSide = isLeft;
-        if (selectedSide == null) {
-            selectedSide = true;
+        var selectedTeamA = isTeamA;
+        if (selectedTeamA == null) {
+            selectedTeamA = true;
         }
 
-        _scoreAdjustModeSide = selectedSide;
+        _scoreAdjustModeTeamA = selectedTeamA;
         _scoreAdjustModeExpiresAt = System.getTimer() + SCORE_ADJUST_MODE_TIMEOUT_MS;
         _scoreAdjustModeTimer.start(method(:onScoreAdjustModeEndTick), SCORE_ADJUST_MODE_TIMEOUT_MS + 30, false);
         WatchUi.requestUpdate();
     }
 
     function clearScoreAdjustMode() as Void {
-        _scoreAdjustModeSide = null;
+        _scoreAdjustModeTeamA = null;
         _scoreAdjustModeExpiresAt = null;
         _scoreAdjustModeTimer.stop();
     }
@@ -611,11 +617,11 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function switchScoreAdjustModeSide() as Void {
-        if (!isScoreAdjustModeActive() || _scoreAdjustModeSide == null) {
+        if (!isScoreAdjustModeActive() || _scoreAdjustModeTeamA == null) {
             return;
         }
 
-        _scoreAdjustModeSide = !_scoreAdjustModeSide;
+        _scoreAdjustModeTeamA = !_scoreAdjustModeTeamA;
         refreshScoreAdjustModeTimeout();
         WatchUi.requestUpdate();
     }
@@ -634,36 +640,38 @@ class UrbanFootballActivityView extends WatchUi.View {
         return (_scoreAdjustModeExpiresAt != null) && (System.getTimer() < _scoreAdjustModeExpiresAt);
     }
 
-    function isScoreAdjustModeLeftSide() {
-        return isScoreAdjustModeActive() && (_scoreAdjustModeSide != null) && _scoreAdjustModeSide;
+    // Team whose score Score Adjust Mode lowers: true for team A, null when the mode is off.
+    function getScoreAdjustModeTeamA() {
+        if (!isScoreAdjustModeActive()) {
+            return null;
+        }
+        return _scoreAdjustModeTeamA;
     }
 
-    function isScoreAdjustModeRightSide() {
-        return isScoreAdjustModeActive() && (_scoreAdjustModeSide != null) && !_scoreAdjustModeSide;
+    // Drawing: Score Adjust Mode highlights the selected team's score, on its side of the screen.
+    function isScoreAdjustModeOnSide(isLeftSide) {
+        return isScoreAdjustModeActive() && (_scoreAdjustModeTeamA != null) && (_scoreAdjustModeTeamA == isTeamAOnSide(isLeftSide));
     }
 
     function isScoreUndoWindowActive() {
         return (_scoreUndoExpiresAt != null) && (System.getTimer() < _scoreUndoExpiresAt);
     }
 
-    function shouldHighlightLeftScore() {
-        return isScoreUndoWindowActive() && (_scoreUndoSide != null) && _scoreUndoSide;
+    // Drawing: the undo window grays the score of the team that just scored, on its side of the screen.
+    function shouldHighlightScoreOnSide(isLeftSide) {
+        return isScoreUndoTeam(isTeamAOnSide(isLeftSide));
     }
 
-    function shouldHighlightRightScore() {
-        return isScoreUndoWindowActive() && (_scoreUndoSide != null) && !_scoreUndoSide;
-    }
-
-    function isScoreUndoSide(isLeft) {
-        return isScoreUndoWindowActive() && (_scoreUndoSide != null) && (_scoreUndoSide == isLeft);
+    function isScoreUndoTeam(isTeamA) {
+        return isScoreUndoWindowActive() && (_scoreUndoTeamA != null) && (_scoreUndoTeamA == isTeamA);
     }
 
     function undoLastScoreIncrease() {
-        if (!isScoreUndoWindowActive() || _scoreUndoSide == null) {
+        if (!isScoreUndoWindowActive() || _scoreUndoTeamA == null) {
             return false;
         }
 
-        if (_scoreUndoSide) {
+        if (_scoreUndoTeamA) {
             if (scoreA > 0) {
                 scoreA -= 1;
                 goalTimeline.removeLatestGoal(true);
@@ -682,16 +690,17 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     // Mirrors a real scoreboard change into the goal timeline: increases are stamped with
-    // the current game time, decreases remove that side's latest goal.
-    function recordScoreChange(isLeft, change) as Void {
+    // the current game time, decreases remove that team's latest goal. The timeline's "left"
+    // goals are team A's.
+    function recordScoreChange(isTeamA, change) as Void {
         if (change > 0) {
             var gameTimeMs = getGoalGameTimeMs(Activity.getActivityInfo());
             for (var i = 0; i < change; i += 1) {
-                goalTimeline.addGoal(isLeft, gameTimeMs);
+                goalTimeline.addGoal(isTeamA, gameTimeMs);
             }
         } else {
             for (var i = 0; i < -change; i += 1) {
-                goalTimeline.removeLatestGoal(isLeft);
+                goalTimeline.removeLatestGoal(isTeamA);
             }
         }
     }
@@ -913,10 +922,11 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
     }
 
-    function startExclusion(isLeft, durationMs) {
+    // The exclusion model's "left" entries are team A's.
+    function startExclusion(isTeamA, durationMs) {
         clearExclusionPicker();
         syncExclusionClock();
-        return _exclusions.add(isLeft, durationMs, System.getTimer());
+        return _exclusions.add(isTeamA, durationMs, System.getTimer());
     }
 
     // Single place deciding whether exclusion countdowns run (match clock stoppages can join here).
@@ -1183,10 +1193,22 @@ class UrbanFootballActivityView extends WatchUi.View {
         return PAUSE_ANIMATION_DURATION_MS;
     }
 
-    // Colors belong to teams, not sides: team 0 kicks off on the left. A half-time side switch
-    // only has to change this mapping (and move the scores) for the colors to follow the teams.
+    // The only mapping between screen sides and teams. Scores, colors, exclusions, the goal timeline,
+    // the undo window, Score Adjust Mode, the goalie reset on a conceded goal and the FIT fields belong
+    // to teams: team A (team 0, scoreA, the "left" entries of the models and FIT fields) kicks off on the
+    // left. Only the edges deal with sides: input (buttons, taps, exclusion picker) and drawing (match
+    // and always-on screens) translate them here, so switching sides only changes _sidesSwitched.
+    function isTeamAOnSide(isLeftSide) {
+        return isLeftSide != _sidesSwitched;
+    }
+
+    // Team playing on a side of the screen: 0 = team A, 1 = team B.
     function getTeamOnSide(isLeft) {
-        return isLeft ? 0 : 1;
+        return isTeamAOnSide(isLeft) ? 0 : 1;
+    }
+
+    function getScoreOnSide(isLeftSide) {
+        return isTeamAOnSide(isLeftSide) ? scoreA : scoreB;
     }
 
     // [left, right] team colors for the match screen, or null when neither team has one.
@@ -1258,8 +1280,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         var rightExclusionText = null;
         if (activityStarted && exclusionsEnabled) {
             var now = System.getTimer();
-            leftExclusionText = joinExclusionTexts(formatExclusionTexts(_exclusions.list(true, now)));
-            rightExclusionText = joinExclusionTexts(formatExclusionTexts(_exclusions.list(false, now)));
+            leftExclusionText = joinExclusionTexts(formatExclusionTexts(_exclusions.list(isTeamAOnSide(true), now)));
+            rightExclusionText = joinExclusionTexts(formatExclusionTexts(_exclusions.list(isTeamAOnSide(false), now)));
         }
         var clockText = null;
         if (showTimeOfDay) {
@@ -1282,8 +1304,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             height,
             clockTime.min,
             activityStarted,
-            scoreA,
-            scoreB,
+            getScoreOnSide(true),
+            getScoreOnSide(false),
             leftExclusionText,
             rightExclusionText,
             titleText,
@@ -1341,20 +1363,20 @@ class UrbanFootballActivityView extends WatchUi.View {
             if (gameTimeText == null) {
                 gameTimeText = formatGameLine(formatGameTime(activityInfo));
             }
-            var toggleLeftScore = isScoreAdjustModeLeftSide();
-            var toggleRightScore = isScoreAdjustModeRightSide();
+            var toggleLeftScore = isScoreAdjustModeOnSide(true);
+            var toggleRightScore = isScoreAdjustModeOnSide(false);
             var exclusionRows = null;
             if (app.areExclusionsEnabled()) {
                 var now = System.getTimer();
                 exclusionRows = [
-                    formatExclusionTexts(_exclusions.list(true, now)),
-                    formatExclusionTexts(_exclusions.list(false, now))
+                    formatExclusionTexts(_exclusions.list(isTeamAOnSide(true), now)),
+                    formatExclusionTexts(_exclusions.list(isTeamAOnSide(false), now))
                 ];
                 if (isExclusionPickerActive()) {
                     // Teams that can still take an exclusion are highlighted; the prompt replaces the game line.
                     gameTimeText = formatExclusionPickerLine(app.getExclusionDurationMs());
-                    toggleLeftScore = _exclusions.canAdd(true);
-                    toggleRightScore = _exclusions.canAdd(false);
+                    toggleLeftScore = _exclusions.canAdd(isTeamAOnSide(true));
+                    toggleRightScore = _exclusions.canAdd(isTeamAOnSide(false));
                 } else if (isScoreAdjustModeActive() && _exclusionScoreAdjustHint != null) {
                     // Reminder: in Score Adjust Mode, START opens the exclusion picker.
                     gameTimeText = _exclusionScoreAdjustHint;
@@ -1368,10 +1390,10 @@ class UrbanFootballActivityView extends WatchUi.View {
                 _heartRateRenderer,
                 hrValue,
                 _footIcon,
-                scoreA,
-                scoreB,
-                shouldHighlightLeftScore(),
-                shouldHighlightRightScore(),
+                getScoreOnSide(true),
+                getScoreOnSide(false),
+                shouldHighlightScoreOnSide(true),
+                shouldHighlightScoreOnSide(false),
                 toggleLeftScore,
                 toggleRightScore,
                 gameTimeText,

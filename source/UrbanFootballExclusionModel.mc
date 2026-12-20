@@ -1,6 +1,8 @@
 import Toybox.Lang;
 
 // Running temporary exclusions (sin-bin countdowns) for both teams.
+// isLeft names a team: true for team A, the team that kicks off on the left. The activity view maps
+// screen sides to teams (UrbanFootballActivityView.isTeamAOnSide), so a side switch needs nothing here.
 //
 // Interface for the coordinator (the activity view) and for future features:
 // - add(isLeft, durationMs, nowMs): start one exclusion; false when the team already has MAX_PER_SIDE.

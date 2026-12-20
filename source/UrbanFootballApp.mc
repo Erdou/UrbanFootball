@@ -315,13 +315,15 @@ class UrbanFootballApp extends Application.AppBase {
     }
 
     // Goalie rotation rule: the wearer's team changes goalie after each goal it concedes,
-    // so only a goal for the other side restarts the goalie countdown.
-    function doesGoalResetGoalieTimer(scorerIsLeft) {
+    // so only a goal for the other team restarts the goalie countdown. "My team: left / right score"
+    // names a team, the one that kicks off on that side: team A on the left (see
+    // UrbanFootballActivityView.isTeamAOnSide), so the rule follows it after a side switch.
+    function doesGoalResetGoalieTimer(scorerIsTeamA) {
         if (_goalieResetOnConcede == GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT) {
-            return !scorerIsLeft;
+            return !scorerIsTeamA;
         }
         if (_goalieResetOnConcede == GOALIE_RESET_ON_CONCEDE_MY_TEAM_RIGHT) {
-            return scorerIsLeft;
+            return scorerIsTeamA;
         }
         return false;
     }

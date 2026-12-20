@@ -1,7 +1,8 @@
 using Toybox.Lang;
 
 // Ordered record of the goals currently on the scoreboard: which side scored and the
-// game time (activity timer, pauses excluded) at that moment.
+// game time (activity timer, pauses excluded) at that moment. "Left" names a team: team A, the
+// team that kicks off on the left (see UrbanFootballActivityView.isTeamAOnSide).
 //
 // It holds no drawing code so the pause-menu timeline and a future end-of-match screen
 // can share it. It mirrors the score: a goal is added on every real score increase and the
