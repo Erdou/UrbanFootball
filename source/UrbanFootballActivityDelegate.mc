@@ -56,9 +56,14 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     // A hold acts as soon as it reaches START_SHORT_PRESS_MAX_MS, while START is still down: no key event
     // comes during a hold, so a one-shot timer marks the threshold (the release still acts if it does not
     // fire). Timer budget: with the refresh tick and the view's undo timer, at most 3 run at once
-    // (Score Adjust Mode and the start and pause overlays keep START on its usual path).
+    // (Score Adjust Mode and the start and pause overlays, until their timers have fired, keep START on
+    // its usual path; entering Score Adjust Mode while START is held closes the undo window first).
     var _startHoldTimer = null;
     var _startHoldActed = false;
+    // Watches without UP and DOWN buttons (Venu, vivoactive, Approach S50/S7x, D2 Air X10) keep START
+    // exactly as before: their top-button hold is the system's controls menu. Their clock stoppage
+    // will come with the referee picker of the fouls card.
+    var _startHoldAvailable = false;
     var _sessionNameGeneric = null;
     var _sessionNameIndoor = null;
     var _sessionNameOutdoor = null;
@@ -68,6 +73,8 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         _view = view;
         _pauseMenuTimer = new Timer.Timer();
         _startHoldTimer = new Timer.Timer();
+        var buttons = System.getDeviceSettings().inputButtons;
+        _startHoldAvailable = ((buttons & System.BUTTON_INPUT_UP) != 0) && ((buttons & System.BUTTON_INPUT_DOWN) != 0);
         _sessionNameGeneric = WatchUi.loadResource(Rez.Strings.sessionNameGeneric);
         _sessionNameIndoor = WatchUi.loadResource(Rez.Strings.sessionNameIndoor);
         _sessionNameOutdoor = WatchUi.loadResource(Rez.Strings.sessionNameOutdoor);
@@ -219,6 +226,12 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         if (_view.isScoreAdjustModeActive()) {
             _view.clearScoreAdjustMode();
         } else {
+            // A START press still down gives way to Score Adjust Mode: its hold timer stops (timer
+            // budget) and its release does nothing.
+            if (_startButtonDownAt != null) {
+                _startHoldTimer.stop();
+                _startHoldActed = true;
+            }
             _view.enterScoreAdjustMode(true);
         }
         WatchUi.requestUpdate();
@@ -301,12 +314,16 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
 
     // True when a START press now waits for its release: a period of the match timer is being played
     // or stopped, so a hold can stop or restart its clock.
+    // Too Many Timers is a fatal error that cannot be caught: the hold timer may only start when at most
+    // the refresh tick and the undo timer run. Hence the pending checks, which also cover the few
+    // milliseconds between the end of Score Adjust Mode or of the start overlay and their timer firing.
     function shouldStartActOnRelease() {
-        return (_view.canStopMatchClock() || (_view.isMatchClockStopped() && _view.isRecording))
-            && !_view.isScoreAdjustModeActive()
+        return _startHoldAvailable
+            && (_view.canStopMatchClock() || (_view.isMatchClockStopped() && _view.isRecording))
+            && !_view.isScoreAdjustModePending()
             && !_view.isExclusionPickerActive()
             && !_view.isPauseAnimationActive()
-            && !_view.isStartAnimationActive();
+            && !_view.isStartAnimationTimerPending();
     }
 
     // Same rule as a BACK press: a START press is lost when the match screen was hidden since it went

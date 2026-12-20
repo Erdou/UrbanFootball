@@ -87,6 +87,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _matchFullTimeLabel = null;
     var _matchStoppedLabel = null;
     var _startAnimationUntil = null;
+    // True from triggerStartAnimation() until its timer has fired (30 ms after the overlay ends).
+    var _startAnimationTimerPending = false;
     var _pauseAnimationUntil = null;
     var _lastGoalieAlertAt = null;
     var _goaliePreAlertArmed = false;
@@ -769,6 +771,16 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
     }
 
+    // The start overlay's timer has not fired yet (it runs a little past the overlay itself).
+    function isStartAnimationTimerPending() {
+        return _startAnimationTimerPending;
+    }
+
+    // Score Adjust Mode is on, or has just timed out and its timer has not fired yet.
+    function isScoreAdjustModePending() {
+        return _scoreAdjustModeExpiresAt != null;
+    }
+
     function isScoreAdjustModeActive() {
         return (_scoreAdjustModeExpiresAt != null) && (System.getTimer() < _scoreAdjustModeExpiresAt);
     }
@@ -1287,6 +1299,7 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function triggerStartAnimation() as Void {
         _startAnimationUntil = System.getTimer() + START_ANIMATION_DURATION_MS;
+        _startAnimationTimerPending = true;
         _startAnimationTimer.start(method(:onStartAnimationEndTick), START_ANIMATION_DURATION_MS + 30, false);
         WatchUi.requestUpdate();
     }
@@ -1349,6 +1362,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function onStartAnimationEndTick() as Void {
+        _startAnimationTimerPending = false;
         WatchUi.requestUpdate();
     }
 

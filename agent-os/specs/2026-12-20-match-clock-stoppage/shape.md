@@ -11,9 +11,10 @@ ball, discussion). Internal idea, no user request. Needs the match timer (#13).
   with one long buzz (so you know when to let go); the same again restarts it; a short press still
   pauses the activity. Checked on the owner's fēnix 7 Pro with a test build: the hold reaches the
   app (key pressed, then key released, nothing in between, no system menu even after 10 s) — « ça
-  m'a l'air nickel ». Two-button touch watches, whose top-button hold likely opens the controls
-  menu, get a fallback: a "Stop" entry at the end of the referee picker's START cycle (fouls card),
-  confirmed by UP, DOWN or a tap.
+  m'a l'air nickel ». Watches without UP/DOWN buttons (detected with `inputButtons`), whose
+  top-button hold opens the controls menu, keep START exactly as before in this change; their
+  stoppage will be a "Stop" entry at the end of the referee picker's START cycle (fouls card),
+  confirmed by a tap, added by whichever of the two branches is merged second.
 - **Rejected:**
   - Score Adjust Mode then START (first proposal): START there is taken by the referee picker
     (fouls and exclusions) and its hint is invisible once the picker is open.

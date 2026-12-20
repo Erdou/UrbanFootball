@@ -250,7 +250,7 @@ For an injury, a lost ball or a discussion, stop the match clock without pausing
 - Stopping or restarting the clock keeps the 3-second [undo](#undo) of the last goal, exclusion or goalie reset: undoing a reset made just before the stop puts back the countdown where it would have stopped, and undoing one made during the stoppage puts back the stopped value.
 - Pausing during a stoppage keeps it: after **Resume** the clock is still stopped until you hold START again. Starting a new match, saving or discarding ends it.
 - The clock can only be stopped during a half: not during the half-time break, after full time, before kick-off, or without the match timer (the count-up game time is the activity's own time). If the half ends while you are holding START, nothing happens (double short vibration).
-- Touchscreen watches with two buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10) may use a hold of the top button themselves (controls menu): there the stoppage may not be available.
+- Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10) use a hold of the top button themselves (controls menu): the clock stoppage is not available there for now, and START works exactly as before.
 
 ### Match Alerts
 
