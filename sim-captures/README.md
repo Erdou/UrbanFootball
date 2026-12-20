@@ -401,3 +401,18 @@ second visible row is one font size smaller than on master for "Discard", "Goals
 two rows are visible in the simulator, so a selected third row, "Settings" included, is drawn off screen.
 `-settings-row-instincte45mm`: on the monochrome watch the Settings row opens the Yes / No question directly.
 `-pause-menu-walk-french-clock-fenix7pro`: the walk in French with the clock, unpatched build.
+
+`team-colors-settings-51f66ae-*`: the same branch at 51f66ae, after the fix of the SETTINGS crash (7e7ac85) and of the row font
+(51f66ae). Same scenarios as for 9e4ec93, builds without any diagnostic change, app logs free of errors in every run. All 71
+manifest targets compile with master 379dc40's warnings, target by target.
+`-french-clock-fenix7pro`, `-warm-up-fenix7pro`, `-dark-theme-french-fenix7pro`, `-touch-venu2`, `-touch-french-venusq2`: as
+their `9e4ec93-diagfix-*` counterparts; the screens are pixel-identical apart from the clock and the running timers.
+`-french-clock-owner-sheet-fenix7pro`: the ten steps of the French flow, enlarged.
+`-goalie-extras-french-fenix7pro`: pre-alert 30 s and rotation forced locally, with trace lines (logs in `-logs`): same results
+as on 9e4ec93 with the diagnostic change.
+`-always-on-fr965`: top, low-power drawing forced by a local patch (lit pixels 5.2-6.0 %, mean luminance 2.2-2.8 %, computed
+from the captures); bottom, real Always-On on the unpatched build with the Screen Heat Map: 1.91 %, 1.55 %, 1.60 %, burn-in NO.
+`-pause-menu-walk-vs-master-*`: branch above, master below. instincte45mm: b01-b11 pixel-identical to master. German fenix7s:
+b01-b10 pixel-identical, b11 differs by the "more rows" arrow only, "Einstellungen" is reduced in b12 and b14 only. fenix7pro and
+fr965: b01-b10 pixel-identical, then the arrow, the sixth row and the scrolling.
+`-settings-row-instincte45mm`: the Settings row on the monochrome watch; "Matches" is back at master's size.
