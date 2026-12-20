@@ -60,10 +60,9 @@ already has it), a screen that opens by itself at full time.
   count-up game time keeps running). Goals entered after the end stay in the last period. The
   summary only reads state when the confirmation opens, so a match that resumes after a score
   correction needs nothing from it.
-- **Half-time side swap**: the summary counts goals by the side stamped in the timeline. A swap that
-  moves the scores must keep the timeline consistent (entries swapped, or a per-period side mapping
-  the summary can use); otherwise the period rows would be wrong (the safety net hides them only when
-  the totals disagree).
+- **Sides**: left and right are the sides of the screen for the whole match (the owner dropped the
+  half-time side swap card on 20/12/2026); the summary counts goals by the side stamped in the
+  timeline. A future side swap would have to keep the timeline consistent with the scores it moves.
 - **Foul counter**: could add one row to the summary later; nothing is reserved for it.
 
 ## Standards Applied
