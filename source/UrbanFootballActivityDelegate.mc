@@ -244,10 +244,13 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             || ((hiddenAt != null) && (hiddenAt >= _backButtonDownAt));
     }
 
-    // The single action of one short BACK press or swipe right: close the open mode; otherwise kick
-    // off after the warm-up, or reset the goalie timer.
+    // The single action of one short BACK press or swipe right: before the first START, go back to
+    // the setup questions; otherwise close the open mode, kick off after the warm-up, or reset the
+    // goalie timer.
     function handleBackCommand() as Void {
-        if (_view.isScoreAdjustModeActive()) {
+        if (_view.isPreStart()) {
+            returnToSetup();
+        } else if (_view.isScoreAdjustModeActive()) {
             _view.clearScoreAdjustMode();
             WatchUi.requestUpdate();
         } else if (_view.isExclusionPickerActive()) {
@@ -256,6 +259,15 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             kickOff();
         } else {
             handleBackReset();
+        }
+    }
+
+    // Pre-start screen: back to the last setup question to change an answer. Nothing is recorded yet,
+    // so nothing else changes (no kick-off, no goalie reset, no vibration).
+    function returnToSetup() as Void {
+        var baseApp = Application.getApp();
+        if (baseApp instanceof UrbanFootballApp) {
+            (baseApp as UrbanFootballApp).returnToSetupFromPreStart();
         }
     }
 

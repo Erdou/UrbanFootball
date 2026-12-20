@@ -345,6 +345,17 @@ class UrbanFootballApp extends Application.AppBase {
         WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
+    // BACK on the pre-start screen (before the first START): back to the last setup question, with
+    // the answers given so far preselected. BACK keeps going up the questions from there, and the
+    // answers confirmed on the way forward again are the ones the match uses (openMainView()).
+    function returnToSetupFromPreStart() as Void {
+        _goalieSettingsReturnToMain = false;
+        var view = new UrbanFootballWarmUpModeView(_warmUpEnabled);
+        var delegate = new UrbanFootballWarmUpModeDelegate(self, view);
+        delegate.ignoreBackPressInProgress();
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
     // Back to the previous setup question.
     function handleBackFromWarmUpMode() as Void {
         if (_goalieTimerEnabled) {
