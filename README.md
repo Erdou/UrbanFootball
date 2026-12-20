@@ -30,7 +30,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Light or dark theme for the live match screen (light by default)
 - Goal timeline: every goal is stamped with the game time (undo and score corrections included) and listed by minute, with the running score, from the pause menu (**Goals**)
 - AMOLED always-on support: when an AMOLED watch dims the screen into its low-power mode, the match screen switches to a reduced black layout that stays within Garmin's burn-in limits (MIP watches are unaffected)
-- Optional team colors: each team's half of the score area takes the color chosen for it in the settings (none by default; color watches only)
+- Optional team colors: each team's half of the score area takes the color chosen for it, on the watch from **Colors** in the pause menu or in the settings (none by default, remembered between sessions; color watches only)
 
 ## Quick Start
 1. Install prerequisites: Java, Garmin Connect IQ SDK, developer key.
@@ -68,6 +68,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `ESC` short press: reset goalie timer
 - `ESC` long press: open goalie timer configuration
 - Pause menu → **Goals**: goal timeline (`UP`/`DOWN` or swipe to scroll, `BACK` to return)
+- Pause menu → **Colors**: `UP`/`DOWN` choose the left or right team, `START` opens its colors, `UP`/`DOWN` then `START` (or a tap) picks one, `BACK` returns without change
 
 ## Project Structure
 - `source/`: app logic (`UrbanFootballApp`, views, delegates, renderers)

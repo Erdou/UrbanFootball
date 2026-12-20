@@ -30,7 +30,7 @@ Only the live match screen changes: the setup, pre-start, and pause screens are 
 
 ### Team Colors
 
-Set **Left team color** and **Right team color** in Urban Football's app settings in Connect IQ to see at a glance which team plays on which side. Each list offers **None** (default), **White**, **Black**, **Red**, **Orange**, **Yellow**, **Green**, **Sky blue**, **Blue**, **Purple**, and **Pink**.
+Give each team a color to see at a glance which team plays on which side: on the watch, from **Colors** in the pause menu (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch)), or with **Left team color** and **Right team color** in Urban Football's app settings in Connect IQ. Both places offer **None** (default), **White**, **Black**, **Red**, **Orange**, **Yellow**, **Green**, **Sky blue**, **Blue**, **Purple**, and **Pink**, and they share the same setting: a color chosen on the watch shows in the phone settings, and the other way round.
 
 - On the live match screen, each team's half of the score area, from the edge of the screen to the ball icon, takes the team's color. The score is drawn in black or white, whichever reads best on that color.
 - On the light theme, white, yellow, and sky blue get a gray edge; on the dark theme, black and blue get a light gray edge, so every color stands out from the background.
@@ -38,8 +38,22 @@ Set **Left team color** and **Right team color** in Urban Football's app setting
 - The heart rate gauge, ball icon, game time, goalie timer, exclusion countdowns, and clock keep the theme's colors.
 - With **None** on both sides, the screen looks exactly as before. You can also color one team only.
 - The watch applies new colors as soon as it receives the updated settings, even mid-match. Colors appear on the live match screen only.
-- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) cannot show colors: the settings have no effect there.
+- Colors are remembered from one session to the next.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) cannot show colors: their pause menu has no **Colors** row, and the settings have no effect there.
 - The reduced always-on screen of AMOLED watches (see below) never shows team colors.
+
+#### Choosing Colors on the Watch
+
+1. Pause the activity (**START**), then select **Colors**, the last row of the pause menu (one **UP** press from **Resume**), and press **START**, or tap it.
+2. The **Colors** screen shows two rows: **Left** and **Right**, each with the team's color and its name. Press **UP**/**DOWN** to choose a side and **START** to change it, or tap the side.
+3. The list of colors opens on the team's current color, in the middle of the screen, with the colors before and after it above and below. Press **UP**/**DOWN**, or swipe up/down, to move through the list (it loops: after **Pink** comes **None**). Press **START** to pick the color in the middle, or tap any color shown.
+4. Back on the **Colors** screen, the right side is selected, so setting both teams reads left then right. Press **BACK** (or swipe right) to return to the pause menu.
+
+- **BACK** in the list of colors keeps the team's color as it was.
+- The new colors show on the match screen as soon as you resume, in the light or dark theme.
+- **Left** and **Right** are the sides of the match screen: the color belongs to the team playing on that side.
+- On watches without UP/DOWN buttons (Venu, vívoactive, Approach S70/S72…), tap the side, then tap the color, or swipe to it and press the top button.
+- On AMOLED watches, if the screen dims into its always-on mode while the **Colors** screen is open, the screen turns dim gray with thin color rings, like the reduced match screen.
 
 ### Always-On Screen (AMOLED Watches)
 
@@ -59,7 +73,7 @@ This reduced screen is the same whatever the **Match screen theme**: even with *
 | Start recording | Press **START** (center button) |
 | Pause recording | Press **START** again while recording |
 
-On pause, a menu appears with five options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)) and **Matches**. Use UP/DOWN to navigate and START to confirm, or tap an option. **Matches** is the last row: one **UP** press from **Resume** reaches it, and a second one reaches **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
+On pause, a menu appears with six options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)), **Matches** and **Colors** (the [team colors](#choosing-colors-on-the-watch)). Use UP/DOWN to navigate and START to confirm, or tap an option. **Colors** is the last row: one **UP** press from **Resume** reaches it, a second one reaches **Matches**, and a third one **Goals**. Monochrome Instinct watches have no **Colors** row: there **Matches** is the last row, one **UP** press from **Resume**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
 
 ### Scoring
 
@@ -213,6 +227,11 @@ All five physical buttons on the watch:
 | **UP / DOWN** in exclusion picker | Exclude left / right team | — |
 | **UP/DOWN** in goal timeline | Scroll one page | — |
 | **BACK/START** in goal timeline | Back to pause menu | — |
+| **UP/DOWN** in Colors | Choose the left or right side | — |
+| **START** in Colors | Open the list of colors of that side | — |
+| **UP/DOWN** in the list of colors | Previous / next color | — |
+| **START** in the list of colors | Pick the color in the middle | — |
+| **BACK** in Colors / list of colors | Back to the pause menu / to Colors (no change) | — |
 
 ---
 
@@ -225,6 +244,7 @@ After pausing, the pause menu offers:
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
 - **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 - **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
+- **Colors** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch)); not on monochrome Instinct watches.
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
 
@@ -245,7 +265,7 @@ Play several matches in a row without stopping the recording: each match keeps i
 ### Starting a New Match
 
 1. At the end of a match, press **START** to pause.
-2. Select **Matches** (one **UP** press from **Resume**) and press **START**, or tap it.
+2. Select **Matches** (two **UP** presses from **Resume**; one on monochrome Instinct watches) and press **START**, or tap it.
 3. The match list opens. Press **START**, or tap the green **+** next to it.
 4. The **New match?** screen asks for confirmation. Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
 
