@@ -74,18 +74,35 @@ class UrbanFootballPreStartRenderer {
         } else if (hasExtraLine) {
             lift = lowest - (height - UrbanFootballLayout.scaleY(MATCH_LINE_BOTTOM_MARGIN, height));
         }
+        // The icon stops at the top of the screen. When the goal limit line still leaves the lines
+        // running into the clock or the bottom edge (smallest screens: Instinct with the time of day),
+        // the title gives its place to them; without that line the layout stays as it always was.
+        var linesLift = lift;
+        var showTitle = true;
         if (lift > iconY) {
+            if (goalLimitY != null) {
+                var firstLineY = (matchY != null) ? matchY : goalLimitY;
+                var maxLinesLift = iconY + (firstLineY - titleY);
+                if (linesLift > maxLinesLift) {
+                    linesLift = maxLinesLift;
+                }
+                showTitle = false;
+            } else {
+                linesLift = iconY;
+            }
             lift = iconY;
         }
         if (lift > 0) {
             iconY -= lift;
             titleY -= lift;
-            goalieY -= lift;
+        }
+        if (linesLift > 0) {
+            goalieY -= linesLift;
             if (matchY != null) {
-                matchY -= lift;
+                matchY -= linesLift;
             }
             if (goalLimitY != null) {
-                goalLimitY -= lift;
+                goalLimitY -= linesLift;
             }
         }
 
@@ -98,7 +115,9 @@ class UrbanFootballPreStartRenderer {
             dc.drawBitmap(iconX, iconY, footIcon);
         }
 
-        UrbanFootballLayout.drawFittedText(dc, centerX, titleY, Graphics.FONT_MEDIUM, title, width, height);
+        if (showTitle) {
+            UrbanFootballLayout.drawFittedText(dc, centerX, titleY, Graphics.FONT_MEDIUM, title, width, height);
+        }
 
         if (matchY != null) {
             UrbanFootballLayout.drawFittedText(dc, centerX, matchY, Graphics.FONT_SMALL, matchTimeText, width, height);

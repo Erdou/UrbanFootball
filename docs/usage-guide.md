@@ -250,7 +250,7 @@ Match alerts take priority over goalie overtime pulses: the goalie pulses pause 
 A common rule when teams rotate: the match stops as soon as one team has scored a set number of goals, or when the time is up, whichever comes first. Set **Goal limit (0 = off)** in Urban Football's app settings in Connect IQ to that number of goals (1–20). It is **off by default** (0); while off, the app behaves and looks exactly as before. The limit is remembered between sessions and applies to every match, new matches of the same activity included.
 
 - It works with or without the [match timer](#match-timer): with it, the match ends at the limit or at full time, whichever comes first; without it, the match is "first to N goals".
-- Before kick-off, the pre-start screen reminds you of it, for example **Goal limit: 2**, under the match timer line. Nothing shows it on the match screen.
+- Before kick-off, the pre-start screen reminds you of it, for example **Goal limit: 2**, under the match timer line. On the smallest screens (Instinct with the time of day shown), the app name above it makes room for it when the lines would not fit otherwise. Nothing shows it on the match screen.
 - Changing it during a match applies to that match at once: if a team already has that many goals, the match ends.
 
 ### When a Team Reaches the Limit
