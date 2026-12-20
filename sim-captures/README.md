@@ -210,3 +210,23 @@ of day, and master 314d9c6 for comparison. Luminance: pre-start 1.84 %, warm-up 
 2.72 % at 0-0 and 2.15 % at 1-1; master gives the same figures for pre-start and match; burn-in state NO everywhere.
 Not shown: the "No" path, pixel-identical to master 314d9c6 on fenix7pro (18/19 screens) and fr965 (17/19) apart from the
 brief saved/discarded screens and the known goalie-timer digit after leaving the goalie settings.
+
+`back-goalie-reset-*`: branch `claude/back-goalie-reset-fix` (card "BACK resets the goalie timer by mistake"). Instrumented runs
+compare master 314d9c6 with the fix f2ee730, both with the sub-session's `instr` probe applied locally (never committed); the
+branch head e2ff6ad (master f5123aa merged) has the same match delegate. SDK 9.3.0, one fresh simulator per run.
+`-f2ee730-fenix7pro-score-adjust-picker-goalie-menu`: short BACK, Score Adjust + BACK, exclusion picker + BACK, three long BACK
+presses with BACK out of the goalie menu. Master resets the goalie timer four times (the intended short BACK, leaving Score
+Adjust, the first long press, the first return from the goalie menu); the fix resets it once, on the short BACK only.
+`-f2ee730-fenix7pro-pause-menu`: BACK from the pause menu, the match list and Goals. On master the first BACK out of the pause
+menu resets the goalie timer (06:58 on resume); with the fix it keeps counting (06:51).
+`-f2ee730-venu2-venusq2`: right swipe (one reset on both builds), bottom button short press (one reset on both), bottom button
+held. On venusq2 master resets at the long press before opening the goalie menu; the fix opens it without a reset. On venu2 the
+held button raises onMenu instead (Score Adjust opens and closes on the same press, on master and on the fix alike).
+`-f2ee730-extra-checks-fenix7pro`: fix only: picker closed with BACK while an exclusion runs; goalie menu, duration sub-screen,
+BACK twice, then Cancel; with "My team: left score" set locally, conceded goal (07:00), undo (06:49), Score Adjust + BACK (no reset).
+`-f2ee730-logs/`: the complete probe logs of each run (`DBG <ms>` lines: MAIN onKeyPressed / onBack / onKeyReleased, GOALIE_RESET,
+OPEN_GOALIE_CONFIG, the synthetic bench SYNTH_* that replays both callback orders). The simulator only ever delivered the order
+pressed, onBack, released for a real button press; the other order is covered by the synthetic bench (master 7/12, fix 12/12).
+`-e2ff6ad-walk-after-long-back-master-f5123aa-vs-fix`: screen 06b of the 19-screen walk (long BACK, then BACK out of the goalie
+menu): match before, master f5123aa (06:58, reset at the long press), fix e2ff6ad (06:51, no reset). The other 18 screens are
+pixel-identical. This is the "known goalie-timer digit" difference noted in earlier comparisons.

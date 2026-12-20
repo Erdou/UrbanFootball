@@ -1,0 +1,92 @@
+DBG 23058 SWITCH goalieMenu returnToMain=false
+DBG 24066 GOALIE_MENU onKey ENTER type=2
+DBG 25087 SWITCH main resetTimer=true goalie=420
+DBG 27100 MAIN onKeyPressed DOWN adj=false pick=false down=null goalie=420 resets=0
+DBG 27100 MAIN onKey DOWN type=2
+DBG 27101 MAIN onKeyReleased DOWN BEFORE adj=false pick=false down=null goalie=420 resets=0
+DBG 27101 SYNTH armed
+DBG 27101 MAIN onKeyReleased DOWN AFTER adj=false pick=false down=null goalie=420 resets=0
+DBG 28618 MAIN onKeyPressed ENTER adj=false pick=false down=null goalie=420 resets=0
+DBG 28619 MAIN onKey ENTER type=2
+DBG 28625 MAIN onKeyReleased ENTER BEFORE adj=false pick=false down=null goalie=420 resets=0
+DBG 28625 MAIN onKeyReleased ENTER AFTER adj=false pick=false down=null goalie=420 resets=0
+DBG 30087 SYNTH ADJ_PBR begin goalie=419
+DBG 30091 MAIN onKeyPressed ESC adj=true pick=false down=null goalie=419 resets=0
+DBG 30092 MAIN onBack BEFORE adj=true pick=false down=30092 goalie=419 resets=0
+DBG 30092 MAIN onBack AFTER adj=true pick=false down=30092 goalie=419 resets=0
+DBG 30092 MAIN onKeyReleased ESC BEFORE adj=true pick=false down=30092 goalie=419 resets=0
+DBG 30092 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=419 resets=0
+DBG 30092 SYNTH ADJ_PBR PASS resets=0/0 configOpens=0/0 modeClosed=true goalie=419
+DBG 31089 SYNTH ADJ_PRB begin goalie=418
+DBG 31089 MAIN onKeyPressed ESC adj=true pick=false down=null goalie=418 resets=0
+DBG 31089 MAIN onKeyReleased ESC BEFORE adj=true pick=false down=31089 goalie=418 resets=0
+DBG 31089 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=418 resets=0
+DBG 31089 MAIN onBack BEFORE adj=false pick=false down=null goalie=418 resets=0
+DBG 31089 MAIN onBack AFTER adj=false pick=false down=null goalie=418 resets=0
+DBG 31090 SYNTH ADJ_PRB PASS resets=0/0 configOpens=0/0 modeClosed=true goalie=418
+DBG 32088 SYNTH PICK_PBR begin goalie=417
+DBG 32088 MAIN onKeyPressed ESC adj=false pick=true down=null goalie=417 resets=0
+DBG 32088 MAIN onBack BEFORE adj=false pick=true down=32088 goalie=417 resets=0
+DBG 32088 MAIN onBack AFTER adj=false pick=true down=32088 goalie=417 resets=0
+DBG 32088 MAIN onKeyReleased ESC BEFORE adj=false pick=true down=32088 goalie=417 resets=0
+DBG 32088 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=417 resets=0
+DBG 32088 SYNTH PICK_PBR PASS resets=0/0 configOpens=0/0 modeClosed=true goalie=417
+DBG 33088 SYNTH PICK_PRB begin goalie=416
+DBG 33088 MAIN onKeyPressed ESC adj=false pick=true down=null goalie=416 resets=0
+DBG 33088 MAIN onKeyReleased ESC BEFORE adj=false pick=true down=33088 goalie=416 resets=0
+DBG 33088 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=416 resets=0
+DBG 33088 MAIN onBack BEFORE adj=false pick=false down=null goalie=416 resets=0
+DBG 33089 MAIN onBack AFTER adj=false pick=false down=null goalie=416 resets=0
+DBG 33089 SYNTH PICK_PRB PASS resets=0/0 configOpens=0/0 modeClosed=true goalie=416
+DBG 34087 SYNTH SHORT_PBR begin goalie=415
+DBG 34090 MAIN onKeyPressed ESC adj=false pick=false down=null goalie=415 resets=0
+DBG 34090 MAIN onBack BEFORE adj=false pick=false down=34090 goalie=415 resets=0
+DBG 34090 MAIN onBack AFTER adj=false pick=false down=34090 goalie=415 resets=0
+DBG 34090 MAIN onKeyReleased ESC BEFORE adj=false pick=false down=34090 goalie=415 resets=0
+DBG 34090 GOALIE_RESET n=1 remainingBefore=415
+DBG 34090 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=420 resets=1
+DBG 34090 SYNTH SHORT_PBR PASS resets=1/1 configOpens=0/0 modeClosed=true goalie=420
+DBG 35088 SYNTH SHORT_PRB begin goalie=420
+DBG 35088 MAIN onKeyPressed ESC adj=false pick=false down=null goalie=420 resets=1
+DBG 35088 MAIN onKeyReleased ESC BEFORE adj=false pick=false down=35088 goalie=420 resets=1
+DBG 35088 GOALIE_RESET n=2 remainingBefore=420
+DBG 35091 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=420 resets=2
+DBG 35091 MAIN onBack BEFORE adj=false pick=false down=null goalie=420 resets=2
+DBG 35091 MAIN onBack AFTER adj=false pick=false down=null goalie=420 resets=2
+DBG 35091 SYNTH SHORT_PRB PASS resets=1/1 configOpens=0/0 modeClosed=true goalie=420
+DBG 36091 SYNTH FOREIGN_R begin goalie=419
+DBG 36091 MAIN onKeyReleased ESC BEFORE adj=false pick=false down=null goalie=419 resets=2
+DBG 36091 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=419 resets=2
+DBG 36091 SYNTH FOREIGN_R PASS resets=0/0 configOpens=0/0 modeClosed=true goalie=419
+DBG 37088 SYNTH SWIPE_B begin goalie=418
+DBG 37088 MAIN onBack BEFORE adj=false pick=false down=null goalie=418 resets=2
+DBG 37088 GOALIE_RESET n=3 remainingBefore=418
+DBG 37092 MAIN onBack AFTER adj=false pick=false down=null goalie=420 resets=3
+DBG 37095 SYNTH SWIPE_B PASS resets=1/1 configOpens=0/0 modeClosed=true goalie=420
+DBG 38088 SYNTH LONG_PB_R begin goalie=419
+DBG 38088 MAIN onKeyPressed ESC adj=false pick=false down=null goalie=419 resets=3
+DBG 38088 MAIN onBack BEFORE adj=false pick=false down=38088 goalie=419 resets=3
+DBG 38088 MAIN onBack AFTER adj=false pick=false down=38088 goalie=419 resets=3
+DBG 39087 MAIN onKeyReleased ESC BEFORE adj=false pick=false down=38088 goalie=419 resets=3
+DBG 39090 OPEN_GOALIE_CONFIG n=1 (synthetic, no switch)
+DBG 39090 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=418 resets=3
+DBG 39090 SYNTH LONG_PB_R PASS resets=0/0 configOpens=1/1 modeClosed=true goalie=418
+DBG 40087 SYNTH SWIPE_AFTER_LONG_PB_R begin goalie=418
+DBG 40088 MAIN onBack BEFORE adj=false pick=false down=null goalie=417 resets=3
+DBG 40088 GOALIE_RESET n=4 remainingBefore=417
+DBG 40088 MAIN onBack AFTER adj=false pick=false down=null goalie=420 resets=4
+DBG 40088 SYNTH SWIPE_AFTER_LONG_PB_R PASS resets=1/1 configOpens=0/0 modeClosed=true goalie=420
+DBG 41087 SYNTH LONG_P_RB begin goalie=420
+DBG 41088 MAIN onKeyPressed ESC adj=false pick=false down=null goalie=419 resets=4
+DBG 42088 MAIN onKeyReleased ESC BEFORE adj=false pick=false down=41088 goalie=418 resets=4
+DBG 42088 OPEN_GOALIE_CONFIG n=2 (synthetic, no switch)
+DBG 42088 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=418 resets=4
+DBG 42088 MAIN onBack BEFORE adj=false pick=false down=null goalie=418 resets=4
+DBG 42088 MAIN onBack AFTER adj=false pick=false down=null goalie=418 resets=4
+DBG 42088 SYNTH LONG_P_RB PASS resets=0/0 configOpens=1/1 modeClosed=true goalie=418
+DBG 43088 SYNTH SWIPE_AFTER_LONG_P_RB begin goalie=417
+DBG 43088 MAIN onBack BEFORE adj=false pick=false down=null goalie=417 resets=4
+DBG 43088 GOALIE_RESET n=5 remainingBefore=417
+DBG 43088 MAIN onBack AFTER adj=false pick=false down=null goalie=420 resets=5
+DBG 43088 SYNTH SWIPE_AFTER_LONG_P_RB PASS resets=1/1 configOpens=0/0 modeClosed=true goalie=420
+DBG 44087 SYNTH DONE pass=12 fail=0

@@ -1,0 +1,33 @@
+DBG 22985 SWITCH goalieMenu returnToMain=false
+DBG 24001 GOALIE_MENU onKey ENTER type=2
+DBG 25011 SWITCH main resetTimer=true goalie=420
+DBG 27025 MAIN onKeyPressed ENTER adj=false pick=false down=null goalie=420 resets=0
+DBG 27033 MAIN onKey ENTER type=2
+DBG 27040 MAIN onKeyReleased ENTER BEFORE adj=false pick=false down=null goalie=420 resets=0
+DBG 27041 MAIN onKeyReleased ENTER AFTER adj=false pick=false down=null goalie=420 resets=0
+DBG 36040 MAIN onKeyPressed ESC adj=false pick=false down=null goalie=411 resets=0
+DBG 36040 MAIN onBack BEFORE adj=false pick=false down=36040 goalie=411 resets=0
+DBG 36040 GOALIE_RESET n=1 remainingBefore=411
+DBG 36041 MAIN onBack AFTER adj=false pick=false down=36040 goalie=420 resets=1
+DBG 37249 MAIN onKeyReleased ESC BEFORE adj=false pick=false down=36040 goalie=419 resets=1
+DBG 37249 OPEN_GOALIE_CONFIG n=1
+DBG 37250 SWITCH goalieMenu returnToMain=true
+DBG 37250 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=419 resets=1
+DBG 39779 GOALIE_MENU onKey ENTER type=2
+DBG 40987 SWITCH goalieMenu returnToMain=true
+DBG 43663 GOALIE_MENU onBack
+DBG 43663 SWITCH main resetTimer=false goalie=413
+DBG 43673 MAIN onKeyReleased ESC BEFORE adj=false pick=false down=null goalie=413 resets=1
+DBG 43673 GOALIE_RESET n=2 remainingBefore=413
+DBG 43673 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=420 resets=2
+DBG 49313 MAIN onKeyPressed ESC adj=false pick=false down=null goalie=415 resets=2
+DBG 49314 MAIN onBack BEFORE adj=false pick=false down=49314 goalie=415 resets=2
+DBG 49315 MAIN onBack AFTER adj=false pick=false down=49314 goalie=415 resets=2
+DBG 50523 MAIN onKeyReleased ESC BEFORE adj=false pick=false down=49314 goalie=414 resets=2
+DBG 50523 OPEN_GOALIE_CONFIG n=2
+DBG 50527 SWITCH goalieMenu returnToMain=true
+DBG 50527 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=414 resets=2
+DBG 52930 GOALIE_MENU onKey DOWN type=2
+DBG 53934 GOALIE_MENU onKey DOWN type=2
+DBG 55133 GOALIE_MENU onKey ENTER type=2
+DBG 55133 SWITCH main resetTimer=false goalie=409
