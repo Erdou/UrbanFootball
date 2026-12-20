@@ -1,0 +1,29 @@
+DBG 23066 SWITCH goalieMenu returnToMain=false
+DBG 24073 GOALIE_MENU onKey ENTER type=2
+DBG 27120 SWITCH main resetTimer=true warmUp=false goalie=420
+DBG 29140 MAIN onKeyPressed ENTER adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 29142 MAIN onKey ENTER type=2
+DBG 29146 MAIN onKeyReleased ENTER BEFORE adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 29154 MAIN onKeyReleased ENTER AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 33412 MAIN onKeyPressed ESC adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 33413 MAIN onBack BEFORE adj=false pick=false warmUp=true down=33413 goalie=420 resets=0
+DBG 33413 MAIN onBack AFTER adj=false pick=false warmUp=true down=33413 goalie=420 resets=0
+DBG 34627 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=33413 goalie=420 resets=0
+DBG 34628 OPEN_GOALIE_CONFIG n=1
+DBG 34628 SWITCH goalieMenu returnToMain=true
+DBG 34641 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 37258 GOALIE_MENU onBack
+DBG 37259 SWITCH main resetTimer=false warmUp=true goalie=420
+DBG 37518 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 37518 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 43722 MAIN onKeyPressed ESC adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 43723 MAIN onBack BEFORE adj=false pick=false warmUp=true down=43723 goalie=420 resets=0
+DBG 43723 MAIN onBack AFTER adj=false pick=false warmUp=true down=43723 goalie=420 resets=0
+DBG 44925 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=43723 goalie=420 resets=0
+DBG 44926 OPEN_GOALIE_CONFIG n=2
+DBG 44926 SWITCH goalieMenu returnToMain=true
+DBG 44926 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 47355 GOALIE_MENU onBack
+DBG 47356 SWITCH main resetTimer=false warmUp=true goalie=420
+DBG 47622 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 47622 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0

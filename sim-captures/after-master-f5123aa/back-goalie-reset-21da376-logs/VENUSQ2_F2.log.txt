@@ -1,0 +1,23 @@
+DBG 22996 SWITCH goalieMenu returnToMain=false
+DBG 24012 GOALIE_MENU onKey ENTER type=2
+DBG 25030 SWITCH main resetTimer=true goalie=420
+DBG 27042 MAIN onKeyPressed ENTER adj=false pick=false down=null goalie=420 resets=0
+DBG 27042 MAIN onKey ENTER type=2
+DBG 27047 MAIN onKeyReleased ENTER BEFORE adj=false pick=false down=null goalie=420 resets=0
+DBG 27047 MAIN onKeyReleased ENTER AFTER adj=false pick=false down=null goalie=420 resets=0
+DBG 36711 MAIN onBack BEFORE adj=false pick=false down=null goalie=411 resets=0
+DBG 36711 GOALIE_RESET n=1 remainingBefore=411
+DBG 36719 MAIN onBack AFTER adj=false pick=false down=null goalie=420 resets=1
+DBG 44341 MAIN onKeyPressed ESC adj=false pick=false down=null goalie=413 resets=1
+DBG 44341 MAIN onBack BEFORE adj=false pick=false down=44341 goalie=413 resets=1
+DBG 44341 MAIN onBack AFTER adj=false pick=false down=44341 goalie=413 resets=1
+DBG 44344 MAIN onKeyReleased ESC BEFORE adj=false pick=false down=44341 goalie=413 resets=1
+DBG 44344 GOALIE_RESET n=2 remainingBefore=413
+DBG 44348 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=420 resets=2
+DBG 52160 MAIN onKeyPressed ESC adj=false pick=false down=null goalie=413 resets=2
+DBG 52165 MAIN onBack BEFORE adj=false pick=false down=52160 goalie=413 resets=2
+DBG 52165 MAIN onBack AFTER adj=false pick=false down=52160 goalie=413 resets=2
+DBG 53370 MAIN onKeyReleased ESC BEFORE adj=false pick=false down=52160 goalie=411 resets=2
+DBG 53370 OPEN_GOALIE_CONFIG n=1
+DBG 53370 SWITCH goalieMenu returnToMain=true
+DBG 53372 MAIN onKeyReleased ESC AFTER adj=false pick=false down=null goalie=411 resets=2

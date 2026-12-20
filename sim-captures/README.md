@@ -272,3 +272,34 @@ below the team panels.
 (pre-start 1.84 %, match 2.72 % at 0-0, 2.15 % at 1-1); the block is shifted by the per-minute anti-burn-in offset.
 Not shown: the "No" path walk, pixel-identical to master f5123aa on fenix7pro (19/19 screens) and on fr965 (17/19; the goalie
 digit after leaving the goalie settings and the brief "Activity saved" screen differ).
+
+`back-goalie-reset-21da376-*` (in `after-master-f5123aa/`): second round of the BACK fix, head 21da376 with the sub-session's
+`instr2` probe applied locally. `-venu2-back-hold`: holding the bottom button on venu2 raises onMenu; Score Adjust now stays open
+after the release (v4), the picker opens (v5), a left exclusion starts (v6), a second hold reopens Score Adjust (v7) and a short
+BACK closes it without a goalie reset (v8); two resets in all (swipe, short press). `-venusq2-fenix7pro`: venusq2 (two resets,
+hold opens the goalie menu without a reset), the fenix7pro main scenario (one reset, the intended short BACK) and BACK out of the
+pause menu (no reset). `-logs/`: the complete probe logs; the synthetic bench gives 12/12. The clean 19-screen walk of 21da376 on
+fenix7pro is pixel-identical to e2ff6ad (19/19).
+
+## after-master-379dc40
+
+`back-goalie-reset-7f02801-*`: third round of the BACK fix after `master` reached 379dc40 (PR #6 warm-up merged): head 7f02801
+against master 379dc40, both with the sub-session's `instr3` probe applied locally (never committed). SDK 9.3.0, one fresh
+simulator per run, app logs without errors.
+`-warm-up-stray-kick-off-fenix7pro`: warm-up, long BACK (goalie menu), then BACK held 0.25 s like a human press. On master the
+release lands on the warm-up screen after the menu has closed and kicks off by itself (`KICKOFF n=1`, match screen at k2); the
+same press out of the goalie menu during the match resets the goalie timer. With the fix the release is ignored: the warm-up
+keeps running (00:10, 00:13, 00:20, 00:23), no kick-off, no reset.
+`-warm-up-fenix7pro`: the sub-session's scenario with instant BACK clicks: goalie menu and pause menu from the warm-up, kick-off,
+short BACK, Score Adjust + BACK, goalie menu + BACK. Master: one kick-off, three goalie resets, and one kickOff() call without
+effect on the release that follows the pause-menu BACK; fix: one kick-off, one reset (the intended short BACK).
+`-warm-up-venu2`: on both builds a right swipe during the warm-up does nothing, the bottom button kicks off once and a swipe during
+the match resets once; after the bottom-button hold Score Adjust stays open only with the fix (master closes it on the release and
+the next short BACK then resets).
+`-extra-checks-fenix7pro`: fix only: warm-up, pause, Resume, short BACK (one kick-off); with "My team: left score" set locally,
+conceded goal (07:00), undo (restored), Score Adjust + BACK (no reset).
+`-logs/`: the complete probe logs (`KICKOFF`, `GOALIE_RESET`, `OPEN_GOALIE_CONFIG`, MAIN callbacks with the warm-up state, and the
+19-case synthetic bench: master 12/19, fix 19/19). A real button press was always delivered as pressed, onBack, released.
+Not shown: the clean walk with the "Warm-up?" question answered No (21 screens, fenix7pro) is pixel-identical between master
+379dc40 and 7f02801 except the goalie digit after leaving the goalie menu (master 06:58, fix 06:51: the bug itself) and the brief
+"Activity discarded" screen; the sub-session's PIXEL scenario is identical on 10/10 screens.
