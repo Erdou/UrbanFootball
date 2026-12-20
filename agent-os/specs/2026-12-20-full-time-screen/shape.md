@@ -51,7 +51,8 @@ already has it), a screen that opens by itself at full time.
 - Stable layout: room for two period rows is always reserved and the stack is anchored at the top,
   so on one watch the question, the score and the time line keep the same place and fonts on every
   summary (count-up match, break, full time, New match?); the reserved rows stay empty when there is
-  nothing to show. The first render centred the stack and sized it for the rows present: the title
+  nothing to show; the time line is sized for the wider of itself and "Match 9 · 00:00", so later
+  matches keep the fonts of the first one. The first render centred the stack and sized it for the rows present: the title
   was tiny with two periods, and without periods the stack sat mid-screen next to the save icon.
 - Font sets are tried best first ([question, score, small]): the question keeps FONT_TINY longest,
   then the score shrinks (NUMBER_MILD, LARGE, MEDIUM), then the small lines (TINY, XTINY), last the
