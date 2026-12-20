@@ -107,16 +107,14 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
     }
 
-    // isTeamA: the team whose score changes (true = team A, the team that kicked off on the left).
-    // Buttons and taps name a side of the screen: they go through _view.isTeamAOnSide() first.
-    function adjustScore(isTeamA, delta, withVibration) {
+    function adjustScore(isLeft, delta, withVibration) {
         // Ignore scoring inputs on the pre-start screen.
         if (!_view.activityStarted || !_view.isRecording) {
             return;
         }
 
         if (_view.isScoreUndoWindowActive()) {
-            if (delta > 0 && _view.isScoreUndoTeam(isTeamA)) {
+            if (delta > 0 && _view.isScoreUndoSide(isLeft)) {
                 if (_view.undoLastScoreIncrease()) {
                     vibrate(25, 60);
                 }
@@ -125,9 +123,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             return;
         }
 
-        var previousScore = isTeamA ? _view.scoreA : _view.scoreB;
+        var previousScore = isLeft ? _view.scoreA : _view.scoreB;
 
-        if (isTeamA) {
+        if (isLeft) {
             _view.scoreA += delta;
             if (_view.scoreA < 0) {
                 _view.scoreA = 0;
@@ -143,17 +141,17 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             }
         }
 
-        var updatedScore = isTeamA ? _view.scoreA : _view.scoreB;
+        var updatedScore = isLeft ? _view.scoreA : _view.scoreB;
         if (updatedScore == previousScore) {
             return;
         }
 
         _view.syncScoreToFit();
-        _view.recordScoreChange(isTeamA, updatedScore - previousScore);
+        _view.recordScoreChange(isLeft, updatedScore - previousScore);
 
         if (delta > 0) {
-            _view.startScoreUndoWindow(isTeamA);
-            maybeResetGoalieTimerOnGoal(isTeamA);
+            _view.startScoreUndoWindow(isLeft);
+            maybeResetGoalieTimerOnGoal(isLeft);
         }
 
         if (withVibration) {
@@ -162,15 +160,14 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         WatchUi.requestUpdate();
     }
 
-    function maybeResetGoalieTimerOnGoal(scorerIsTeamA) as Void {
-        // Optional rotation rule (app setting): a conceded goal sends a new goalie in. The rule names
-        // a team, not a side of the screen.
+    function maybeResetGoalieTimerOnGoal(scorerIsLeft) as Void {
+        // Optional rotation rule (app setting): a conceded goal sends a new goalie in.
         if (!_view.goalieTimerEnabled) {
             return;
         }
 
         var baseApp = Application.getApp();
-        if (baseApp instanceof UrbanFootballApp && (baseApp as UrbanFootballApp).doesGoalResetGoalieTimer(scorerIsTeamA)) {
+        if (baseApp instanceof UrbanFootballApp && (baseApp as UrbanFootballApp).doesGoalResetGoalieTimer(scorerIsLeft)) {
             _view.resetGoalieTimerForConcededGoal();
         }
     }
@@ -191,8 +188,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         if (_view.isScoreAdjustModeActive()) {
             _view.clearScoreAdjustMode();
         } else {
-            // The left score is selected first, whichever team plays there.
-            _view.enterScoreAdjustMode(_view.isTeamAOnSide(true));
+            _view.enterScoreAdjustMode(true);
         }
         WatchUi.requestUpdate();
     }
@@ -202,11 +198,8 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             return;
         }
 
-        var selectedTeamA = _view.getScoreAdjustModeTeamA();
-        if (selectedTeamA == null) {
-            return;
-        }
-        adjustScore(selectedTeamA, -1, withVibration);
+        var selectedLeft = _view.isScoreAdjustModeLeftSide();
+        adjustScore(selectedLeft, -1, withVibration);
         _view.refreshScoreAdjustModeTimeout();
         WatchUi.requestUpdate();
     }
@@ -313,10 +306,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         WatchUi.requestUpdate();
     }
 
-    // isLeftSide: the side of the screen picked (UP or the left half = left).
-    function startExclusionFromPicker(isLeftSide) as Void {
+    function startExclusionFromPicker(isLeft) as Void {
         var app = Application.getApp() as UrbanFootballApp;
-        if (_view.startExclusion(_view.isTeamAOnSide(isLeftSide), app.getExclusionDurationMs())) {
+        if (_view.startExclusion(isLeft, app.getExclusionDurationMs())) {
             vibrateProfiles([new Attention.VibeProfile(100, 200)]);
         } else {
             // This team already has the maximum number of exclusions running.
@@ -408,7 +400,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
 
         if (_view.isScoreUndoWindowActive()) {
             var tappedLeftScore = x < width / 2;
-            if (_view.isScoreUndoTeam(_view.isTeamAOnSide(tappedLeftScore))) {
+            if (_view.isScoreUndoSide(tappedLeftScore)) {
                 if (_view.undoLastScoreIncrease()) {
                     vibrate(25, 60);
                 }
@@ -417,7 +409,11 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
 
-        adjustScore(_view.isTeamAOnSide(x < width / 2), 1, false);
+        if (x < width / 2) {
+            adjustScore(true, 1, false);
+        } else {
+            adjustScore(false, 1, false);
+        }
 
         return true;
     }
@@ -493,7 +489,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             } else if (_view.isExclusionPickerActive()) {
                 startExclusionFromPicker(true);
             } else {
-                adjustScore(_view.isTeamAOnSide(true), 1, false);
+                adjustScore(true, 1, false);
             }
             return true;
         }
@@ -504,7 +500,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             } else if (_view.isExclusionPickerActive()) {
                 startExclusionFromPicker(false);
             } else {
-                adjustScore(_view.isTeamAOnSide(false), 1, false);
+                adjustScore(false, 1, false);
             }
             return true;
         }

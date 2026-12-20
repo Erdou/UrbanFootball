@@ -75,16 +75,11 @@ like every other match screen color; renderers never hard-code them.
 
 ## Teams and sides
 
-- Colors belong to teams, not sides. Team A (team 0, `scoreA`) kicks off on the left.
-  `UrbanFootballActivityView.isTeamAOnSide(isLeftSide)` is the only side-to-team mapping, driven by
-  `_sidesSwitched`; `getTeamOnSide()` (0 / 1, for colors) and `getScoreOnSide()` are built on it.
-- Everything that belongs to a team is stored by team: scores, exclusions (the model's `isLeft` means
-  team A), goal timeline entries, the undo window, the Score Adjust selection, and the goalie reset on a
-  conceded goal (#7, `goalieResetOnConcede`, "My team: left / right score" = the team that kicks off on
-  that side, checked with `doesGoalResetGoalieTimer(scorerIsTeamA)`). Only the edges deal with sides:
-  buttons, taps and the exclusion picker convert the side they name with `isTeamAOnSide()` before
-  acting, and the match and always-on screens draw each team's data on its current side. A new
-  team-based feature (fouls, undo records) stores teams the same way and needs nothing at a side switch.
-- Without a side switch, left score = team A = left team color, so all agree, pixel for pixel.
+- Colors belong to teams, not sides. Team 0 kicks off on the left. `UrbanFootballActivityView.getTeamOnSide()`
+  is the only side-to-team mapping: a half-time side switch changes it (and moves the scores) so the
+  colors follow the teams. Other side-based settings must then go through the same mapping: the goalie
+  reset on a conceded goal (#7, `goalieResetOnConcede`, "My team: left / right score") is checked
+  with the side that scored (`doesGoalResetGoalieTimer(scorerIsLeft)`), and the FIT fields are "Left /
+  Right team score". Without a side switch, left score = team 0 = left team color, so all agree.
 - The match list, goal timeline and pre-start screens do not use team colors yet; if they do, reuse
   `getTeamFill()` / `getTeamText()` / `getTeamEdge()` from the palette instead of new values.
