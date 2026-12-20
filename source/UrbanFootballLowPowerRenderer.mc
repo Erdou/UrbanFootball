@@ -118,6 +118,8 @@ class UrbanFootballLowPowerRenderer {
             );
             if (foulMarks != null) {
                 drawFoulIndicators(dc, width, height, centerX, y, scoreOffset, scoreA, scoreB, foulMarks);
+                // The pips leave their own (possibly red) color on the dc; the lines below are gray.
+                dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
             }
         } else if (titleText != null) {
             UrbanFootballLayout.drawFittedText(dc, centerX, y, TITLE_FONT, titleText, width, height);
