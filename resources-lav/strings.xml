@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">Noraidīšana: START</string>
     <string id="matchListTitle">Spēles</string>
     <string id="newMatchConfirmTitle">Jauna spēle?</string>
+    <string id="matchSummaryMatchFormat">%1$s. spēle</string>
     <string id="settingGoaliePreAlertTitle">Vārtsarga priekšbrīdinājums</string>
     <string id="settingGoaliePreAlertOff">Izslēgts</string>
     <string id="settingGoaliePreAlert15s">15 s</string>

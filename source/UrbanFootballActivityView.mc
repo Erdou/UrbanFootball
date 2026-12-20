@@ -833,6 +833,32 @@ class UrbanFootballActivityView extends WatchUi.View {
         return activityStarted && session != null;
     }
 
+    // Snapshot of the match being played for the end-of-match summary: score, time played
+    // (pauses and half-time breaks excluded) and goals per period. Taken while the activity is
+    // paused, so it does not change while it is shown.
+    function buildMatchSummary() as UrbanFootballMatchSummaryModel {
+        var playedMs = 0;
+        if (activityStarted) {
+            if (_matchTimer.isPeriodMode()) {
+                playedMs = _matchTimer.getPlayedDurationMs(System.getTimer());
+            } else {
+                playedMs = getCurrentGameTimeMs(Activity.getActivityInfo());
+            }
+        }
+
+        return new UrbanFootballMatchSummaryModel(
+            goalTimeline,
+            scoreA,
+            scoreB,
+            _matchTimer.getPeriodCount(),
+            _matchTimer.getPeriodSeconds(),
+            _matchTimer.getPeriodIndex(),
+            playedMs,
+            matchHistory.getCurrentMatchNumber(),
+            activityStarted
+        );
+    }
+
     // Closes the match being played and kicks off the next one, without stopping the recording.
     // The caller resumes the session first: the closed match keeps its own FIT lap, with its score
     // in the lap fields, and the next lap starts now. Score, game clock, goalie timer,
@@ -1270,6 +1296,12 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function isWarmUpActive() {
         return _warmUpActive;
+    }
+
+    // Pre-start screen: setup is done but START has not been pressed yet (no session, no warm-up,
+    // no kick-off). The setup answers can still be changed from here.
+    function isPreStart() {
+        return session == null && !activityStarted && !_warmUpActive;
     }
 
     // Ends the warm-up: it keeps its own lap and the match starts from 00:00.

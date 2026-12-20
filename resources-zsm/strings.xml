@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">Penyingkiran: START</string>
     <string id="matchListTitle">Perlawanan</string>
     <string id="newMatchConfirmTitle">Perlawanan baharu?</string>
+    <string id="matchSummaryMatchFormat">Perlawanan %1$s</string>
     <string id="settingGoaliePreAlertTitle">Amaran awal penjaga gol</string>
     <string id="settingGoaliePreAlertOff">Mati</string>
     <string id="settingGoaliePreAlert15s">15 saat</string>

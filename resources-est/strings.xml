@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">Eemaldamine: START</string>
     <string id="matchListTitle">Mängud</string>
     <string id="newMatchConfirmTitle">Uus mäng?</string>
+    <string id="matchSummaryMatchFormat">Mäng %1$s</string>
     <string id="settingGoaliePreAlertTitle">Väravavahi eelhoiatus</string>
     <string id="settingGoaliePreAlertOff">Väljas</string>
     <string id="settingGoaliePreAlert15s">15 s</string>

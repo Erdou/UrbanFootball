@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">Tijdstraf: START</string>
     <string id="matchListTitle">Wedstrijden</string>
     <string id="newMatchConfirmTitle">Nieuwe wedstrijd?</string>
+    <string id="matchSummaryMatchFormat">Wedstrijd %1$s</string>
     <string id="settingGoaliePreAlertTitle">Vroege waarschuwing keeper</string>
     <string id="settingGoaliePreAlertOff">Uit</string>
     <string id="settingGoaliePreAlert15s">15 s</string>

@@ -3,9 +3,10 @@ using Toybox.Lang;
 // Ordered record of the goals currently on the scoreboard: which side scored and the
 // game time (activity timer, pauses excluded) at that moment.
 //
-// It holds no drawing code so the pause-menu timeline and a future end-of-match screen
-// can share it. It mirrors the score: a goal is added on every real score increase and the
-// latest goal of a side is removed on every decrease (3-second undo or Score Adjust).
+// It holds no drawing code so the pause-menu timeline and the end-of-match summary
+// (UrbanFootballMatchSummaryModel) can share it. It mirrors the score: a goal is added on
+// every real score increase and the latest goal of a side is removed on every decrease
+// (3-second undo or Score Adjust).
 class UrbanFootballGoalTimelineModel {
 
     // Each side is clamped at 99 goals, so the timeline never needs more than 198 entries
