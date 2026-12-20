@@ -1,4 +1,4 @@
-65 × WARNING: <dev>: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
-50 × WARNING: <dev>: The launcher icon (NxN) isn't compatible with the specified launcher icon size of the device '<dev>' (NxN). The image will be scaled to the target size.
+71 × WARNING: <dev>: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+54 × WARNING: <dev>: The launcher icon (NxN) isn't compatible with the specified launcher icon size of the device '<dev>' (NxN). The image will be scaled to the target size.
      targets: approachs50 approachs7042mm approachs7047mm approachs7243mm approachs7247mm d2airx10 d2mach1 d2mach2 d2mach2pro descentg2 descentmk343mm descentmk351mm epix2 epix2pro42mm epix2pro47mm epix2pro51mm fenix843mm fenix847mm fenix8pro47mm fenix943mm …
 targets with no warning/error line: -
