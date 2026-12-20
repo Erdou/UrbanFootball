@@ -13,7 +13,7 @@ type: standard
 - `UrbanFootballGoalLimitModel` holds N and every rule about when it counts. It is pure (no timers, drawing, haptics, input) and decides only: `shouldEnd(...)`, `shouldReopen(...)`.
 - `UrbanFootballMatchTimer` applies the decision: `finishEarly(now)` and `reopen(now)` (see match-timer-state-machine). The end reason (`END_REASON_TIME` / `END_REASON_GOAL_LIMIT`) lives there.
 - The activity view owns one model, reads the score and the undo state, and calls the timer. The delegates are not involved: no input path knows about the limit.
-- The App reads the `goalLimit` property (0–20, Garmin Connect) and pushes it with `configureGoalLimit()`; the goal limit screen writes the same property (`Application.Properties.setValue`), so the value is kept between sessions. It applies to the match being played at once.
+- The App reads the `goalLimit` property (0–20, Garmin Connect) and pushes it with `configureGoalLimit()`; the goal limit screen (pause menu → Settings → Goal limit, color watches; `SETTINGS_ROW_GOAL_LIMIT`) writes the same property (`Application.Properties.setValue`), so the value is kept between sessions. It applies to the match being played at once. Monochrome builds leave the screen out: their Settings row opens the goalie timer directly, and the limit is set in Garmin Connect.
 
 ## When the match ends
 
@@ -35,10 +35,10 @@ shouldEnd(phase, left, right, undoableGoalSide, isCorrectingScore):
 
 ```
 shouldReopen(endReason, left, right):
-    endReason == END_REASON_GOAL_LIMIT and left < N and right < N
+    endReason == END_REASON_GOAL_LIMIT and (N == 0 or (left < N and right < N))
 ```
 
-- Asked only after a score goes down (Score Adjust Mode, or an undo): raising or disabling N never starts a finished match again by itself. Lowering N under the current score does end the match at the next check.
+- Asked after a score goes down (Score Adjust Mode, or an undo) and after N changes (`configureGoalLimit()`): N raised above the score or turned off takes a goal-limit end back, like a score correction. Lowering N to the current score or below ends the match at the next check.
 - `reopen()` puts the timer back in the period or break where it stopped; `onMatchReopened()` releases the goalie timer from its snapshot starting now (`resumeGoalieTimerAfterReopen()`), the exclusions run again, and the period-start pulse plays. The time spent over is not counted by the match timer or the goalie timer. Without the match timer, the game time is the time since kick-off and keeps counting.
 - A match that ended on time never starts again.
 

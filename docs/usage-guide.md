@@ -263,11 +263,22 @@ Match alerts take priority over goalie overtime pulses: the goalie pulses pause 
 
 ## Goal Limit
 
-A common rule when teams rotate: the match stops as soon as one team has scored a set number of goals, or when the time is up, whichever comes first. Set **Goal limit (0 = off)** in Urban Football's app settings in Connect IQ to that number of goals (1–20). It is **off by default** (0); while off, the app behaves and looks exactly as before. The limit is remembered between sessions and applies to every match, new matches of the same activity included.
+A common rule when teams rotate: the match stops as soon as one team has scored a set number of goals, or when the time is up, whichever comes first. Set the number of goals (1–20) on the watch, from **Settings** → **Goal limit** in the pause menu (see [Setting the Goal Limit on the Watch](#setting-the-goal-limit-on-the-watch)), or with **Goal limit (0 = off)** in Urban Football's app settings in Connect IQ. Both places share the same setting. It is **off by default**; while off, the app behaves and looks exactly as before. The limit is remembered between sessions and applies to every match, new matches of the same activity included.
 
 - It works with or without the [match timer](#match-timer): with it, the match ends at the limit or at full time, whichever comes first; without it, the match is "first to N goals".
 - Before kick-off, the pre-start screen reminds you of it, for example **Goal limit: 2**, under the match timer line. On the smallest screens (Instinct with the time of day shown), the app name above it makes room for it when the lines would not fit otherwise. Nothing shows it on the match screen.
-- Changing it during a match applies to that match at once: if a team already has that many goals, the match ends.
+- Changing it during a match applies to that match at once: if a team already has that many goals, the match ends (with the activity paused, you see **Full time** when you resume). After the limit has ended a match, raising it above the score or setting it to **No** puts the match back on, as a [disallowed goal](#goal-disallowed) does.
+
+### Setting the Goal Limit on the Watch
+
+1. Pause the activity (**START**), select **Settings** (the last row of the pause menu) and press **START**.
+2. Select **Goal limit**, the third row (two **DOWN** presses, or one **UP** press from **Colors**): it shows the current limit, or **No**. Press **START**, or tap it.
+3. Set the number of goals with **UP**/**DOWN** (or tap **+** / **−**): **No**, then 1 to 20. Press **START**, or tap the value or the check mark, to confirm.
+
+- **BACK** leaves the limit unchanged; in both cases the **Settings** menu comes back on **Goal limit**.
+- The new limit is saved at once to the same setting as Garmin Connect, so it is kept for the next sessions.
+- It is available during the match and during the optional warm-up.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no **Settings** menu (their **Settings** row opens the goalie timer directly): set the limit in Garmin Connect there.
 
 ### When a Team Reaches the Limit
 
@@ -306,7 +317,7 @@ When the timer reaches zero it enters **overtime** and a **vibration pulse** rep
 ### Changing the Goalie Timer from the Pause Menu
 
 1. Pause the activity (**START**), select **Settings** (the last row) and press **START**.
-2. Select **Goalie timer**, which shows the current duration (or **No**), and press **START**. On monochrome Instinct watches, **Settings** opens it directly.
+2. Select **Goalie timer**, the second row, which shows the current duration (or **No**), and press **START**. On monochrome Instinct watches, **Settings** opens it directly.
 3. Answer **Yes** or **No**, as in the setup. After **Yes**, set the duration with **UP**/**DOWN** and press **START**.
 
 - Confirming works like a reset: when you resume, the countdown restarts from the full duration, any overtime vibration stops and the early warning is re-armed. Pausing has already ended the [undo](#undo) windows, so no earlier goal or goalie reset can bring the previous countdown back, and nothing stays gray.
@@ -361,7 +372,7 @@ All five physical buttons on the watch:
 | **UP / DOWN** in exclusion picker | Exclude left / right team | — |
 | **UP/DOWN** in goal timeline | Scroll one page | — |
 | **BACK/START** in goal timeline | Back to pause menu | — |
-| **UP/DOWN** in Settings | Choose Colors or Goalie timer | — |
+| **UP/DOWN** in Settings | Choose Colors, Goalie timer or Goal limit | — |
 | **START** in Settings | Open the selected entry | — |
 | **BACK** in Settings | Back to the pause menu | — |
 | **UP/DOWN** in Colors | Choose the left or right side | — |
@@ -369,6 +380,8 @@ All five physical buttons on the watch:
 | **UP/DOWN** in the list of colors | Previous / next color | — |
 | **START** in the list of colors | Pick the color in the middle | — |
 | **BACK** in Colors / list of colors | Back to Settings / to Colors (no change) | — |
+| **UP/DOWN** in Goal limit | One goal more / less (No below 1) | — |
+| **START** / **BACK** in Goal limit | Confirm / leave unchanged, back to Settings | — |
 
 ---
 
@@ -381,7 +394,7 @@ After pausing, the pause menu offers:
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
 - **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 - **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
-- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches) and change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)).
+- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches), change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)) and set the goal limit (see [Setting the Goal Limit on the Watch](#setting-the-goal-limit-on-the-watch); not on monochrome Instinct watches).
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
 

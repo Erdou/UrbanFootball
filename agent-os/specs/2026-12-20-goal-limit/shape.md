@@ -15,8 +15,16 @@ mode (3 teams or more, queue), which is not coded here: the end of a match is ma
   press at setup for anyone. Because the value persists, the pre-start screen shows `Goal limit: N`
   while it is on. Alternative set aside: a setup question after "Match timer? Yes" (one more press for
   every match-timer user, nothing without the match timer).
-  The row itself is added once PR #18 is merged; until then the screen exists without an entry point
-  and Garmin Connect sets the value.
+  The row was added once PR #18 was merged: the third row of the Settings menu (color watches), with
+  a ball icon and the number (or No) under the label, like the goalie row shows its minutes; "2" alone
+  rather than "2 goals" avoids plural forms in 36 languages. Monochrome watches keep their Settings
+  row opening the goalie timer directly (no extra press for goalie settings) and set the limit in
+  Garmin Connect; alternative left to the owner: a two-row list (Goalie timer, Goal limit) there,
+  reusing the setup list screen, at the cost of one press to reach the goalie timer.
+- **Changing N during a match** (orchestration proposal, kept): it applies at once. A limit already
+  reached ends the match at the next check (from the pause menu, the windows are already closed, so
+  the match is over on resume). After a goal-limit end, N raised above the score or set to No puts the
+  match back on, like a score correction.
 - **The N-th goal ends the match once it can no longer be undone** (orchestration, recommended
   variant): when its 3-second window closes (expiry, pause, exclusion picker), never while Score Adjust
   Mode is open. The match ends at that moment (about 3 s after the goal), so no clock jumps back.

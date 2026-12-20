@@ -33,7 +33,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - AMOLED always-on support: when an AMOLED watch dims the screen into its low-power mode, the match screen switches to a reduced black layout that stays within Garmin's burn-in limits (MIP watches are unaffected)
 - Optional team colors: each team's half of the score area takes the color chosen for it, on the watch from **Settings** → **Colors** in the pause menu or in the settings (none by default, remembered between sessions; color watches only)
 - Undo for 3 seconds, by repeating the same press: a goal, an exclusion started by mistake, or a goalie timer reset (shown in gray meanwhile)
-- Optional goal limit ("first to N goals", off by default): the match ends as soon as a team reaches N goals (1–20), or at full time with the match timer, whichever comes first; the goal still in its 3-second undo window does not count yet, and a correction that leaves both teams under N puts the match back on
+- Optional goal limit ("first to N goals", off by default), set on the watch (pause menu → Settings → Goal limit) or in the app settings: the match ends as soon as a team reaches N goals (1–20), or at full time with the match timer, whichever comes first; the goal still in its 3-second undo window does not count yet, and a correction that leaves both teams under N puts the match back on
 - Optional warm-up phase before kick-off, chosen on the watch with the **Warm-up?** setup question (No by default): recording starts with START, `BACK` kicks off the match, and the warm-up gets its own lap in Garmin Connect
 
 ## Quick Start
