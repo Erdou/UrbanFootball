@@ -61,7 +61,8 @@ class UrbanFootballMatchPalette {
     var primaryText;
     // Game time line.
     var secondaryText;
-    // Score that can still be undone (3-second window after a goal).
+    // What can still be undone (3-second window): the score after a goal, the countdown of an
+    // exclusion just started, the goalie line after a reset.
     var scoreUndo;
     // Score selected in Score Adjust Mode.
     var scoreAdjust;

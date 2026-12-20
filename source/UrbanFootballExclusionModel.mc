@@ -10,6 +10,7 @@ import Toybox.Lang;
 // - removeLast(): drop the most recently started exclusion still running; returns its side or null.
 // - pauseAll(nowMs) / resumeAll(nowMs) / isPaused(): freeze or restart every countdown at once.
 // - list(isLeft, nowMs): remaining milliseconds of one team's exclusions, soonest first.
+// - getListIndex(id, nowMs): position of that exclusion in its team's list(), or -1.
 // - collectEnded(nowMs): remove the exclusions whose time is up and return how many ended.
 // - clear(): forget everything (save, discard, feature disabled).
 //
@@ -158,6 +159,32 @@ class UrbanFootballExclusionModel {
             }
         }
         return remaining;
+    }
+
+    function getListIndex(id as Number or Null, nowMs as Number) as Number {
+        var reference = getReference(nowMs);
+        var found = -1;
+        for (var i = 0; i < _ids.size(); i += 1) {
+            if (_ids[i] == id) {
+                found = i;
+                break;
+            }
+        }
+        if (found < 0 || _endsAt[found] - reference <= 0) {
+            return -1;
+        }
+
+        // Same order as list(): soonest first, equal times in the order they were started.
+        var index = 0;
+        for (var i = 0; i < _ids.size(); i += 1) {
+            if (i == found || _sides[i] != _sides[found] || _endsAt[i] - reference <= 0) {
+                continue;
+            }
+            if (_endsAt[i] < _endsAt[found] || (_endsAt[i] == _endsAt[found] && i < found)) {
+                index += 1;
+            }
+        }
+        return index;
     }
 
     function collectEnded(nowMs as Number) as Number {
