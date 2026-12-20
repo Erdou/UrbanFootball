@@ -21,8 +21,12 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     const BACK_PRESS_MAX_MS = 5000;
     // A touch hold may be followed by a tap from the same contact; ignore it.
     const HOLD_RELEASE_TAP_GUARD_MS = 400;
-    // A START press held this long or more is a hold; a shorter one is the usual START.
+    // A START press held this long or more is a hold (match clock stoppage); a shorter one is the usual START.
     const START_SHORT_PRESS_MAX_MS = 700;
+    // Clock stoppage cues, VibeProfile(duty cycle %, length ms): one long buzz when the clock stops
+    // (like a whistle), a shorter one when it restarts.
+    const CLOCK_STOP_BUZZ_MS = 500;
+    const CLOCK_RESTART_BUZZ_MS = 250;
     // The onKey action of a START press that follows its key release comes right after it, or not at all.
     const START_ACTION_AFTER_RELEASE_MS = 500;
 
@@ -42,9 +46,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     var _consumeNextUpRelease = false;
     var _lastBackResetAt = -BACK_RESET_DEDUPE_MS;
     var _pauseMenuTimer = null;
-    // While a period of the match timer is played, one START press acts once, on its release, which
-    // knows how long it was held (as BACK does). Everywhere else START acts on its onKey action, as it
-    // always has.
+    // While a period of the match timer is played or stopped, one START press acts once, on its release,
+    // which knows how long it was held (as BACK does): a hold stops or restarts the match clock. Everywhere
+    // else START acts on its onKey action, as it always has.
     var _startButtonDownAt = null;
     var _startActionSeen = false;
     var _startReleasedAt = null;
@@ -270,9 +274,10 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
     }
 
-    // True when a START press now waits for its release: a period of the match timer is being played.
+    // True when a START press now waits for its release: a period of the match timer is being played
+    // or stopped, so a hold can stop or restart its clock.
     function shouldStartActOnRelease() {
-        return _view.canStopMatchClock()
+        return (_view.canStopMatchClock() || (_view.isMatchClockStopped() && _view.isRecording))
             && !_view.isScoreAdjustModeActive()
             && !_view.isExclusionPickerActive()
             && !_view.isPauseAnimationActive()
@@ -297,9 +302,19 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         _replayingStartAction = false;
     }
 
-    // A START hold during a period. Until the clock stoppage uses it, it acts as a short press.
+    // A START hold during a period: stops the match clock, or restarts it during a stoppage. The activity
+    // keeps recording either way. If the period ended while START was held, nothing happens.
     function handleStartHold() as Void {
-        runStartAction();
+        if (_view.isMatchClockStopped()) {
+            if (_view.restartMatchClock()) {
+                vibrateProfiles([new Attention.VibeProfile(100, CLOCK_RESTART_BUZZ_MS)]);
+            }
+        } else if (_view.stopMatchClock()) {
+            vibrateProfiles([new Attention.VibeProfile(100, CLOCK_STOP_BUZZ_MS)]);
+        } else {
+            playCommandRefusedFeedback();
+        }
+        WatchUi.requestUpdate();
     }
 
     function areExclusionsEnabled() {
@@ -328,6 +343,10 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     // VibeProfile takes (duty cycle %, length ms).
+    function playCommandRefusedFeedback() as Void {
+        playExclusionRefusedFeedback();
+    }
+
     function playExclusionRefusedFeedback() as Void {
         vibrateProfiles([
             new Attention.VibeProfile(60, 70),
