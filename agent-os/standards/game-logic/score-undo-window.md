@@ -17,6 +17,17 @@ After a score increment, a 3-second undo window opens on that side only. Re-tapp
 - Entering score adjust mode clears any active undo window
 - Undoing a goal that restarted the goalie timer (reset on conceded goal) also restores the previous goalie countdown
 
+## Foul undo (foul counter)
+
+A foul counted from the referee picker opens the same 3-second window for its side: that team's
+control (UP / DOWN, or a tap on its half) takes the foul back instead of scoring. The view keeps it
+apart from the goal window (`startFoulUndoWindow`, `isFoulUndoSide`, `undoLastFoul`) but the two are
+never open together: a goal ends the foul window, a foul ends the goal window, and they share
+`_scoreUndoTimer`. `clearScoreUndoWindow()` also ends the foul window, so pause, Score Adjust Mode,
+the referee picker and a new match end both. `UrbanFootballFoulModel.undoLast()` takes the foul back
+from the period and lap it was counted in. When the undo model (`UrbanFootballUndoModel`,
+`UNDO_TEAM_FOUL`) lands, these three functions move onto its team record.
+
 ## Flow
 
 ```

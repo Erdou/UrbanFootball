@@ -59,6 +59,8 @@ function onMatchFinished() {}
 
 Features that act per period (laps, foul counters, side switch, end-of-match summary) add their code to these hooks rather than polling the phase.
 
+The foul counter does: `onMatchPeriodStarted(periodIndex)` calls `UrbanFootballFoulModel.startPeriod(periodIndex)`, which clears the counts for periods after the first. Fouls counted during the break or after full time therefore still belong to the period that ended. Without periods (count-up or a single period) the counts cover the whole match.
+
 A half-time side switch changes `getTeamOnSide()` in the view, the only side ↔ team mapping (team colors follow it), from `onMatchPeriodStarted(periodIndex)` for the period that starts, and moves the scores with it.
 
 ## Integration points

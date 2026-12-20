@@ -27,6 +27,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Optional time-of-day clock on the pre-start, live match, and pause screens (off by default; follows the watch's 12/24-hour format)
 - Final score saved with the activity (FIT developer fields shown in the Garmin Connect activity summary)
 - Optional temporary exclusions (off by default): timed sin-bin countdowns per team, up to 2 per team, with an end-of-exclusion vibration
+- Optional foul counter (off by default): each team's accumulated fouls per period, shown as lamps beside its score, with a vibration and red lamps when the foul limit (5 by default) is reached; saved per lap and per activity in Garmin Connect
 - Several matches in one activity: **Matches** in the pause menu lists the scores of the session's matches and starts a new match (score back to 0 – 0, game time and goalie timer restarted, recording kept); each match is its own lap with its score in Garmin Connect
 - Light or dark theme for the live match screen (light by default)
 - Goal timeline: every goal is stamped with the game time (undo and score corrections included) and listed by minute, with the running score, from the pause menu (**Goals**)
@@ -63,7 +64,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `UP` short press: +1 left score
 - `UP` long press: enter Score Adjust Mode
 - `DOWN` short press: +1 right score
-- `START` in Score Adjust Mode (exclusions enabled): open the exclusion picker, then `UP` = left team, `DOWN` = right team
+- `START` in Score Adjust Mode (exclusions or foul counter enabled): open the referee picker, then `UP` = left team, `DOWN` = right team; with both enabled the picker opens on a foul and `START` moves on to an exclusion, then to taking a foul back
 - `DOWN` in Score Adjust Mode: -1 selected score
 - `START` or `ENTER`: start/stop activity recording
 - Pause menu → `Matches`: match list; `START` there, then `START` again to confirm, starts a new match
