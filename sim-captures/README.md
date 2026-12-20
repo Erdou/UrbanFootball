@@ -230,3 +230,20 @@ pressed, onBack, released for a real button press; the other order is covered by
 `-e2ff6ad-walk-after-long-back-master-f5123aa-vs-fix`: screen 06b of the 19-screen walk (long BACK, then BACK out of the goalie
 menu): match before, master f5123aa (06:58, reset at the long press), fix e2ff6ad (06:51, no reset). The other 18 screens are
 pixel-identical. This is the "known goalie-timer digit" difference noted in earlier comparisons.
+
+## after-master-f5123aa
+
+`pr6-warm-up-1c7c70b-*`: PR #6 (warm-up phase) after its merge of master f5123aa (PR #16 team colors). SDK 9.3.0, one fresh
+simulator per run, all app logs empty.
+`-yes-path-fenix7pro`: branch as is: "Warm-up?" answered Yes, warm-up, pause and Resume, short BACK (kick-off), 2-1, Save. The
+FIT file has 2 laps (manual 18.3 s at 0/0, session_end 13.1 s at 2/1), session 2/1, sport soccer.
+`-red-blue-pause-signals-light-fenix7pro` / `-dark-fenix7pro`: team colors forced locally to Red (left) and Blue (right), never
+committed; dark adds `matchTheme` 1. START during the warm-up: red ring and red square with no outline on the dark warm-up
+screen. After kick-off the red and blue panels appear, the left panel empties during the undo window, and START gives the PR #16
+stop signal with a 4 px border in the background color (white in light, black in dark). The two signal shots are shifted 5 px by
+the simulator's vibration shake.
+`-red-blue-always-on-fr965`: the same Red/Blue build in the simulator's Always-On mode with the Screen Heat Map read-out:
+pre-start 1.84 %, warm-up 0.92 % (title and duration only), match 2.72 % at 0-0 and 2.15 % at 1-1, burn-in state NO, no team
+color drawn in low power; back in High Power the red and blue panels are shown.
+Not shown: the "No" path, pixel-identical to master f5123aa on fenix7pro (18/19 screens, only the brief "Activity discarded"
+screen differs) and on fr965 (19/19).
