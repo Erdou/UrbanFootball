@@ -69,6 +69,8 @@ class UrbanFootballMatchPalette {
     var goalieOvertime;
     // Running exclusion countdowns under each score.
     var exclusionCountdown;
+    // Foul pips of a team at its foul limit, and its foul count past the limit.
+    var foulLimit;
     // Heart rate gauge arcs; zones 2 to 5 also color the heart glyph.
     var heartRateZone1;
     var heartRateZone2;
@@ -97,6 +99,7 @@ class UrbanFootballMatchPalette {
         goalie = Graphics.COLOR_YELLOW;
         goalieOvertime = Graphics.COLOR_RED;
         exclusionCountdown = Graphics.COLOR_RED;
+        foulLimit = Graphics.COLOR_RED;
         recordingDot = Graphics.COLOR_GREEN;
         pausedDot = Graphics.COLOR_RED;
         pauseOverlay = Graphics.COLOR_RED;

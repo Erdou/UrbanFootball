@@ -113,6 +113,15 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             return;
         }
 
+        // A foul just counted is taken back by its team's control, like a goal.
+        if (delta > 0 && _view.isFoulUndoSide(isLeft)) {
+            if (_view.undoLastFoul()) {
+                vibrate(25, 60);
+            }
+            WatchUi.requestUpdate();
+            return;
+        }
+
         if (_view.isScoreUndoWindowActive()) {
             if (delta > 0 && _view.isScoreUndoSide(isLeft)) {
                 if (_view.undoLastScoreIncrease()) {
@@ -264,9 +273,14 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         return (baseApp instanceof UrbanFootballApp) && (baseApp as UrbanFootballApp).areExclusionsEnabled();
     }
 
-    // True when the live match can take a new exclusion command right now.
+    function areFoulsEnabled() {
+        var baseApp = Application.getApp();
+        return (baseApp instanceof UrbanFootballApp) && (baseApp as UrbanFootballApp).areFoulsEnabled();
+    }
+
+    // True when the live match can open the referee picker (exclusions, fouls) right now.
     function canStartExclusionCommand() {
-        return areExclusionsEnabled()
+        return (areExclusionsEnabled() || areFoulsEnabled())
             && _view.activityStarted
             && _view.isRecording
             && !_view.isPauseAnimationActive()
@@ -294,9 +308,13 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function openExclusionPicker() as Void {
+        var firstAction = _view.getFirstRefereeAction();
+        if (firstAction == null) {
+            return;
+        }
         var exclusions = _view.getExclusions();
-        if (!exclusions.canAdd(true) && !exclusions.canAdd(false)) {
-            // Both teams already have the maximum number of exclusions running.
+        if (firstAction == REFEREE_ACTION_EXCLUSION && !exclusions.canAdd(true) && !exclusions.canAdd(false)) {
+            // Exclusions alone (a foul would come first), and both teams already have the maximum running.
             playExclusionRefusedFeedback();
             return;
         }
@@ -320,6 +338,51 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     function cancelExclusionPicker() as Void {
         _view.clearExclusionPicker();
         WatchUi.requestUpdate();
+    }
+
+    // UP / DOWN or a tap on a half in the referee picker: the action shown, for that side's team.
+    function applyPickerAction(isLeft) as Void {
+        var action = _view.getPickerAction();
+        if (action == REFEREE_ACTION_FOUL_ADD) {
+            addFoulFromPicker(isLeft);
+        } else if (action == REFEREE_ACTION_FOUL_REMOVE) {
+            removeFoulFromPicker(isLeft);
+        } else {
+            startExclusionFromPicker(isLeft);
+        }
+    }
+
+    function addFoulFromPicker(isLeft) as Void {
+        var app = Application.getApp() as UrbanFootballApp;
+        var limitAlert = _view.addFoul(isLeft, app.getFoulLimit());
+        if (limitAlert == null) {
+            playExclusionRefusedFeedback();
+        } else if (limitAlert) {
+            // The limit is reached, or passed (in futsal: a free kick from 10 m).
+            _view.playFoulLimitAlert();
+        } else {
+            vibrateProfiles([new Attention.VibeProfile(100, 150)]);
+        }
+        WatchUi.requestUpdate();
+    }
+
+    function removeFoulFromPicker(isLeft) as Void {
+        if (_view.removeFoul(isLeft)) {
+            vibrate(50, 100);
+        } else {
+            // That team has no foul in this period.
+            playExclusionRefusedFeedback();
+        }
+        WatchUi.requestUpdate();
+    }
+
+    // START in the referee picker: the next action, or close it when there is no other.
+    function showNextPickerAction() as Void {
+        if (_view.showNextPickerAction()) {
+            vibrateProfiles([new Attention.VibeProfile(50, 60)]);
+        } else {
+            cancelExclusionPicker();
+        }
     }
 
     function createSessionForCurrentMode() {
@@ -394,7 +457,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (_view.isExclusionPickerActive()) {
-            startExclusionFromPicker(x < width / 2);
+            applyPickerAction(x < width / 2);
             return true;
         }
 
@@ -487,7 +550,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             } else if (_view.isScoreAdjustModeActive()) {
                 _view.switchScoreAdjustModeSide();
             } else if (_view.isExclusionPickerActive()) {
-                startExclusionFromPicker(true);
+                applyPickerAction(true);
             } else {
                 adjustScore(true, 1, false);
             }
@@ -498,7 +561,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             if (_view.isScoreAdjustModeActive()) {
                 decreaseSelectedScoreFromToggleMode(true);
             } else if (_view.isExclusionPickerActive()) {
-                startExclusionFromPicker(false);
+                applyPickerAction(false);
             } else {
                 adjustScore(false, 1, false);
             }
@@ -582,7 +645,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         if ((key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) && keyType == WatchUi.PRESS_TYPE_ACTION) {
             if (_view.isScoreAdjustModeActive()) {
                 if (canStartExclusionCommand()) {
-                    // Exclusions enabled: hold UP (Score Adjust Mode), then START opens the exclusion picker.
+                    // Exclusions or fouls enabled: hold UP (Score Adjust Mode), then START opens the referee picker.
                     openExclusionPicker();
                 } else {
                     decreaseSelectedScoreFromToggleMode(true);
@@ -591,8 +654,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             }
 
             if (_view.isExclusionPickerActive()) {
-                // START closes the picker without pausing, like it never pauses in Score Adjust Mode.
-                cancelExclusionPicker();
+                // START shows the next action (closes the picker when there is none), never pauses,
+                // like it never pauses in Score Adjust Mode.
+                showNextPickerAction();
                 return true;
             }
 

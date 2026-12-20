@@ -1,3 +1,4 @@
+import Toybox.Lang;
 using Toybox.Graphics;
 
 // Reduced match screen for the AMOLED low-power (always-on) display mode.
@@ -25,6 +26,11 @@ class UrbanFootballLowPowerRenderer {
 
     // Burn-in shift stays in real pixels whatever the screen size (Garmin suggests up to four).
     const SHIFT_STEPS = 8;
+    // Share of the score font ascent covered by the digits (see UrbanFootballMainScreenRenderer).
+    const FOUL_DIGIT_PERCENT_FIXED = 67;
+    const FOUL_DIGIT_PERCENT_SCALED = 80;
+
+    var _foulRenderer = null;
 
     function initialize() {
     }
@@ -51,6 +57,7 @@ class UrbanFootballLowPowerRenderer {
 
     // titleText replaces the score before kickoff. Exclusion texts (one line of running
     // countdowns per team, drawn under its score), gameTimeText and clockText may be null.
+    // foulMarks: null, or the foul counter's [left count, right count, limit, ...] (see the match screen).
     function drawScreen(
         dc,
         width,
@@ -66,7 +73,8 @@ class UrbanFootballLowPowerRenderer {
         goalieTimerEnabled,
         goalieTimeText,
         goalieTimerOvertime,
-        clockText
+        clockText,
+        foulMarks
     ) as Void {
         dc.setColor(BG_COLOR, BG_COLOR);
         dc.clear();
@@ -108,6 +116,9 @@ class UrbanFootballLowPowerRenderer {
                 separatorWidth,
                 SCORE_SEPARATOR_HEIGHT
             );
+            if (foulMarks != null) {
+                drawFoulIndicators(dc, width, height, centerX, y, scoreOffset, scoreA, scoreB, foulMarks);
+            }
         } else if (titleText != null) {
             UrbanFootballLayout.drawFittedText(dc, centerX, y, TITLE_FONT, titleText, width, height);
         }
@@ -156,5 +167,29 @@ class UrbanFootballLowPowerRenderer {
             dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
             UrbanFootballLayout.drawFittedText(dc, centerX, y, CLOCK_FONT, clockText, width, height);
         }
+    }
+
+    // Foul pips outside each score: the space between the scores belongs to the dash. Gray like the
+    // rest of this screen, red at the limit; no undo mark (the screen is bright while buttons are pressed).
+    function drawFoulIndicators(dc, width, height, centerX, scoreY, scoreOffset, scoreA, scoreB, foulMarks as Array) as Void {
+        if (_foulRenderer == null) {
+            _foulRenderer = new UrbanFootballFoulRenderer();
+        }
+        var ascent = Graphics.getFontAscent(SCORE_FONT);
+        var baseline = scoreY + ascent;
+        var digitPercent = UrbanFootballLayout.isScaled(height) ? FOUL_DIGIT_PERCENT_SCALED : FOUL_DIGIT_PERCENT_FIXED;
+        var bandTop = baseline - (ascent * digitPercent / 100);
+        var areaWidth = _foulRenderer.getPreferredWidth(width, height);
+        var leftScoreStart = centerX - scoreOffset - (dc.getTextWidthInPixels(scoreA.toString(), SCORE_FONT) / 2);
+        var rightScoreEnd = centerX + scoreOffset + (dc.getTextWidthInPixels(scoreB.toString(), SCORE_FONT) / 2);
+        var colors = [TEXT_COLOR, TEXT_COLOR, ALERT_COLOR, TEXT_COLOR, null];
+        _foulRenderer.drawIndicator(
+            dc, width, height, leftScoreStart - areaWidth, leftScoreStart, false, bandTop, baseline,
+            foulMarks[0], foulMarks[2], false, colors
+        );
+        _foulRenderer.drawIndicator(
+            dc, width, height, rightScoreEnd, rightScoreEnd + areaWidth, true, bandTop, baseline,
+            foulMarks[1], foulMarks[2], false, colors
+        );
     }
 }

@@ -20,9 +20,17 @@ class UrbanFootballMainScreenRenderer {
 
     // Free space kept between the team color panels and the line below the score.
     const TEAM_PANEL_BOTTOM_CLEARANCE = 2;
+    // Share of the score font ascent covered by the digits, up from their baseline (measured on
+    // fenix 7S, fenix 7 Pro and Forerunner 965, see the team-colors standard): foul pips are
+    // centred on the digits.
+    const FOUL_DIGIT_PERCENT_FIXED = 67;
+    const FOUL_DIGIT_PERCENT_SCALED = 80;
+    // Transparent columns on each side of foot-icon-score.png (56 px wide, ball drawn on 6-49).
+    const FOOT_ICON_SIDE_PADDING = 6;
 
     var _exclusionRenderer;
     var _teamPanelRenderer;
+    var _foulRenderer;
 
     function initialize() {
         _exclusionRenderer = new UrbanFootballExclusionRenderer();
@@ -206,7 +214,8 @@ class UrbanFootballMainScreenRenderer {
         activityStarted,
         clockTop,
         exclusionRows as Array<Array<String>> or Null,
-        teamColors as Array<Number> or Null
+        teamColors as Array<Number> or Null,
+        foulMarks as Array or Null
     ) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
@@ -345,9 +354,30 @@ class UrbanFootballMainScreenRenderer {
             dc.drawText(centerX, scoreY, Graphics.FONT_LARGE, "-", Graphics.TEXT_JUSTIFY_CENTER);
         }
 
+        if (foulMarks != null) {
+            drawFoulIndicators(
+                dc,
+                width,
+                height,
+                palette,
+                scoreFont,
+                scoreY,
+                scoreXOffset,
+                scoreA,
+                scoreB,
+                iconWidth,
+                (footIcon != null) ? FOOT_ICON_SIDE_PADDING : 0,
+                foulMarks,
+                leftTeamColor,
+                rightTeamColor,
+                !(highlightLeftScore || toggleLeftScore),
+                !(highlightRightScore || toggleRightScore)
+            );
+        }
+
         dc.setColor(palette.secondaryText, Graphics.COLOR_TRANSPARENT);
-        if (exclusionRows != null && !UrbanFootballLayout.isScaled(height)) {
-            // The exclusion prompt and reminder can be wider than a game time, and fixed layouts never shrink text.
+        if ((exclusionRows != null || foulMarks != null) && !UrbanFootballLayout.isScaled(height)) {
+            // The referee picker prompt and reminder can be wider than a game time, and fixed layouts never shrink text.
             _exclusionRenderer.drawFittedLine(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
         } else {
             UrbanFootballLayout.drawFittedText(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
@@ -406,6 +436,60 @@ class UrbanFootballMainScreenRenderer {
             dc.setColor(palette.pausedDot, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(pausedDotX, pausedDotY, statusDotRadius);
         }
+    }
+
+    // Foul pips of each team in the space between its score and the ball icon, centred on the digits.
+    // foulMarks: [left count, right count, limit, left latest foul undoable, right latest foul undoable].
+    // leftFilled / rightFilled: that team's color panel is drawn filled (no score state).
+    function drawFoulIndicators(
+        dc,
+        width,
+        height,
+        palette,
+        scoreFont,
+        scoreY,
+        scoreXOffset,
+        scoreA,
+        scoreB,
+        iconWidth,
+        iconPadding,
+        foulMarks as Array,
+        leftTeamColor,
+        rightTeamColor,
+        leftFilled,
+        rightFilled
+    ) as Void {
+        if (_foulRenderer == null) {
+            _foulRenderer = new UrbanFootballFoulRenderer();
+        }
+        var centerX = width / 2;
+        var ascent = Graphics.getFontAscent(scoreFont);
+        var baseline = scoreY + ascent;
+        var digitPercent = UrbanFootballLayout.isScaled(height) ? FOUL_DIGIT_PERCENT_SCALED : FOUL_DIGIT_PERCENT_FIXED;
+        var bandTop = baseline - (ascent * digitPercent / 100);
+        var ballLeft = centerX - (iconWidth / 2) + iconPadding;
+        var ballRight = centerX - (iconWidth / 2) + iconWidth - iconPadding;
+        var leftScoreEnd = centerX - scoreXOffset + (dc.getTextWidthInPixels(scoreA.toString(), scoreFont) / 2);
+        var rightScoreStart = centerX + scoreXOffset - (dc.getTextWidthInPixels(scoreB.toString(), scoreFont) / 2);
+
+        _foulRenderer.drawIndicator(
+            dc, width, height, leftScoreEnd, ballLeft, true, bandTop, baseline,
+            foulMarks[0], foulMarks[2], foulMarks[3], getFoulColors(palette, leftTeamColor, leftFilled)
+        );
+        _foulRenderer.drawIndicator(
+            dc, width, height, ballRight, rightScoreStart, false, bandTop, baseline,
+            foulMarks[1], foulMarks[2], foulMarks[4], getFoulColors(palette, rightTeamColor, rightFilled)
+        );
+    }
+
+    // On a filled team panel the pips take the score digits' color, and the alert and undo marks get a
+    // background-colored outline (a red pip stays readable on a Red panel).
+    function getFoulColors(palette, teamColor, panelFilled) as Array {
+        if (teamColor != TEAM_COLOR_NONE && panelFilled) {
+            var onPanel = palette.getTeamText(teamColor);
+            return [onPanel, onPanel, palette.foulLimit, palette.scoreUndo, palette.background];
+        }
+        return [palette.primaryText, palette.secondaryText, palette.foulLimit, palette.scoreUndo, null];
     }
 
     // outlined: team color panels are on screen; a background-colored border keeps the red stop signal

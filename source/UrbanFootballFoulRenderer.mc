@@ -1,0 +1,200 @@
+import Toybox.Lang;
+using Toybox.Graphics;
+
+// Accumulated fouls of one team as "foul lamps", like a futsal scoreboard: one pip per foul up to
+// the limit, in a column in the free space beside the team's score (between the score and the ball
+// on the match screen, outside the score on the always-on screen). Stateless.
+//
+// - Below the limit: a filled pip per foul, an outlined pip for each foul left before the limit.
+//   Pips fill from the bottom, the column next to the score first.
+// - At the limit: every pip in the alert color (filled squares on monochrome screens, which
+//   cannot show red).
+// - Past the limit: the number of fouls in the alert color instead of the pips.
+// - Undo window: the latest foul (pip or number) in the undo color. Monochrome screens show no mark.
+// When the space cannot hold pips of MIN_PIP_DIAMETER, the number is written instead.
+class UrbanFootballFoulRenderer {
+
+    // Sizes in the 260 px reference layout, scaled through UrbanFootballLayout.
+    const PIP_DIAMETER = 8;
+    const PIP_SPACING = 2;
+    const SIDE_MARGIN = 2;
+    const MIN_PIP_DIAMETER = 4;
+    // A limit above 5 takes two columns; a short band may use them for a lower limit too.
+    const MAX_COLUMNS = 2;
+    const COUNT_FONT = Graphics.FONT_XTINY;
+
+    // Indexes of the colors array given to drawIndicator().
+    const COLOR_FOUL = 0;
+    const COLOR_FREE = 1;
+    const COLOR_LIMIT = 2;
+    const COLOR_UNDO = 3;
+    // Background-colored outline drawn around alert and undo marks over a team color panel, or null.
+    const COLOR_HALO = 4;
+
+    function initialize() {
+    }
+
+    // Monochrome builds (see monkey.jungle) have no red and no gray: the limit changes the pips'
+    // shape instead, and the undo window has no mark.
+    (:colorDisplay)
+    function isMonochrome() {
+        return false;
+    }
+
+    (:monochromeDisplay)
+    function isMonochrome() {
+        return true;
+    }
+
+    // Width wanted for a two-column indicator: used where the space is free to choose (always-on screen).
+    function getPreferredWidth(width, height) {
+        return (MAX_COLUMNS * UrbanFootballLayout.scaleX(PIP_DIAMETER, width, height))
+            + UrbanFootballLayout.scaleX(PIP_SPACING, width, height)
+            + (2 * UrbanFootballLayout.scaleX(SIDE_MARGIN, width, height));
+    }
+
+    // [columns, rows, pip diameter] fitting limit pips in the area, largest pips first; one column
+    // when two do not give larger pips. Null when no arrangement holds pips of MIN_PIP_DIAMETER.
+    function getPipLayout(limit, areaWidth, areaHeight, maxDiameter, spacing, minDiameter) as Array<Number> or Null {
+        var best = null;
+        var bestDiameter = minDiameter - 1;
+        for (var columns = 1; columns <= MAX_COLUMNS; columns += 1) {
+            var rows = (limit + columns - 1) / columns;
+            var byWidth = (areaWidth - ((columns - 1) * spacing)) / columns;
+            var byHeight = (areaHeight - ((rows - 1) * spacing)) / rows;
+            var diameter = (byWidth < byHeight) ? byWidth : byHeight;
+            if (diameter > maxDiameter) {
+                diameter = maxDiameter;
+            }
+            if (diameter > bestDiameter) {
+                bestDiameter = diameter;
+                best = [columns, rows, diameter];
+            }
+        }
+        return best;
+    }
+
+    // areaStart / areaEnd: horizontal space between the score and its neighbour (ball icon, or the
+    // edge side on the always-on screen); scoreBeforeArea: the score is left of that space.
+    // bandTop / bandBottom: the rows of the score digits, which the indicator is centred on.
+    function drawIndicator(
+        dc,
+        width,
+        height,
+        areaStart,
+        areaEnd,
+        scoreBeforeArea,
+        bandTop,
+        bandBottom,
+        count,
+        limit,
+        undoLatest,
+        colors as Array
+    ) as Void {
+        if (limit <= 0) {
+            return;
+        }
+
+        var margin = UrbanFootballLayout.scaleX(SIDE_MARGIN, width, height);
+        var spacing = UrbanFootballLayout.scaleX(PIP_SPACING, width, height);
+        var left = areaStart + margin;
+        var right = areaEnd - margin;
+        var centerX = (left + right) / 2;
+        var centerY = (bandTop + bandBottom) / 2;
+        var monochrome = isMonochrome();
+        var showUndo = undoLatest && !monochrome && count > 0;
+
+        var layout = null;
+        if (count <= limit) {
+            layout = getPipLayout(
+                limit,
+                right - left,
+                bandBottom - bandTop,
+                UrbanFootballLayout.scaleX(PIP_DIAMETER, width, height),
+                spacing,
+                MIN_PIP_DIAMETER
+            );
+        }
+
+        if (layout == null) {
+            // Past the limit, or no room for pips: the number of fouls.
+            var textColor = colors[COLOR_FOUL];
+            if (count >= limit) {
+                textColor = colors[COLOR_LIMIT];
+            }
+            if (showUndo) {
+                textColor = colors[COLOR_UNDO];
+            }
+            var halo = (count >= limit || showUndo) ? colors[COLOR_HALO] : null;
+            drawCount(dc, centerX, centerY - (dc.getFontHeight(COUNT_FONT) / 2), count.toString(), textColor, halo);
+            return;
+        }
+
+        var pips = layout as Array<Number>;
+        var columns = pips[0];
+        var rows = pips[1];
+        var diameter = pips[2];
+        var blockWidth = (columns * diameter) + ((columns - 1) * spacing);
+        var blockHeight = (rows * diameter) + ((rows - 1) * spacing);
+        var blockLeft = centerX - (blockWidth / 2);
+        var blockTop = centerY - (blockHeight / 2);
+        var atLimit = (count >= limit);
+
+        for (var i = 0; i < limit; i += 1) {
+            var column = i / rows;
+            var row = i % rows;
+            // The first column is the one next to the score.
+            var columnSlot = scoreBeforeArea ? column : (columns - 1 - column);
+            var x = blockLeft + (columnSlot * (diameter + spacing));
+            var y = blockTop + ((rows - 1 - row) * (diameter + spacing));
+            var isFoul = i < count;
+            var isUndo = showUndo && (i == count - 1);
+
+            if (isUndo) {
+                drawPip(dc, x, y, diameter, colors[COLOR_UNDO], colors[COLOR_HALO], true, false);
+            } else if (atLimit) {
+                if (monochrome) {
+                    drawPip(dc, x, y, diameter, colors[COLOR_FOUL], null, true, true);
+                } else {
+                    drawPip(dc, x, y, diameter, colors[COLOR_LIMIT], colors[COLOR_HALO], true, false);
+                }
+            } else if (isFoul) {
+                drawPip(dc, x, y, diameter, colors[COLOR_FOUL], null, true, false);
+            } else {
+                drawPip(dc, x, y, diameter, colors[COLOR_FREE], null, false, false);
+            }
+        }
+    }
+
+    // One pip in the diameter x diameter square at (x, y): a disc, a ring, or a square.
+    function drawPip(dc, x, y, diameter, color, halo, filled, square) as Void {
+        var radius = (diameter - 1) / 2;
+        var centerX = x + radius;
+        var centerY = y + radius;
+        if (halo != null) {
+            dc.setColor(halo, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(centerX, centerY, radius + 1);
+        }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        if (square) {
+            dc.fillRectangle(x, y, diameter, diameter);
+        } else if (filled) {
+            dc.fillCircle(centerX, centerY, radius);
+        } else {
+            dc.setPenWidth(1);
+            dc.drawCircle(centerX, centerY, radius);
+        }
+    }
+
+    function drawCount(dc, centerX, y, text, color, halo) as Void {
+        if (halo != null) {
+            dc.setColor(halo, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(centerX - 1, y, COUNT_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(centerX + 1, y, COUNT_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(centerX, y - 1, COUNT_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(centerX, y + 1, COUNT_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
+        }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(centerX, y, COUNT_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
+    }
+}

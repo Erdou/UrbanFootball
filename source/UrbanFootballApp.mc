@@ -10,6 +10,9 @@ class UrbanFootballApp extends Application.AppBase {
     const DISCARD_EXIT_DELAY_MS = 2000;
     const EXCLUSION_DEFAULT_MINUTES = 2;
     const EXCLUSION_MAX_MINUTES = 20;
+    // Foul counter: fouls per team and period before the limit alert (5 in futsal).
+    const FOUL_LIMIT_DEFAULT = 5;
+    const FOUL_LIMIT_MAX = 10;
     // Values of the goalieResetOnConcede setting: which score is the wearer's team.
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
@@ -39,6 +42,8 @@ class UrbanFootballApp extends Application.AppBase {
     var _timeOfDayVisible = false;
     var _exclusionsEnabled = false;
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
+    var _foulsEnabled = false;
+    var _foulLimit = FOUL_LIMIT_DEFAULT;
     var _goaliePreAlertSeconds = 0;
     var _matchTheme = MATCH_THEME_LIGHT;
     var _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
@@ -107,6 +112,14 @@ class UrbanFootballApp extends Application.AppBase {
         } catch (ex) {
             _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
         }
+
+        try {
+            var fouls = Application.Properties.getValue("enableFoulCounter");
+            _foulsEnabled = (fouls instanceof Toybox.Lang.Boolean) && fouls;
+        } catch (ex) {
+            _foulsEnabled = false;
+        }
+        _foulLimit = readNumberSetting("foulLimit", FOUL_LIMIT_DEFAULT, 1, FOUL_LIMIT_MAX);
 
         try {
             var preAlert = Application.Properties.getValue("goaliePreAlertSeconds");
@@ -184,11 +197,25 @@ class UrbanFootballApp extends Application.AppBase {
             // Turning the feature off mid-match drops running exclusions and their alerts.
             _mainView.clearExclusions();
         }
+        if (!_foulsEnabled && _mainView != null) {
+            // The counts are kept (turning the feature back on shows them again); the picker and
+            // the undo of the latest foul end.
+            _mainView.onFoulCounterDisabled();
+        }
         WatchUi.requestUpdate();
     }
 
     function areExclusionsEnabled() {
         return _exclusionsEnabled;
+    }
+
+    function areFoulsEnabled() {
+        return _foulsEnabled;
+    }
+
+    // Fouls per team and period that trigger the limit alert.
+    function getFoulLimit() {
+        return _foulLimit;
     }
 
     function getExclusionDurationMs() {

@@ -8,6 +8,14 @@ using Toybox.System;
 using Toybox.Timer;
 using Toybox.WatchUi;
 
+// What UP / DOWN (or a tap on a half) does in the referee picker. START walks through the enabled
+// actions in this order (see getRefereeActions); a new action only needs a value and a place there.
+enum {
+    REFEREE_ACTION_FOUL_ADD = 0,
+    REFEREE_ACTION_EXCLUSION = 1,
+    REFEREE_ACTION_FOUL_REMOVE = 2
+}
+
 class UrbanFootballActivityView extends WatchUi.View {
 
     const GOALIE_ALERT_PULSE_INTERVAL_MS = 900;
@@ -29,6 +37,11 @@ class UrbanFootballActivityView extends WatchUi.View {
     const EXCLUSION_END_ALERT_MS = 1350;
     // Silence kept between two queued end alerts so each ended exclusion is felt separately.
     const EXCLUSION_END_ALERT_SPACING_MS = 400;
+    // Foul limit alert: one long buzz then two short ones (about 1.1 s), unlike any other cue.
+    const FOUL_LIMIT_LONG_BUZZ_MS = 600;
+    const FOUL_LIMIT_SHORT_BUZZ_MS = 120;
+    const FOUL_LIMIT_BUZZ_GAP_MS = 120;
+    const FOUL_LIMIT_ALERT_MS = 1080;
     // How long the lap fields keep a closed match's score after its lap is closed (see startNewMatch).
     const LAP_FIELDS_HOLD_MS = 2000;
     // Match alerts are a run of pulses, one per refresh tick, so they read the same on every device
@@ -108,6 +121,16 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _exclusionPickerLabel = null;
     var _exclusionScoreAdjustHint = null;
     var _exclusions as UrbanFootballExclusionModel;
+    // Referee picker action shown while the picker is open (REFEREE_ACTION_*).
+    var _pickerAction = REFEREE_ACTION_EXCLUSION;
+    var _fouls as UrbanFootballFoulModel;
+    // 3-second undo of the latest foul: the side whose control takes it back, or null.
+    var _foulUndoSide = null;
+    var _foulUndoExpiresAt = null;
+    var _foulLimitAlertPlayingUntil = null;
+    var _foulAddPickerLabel = null;
+    var _foulRemovePickerLabel = null;
+    var _foulScoreAdjustHint = null;
     var _matchTimer;
     var _matchAlertPulsesLeft = 0;
     var _matchAlertPulseMs = 0;
@@ -147,6 +170,10 @@ class UrbanFootballActivityView extends WatchUi.View {
         _exclusionPickerLabel = WatchUi.loadResource(Rez.Strings.exclusionPickerLabel);
         _exclusionScoreAdjustHint = WatchUi.loadResource(Rez.Strings.exclusionScoreAdjustHint);
         _exclusions = new UrbanFootballExclusionModel();
+        _fouls = new UrbanFootballFoulModel();
+        _foulAddPickerLabel = WatchUi.loadResource(Rez.Strings.foulAddPickerLabel);
+        _foulRemovePickerLabel = WatchUi.loadResource(Rez.Strings.foulRemovePickerLabel);
+        _foulScoreAdjustHint = WatchUi.loadResource(Rez.Strings.foulScoreAdjustHint);
         _warmUpTitle = WatchUi.loadResource(Rez.Strings.warmUpTitle);
         _warmUpKickOffHint = WatchUi.loadResource(Rez.Strings.warmUpKickOffHint);
         _matchPeriodLabel = WatchUi.loadResource(Rez.Strings.matchPeriodLabel);
@@ -178,6 +205,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     function onTimerTick() as Void {
         // Central heartbeat for time-based UI updates, match transitions and alert vibrations.
         maybeExpireScoreUndoWindow();
+        maybeExpireFoulUndoWindow();
         maybeExpireScoreAdjustMode();
         maybeExpireExclusionPicker();
         dispatchMatchEvents(_matchTimer.update(System.getTimer()));
@@ -270,6 +298,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Match hooks, called in order for every transition. Features that act per period
     // (laps, foul counts, side switch, end-of-match summary) belong here.
     function onMatchPeriodStarted(periodIndex) as Void {
+        // Accumulated fouls count per period: the next period starts from zero.
+        _fouls.startPeriod(periodIndex);
         if (periodIndex > 1) {
             releaseGoalieTimerForMatch();
             requestMatchAlert(MATCH_ALERT_PERIOD_START);
@@ -319,8 +349,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (_matchAlertPulsesLeft <= 0) {
             return false;
         }
-        if (isExclusionEndAlertPlaying()) {
-            // Keep the remaining pulses for the next ticks rather than cut the exclusion alert short.
+        if (isExclusionEndAlertPlaying() || isFoulLimitAlertPlaying()) {
+            // Keep the remaining pulses for the next ticks rather than cut the exclusion or foul alert short.
             return false;
         }
 
@@ -557,17 +587,24 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function startScoreUndoWindow(isLeft) as Void {
+        // Only the latest team action can be undone: a goal ends the undo of a foul, whose window
+        // runs on the same timer.
+        clearFoulUndoWindow();
         _scoreUndoSide = isLeft;
         _scoreUndoExpiresAt = System.getTimer() + SCORE_UNDO_WINDOW_MS;
         _scoreUndoGoalieElapsedMs = null;
+        _scoreUndoTimer.stop();
         _scoreUndoTimer.start(method(:onScoreUndoEndTick), SCORE_UNDO_WINDOW_MS + 30, false);
     }
 
+    // Also ends the undo of the latest foul: pausing, Score Adjust Mode, the referee picker and a new
+    // match end every undo window.
     function clearScoreUndoWindow() as Void {
         _scoreUndoSide = null;
         _scoreUndoExpiresAt = null;
         _scoreUndoGoalieElapsedMs = null;
         _scoreUndoTimer.stop();
+        clearFoulUndoWindow();
     }
 
     function maybeExpireScoreUndoWindow() as Void {
@@ -710,7 +747,9 @@ class UrbanFootballActivityView extends WatchUi.View {
         session = newSession;
         _fitContributor = null;
         if (newSession != null) {
-            _fitContributor = new UrbanFootballFitContributor(newSession);
+            // The foul fields exist only when the foul counter is on as the recording is created.
+            var app = Application.getApp() as UrbanFootballApp;
+            _fitContributor = new UrbanFootballFitContributor(newSession, app.areFoulsEnabled());
             syncScoreToFit();
         }
     }
@@ -722,6 +761,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         activityStarted = false;
         matchHistory.clear();
         goalTimeline.clear();
+        _fouls.clear();
+        clearFoulUndoWindow();
         _kickOffTimerMs = 0;
         _lapFieldsHeldUntil = null;
         clearWarmUp();
@@ -731,15 +772,20 @@ class UrbanFootballActivityView extends WatchUi.View {
         // Keep the FIT fields equal to the score at all times, so whatever is on screen when a lap
         // is closed or the activity is saved is what gets recorded: the lap holds the match being
         // played, the session adds it to the matches already finished (just this match until the
-        // first "New match").
+        // first "New match"). Foul fields (when they exist) follow the same rule: the lap holds the
+        // fouls counted since it opened, the session those of the whole activity.
         if (_fitContributor != null) {
+            var leftTeam = getTeamOnSide(true);
+            var rightTeam = getTeamOnSide(false);
             if (_lapFieldsHeldUntil == null) {
                 _fitContributor.setMatchScore(scoreA, scoreB);
+                _fitContributor.setLapFouls(_fouls.getLapCount(leftTeam), _fouls.getLapCount(rightTeam));
             }
             _fitContributor.setSessionScore(
                 matchHistory.getFinishedLeftTotal() + scoreA,
                 matchHistory.getFinishedRightTotal() + scoreB
             );
+            _fitContributor.setSessionFouls(_fouls.getActivityCount(leftTeam), _fouls.getActivityCount(rightTeam));
         }
     }
 
@@ -765,6 +811,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             _lapFieldsHeldUntil = System.getTimer() + LAP_FIELDS_HOLD_MS;
         }
         matchHistory.finishMatch(scoreA, scoreB);
+        // Fouls belong to the match too; the activity keeps their total for its FIT field.
+        _fouls.finishMatch();
 
         scoreA = 0;
         scoreB = 0;
@@ -811,7 +859,12 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
 
         try {
-            return session.addLap();
+            var added = session.addLap();
+            if (added) {
+                // The lap foul fields count from the lap that opens now.
+                _fouls.startLap();
+            }
+            return added;
         } catch (ex) {
             return false;
         }
@@ -846,8 +899,9 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
 
-        // A playing or queued exclusion end alert keeps priority; warn on a later tick, once it is over.
-        if (isExclusionEndAlertPlaying() || _pendingExclusionEndAlerts > 0) {
+        // A playing or queued exclusion end alert, or a foul limit alert, keeps priority; warn on a
+        // later tick, once it is over.
+        if (isExclusionEndAlertPlaying() || _pendingExclusionEndAlerts > 0 || isFoulLimitAlertPlaying()) {
             return;
         }
 
@@ -866,8 +920,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
 
-        if (isExclusionEndAlertPlaying()) {
-            // Resume overtime pulses on the next tick, once the exclusion alert has finished.
+        if (isExclusionEndAlertPlaying() || isFoulLimitAlertPlaying()) {
+            // Resume overtime pulses on the next tick, once the exclusion or foul alert has finished.
             return;
         }
 
@@ -895,12 +949,58 @@ class UrbanFootballActivityView extends WatchUi.View {
         return (_exclusionPickerExpiresAt != null) && (System.getTimer() < _exclusionPickerExpiresAt);
     }
 
+    // The referee picker (exclusions and fouls). Modal like Score Adjust Mode: the next UP/DOWN chooses
+    // the team instead of scoring, for the action shown; it opens on the first enabled action.
     function openExclusionPicker() as Void {
-        // Modal like Score Adjust Mode: the next UP/DOWN chooses the team instead of scoring.
         clearScoreUndoWindow();
         clearScoreAdjustMode();
+        var actions = getRefereeActions();
+        _pickerAction = (actions.size() > 0) ? actions[0] : REFEREE_ACTION_EXCLUSION;
         _exclusionPickerExpiresAt = System.getTimer() + EXCLUSION_PICKER_TIMEOUT_MS;
         WatchUi.requestUpdate();
+    }
+
+    // Referee picker actions in the order START walks through them: a foul first (the frequent one),
+    // then an exclusion, then taking a foul back (only while a team has one in this period).
+    function getRefereeActions() as Array<Number> {
+        var app = Application.getApp() as UrbanFootballApp;
+        var foulsEnabled = app.areFoulsEnabled();
+        var actions = [] as Array<Number>;
+        if (foulsEnabled) {
+            actions.add(REFEREE_ACTION_FOUL_ADD);
+        }
+        if (app.areExclusionsEnabled()) {
+            actions.add(REFEREE_ACTION_EXCLUSION);
+        }
+        if (foulsEnabled && _fouls.hasFouls()) {
+            actions.add(REFEREE_ACTION_FOUL_REMOVE);
+        }
+        return actions;
+    }
+
+    // The action the picker opens on, or null when no referee action is enabled.
+    function getFirstRefereeAction() {
+        var actions = getRefereeActions();
+        return (actions.size() > 0) ? actions[0] : null;
+    }
+
+    function getPickerAction() {
+        return _pickerAction;
+    }
+
+    // START in the open picker: the next action, with the timeout restarted. False when there is no
+    // other action; the caller then closes the picker, as START did with exclusions alone.
+    function showNextPickerAction() {
+        var actions = getRefereeActions();
+        if (actions.size() <= 1) {
+            return false;
+        }
+
+        var index = actions.indexOf(_pickerAction);
+        _pickerAction = (index >= 0) ? actions[(index + 1) % actions.size()] : actions[0];
+        _exclusionPickerExpiresAt = System.getTimer() + EXCLUSION_PICKER_TIMEOUT_MS;
+        WatchUi.requestUpdate();
+        return true;
     }
 
     function clearExclusionPicker() as Void {
@@ -917,6 +1017,108 @@ class UrbanFootballActivityView extends WatchUi.View {
         clearExclusionPicker();
         syncExclusionClock();
         return _exclusions.add(isLeft, durationMs, System.getTimer());
+    }
+
+    function getFoulCount(isLeft) {
+        return _fouls.getCount(getTeamOnSide(isLeft));
+    }
+
+    // Counts a foul for the team on that side and closes the picker. Returns null when nothing was
+    // counted (99 already), otherwise whether this foul gives the limit alert.
+    function addFoul(isLeft, limit) {
+        clearExclusionPicker();
+        var team = getTeamOnSide(isLeft);
+        var before = _fouls.getCount(team);
+        if (_fouls.add(team) == before) {
+            return null;
+        }
+        startFoulUndoWindow(isLeft);
+        syncScoreToFit();
+        return _fouls.isLimitAlert(team, limit);
+    }
+
+    // Late correction ("Foul -1" in the picker): one foul less for that side in the current period.
+    function removeFoul(isLeft) {
+        clearExclusionPicker();
+        if (!_fouls.remove(getTeamOnSide(isLeft))) {
+            return false;
+        }
+        syncScoreToFit();
+        return true;
+    }
+
+    // 3 seconds to take a foul back with the same team's control, like a goal.
+    function startFoulUndoWindow(isLeft) as Void {
+        // The latest team action replaces the goal under undo.
+        clearScoreUndoWindow();
+        _foulUndoSide = isLeft;
+        _foulUndoExpiresAt = System.getTimer() + SCORE_UNDO_WINDOW_MS;
+        // Shares the goal undo's timer: the two windows are never open together.
+        _scoreUndoTimer.start(method(:onScoreUndoEndTick), SCORE_UNDO_WINDOW_MS + 30, false);
+    }
+
+    function clearFoulUndoWindow() as Void {
+        _foulUndoSide = null;
+        _foulUndoExpiresAt = null;
+    }
+
+    function isFoulUndoWindowActive() {
+        return (_foulUndoExpiresAt != null) && (System.getTimer() < _foulUndoExpiresAt);
+    }
+
+    function isFoulUndoSide(isLeft) {
+        return isFoulUndoWindowActive() && (_foulUndoSide != null) && (_foulUndoSide == isLeft);
+    }
+
+    function maybeExpireFoulUndoWindow() as Void {
+        if (_foulUndoExpiresAt != null && !isFoulUndoWindowActive()) {
+            clearFoulUndoWindow();
+        }
+    }
+
+    function undoLastFoul() {
+        if (!isFoulUndoWindowActive() || _foulUndoSide == null) {
+            return false;
+        }
+
+        var undone = _fouls.undoLast(getTeamOnSide(_foulUndoSide));
+        clearFoulUndoWindow();
+        if (undone) {
+            syncScoreToFit();
+        }
+        return undone;
+    }
+
+    function isFoulLimitAlertPlaying() {
+        return (_foulLimitAlertPlayingUntil != null) && (System.getTimer() < _foulLimitAlertPlayingUntil);
+    }
+
+    // A foul that reaches the limit, and every foul past it: one long buzz then two short ones.
+    // Goalie pulses, match alert pulses and exclusion end alerts wait until it is over.
+    function playFoulLimitAlert() as Void {
+        _foulLimitAlertPlayingUntil = System.getTimer() + FOUL_LIMIT_ALERT_MS;
+        if (Attention has :vibrate) {
+            Attention.vibrate([
+                new Attention.VibeProfile(100, FOUL_LIMIT_LONG_BUZZ_MS),
+                new Attention.VibeProfile(0, FOUL_LIMIT_BUZZ_GAP_MS),
+                new Attention.VibeProfile(100, FOUL_LIMIT_SHORT_BUZZ_MS),
+                new Attention.VibeProfile(0, FOUL_LIMIT_BUZZ_GAP_MS),
+                new Attention.VibeProfile(100, FOUL_LIMIT_SHORT_BUZZ_MS)
+            ]);
+        }
+    }
+
+    // Settings turned the foul counter off: the counts stay (switching it back on shows them again),
+    // the picker and the undo of the latest foul end.
+    function onFoulCounterDisabled() as Void {
+        clearExclusionPicker();
+        clearFoulUndoWindow();
+    }
+
+    // [left count, right count, limit, left latest foul undoable, right latest foul undoable] for the
+    // match and always-on renderers.
+    function getFoulMarks(app) as Array {
+        return [getFoulCount(true), getFoulCount(false), app.getFoulLimit(), isFoulUndoSide(true), isFoulUndoSide(false)];
     }
 
     // Single place deciding whether exclusion countdowns run (match clock stoppages can join here).
@@ -960,6 +1162,10 @@ class UrbanFootballActivityView extends WatchUi.View {
 
         // Exclusions ending close together are announced one after the other, never merged.
         if (_nextExclusionEndAlertAt != null && now < _nextExclusionEndAlertAt) {
+            return;
+        }
+        if (isFoulLimitAlertPlaying()) {
+            // Announced on a later tick, once the foul limit alert is over.
             return;
         }
 
@@ -1163,6 +1369,7 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function onScoreUndoEndTick() as Void {
         maybeExpireScoreUndoWindow();
+        maybeExpireFoulUndoWindow();
         WatchUi.requestUpdate();
     }
 
@@ -1242,7 +1449,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         return line;
     }
 
-    function drawLowPowerScreen(dc, width, height, showTimeOfDay, exclusionsEnabled) as Void {
+    function drawLowPowerScreen(dc, width, height, showTimeOfDay, exclusionsEnabled, foulMarks) as Void {
         var clockTime = System.getClockTime();
         var remainingSeconds = getGoalieRemainingSeconds();
         var gameTimeText = null;
@@ -1291,12 +1498,14 @@ class UrbanFootballActivityView extends WatchUi.View {
             showGoalieLine,
             formatGoalieLine(formatGoalieTime(remainingSeconds)),
             remainingSeconds < 0,
-            clockText
+            clockText,
+            foulMarks
         );
     }
 
     function onUpdate(dc) {
         maybeExpireScoreUndoWindow();
+        maybeExpireFoulUndoWindow();
         maybeExpireScoreAdjustMode();
         maybeExpireExclusionPicker();
         var width = dc.getWidth();
@@ -1304,7 +1513,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         var app = Application.getApp() as UrbanFootballApp;
         var showTimeOfDay = app.isTimeOfDayVisible();
         if (isLowPowerDisplay()) {
-            drawLowPowerScreen(dc, width, height, showTimeOfDay, app.areExclusionsEnabled());
+            drawLowPowerScreen(dc, width, height, showTimeOfDay, app.areExclusionsEnabled(), app.areFoulsEnabled() ? getFoulMarks(app) : null);
             return;
         }
         var palette = getMatchPalette(app.getMatchTheme());
@@ -1344,20 +1553,37 @@ class UrbanFootballActivityView extends WatchUi.View {
             var toggleLeftScore = isScoreAdjustModeLeftSide();
             var toggleRightScore = isScoreAdjustModeRightSide();
             var exclusionRows = null;
+            var foulsEnabled = app.areFoulsEnabled();
             if (app.areExclusionsEnabled()) {
                 var now = System.getTimer();
                 exclusionRows = [
                     formatExclusionTexts(_exclusions.list(true, now)),
                     formatExclusionTexts(_exclusions.list(false, now))
                 ];
+            }
+            if (exclusionRows != null || foulsEnabled) {
                 if (isExclusionPickerActive()) {
-                    // Teams that can still take an exclusion are highlighted; the prompt replaces the game line.
-                    gameTimeText = formatExclusionPickerLine(app.getExclusionDurationMs());
-                    toggleLeftScore = _exclusions.canAdd(true);
-                    toggleRightScore = _exclusions.canAdd(false);
-                } else if (isScoreAdjustModeActive() && _exclusionScoreAdjustHint != null) {
-                    // Reminder: in Score Adjust Mode, START opens the exclusion picker.
-                    gameTimeText = _exclusionScoreAdjustHint;
+                    // Teams that can take the action shown are highlighted; the prompt replaces the game line.
+                    if (_pickerAction == REFEREE_ACTION_FOUL_ADD) {
+                        gameTimeText = _foulAddPickerLabel;
+                        toggleLeftScore = true;
+                        toggleRightScore = true;
+                    } else if (_pickerAction == REFEREE_ACTION_FOUL_REMOVE) {
+                        gameTimeText = _foulRemovePickerLabel;
+                        toggleLeftScore = getFoulCount(true) > 0;
+                        toggleRightScore = getFoulCount(false) > 0;
+                    } else {
+                        gameTimeText = formatExclusionPickerLine(app.getExclusionDurationMs());
+                        toggleLeftScore = _exclusions.canAdd(true);
+                        toggleRightScore = _exclusions.canAdd(false);
+                    }
+                } else if (isScoreAdjustModeActive()) {
+                    // Reminder: in Score Adjust Mode, START opens the referee picker, on a foul when the
+                    // foul counter is on.
+                    var hint = foulsEnabled ? _foulScoreAdjustHint : _exclusionScoreAdjustHint;
+                    if (hint != null) {
+                        gameTimeText = hint;
+                    }
                 }
             }
             _mainScreenRenderer.drawScreen(
@@ -1382,7 +1608,8 @@ class UrbanFootballActivityView extends WatchUi.View {
                 activityStarted,
                 clockTop,
                 exclusionRows,
-                getSideTeamColors(app)
+                getSideTeamColors(app),
+                foulsEnabled ? getFoulMarks(app) : null
             );
         }
 
