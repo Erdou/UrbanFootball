@@ -36,9 +36,10 @@ if (dividerY < minDividerY) { dividerY = minDividerY; }
 - Draw static single-line labels with `UrbanFootballLayout.drawFittedText` so long translations step down a font size instead of being cut by the round edge (scaled screens only).
 - Draw setup screen titles with `UrbanFootballLayout.drawFittedTitle` (fixed and scaled screens alike). A title that fits in the preferred font keeps it, in its slot (pixel-identical). Otherwise each smaller font is checked at the rows where it is drawn, not against the preferred font's rows: centred in the preferred font's slot, then lower in the slot (never below it), where a round screen is wider. The first font that fits wins, at the highest of those rows. If even `FONT_XTINY` does not fit, shorten that translation.
 - The visible width of a line (`getVisibleLineWidth`) is the chord of the round screen at the row a quarter of the line height below its top (where capitals start; measured on fenix 7 Pro fonts, at or above the real cap line) and near its bottom. Do not widen it to the chord at the x-height: titles start with a capital whose stem or bar reaches the cap line at the left edge ("Torwart-Timer", "Timer portiere" in `FONT_MEDIUM` touch the edge of a fenix 7 Pro).
+- Titles on semi-octagonal screens (Instinct) also lose the screen's cut corners: `getTitleLineWidth` uses a circle of 9/16 of the width in radius (measured 99–101 px on 176 px simulators). A subscreen (`UrbanFootballLayout.getSubscreen()`, Instinct) over the title's rows ends the usable width at its left edge, minus 4 % of the width (as the goal timeline title): the title moves left just enough to clear it, in a smaller font if needed, and one that cannot clear it even in `FONT_XTINY` starts at the left edge of the screen, its end under the subscreen.
 - Tap handlers must use the same layout functions as `onUpdate` (or the layout cached by the last `onUpdate`).
 - Create named positioning methods (`getTitleY`, `getLayout`, etc.) instead of inline conditionals.
 
 ## Note
 
-Screens shorter than 240 px (Instinct, 166–176 px, monochrome) also fall in the fixed regime, which was not designed for them.
+Screens shorter than 240 px (Instinct, 166–176 px, monochrome) also fall in the fixed regime, which was not designed for them; only the setup titles handle their corners and subscreen.

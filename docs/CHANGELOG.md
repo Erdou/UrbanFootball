@@ -22,6 +22,7 @@
 
 ### Fixed
 - **Larger setup titles in long translations** — a setup question title that does not fit in the usual size is now checked at the height where its smaller size is drawn, lower and wider on a round screen, so it keeps the largest size that fits instead of dropping straight to a much smaller one. Titles that already fit, English included, are unchanged.
+- **Setup titles clear the Instinct subscreen** — on Instinct watches the setup question titles no longer run under the round subscreen window at the top right: a title moves left just enough to clear it, in a smaller size if needed. A few long translations still do not fit even in the smallest size; they now start at the left edge, so only their end is hidden.
 - **BACK no longer resets the goalie timer by mistake** — leaving Score Adjust Mode with BACK, and coming back to the match from the goalie timer settings or the pause menu with BACK, could also restart the goalie countdown. Only a short BACK press on the match screen itself resets it now.
 - **Score Adjust Mode stays open on Venu 2-style watches** — on two-button watches where holding the bottom button opens Score Adjust Mode, releasing that same button no longer closes it straight away.
 
