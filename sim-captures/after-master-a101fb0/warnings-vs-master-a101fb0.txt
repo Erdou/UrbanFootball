@@ -1,0 +1,5 @@
+tt3-B prg 71 compared 71 differ [] errors [] [(" String id 'fitScoreUnitLabel' has an empty string", 71), (" The launcher icon (40x40) isn't compatible with t", 54)]
+lp2-B prg 71 compared 71 differ [] errors [] [(" String id 'fitScoreUnitLabel' has an empty string", 71), (" The launcher icon (40x40) isn't compatible with t", 54)]
+st2-B prg 71 compared 71 differ [] errors [] [(" String id 'fitScoreUnitLabel' has an empty string", 71), (" The launcher icon (40x40) isn't compatible with t", 54)]
+fe2-B prg 71 compared 71 differ [] errors [] [(" String id 'fitScoreUnitLabel' has an empty string", 71), (" The launcher icon (40x40) isn't compatible with t", 54)]
+psb2-B prg 71 compared 71 differ [] errors [] [(" String id 'fitScoreUnitLabel' has an empty string", 71), (" The launcher icon (40x40) isn't compatible with t", 54)]

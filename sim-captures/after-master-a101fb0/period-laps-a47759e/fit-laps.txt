@@ -1,0 +1,19 @@
+== lp2-s1 (1 fit)
+   T1 timer=  15.1 elapsed=  15.1 score=0/0 (manual)
+   T2 timer=  30.6 elapsed=  30.6 score=2/1 (manual)
+   T3 timer=  20.0 elapsed=  20.0 score=2/2 (manual)
+   T4 timer=  30.0 elapsed=  30.0 score=3/2 (manual)
+   T5 timer=   5.4 elapsed=   5.4 score=3/2 (session_end)
+   session timer=101.2 elapsed=101.2 num_laps=5 score=3/2
+== lp2-s9 (1 fit)
+   T1 timer=  30.7 elapsed=  30.7 score=0/0 (manual)
+   T2 timer=  20.2 elapsed=  32.0 score=0/0 (manual)
+   T3 timer=  30.0 elapsed=  30.0 score=0/0 (manual)
+   T4 timer=   8.3 elapsed=   8.3 score=0/0 (session_end)
+   session timer=89.2 elapsed=101.0 num_laps=4 score=0/0
+== lp2-id-head (1 fit)
+   T1 timer=  22.7 elapsed=  22.7 score=1/0 (session_end)
+   session timer=22.7 elapsed=22.7 num_laps=1 score=1/0
+== lp2-id-master (1 fit)
+   T1 timer=  22.5 elapsed=  22.5 score=1/0 (session_end)
+   session timer=22.5 elapsed=22.5 num_laps=1 score=1/0

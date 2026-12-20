@@ -1,0 +1,32 @@
+UF 24030 env confirmed outdoor=true
+UF 24031 gps CONTINUOUS
+UF 24031 open MatchMode yes=false
+UF 25543 open GoalieMode yes=true returnToMain=false fromPause=false
+UF 27067 open GoalieDuration min=7 fromPause=false
+UF 28585 open WarmUp (forward) yes=false
+UF 30097 open Main goalie=true/7min matchTimer=false matchMin=90 halfTime=true breakMin=15 warmUp=false gps=true
+UF 30098 match format periods=0 periodSec=0 breakSec=0
+UF 32113 match ESC pressed
+UF 32114 match onBack pressDown=true releasedAt=none
+UF 32218 match ESC released held=105 lost=false onBackSeen=true
+UF 32220 match BACK command preStart=true warmUp=false started=false
+UF 32220 open WarmUp (BACK from pre-start) yes=false fromPauseBefore=false
+UF 34328 WarmUpQ ESC pressed (guard cleared)
+UF 34329 question onBack consumed=false
+UF 34329 WarmUpQ BACK acts
+UF 34329 open GoalieDuration min=7 fromPause=false
+UF 37142 open WarmUp (forward) yes=false
+UF 38662 open Main goalie=true/8min matchTimer=false matchMin=90 halfTime=true breakMin=15 warmUp=false gps=true
+UF 38663 match format periods=0 periodSec=0 breakSec=0
+UF 40906 gps CONTINUOUS
+UF 40906 session created name=Urban Football Ext warmUp=false
+UF 52550 pause Settings -> goalie timer
+UF 52551 open GoalieMode yes=true returnToMain=false fromPause=true
+UF 54236 question onBack consumed=false
+UF 54236 back from GoalieMode fromPause=true returnToMain=false
+UF 54236 back to pause Settings menu (goalie row)
+UF 61588 match ESC pressed
+UF 61590 match onBack pressDown=true releasedAt=none
+UF 61699 match ESC released held=111 lost=false onBackSeen=true
+UF 61699 match BACK command preStart=false warmUp=false started=true
+UF 61699 goalie timer RESET (undo recorded=true)

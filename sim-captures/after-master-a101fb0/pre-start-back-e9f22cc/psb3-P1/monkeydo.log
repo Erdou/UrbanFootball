@@ -1,0 +1,28 @@
+UF 24039 env confirmed outdoor=true
+UF 24047 gps CONTINUOUS
+UF 24047 open MatchMode yes=false
+UF 25559 open GoalieMode yes=true returnToMain=false fromPause=false
+UF 27086 open GoalieDuration min=7 fromPause=false
+UF 28607 open WarmUp (forward) yes=false
+UF 30132 open Main goalie=true/7min matchTimer=false matchMin=90 halfTime=true breakMin=15 warmUp=false gps=true
+UF 30138 match format periods=0 periodSec=0 breakSec=0
+UF 32146 gps CONTINUOUS
+UF 32147 session created name=Urban Football Ext warmUp=false
+UF 43713 pause Settings -> goalie timer
+UF 43713 open GoalieMode yes=true returnToMain=false fromPause=true
+UF 45426 question onBack consumed=false
+UF 45426 back from GoalieMode fromPause=true returnToMain=false
+UF 45427 back to pause Settings menu (goalie row)
+UF 47120 pause Settings -> goalie timer
+UF 47120 open GoalieMode yes=true returnToMain=false fromPause=true
+UF 48632 open GoalieDuration min=7 fromPause=true
+UF 50402 duration onBack consumed=false
+UF 50402 open GoalieMode yes=true returnToMain=false fromPause=true
+UF 52152 question onBack consumed=false
+UF 52152 back from GoalieMode fromPause=true returnToMain=false
+UF 52153 back to pause Settings menu (goalie row)
+UF 58122 pause Settings -> goalie timer
+UF 58122 open GoalieMode yes=true returnToMain=false fromPause=true
+UF 59625 open GoalieDuration min=7 fromPause=true
+UF 62146 pause goalie settings APPLIED goalie=true/8min
+UF 62146 back to pause Settings menu (goalie row)
