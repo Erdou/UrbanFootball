@@ -90,6 +90,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _mainScreenRenderer;
     var _clockRenderer;
     var _matchPalette = null;
+    var _lowPowerRenderer;
+    var _burnInProtected = false;
 
     function initialize() {
         View.initialize();
@@ -110,6 +112,12 @@ class UrbanFootballActivityView extends WatchUi.View {
         _preStartRenderer = new UrbanFootballPreStartRenderer();
         _mainScreenRenderer = new UrbanFootballMainScreenRenderer();
         _clockRenderer = new UrbanFootballClockRenderer();
+        _lowPowerRenderer = new UrbanFootballLowPowerRenderer();
+
+        var deviceSettings = System.getDeviceSettings();
+        if (deviceSettings has :requiresBurnInProtection) {
+            _burnInProtected = deviceSettings.requiresBurnInProtection;
+        }
 
         _refreshTimer = new Timer.Timer();
         _refreshTimer.start(method(:onTimerTick), 1000, true);
@@ -826,6 +834,67 @@ class UrbanFootballActivityView extends WatchUi.View {
     function onShow() {
     }
 
+    // True only while an AMOLED watch shows the app in its low-power (always-on) mode.
+    // MIP watches have no display mode API, so this is always false there.
+    function isLowPowerDisplay() {
+        if (!_burnInProtected || !(System has :getDisplayMode)) {
+            return false;
+        }
+        return System.getDisplayMode() == System.DISPLAY_MODE_LOW_POWER;
+    }
+
+    // Running countdowns of one team on one line, or null when the team has none.
+    function joinExclusionTexts(texts as Array<String>) {
+        if (texts.size() == 0) {
+            return null;
+        }
+        var line = texts[0];
+        for (var i = 1; i < texts.size(); i += 1) {
+            line = line + " " + texts[i];
+        }
+        return line;
+    }
+
+    function drawLowPowerScreen(dc, width, height, showTimeOfDay, exclusionsEnabled) as Void {
+        var clockTime = System.getClockTime();
+        var remainingSeconds = getGoalieRemainingSeconds();
+        var gameTimeText = null;
+        if (activityStarted) {
+            gameTimeText = formatGameLine(formatGameTime(Activity.getActivityInfo()));
+        }
+        // Only running countdowns are kept: the exclusion picker and its highlighted scores
+        // last a few seconds while the user is pressing buttons, so the screen is already bright.
+        var leftExclusionText = null;
+        var rightExclusionText = null;
+        if (activityStarted && exclusionsEnabled) {
+            var now = System.getTimer();
+            leftExclusionText = joinExclusionTexts(formatExclusionTexts(_exclusions.list(true, now)));
+            rightExclusionText = joinExclusionTexts(formatExclusionTexts(_exclusions.list(false, now)));
+        }
+        var clockText = null;
+        if (showTimeOfDay) {
+            clockText = _clockRenderer.formatClockTime(clockTime, System.getDeviceSettings().is24Hour);
+        }
+
+        _lowPowerRenderer.drawScreen(
+            dc,
+            width,
+            height,
+            clockTime.min,
+            activityStarted,
+            scoreA,
+            scoreB,
+            leftExclusionText,
+            rightExclusionText,
+            _preStartTitle,
+            gameTimeText,
+            goalieTimerEnabled,
+            formatGoalieLine(formatGoalieTime(remainingSeconds)),
+            remainingSeconds < 0,
+            clockText
+        );
+    }
+
     function onUpdate(dc) {
         maybeExpireScoreUndoWindow();
         maybeExpireScoreAdjustMode();
@@ -834,6 +903,10 @@ class UrbanFootballActivityView extends WatchUi.View {
         var height = dc.getHeight();
         var app = Application.getApp() as UrbanFootballApp;
         var showTimeOfDay = app.isTimeOfDayVisible();
+        if (isLowPowerDisplay()) {
+            drawLowPowerScreen(dc, width, height, showTimeOfDay, app.areExclusionsEnabled());
+            return;
+        }
         var palette = getMatchPalette(app.getMatchTheme());
         var clockTop = showTimeOfDay ? _clockRenderer.getTop(dc, height) : null;
         var remainingSeconds = getGoalieRemainingSeconds();
