@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Sininen</string>
     <string id="settingTeamColorPurple">Violetti</string>
     <string id="settingTeamColorPink">Pinkki</string>
+    <string id="warmUpModeTitle">Lämmitelläänkö?</string>
+    <string id="warmUpTitle">Lämmittely</string>
+    <string id="warmUpKickOffHint">BACK: aloituspotku</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Erä</string>

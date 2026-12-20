@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Mavi</string>
     <string id="settingTeamColorPurple">Mor</string>
     <string id="settingTeamColorPink">Pembe</string>
+    <string id="warmUpModeTitle">Isınma yapılsın mı?</string>
+    <string id="warmUpTitle">Isınma</string>
+    <string id="warmUpKickOffHint">BACK: başlama vuruşu</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Devre</string>

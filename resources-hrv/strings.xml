@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Plava</string>
     <string id="settingTeamColorPurple">Ljubičasta</string>
     <string id="settingTeamColorPink">Ružičasta</string>
+    <string id="warmUpModeTitle">Zagrijavanje?</string>
+    <string id="warmUpTitle">Zagrijavanje</string>
+    <string id="warmUpKickOffHint">BACK: početni udarac</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Dio</string>

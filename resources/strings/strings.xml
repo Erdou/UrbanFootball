@@ -71,6 +71,9 @@
     <string id="settingTeamColorBlue">Blue</string>
     <string id="settingTeamColorPurple">Purple</string>
     <string id="settingTeamColorPink">Pink</string>
+    <string id="warmUpModeTitle">Warm-up?</string>
+    <string id="warmUpTitle">Warm-up</string>
+    <string id="warmUpKickOffHint">BACK: kick-off</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Period</string>

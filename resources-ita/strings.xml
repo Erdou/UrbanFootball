@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Blu</string>
     <string id="settingTeamColorPurple">Viola</string>
     <string id="settingTeamColorPink">Rosa</string>
+    <string id="warmUpModeTitle">Riscaldamento?</string>
+    <string id="warmUpTitle">Riscaldamento</string>
+    <string id="warmUpKickOffHint">BACK: calcio d’inizio</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Tempo</string>

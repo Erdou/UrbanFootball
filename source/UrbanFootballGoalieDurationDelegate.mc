@@ -16,7 +16,7 @@ class UrbanFootballGoalieDurationDelegate extends WatchUi.BehaviorDelegate {
     function confirmSelection() as Void {
         _app.setGoalieTimerEnabled(true);
         _app.setGoalieTimerDurationMinutes(_view.getMinutes());
-        _app.openMainView();
+        _app.finishGoalieSettings();
     }
 
     function handleBackAction() as Void {

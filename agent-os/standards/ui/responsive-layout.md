@@ -34,6 +34,7 @@ if (dividerY < minDividerY) { dividerY = minDividerY; }
 - On scaled screens, place each line below the previous one using `dc.getFontHeight` (or `Graphics.getFontHeight` when no `dc` is available, e.g. in tap handlers) so taller fonts (CJK, AMOLED devices) push lines down instead of overlapping.
 - When a stack does not fit, tighten gaps first, then use a smaller font or fewer visible rows; never let lines overlap.
 - Draw static single-line labels with `UrbanFootballLayout.drawFittedText` so long translations step down a font size instead of being cut by the round edge (scaled screens only).
+- Draw setup screen titles with `UrbanFootballLayout.drawFittedTitle`: same as `drawFittedText` on scaled screens, and on fixed screens a title that fits keeps its font (pixel-identical) while one that would be cut steps down a font size. If even `FONT_XTINY` does not fit, shorten that translation.
 - Tap handlers must use the same layout functions as `onUpdate` (or the layout cached by the last `onUpdate`).
 - Create named positioning methods (`getTitleY`, `getLayout`, etc.) instead of inline conditionals.
 

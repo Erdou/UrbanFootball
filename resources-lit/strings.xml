@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Mėlyna</string>
     <string id="settingTeamColorPurple">Violetinė</string>
     <string id="settingTeamColorPink">Rožinė</string>
+    <string id="warmUpModeTitle">Apšilimas?</string>
+    <string id="warmUpTitle">Apšilimas</string>
+    <string id="warmUpKickOffHint">BACK: pradžios smūgis</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Kėlinys</string>

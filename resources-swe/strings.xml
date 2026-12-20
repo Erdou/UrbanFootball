@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Blå</string>
     <string id="settingTeamColorPurple">Lila</string>
     <string id="settingTeamColorPink">Rosa</string>
+    <string id="warmUpModeTitle">Uppvärmning?</string>
+    <string id="warmUpTitle">Uppvärmning</string>
+    <string id="warmUpKickOffHint">BACK: avspark</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Period</string>

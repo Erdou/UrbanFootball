@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Синій</string>
     <string id="settingTeamColorPurple">Фіолетовий</string>
     <string id="settingTeamColorPink">Рожевий</string>
+    <string id="warmUpModeTitle">Розминка?</string>
+    <string id="warmUpTitle">Розминка</string>
+    <string id="warmUpKickOffHint">BACK: початок матчу</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Період</string>

@@ -12,9 +12,9 @@ A simple boolean flag (`_goalieSettingsReturnToMain`) determines where back navi
 
 ```
 Initial setup:
-  Environment → Match Timer → [Match Duration → Half-time → [Break Duration] →] Goalie Mode → Goalie Duration → Main Activity
+  Environment → Match Timer → [Match Duration → Half-time → [Break Duration] →] Goalie Mode → Goalie Duration → Warm-up? → Main Activity
   (back returns to previous config screen; the match screens only appear when Match Timer is Yes,
-   Break Duration only when Half-time is Yes)
+   Break Duration only when Half-time is Yes; finishGoalieSettings() leads on to Warm-up?)
 
 In-activity settings (long-press back):
   Main Activity → Goalie Mode → Goalie Duration → Main Activity

@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">파란색</string>
     <string id="settingTeamColorPurple">보라색</string>
     <string id="settingTeamColorPink">분홍색</string>
+    <string id="warmUpModeTitle">워밍업할까요?</string>
+    <string id="warmUpTitle">워밍업</string>
+    <string id="warmUpKickOffHint">BACK: 킥오프</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">피리어드</string>

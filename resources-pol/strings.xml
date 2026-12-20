@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">Niebieski</string>
     <string id="settingTeamColorPurple">Fioletowy</string>
     <string id="settingTeamColorPink">Różowy</string>
+    <string id="warmUpModeTitle">Rozgrzewka?</string>
+    <string id="warmUpTitle">Rozgrzewka</string>
+    <string id="warmUpKickOffHint">BACK: start meczu</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Część</string>

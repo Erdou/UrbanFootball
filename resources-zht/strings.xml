@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">藍色</string>
     <string id="settingTeamColorPurple">紫色</string>
     <string id="settingTeamColorPink">粉紅色</string>
+    <string id="warmUpModeTitle">熱身？</string>
+    <string id="warmUpTitle">熱身</string>
+    <string id="warmUpKickOffHint">BACK: 開球</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">時段</string>

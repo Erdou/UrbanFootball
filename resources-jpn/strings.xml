@@ -5,7 +5,7 @@
     <string id="environmentTypeTitle">タイプ</string>
     <string id="environmentIndoor">屋内</string>
     <string id="environmentOutdoor">屋外</string>
-    <string id="goalieModeTitle">ゴールキーパータイマー</string>
+    <string id="goalieModeTitle">キーパータイマー</string>
     <string id="goalieModeYes">はい</string>
     <string id="goalieModeNo">いいえ</string>
     <string id="goalieModeCancel">キャンセル</string>
@@ -68,6 +68,9 @@
     <string id="settingTeamColorBlue">青</string>
     <string id="settingTeamColorPurple">紫</string>
     <string id="settingTeamColorPink">ピンク</string>
+    <string id="warmUpModeTitle">ウォームアップ？</string>
+    <string id="warmUpTitle">ウォームアップ</string>
+    <string id="warmUpKickOffHint">BACK: キックオフ</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">ピリオド</string>
