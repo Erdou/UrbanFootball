@@ -303,3 +303,22 @@ conceded goal (07:00), undo (restored), Score Adjust + BACK (no reset).
 Not shown: the clean walk with the "Warm-up?" question answered No (21 screens, fenix7pro) is pixel-identical between master
 379dc40 and 7f02801 except the goalie digit after leaving the goalie menu (master 06:58, fix 06:51: the bug itself) and the brief
 "Activity discarded" screen; the sub-session's PIXEL scenario is identical on 10/10 screens.
+
+`team-colors-pause-menu-4d946b6-*` (in `after-master-f5123aa/`): the "choose team colors on the watch" branch
+(`claude/team-colors-pause-menu`, head 4d946b6, based on master f5123aa; no PR yet when captured). SDK 9.3.0, one fresh simulator per
+run, all app logs empty. All 71 targets compile with master's warnings only.
+`-fenix7pro-english-and-french`: pause menu with the sixth row "Colors", the COLORS screen (Left / Right with swatch and name), the
+color list (11 choices, wraps, BACK cancels), then the match screen with Red / Blue; in English, in French with the time of day, and
+in French with the dark theme (French strings through an out-of-repo resource overlay, properties forced locally, never committed).
+`-pause-menu-walk-fenix7pro-branch-clock-master`: DOWN through the six rows and the wrap, branch, branch with the time of day, then
+master f5123aa with the same script (five rows there, so the script lands one row off from b12 on; b01-b10 and b17 are
+pixel-identical, b11 differs only by the arrow).
+`-fenix7s-fr965-instinct3amoled`: the same two scenarios on fenix7s (French), fr965 and instinct3amoled45mm.
+`-instincte45mm-branch-then-master`: monochrome Instinct: no "Colors" row; pixel-identical to master apart from one running-clock digit.
+`-touch-venu2-venusq2`: touch flow (swipes in the pause menu, taps on rows and colors, right swipe = back) in English and in French
+with the time of day, plus two extra runs: vertical swipes on the COLORS screen change side, a tap on the list title picks nothing; on
+venusq2 a tap at (160,340), 23 px under the last row, picks that row (Black).
+`-forced-low-power-fr965-venu2`: the sub-session's test patch forces the low-power drawing of both screens: black background, grey
+text, swatches reduced to thin rings; mean luminance computed from the captures 1.7-2.1 %, lit pixels 4-5.5 %.
+`-persistence-after-relaunch-fenix7pro`: Red / Blue chosen, activity discarded, app relaunched in the same simulator: the match
+screen and the COLORS screen still show Red / Blue.
