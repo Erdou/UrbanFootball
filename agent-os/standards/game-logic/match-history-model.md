@@ -33,8 +33,8 @@ Storage: one packed Number per listed match (`left * 256 + right`), grown in ste
 Pause menu → Matches (list) → START → New match? → START
   → session.start() (App)
   → startNewMatch() (view):
-      releaseLapFields()            // lap fields = score of the match being closed
-      addSessionLap()               // closes that match's lap; on success the lap fields are held 2 s
+      closeScoredLap()              // lap fields = score of the match being closed, then
+                                    // addSessionLap(); on success the lap fields are held 2 s
       matchHistory.finishMatch(scoreA, scoreB)
       score = 0-0, undo / Score Adjust cleared, clearExclusions()
       syncScoreToFit()              // session fields only while held
@@ -45,11 +45,11 @@ Pause menu → Matches (list) → START → New match? → START
 ## FIT fields
 
 - Session fields 0/1 (`left_team_score`, `right_team_score`): goals of all matches per side (with one match, its score: unchanged from the single-match app).
-- Lap fields 2/3 (`match_left_team_score`, `match_right_team_score`): score of the match played in the lap; shown in the Garmin Connect laps table (`displayInActivityLaps`).
+- Lap fields 2/3 (`match_left_team_score`, `match_right_team_score`): score of the match played in the lap, at the end of the lap; shown in the Garmin Connect laps table (`displayInActivityLaps`). A match in halves has several laps (periods, break, after full time): each one shows the running match score, and the match's last lap its final score. A correction made after a lap closed shows from the next lap on.
 - Values are clamped to 254 (255 is the FIT "invalid" value of a uint8).
 
 ## Rules
 
 - The SDK writes field data "at the next opportunity" and a later `setData()` replaces a value not yet written (`FitContributor.Field.setData`). So after `addSessionLap()` the lap fields keep the closed match's score for `LAP_FIELDS_HOLD_MS` (2 s): `syncScoreToFit()` only updates the session fields while `_lapFieldsHeldUntil` is set, the refresh tick releases the hold, and saving releases it at once (`releaseLapFields()`).
 - Features that reset per match hook into `startNewMatch()`: exclusions (cleared with their pending end alerts) today; goal timeline and match timer when they land. Features that count across matches (winner stays) read the model.
-- A user who never starts a new match must see the same screens (except the extra pause-menu row) and get one lap with the same session fields.
+- A user who never starts a new match must see the same screens (except the extra pause-menu row) and get one lap with the same session fields (several with the match timer's half-time, see match-timer-state-machine).
