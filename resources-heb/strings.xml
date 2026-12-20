@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">פריסת מסך המשחק</string>
     <string id="settingMatchLayoutScore">תוצאה גדולה</string>
     <string id="settingMatchLayoutTimer">שעון גדול</string>
+    <string id="matchLayoutTitle">פריסה</string>
     <string id="settingGoalieResetOnConcedeTitle">איפוס טיימר השוער כשהקבוצה שלי סופגת שער</string>
     <string id="settingGoalieResetOnConcedeOff">כבוי</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">הקבוצה שלי: התוצאה משמאל</string>

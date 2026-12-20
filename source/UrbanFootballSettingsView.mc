@@ -3,14 +3,16 @@ using Toybox.Application;
 using Toybox.System;
 using Toybox.WatchUi;
 
-// Settings menu opened from the pause menu's last row: team colors and goalie timer, each with its
-// current value. Values are read from the app on each draw.
+// Settings menu opened from the pause menu's last row: team colors, goalie timer and match screen
+// layout, each with its current value. Values are read from the app on each draw.
 (:colorDisplay)
 class UrbanFootballSettingsView extends WatchUi.View {
 
     // Rows, top to bottom.
     const ROW_COLORS = 0;
     const ROW_GOALIE = 1;
+    const ROW_LAYOUT = 2;
+    const ROW_COUNT = 3;
 
     var _renderer;
     var _palette;
@@ -19,6 +21,8 @@ class UrbanFootballSettingsView extends WatchUi.View {
     var _labels as Array<String> = [] as Array<String>;
     var _goalieOffText = null;
     var _goalieMinutesSuffix = null;
+    // Values of the Layout row: [Large score, Large timer].
+    var _layoutNames as Array<String> = [] as Array<String>;
     var _selectedIndex = ROW_COLORS;
     var _burnInProtected = false;
     // Rows of the last draw, for taps: [firstRowTop, rowSpacing, rowHeight].
@@ -26,14 +30,22 @@ class UrbanFootballSettingsView extends WatchUi.View {
 
     function initialize(selectedIndex) {
         View.initialize();
-        _selectedIndex = (selectedIndex == ROW_GOALIE) ? ROW_GOALIE : ROW_COLORS;
+        _selectedIndex = ROW_COLORS;
+        if (selectedIndex == ROW_GOALIE || selectedIndex == ROW_LAYOUT) {
+            _selectedIndex = selectedIndex;
+        }
         _renderer = new UrbanFootballSettingsRenderer();
         _palette = new UrbanFootballMatchPalette(MATCH_THEME_DARK);
         _lowPowerRenderer = new UrbanFootballLowPowerRenderer();
         _title = WatchUi.loadResource(Rez.Strings.settingsMenuTitle).toUpper();
         _labels = [
             WatchUi.loadResource(Rez.Strings.teamColorsTitle),
-            WatchUi.loadResource(Rez.Strings.goalieModeTitle)
+            WatchUi.loadResource(Rez.Strings.goalieModeTitle),
+            WatchUi.loadResource(Rez.Strings.matchLayoutTitle)
+        ] as Array<String>;
+        _layoutNames = [
+            WatchUi.loadResource(Rez.Strings.settingMatchLayoutScore),
+            WatchUi.loadResource(Rez.Strings.settingMatchLayoutTimer)
         ] as Array<String>;
         _goalieOffText = WatchUi.loadResource(Rez.Strings.goalieModeNo);
         // Same text as the goalie duration screen: the number, then " min".
@@ -49,9 +61,13 @@ class UrbanFootballSettingsView extends WatchUi.View {
         return _selectedIndex == ROW_COLORS;
     }
 
-    // Two rows: UP and DOWN both move to the other one.
-    function toggleSelection() as Void {
-        _selectedIndex = (_selectedIndex == ROW_COLORS) ? ROW_GOALIE : ROW_COLORS;
+    function isLayoutSelected() {
+        return _selectedIndex == ROW_LAYOUT;
+    }
+
+    // UP moves to the row above, DOWN to the row below, wrapping around.
+    function moveSelection(step) as Void {
+        _selectedIndex = (_selectedIndex + step + ROW_COUNT) % ROW_COUNT;
         WatchUi.requestUpdate();
     }
 
@@ -61,16 +77,19 @@ class UrbanFootballSettingsView extends WatchUi.View {
             return;
         }
         var layout = _rowLayout as Array<Number>;
-        var firstCenter = layout[0] + (layout[2] / 2);
-        var firstDistance = y - firstCenter;
-        if (firstDistance < 0) {
-            firstDistance = -firstDistance;
+        var closest = ROW_COLORS;
+        var closestDistance = -1;
+        for (var i = 0; i < ROW_COUNT; i += 1) {
+            var distance = y - (layout[0] + (i * layout[1]) + (layout[2] / 2));
+            if (distance < 0) {
+                distance = -distance;
+            }
+            if (closestDistance < 0 || distance < closestDistance) {
+                closestDistance = distance;
+                closest = i;
+            }
         }
-        var secondDistance = y - (firstCenter + layout[1]);
-        if (secondDistance < 0) {
-            secondDistance = -secondDistance;
-        }
-        _selectedIndex = (firstDistance <= secondDistance) ? ROW_COLORS : ROW_GOALIE;
+        _selectedIndex = closest;
         WatchUi.requestUpdate();
     }
 
@@ -110,6 +129,7 @@ class UrbanFootballSettingsView extends WatchUi.View {
             _labels,
             sideColors,
             goalieValue,
+            _layoutNames[(app.getMatchLayout() == MATCH_LAYOUT_TIMER) ? 1 : 0],
             _selectedIndex,
             lowPower,
             shiftX,

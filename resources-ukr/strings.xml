@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">Макет екрана матчу</string>
     <string id="settingMatchLayoutScore">Великий рахунок</string>
     <string id="settingMatchLayoutTimer">Великий час</string>
+    <string id="matchLayoutTitle">Макет</string>
     <string id="settingGoalieResetOnConcedeTitle">Скидати таймер воротаря, коли моя команда пропускає гол</string>
     <string id="settingGoalieResetOnConcedeOff">Вимкнено</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Моя команда: рахунок ліворуч</string>

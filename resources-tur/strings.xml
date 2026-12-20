@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">Maç ekranı düzeni</string>
     <string id="settingMatchLayoutScore">Büyük skor</string>
     <string id="settingMatchLayoutTimer">Büyük süre</string>
+    <string id="matchLayoutTitle">Düzen</string>
     <string id="settingGoalieResetOnConcedeTitle">Takımım gol yediğinde kaleci zamanlayıcısını sıfırla</string>
     <string id="settingGoalieResetOnConcedeOff">Kapalı</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Takımım: soldaki skor</string>

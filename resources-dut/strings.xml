@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">Indeling van wedstrijdscherm</string>
     <string id="settingMatchLayoutScore">Grote score</string>
     <string id="settingMatchLayoutTimer">Grote tijd</string>
+    <string id="matchLayoutTitle">Indeling</string>
     <string id="settingGoalieResetOnConcedeTitle">Keepertimer resetten als mijn team een doelpunt tegenkrijgt</string>
     <string id="settingGoalieResetOnConcedeOff">Uit</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mijn team: linkerscore</string>

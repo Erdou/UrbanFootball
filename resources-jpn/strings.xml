@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">試合画面のレイアウト</string>
     <string id="settingMatchLayoutScore">スコアを大きく</string>
     <string id="settingMatchLayoutTimer">時間を大きく</string>
+    <string id="matchLayoutTitle">レイアウト</string>
     <string id="settingGoalieResetOnConcedeTitle">自チームの失点時にキーパータイマーをリセット</string>
     <string id="settingGoalieResetOnConcedeOff">オフ</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">自チーム: 左のスコア</string>

@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">Diseño de la pantalla de partido</string>
     <string id="settingMatchLayoutScore">Marcador grande</string>
     <string id="settingMatchLayoutTimer">Tiempo grande</string>
+    <string id="matchLayoutTitle">Diseño</string>
     <string id="settingGoalieResetOnConcedeTitle">Reiniciar el temporizador del portero cuando mi equipo encaja un gol</string>
     <string id="settingGoalieResetOnConcedeOff">Desactivado</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mi equipo: marcador izquierdo</string>

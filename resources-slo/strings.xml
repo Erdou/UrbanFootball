@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">Rozloženie obrazovky zápasu</string>
     <string id="settingMatchLayoutScore">Veľké skóre</string>
     <string id="settingMatchLayoutTimer">Veľký čas</string>
+    <string id="matchLayoutTitle">Rozloženie</string>
     <string id="settingGoalieResetOnConcedeTitle">Vynulovať časovač brankára, keď môj tím inkasuje gól</string>
     <string id="settingGoalieResetOnConcedeOff">Vypnuté</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Môj tím: skóre vľavo</string>

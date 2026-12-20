@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">Ottelunäytön asettelu</string>
     <string id="settingMatchLayoutScore">Iso tulos</string>
     <string id="settingMatchLayoutTimer">Iso aika</string>
+    <string id="matchLayoutTitle">Asettelu</string>
     <string id="settingGoalieResetOnConcedeTitle">Nollaa maalivahtiajastin, kun joukkueeni päästää maalin</string>
     <string id="settingGoalieResetOnConcedeOff">Pois</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Oma joukkue: vasen tulos</string>

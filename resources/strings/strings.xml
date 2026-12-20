@@ -57,6 +57,7 @@
     <string id="settingMatchLayoutTitle">Match screen layout</string>
     <string id="settingMatchLayoutScore">Large score</string>
     <string id="settingMatchLayoutTimer">Large timer</string>
+    <string id="matchLayoutTitle">Layout</string>
     <string id="settingGoalieResetOnConcedeTitle">Reset goalie timer when my team concedes</string>
     <string id="settingGoalieResetOnConcedeOff">Off</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">My team: left score</string>

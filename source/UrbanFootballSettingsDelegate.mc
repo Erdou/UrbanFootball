@@ -16,6 +16,8 @@ class UrbanFootballSettingsDelegate extends WatchUi.BehaviorDelegate {
     function openSelectedRow() as Void {
         if (_view.isColorsSelected()) {
             _app.openTeamColorsView();
+        } else if (_view.isLayoutSelected()) {
+            _app.openMatchLayoutView();
         } else {
             _app.openGoalieSettingsFromPause();
         }
@@ -32,7 +34,7 @@ class UrbanFootballSettingsDelegate extends WatchUi.BehaviorDelegate {
 
         var key = keyEvent.getKey();
         if (key == WatchUi.KEY_UP || key == WatchUi.KEY_DOWN) {
-            _view.toggleSelection();
+            _view.moveSelection((key == WatchUi.KEY_UP) ? -1 : 1);
             return true;
         } else if (key == WatchUi.KEY_ESC) {
             _consumeNextOnBack = true;
@@ -46,13 +48,13 @@ class UrbanFootballSettingsDelegate extends WatchUi.BehaviorDelegate {
         return false;
     }
 
-    // Vertical swipes move to the other row on watches without UP/DOWN buttons (ignored when the
-    // touchscreen is disabled).
+    // Vertical swipes move between rows on watches without UP/DOWN buttons, like the color list
+    // (swipe up: next row; ignored when the touchscreen is disabled).
     function onSwipe(swipeEvent) {
         var direction = swipeEvent.getDirection();
         if (direction == WatchUi.SWIPE_UP || direction == WatchUi.SWIPE_DOWN) {
             if (!_app.isTouchscreenDisabled()) {
-                _view.toggleSelection();
+                _view.moveSelection((direction == WatchUi.SWIPE_UP) ? 1 : -1);
             }
             return true;
         }

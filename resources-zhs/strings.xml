@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">比赛界面布局</string>
     <string id="settingMatchLayoutScore">大比分</string>
     <string id="settingMatchLayoutTimer">大计时</string>
+    <string id="matchLayoutTitle">布局</string>
     <string id="settingGoalieResetOnConcedeTitle">我方失球时重置守门员计时器</string>
     <string id="settingGoalieResetOnConcedeOff">关闭</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">我方: 左侧比分</string>

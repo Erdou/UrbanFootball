@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">Susun atur skrin perlawanan</string>
     <string id="settingMatchLayoutScore">Skor besar</string>
     <string id="settingMatchLayoutTimer">Masa besar</string>
+    <string id="matchLayoutTitle">Susun atur</string>
     <string id="settingGoalieResetOnConcedeTitle">Set semula pemasa penjaga gol apabila pasukan saya dibolosi</string>
     <string id="settingGoalieResetOnConcedeOff">Mati</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Pasukan saya: skor kiri</string>

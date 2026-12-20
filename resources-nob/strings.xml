@@ -54,6 +54,7 @@
     <string id="settingMatchLayoutTitle">Oppsett for kampskjerm</string>
     <string id="settingMatchLayoutScore">Stor stilling</string>
     <string id="settingMatchLayoutTimer">Stor tid</string>
+    <string id="matchLayoutTitle">Oppsett</string>
     <string id="settingGoalieResetOnConcedeTitle">Nullstill keeper-timer når laget mitt slipper inn mål</string>
     <string id="settingGoalieResetOnConcedeOff">Av</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: venstre poengsum</string>
