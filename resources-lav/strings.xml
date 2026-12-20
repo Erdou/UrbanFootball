@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Zila</string>
     <string id="settingTeamColorPurple">Violeta</string>
     <string id="settingTeamColorPink">Rozā</string>
+    <string id="warmUpModeTitle">Iesildīšanās?</string>
+    <string id="warmUpTitle">Iesildīšanās</string>
+    <string id="warmUpKickOffHint">BACK: sākuma sitiens</string>
 </strings>

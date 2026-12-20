@@ -171,6 +171,11 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function handleToggleModeLongPress() {
+        // No score to adjust before kick-off.
+        if (_view.isWarmUpActive()) {
+            return;
+        }
+
         var now = System.getTimer();
         // Ignore repeated key-repeat events while the same long press is held.
         if ((now - _lastLeftLongPressAt) < LONG_PRESS_DEDUPE_MS) {
@@ -225,7 +230,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     // The single action of one BACK press or swipe right: close the open mode; otherwise open the
-    // goalie settings (long press) or reset the goalie timer (short press).
+    // goalie settings (long press), kick off after the warm-up or reset the goalie timer (short press).
     function handleBackCommand(isLongPress) as Void {
         if (_view.isScoreAdjustModeActive()) {
             _view.clearScoreAdjustMode();
@@ -234,6 +239,8 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             cancelExclusionPicker();
         } else if (isLongPress) {
             openGoalieConfiguration();
+        } else if (_view.isWarmUpActive()) {
+            kickOff();
         } else {
             handleBackReset();
         }
@@ -320,6 +327,25 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             :name => sessionName,
             :sport => Activity.SPORT_SOCCER
         }));
+    }
+
+    function isWarmUpEnabled() {
+        var baseApp = Application.getApp();
+        return (baseApp instanceof UrbanFootballApp) && (baseApp as UrbanFootballApp).isWarmUpEnabled();
+    }
+
+    // BACK during the warm-up: the warm-up keeps its own lap and the match starts.
+    function kickOff() as Void {
+        if (!_view.isWarmUpActive() || !_view.isRecording) {
+            return;
+        }
+        if (_view.isStartAnimationActive() || _view.isPauseAnimationActive()) {
+            return;
+        }
+
+        _view.kickOff();
+        playStartFeedback();
+        WatchUi.requestUpdate();
     }
 
     function openGoalieConfiguration() as Void {
@@ -494,8 +520,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     function onMenu() {
         _consumeNextUpRelease = true;
         _leftButtonDownAt = null;
-        // On watches whose menu behavior is a BACK button hold (Venu 2), that press has now acted.
-        if (_backButtonDownAt != null) {
+        // On watches whose menu behavior is a BACK button hold (Venu 2), that press has now acted on
+        // the live match (Score Adjust Mode); before kick-off its release keeps its usual meaning.
+        if (_backButtonDownAt != null && _view.activityStarted) {
             _backPressActed = true;
         }
         handleToggleModeLongPress();
@@ -518,8 +545,11 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             }
         }
 
-        // Swipe right on touch watches: no key events, so onBack is the command.
-        handleBackCommand(false);
+        // Swipe right on touch watches: no key events, so onBack is the command. During the warm-up
+        // it does nothing: kick-off only comes from the BACK button, so a touch cannot start the match.
+        if (!_view.isWarmUpActive()) {
+            handleBackCommand(false);
+        }
         return true;
     }
 
@@ -571,13 +601,17 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
                 playPauseFeedback();
                 showPauseMenuAfterOverlay();
             } else {
-                var firstStart = !_view.activityStarted;
+                var firstStart = !_view.activityStarted && !_view.isWarmUpActive();
                 _view.session.start();
                 _view.isRecording = true;
                 _view.clearScoreAdjustMode();
                 if (firstStart) {
                     // First start initializes runtime counters and launch overlay once.
-                    _view.markActivityStarted();
+                    if (isWarmUpEnabled()) {
+                        _view.startWarmUp();
+                    } else {
+                        _view.markActivityStarted();
+                    }
                     playStartFeedback();
                 } else {
                     _view.resumeGoalieTimer();

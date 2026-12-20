@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">蓝色</string>
     <string id="settingTeamColorPurple">紫色</string>
     <string id="settingTeamColorPink">粉色</string>
+    <string id="warmUpModeTitle">热身？</string>
+    <string id="warmUpTitle">热身</string>
+    <string id="warmUpKickOffHint">BACK: 开球</string>
 </strings>

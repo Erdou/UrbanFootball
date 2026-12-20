@@ -9,7 +9,7 @@
     <string id="goalieModeYes">Да</string>
     <string id="goalieModeNo">Не</string>
     <string id="goalieModeCancel">Отказ</string>
-    <string id="goalieDurationTitle">Продължителност за вратар</string>
+    <string id="goalieDurationTitle">Време за вратар</string>
     <string id="goalieDurationHint">Натиснете START за потвърждение</string>
     <string id="goalieDurationValueFormat">%1$s мин</string>
     <string id="goalieDurationValueSuffix"> мин</string>
@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Син</string>
     <string id="settingTeamColorPurple">Лилав</string>
     <string id="settingTeamColorPink">Розов</string>
+    <string id="warmUpModeTitle">Загрявка?</string>
+    <string id="warmUpTitle">Загрявка</string>
+    <string id="warmUpKickOffHint">BACK: начален удар</string>
 </strings>

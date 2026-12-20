@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Albastru</string>
     <string id="settingTeamColorPurple">Mov</string>
     <string id="settingTeamColorPink">Roz</string>
+    <string id="warmUpModeTitle">Încălzire?</string>
+    <string id="warmUpTitle">Încălzire</string>
+    <string id="warmUpKickOffHint">BACK: lovitura de începere</string>
 </strings>

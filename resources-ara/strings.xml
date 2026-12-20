@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">أزرق</string>
     <string id="settingTeamColorPurple">بنفسجي</string>
     <string id="settingTeamColorPink">وردي</string>
+    <string id="warmUpModeTitle">الإحماء؟</string>
+    <string id="warmUpTitle">الإحماء</string>
+    <string id="warmUpKickOffHint">BACK: ضربة البداية</string>
 </strings>

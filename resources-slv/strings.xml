@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Modra</string>
     <string id="settingTeamColorPurple">Vijolična</string>
     <string id="settingTeamColorPink">Rožnata</string>
+    <string id="warmUpModeTitle">Ogrevanje?</string>
+    <string id="warmUpTitle">Ogrevanje</string>
+    <string id="warmUpKickOffHint">BACK: začetni udarec</string>
 </strings>

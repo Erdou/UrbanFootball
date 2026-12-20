@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Kék</string>
     <string id="settingTeamColorPurple">Lila</string>
     <string id="settingTeamColorPink">Rózsaszín</string>
+    <string id="warmUpModeTitle">Bemelegítés?</string>
+    <string id="warmUpTitle">Bemelegítés</string>
+    <string id="warmUpKickOffHint">BACK: kezdőrúgás</string>
 </strings>

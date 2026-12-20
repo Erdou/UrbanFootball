@@ -45,6 +45,8 @@ class UrbanFootballApp extends Application.AppBase {
     // TEAM_COLOR_* of team 0 (left at kick-off) and team 1 (right at kick-off).
     var _team0Color = TEAM_COLOR_NONE;
     var _team1Color = TEAM_COLOR_NONE;
+    // Answer to the "Warm-up?" setup question (No by default); read at the first START.
+    var _warmUpEnabled = false;
 
     function initialize() {
         AppBase.initialize();
@@ -197,6 +199,39 @@ class UrbanFootballApp extends Application.AppBase {
     // TEAM_COLOR_* chosen for a team (0 = left at kick-off, 1 = right at kick-off).
     function getTeamColor(team) {
         return (team == 0) ? _team0Color : _team1Color;
+    }
+
+    function isWarmUpEnabled() {
+        return _warmUpEnabled;
+    }
+
+    function setWarmUpEnabled(enabled) as Void {
+        _warmUpEnabled = enabled;
+    }
+
+    function openWarmUpModeView() as Void {
+        var view = new UrbanFootballWarmUpModeView(_warmUpEnabled);
+        var delegate = new UrbanFootballWarmUpModeDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // Back to the previous setup question.
+    function handleBackFromWarmUpMode() as Void {
+        if (_goalieTimerEnabled) {
+            openGoalieDurationView();
+        } else {
+            openGoalieModeView(false);
+        }
+    }
+
+    // Goalie settings confirmed: the initial setup goes on to the warm-up question, while settings
+    // opened from the activity (long-press BACK) return straight to it.
+    function finishGoalieSettings() as Void {
+        if (_goalieSettingsReturnToMain) {
+            openMainView();
+        } else {
+            openWarmUpModeView();
+        }
     }
 
     function onStop(state) {

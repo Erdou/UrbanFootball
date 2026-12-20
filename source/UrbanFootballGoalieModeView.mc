@@ -177,7 +177,7 @@ class UrbanFootballGoalieModeView extends WatchUi.View {
 
         var centerX = width / 2;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        UrbanFootballLayout.drawFittedText(dc, centerX, titleY, Graphics.FONT_MEDIUM, _title, width, height);
+        UrbanFootballLayout.drawFittedTitle(dc, centerX, titleY, Graphics.FONT_MEDIUM, _title, width, height);
 
         var dividerMargin = UrbanFootballLayout.scaleX(DIVIDER_MARGIN, width, height);
         dc.fillRectangle(dividerMargin, dividerY, width - (dividerMargin * 2), UrbanFootballLayout.scaleY(DIVIDER_THICKNESS, height));

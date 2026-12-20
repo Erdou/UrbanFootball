@@ -20,7 +20,7 @@ class UrbanFootballGoalieModeDelegate extends WatchUi.BehaviorDelegate {
             _app.openGoalieDurationView();
         } else {
             _app.setGoalieTimerEnabled(false);
-            _app.openMainView();
+            _app.finishGoalieSettings();
         }
     }
 
