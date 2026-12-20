@@ -21,11 +21,13 @@ class UrbanFootballEnvironmentView extends WatchUi.View {
     var _outdoorLabel = null;
     var _indoorLabel = null;
 
-    function initialize() {
+    // Outdoor is preselected at launch; coming back from a later question shows the answer given.
+    function initialize(initialIsOutdoor) {
         View.initialize();
         _title = WatchUi.loadResource(Rez.Strings.environmentTypeTitle);
         _outdoorLabel = WatchUi.loadResource(Rez.Strings.environmentOutdoor);
         _indoorLabel = WatchUi.loadResource(Rez.Strings.environmentIndoor);
+        _selectedIndex = initialIsOutdoor ? 0 : 1;
     }
 
     function getSelectedIsOutdoor() {

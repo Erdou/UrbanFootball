@@ -355,6 +355,20 @@ class UrbanFootballApp extends Application.AppBase {
         WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
+    // BACK on the pre-start screen (before the first START): back to the last setup question, with
+    // the answers given so far preselected. BACK keeps going up the questions from there, and the
+    // answers confirmed on the way forward again are the ones the match uses (openMainView()).
+    function returnToSetupFromPreStart() as Void {
+        // Setup entry point: the goalie questions on the way back belong to the setup, never to the
+        // in-activity or pause menu settings (finishGoalieSettings / handleBackFromGoalieMode).
+        _goalieSettingsReturnToMain = false;
+        _goalieSettingsFromPause = false;
+        var view = new UrbanFootballWarmUpModeView(_warmUpEnabled);
+        var delegate = new UrbanFootballWarmUpModeDelegate(self, view);
+        delegate.ignoreBackPressInProgress();
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
     // Back to the previous setup question.
     function handleBackFromWarmUpMode() as Void {
         if (_goalieTimerEnabled) {
@@ -416,13 +430,14 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getInitialView() {
         _goalieSettingsReturnToMain = false;
-        var selectorView = new UrbanFootballEnvironmentView();
+        var selectorView = new UrbanFootballEnvironmentView(true);
         return [ selectorView, new UrbanFootballEnvironmentDelegate(self, selectorView) ];
     }
 
+    // Back from the next question: the environment already chosen is preselected.
     function openEnvironmentView() as Void {
         _goalieSettingsReturnToMain = false;
-        var selectorView = new UrbanFootballEnvironmentView();
+        var selectorView = new UrbanFootballEnvironmentView(_gpsEnabled);
         var selectorDelegate = new UrbanFootballEnvironmentDelegate(self, selectorView);
         WatchUi.switchToView(selectorView, selectorDelegate, WatchUi.SLIDE_IMMEDIATE);
     }
