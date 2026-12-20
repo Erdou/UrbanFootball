@@ -1,5 +1,6 @@
 using Toybox.Graphics;
 using Toybox.Lang;
+using Toybox.Math;
 using Toybox.System;
 using Toybox.WatchUi;
 
@@ -54,6 +55,9 @@ class UrbanFootballMatchSummaryRenderer {
     // the summary is a snapshot, so the fonts and positions are only searched once.
     var _layoutSummary = null;
     var _layout = null;
+    // Instinct subscreen seen as the round window it is, [centre x, centre y, radius], or null:
+    // its bounding box would also block the free corner below its left side.
+    var _subscreenCircle = null;
 
     function initialize() {
         _gameTimeLabel = WatchUi.loadResource(Rez.Strings.gameTimeLabel);
@@ -160,42 +164,129 @@ class UrbanFootballMatchSummaryRenderer {
         return [labelWidth, scoreWidth] as Lang.Array<Lang.Number>;
     }
 
-    // True when a line centred on centerX, halfWidth wide, between rows top and bottom, stays
-    // inside the screen edge and clear of every obstacle ([left, top, right, bottom]).
-    function isLineClear(width, height, centerX, halfWidth, top, bottom, obstacles as Lang.Array<Lang.Array<Lang.Number> >) {
-        var margin = _frame.getEdgeMargin(height);
-        if (top < margin || bottom > height - margin) {
-            return false;
-        }
+    // ---- Placement: the stack's top row is searched among intervals of allowed values ----
+    //
+    // Each line (title, score, time, period rows) sits at a fixed offset below the stack top. The
+    // screen edge, the action icons and the subscreen each forbid a range of stack tops for that
+    // line; what is left is a list of [first, last] intervals, from which the top closest to the
+    // centred position wins. A handful of operations per line, whatever the screen size.
 
-        var padding = _frame.getSidePadding(width);
-        var offset = centerX - (width / 2);
-        if (offset < 0) {
-            offset = -offset;
+    // Keeps only the stack tops in [low, high].
+    function keepTops(tops as Lang.Array<Lang.Array<Lang.Number> >, low, high) as Lang.Array<Lang.Array<Lang.Number> > {
+        var kept = [] as Lang.Array<Lang.Array<Lang.Number> >;
+        for (var i = 0; i < tops.size(); i += 1) {
+            var first = (tops[i][0] > low) ? tops[i][0] : low;
+            var last = (tops[i][1] < high) ? tops[i][1] : high;
+            if (first <= last) {
+                kept.add([first, last] as Lang.Array<Lang.Number>);
+            }
         }
-        var reach = halfWidth + padding + offset;
-        if (UrbanFootballLayout.getVisibleHalfWidth(width, height, top) < reach
-            || UrbanFootballLayout.getVisibleHalfWidth(width, height, bottom) < reach) {
-            return false;
+        return kept;
+    }
+
+    // Removes the stack tops strictly between low and high.
+    function excludeTops(tops as Lang.Array<Lang.Array<Lang.Number> >, low, high) as Lang.Array<Lang.Array<Lang.Number> > {
+        if (low >= high) {
+            return tops;
+        }
+        var kept = [] as Lang.Array<Lang.Array<Lang.Number> >;
+        for (var i = 0; i < tops.size(); i += 1) {
+            var first = tops[i][0];
+            var last = tops[i][1];
+            var beforeLast = (last < low) ? last : low;
+            if (first <= beforeLast) {
+                kept.add([first, beforeLast] as Lang.Array<Lang.Number>);
+            }
+            var afterFirst = (first > high) ? first : high;
+            if (afterFirst <= last) {
+                kept.add([afterFirst, last] as Lang.Array<Lang.Number>);
+            }
+        }
+        return kept;
+    }
+
+    // Restricts the stack tops so that a line offset rows below the top, lineHeight tall and
+    // centred with halfWidth, stays inside the screen edge and clear of every obstacle.
+    function constrainLine(
+        tops as Lang.Array<Lang.Array<Lang.Number> >, width, height, offset, lineHeight, halfWidth,
+        obstacles as Lang.Array<Lang.Array<Lang.Number> >
+    ) as Lang.Array<Lang.Array<Lang.Number> > {
+        var centerX = width / 2;
+        var reach = halfWidth + _frame.getSidePadding(width);
+        if (!_frame.isRectangleScreen()) {
+            // Round edge: both the top and the bottom row of the line must be wide enough.
+            var radius = _frame.getRadius(width, height);
+            if (reach >= radius) {
+                return [] as Lang.Array<Lang.Array<Lang.Number> >;
+            }
+            var band = Math.sqrt((radius * radius) - (reach * reach)).toNumber();
+            tops = keepTops(tops, (height / 2) - band - offset, (height / 2) + band - lineHeight - offset);
+        } else if (reach > centerX) {
+            return [] as Lang.Array<Lang.Array<Lang.Number> >;
         }
 
         var clearance = UrbanFootballLayout.scaleX(OBSTACLE_CLEARANCE, width, height);
-        for (var i = 0; i < obstacles.size(); i += 1) {
+        for (var i = 0; i < obstacles.size() && tops.size() > 0; i += 1) {
             var o = obstacles[i];
-            if (top < o[3] + clearance && bottom > o[1] - clearance) {
-                var clearOnLeft = centerX + halfWidth + clearance <= o[0];
-                var clearOnRight = centerX - halfWidth - clearance >= o[2];
-                if (!clearOnLeft && !clearOnRight) {
-                    return false;
-                }
+            var clearOnLeft = centerX + halfWidth + clearance <= o[0];
+            var clearOnRight = centerX - halfWidth - clearance >= o[2];
+            if (!clearOnLeft && !clearOnRight) {
+                tops = excludeTops(tops, o[1] - clearance - lineHeight - offset, o[3] + clearance - offset);
             }
         }
-        return true;
+
+        if (_subscreenCircle != null && tops.size() > 0) {
+            // The round window reaches sideways as far as its width on the line's nearest row.
+            var circle = _subscreenCircle as Lang.Array<Lang.Number>;
+            var radius = circle[2] + clearance;
+            var gap = 0;
+            if (centerX + halfWidth < circle[0]) {
+                gap = circle[0] - (centerX + halfWidth);
+            } else if (centerX - halfWidth > circle[0]) {
+                gap = (centerX - halfWidth) - circle[0];
+            }
+            if (gap < radius) {
+                var reachY = Math.sqrt((radius * radius) - (gap * gap)).toNumber() + 1;
+                tops = excludeTops(tops, circle[1] - reachY - lineHeight - offset, circle[1] + reachY - offset);
+            }
+        }
+        return tops;
     }
 
+    // Allowed top closest to target, or null when there is none.
+    function getClosestTop(tops as Lang.Array<Lang.Array<Lang.Number> >, target) {
+        var best = null;
+        var bestDistance = 0;
+        for (var i = 0; i < tops.size(); i += 1) {
+            var candidate = target;
+            if (candidate < tops[i][0]) {
+                candidate = tops[i][0];
+            } else if (candidate > tops[i][1]) {
+                candidate = tops[i][1];
+            }
+            var distance = candidate - target;
+            if (distance < 0) {
+                distance = -distance;
+            }
+            if (best == null || distance < bestDistance) {
+                best = candidate;
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
+    // Prepares the subscreen (Instinct) for constrainLine: a circle when it is square (the round
+    // window of the Instinct watches), otherwise its rectangle joins the obstacles.
     function getAllObstacles(obstacles as Lang.Array<Lang.Array<Lang.Number> >) as Lang.Array<Lang.Array<Lang.Number> > {
+        _subscreenCircle = null;
         var subscreen = _frame.getSubscreen();
         if (subscreen == null) {
+            return obstacles;
+        }
+        if (subscreen.width == subscreen.height) {
+            var radius = subscreen.width / 2;
+            _subscreenCircle = [subscreen.x + radius, subscreen.y + radius, radius] as Lang.Array<Lang.Number>;
             return obstacles;
         }
         var all = [] as Lang.Array<Lang.Array<Lang.Number> >;
@@ -227,60 +318,42 @@ class UrbanFootballMatchSummaryRenderer {
             total += rowsGap + (rowCount * smallHeight) + ((rowCount - 1) * rowGap);
         }
 
-        var centerX = width / 2;
-        var titleWidth = dc.getTextWidthInPixels(title, titleFont);
-        var highest = _frame.getTitlePosition(dc, width, height, title, titleFont);
-        var highestTop = highest[1] + getGlyphTop(titleFont);
-
-        // Centred on the screen first, then as high as the title allows.
-        for (var attempt = 0; attempt < 2; attempt += 1) {
-            var top = (height - total) / 2;
-            var titleX = centerX;
-            if (attempt == 1 || top <= highestTop) {
-                if (attempt == 0) {
-                    continue;
-                }
-                top = highestTop;
-                titleX = highest[0];
-            }
-
-            var titleY = top - getGlyphTop(titleFont);
-            if (!isLineClear(width, height, titleX, titleWidth / 2, top, top + titleHeight, obstacles)) {
-                continue;
-            }
-            var y = top + titleHeight + titleGap;
-
-            var scoreY = y - getGlyphTop(scoreFont);
-            if (!isLineClear(width, height, centerX, scoreHalfWidth, y, y + scoreHeight, obstacles)) {
-                continue;
-            }
-            y += scoreHeight + infoGap;
-
-            var infoY = y - getGlyphTop(smallFont);
-            var infoHalfWidth = dc.getTextWidthInPixels(infoText, smallFont) / 2;
-            if (!isLineClear(width, height, centerX, infoHalfWidth, y, y + smallHeight, obstacles)) {
-                continue;
-            }
-            y += smallHeight;
-
-            var firstRowY = 0;
-            var rowSpacing = smallHeight + rowGap;
-            var rowsFit = true;
-            if (showRows) {
-                y += rowsGap;
-                firstRowY = y - getGlyphTop(smallFont);
-                for (var i = 0; i < rowCount && rowsFit; i += 1) {
-                    var rowTop = y + (i * rowSpacing);
-                    rowsFit = isLineClear(width, height, centerX, rowHalfWidth, rowTop, rowTop + smallHeight, obstacles);
-                }
-            }
-            if (!rowsFit) {
-                continue;
-            }
-
-            return [titleX, titleY, scoreY, infoY, firstRowY, rowSpacing] as Lang.Array<Lang.Number>;
+        var margin = _frame.getEdgeMargin(height);
+        var tops = [[margin, height - margin - total]] as Lang.Array<Lang.Array<Lang.Number> >;
+        if (tops[0][0] > tops[0][1]) {
+            return null;
         }
-        return null;
+
+        var titleOffset = 0;
+        var scoreOffset = titleHeight + titleGap;
+        var infoOffset = scoreOffset + scoreHeight + infoGap;
+        var rowsOffset = infoOffset + smallHeight + rowsGap;
+        var rowSpacing = smallHeight + rowGap;
+
+        tops = constrainLine(tops, width, height, titleOffset, titleHeight, dc.getTextWidthInPixels(title, titleFont) / 2, obstacles);
+        tops = constrainLine(tops, width, height, scoreOffset, scoreHeight, scoreHalfWidth, obstacles);
+        tops = constrainLine(tops, width, height, infoOffset, smallHeight, dc.getTextWidthInPixels(infoText, smallFont) / 2, obstacles);
+        if (showRows) {
+            for (var i = 0; i < rowCount; i += 1) {
+                tops = constrainLine(tops, width, height, rowsOffset + (i * rowSpacing), smallHeight, rowHalfWidth, obstacles);
+            }
+        }
+
+        // Centred on the screen when possible, otherwise as close to it as the icons allow.
+        var top = getClosestTop(tops, (height - total) / 2);
+        if (top == null) {
+            return null;
+        }
+
+        var firstRowY = showRows ? top + rowsOffset - getGlyphTop(smallFont) : 0;
+        return [
+            width / 2,
+            top + titleOffset - getGlyphTop(titleFont),
+            top + scoreOffset - getGlyphTop(scoreFont),
+            top + infoOffset - getGlyphTop(smallFont),
+            firstRowY,
+            rowSpacing
+        ] as Lang.Array<Lang.Number>;
     }
 
     // Font sets, best first: [title, score, small (info line and rows)].
@@ -298,10 +371,15 @@ class UrbanFootballMatchSummaryRenderer {
 
     // teamColors: [left, right] TEAM_COLOR_* or null. obstacles: the confirmation's action icons.
     // The title, colors and obstacles of one view never change, so the layout is cached per summary.
-    function drawSummary(dc, width, height, title, summary, teamColors, obstacles as Lang.Array<Lang.Array<Lang.Number> >) as Void {
-        if (_layout == null || _layoutSummary != summary) {
+    // Returns false, having drawn nothing, when the summary does not fit beside the icons: the
+    // caller then draws its plain question.
+    function drawSummary(dc, width, height, title, summary, teamColors, obstacles as Lang.Array<Lang.Array<Lang.Number> >) as Lang.Boolean {
+        if (_layoutSummary != summary) {
             _layout = computeLayout(dc, width, height, title, summary, teamColors, obstacles);
             _layoutSummary = summary;
+        }
+        if (_layout == null) {
+            return false;
         }
         var layout = _layout as Lang.Array;
         var lines = layout[0] as Lang.Array<Lang.Number>;
@@ -332,11 +410,12 @@ class UrbanFootballMatchSummaryRenderer {
                 dc.drawText(scoreCenterX, rowY, fonts[2], formatPeriodScore(summary, i), Graphics.TEXT_JUSTIFY_CENTER);
             }
         }
+        return true;
     }
 
     // Searches the fonts and positions: [line positions, [title, score, small] fonts, rows shown,
-    // [label column width, score column width]].
-    function computeLayout(dc, width, height, title, summary, teamColors, obstacles as Lang.Array<Lang.Array<Lang.Number> >) as Lang.Array {
+    // [label column width, score column width]], or null when even the smallest fonts do not fit.
+    function computeLayout(dc, width, height, title, summary, teamColors, obstacles as Lang.Array<Lang.Array<Lang.Number> >) as Lang.Array or Null {
         var allObstacles = getAllObstacles(obstacles);
         var leftText = summary.getLeftScore().toString();
         var rightText = summary.getRightScore().toString();
@@ -379,14 +458,8 @@ class UrbanFootballMatchSummaryRenderer {
         }
 
         if (layout == null) {
-            // Nothing fits cleanly (very tall fonts): smallest set, no rows, as high as possible,
-            // rather than an empty screen.
-            fonts = getFontSet(FONT_SET_COUNT - 1);
-            showRows = false;
-            var highest = _frame.getTitlePosition(dc, width, height, title, fonts[0]);
-            var scoreY = highest[1] + getTextBottom(fonts[0]) + UrbanFootballLayout.scaleY(TITLE_GAP, height) - getGlyphTop(fonts[1]);
-            var infoY = scoreY + getScoreBottom(fonts[1], height, withBars) + UrbanFootballLayout.scaleY(INFO_GAP, height) - getGlyphTop(fonts[2]);
-            layout = [highest[0], highest[1], scoreY, infoY, 0, 0] as Lang.Array<Lang.Number>;
+            // Nothing fits beside the icons (very tall fonts): the caller shows the plain question.
+            return null;
         }
 
         return [layout, fonts, showRows, columns];

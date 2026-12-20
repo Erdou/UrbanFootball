@@ -160,9 +160,8 @@ class UrbanFootballSaveConfirmView extends WatchUi.View {
         drawActionIndicators(dc, width, height);
         drawSaveIcon(dc, getSaveIconCenterX(width), getSaveIconCenterY(height), width, height);
 
-        if (showSummary) {
-            _summaryRenderer.drawSummary(dc, width, height, _title, _summary, _teamColors, getSummaryObstacles(width, height));
-        } else {
+        // A summary that does not fit beside the icons (very tall fonts) leaves the plain question.
+        if (!showSummary || !_summaryRenderer.drawSummary(dc, width, height, _title, _summary, _teamColors, getSummaryObstacles(width, height))) {
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             UrbanFootballLayout.drawFittedText(dc, centerX, getTitleY(height), Graphics.FONT_MEDIUM, _title, width, height);
         }

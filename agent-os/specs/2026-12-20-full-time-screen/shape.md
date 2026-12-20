@@ -43,12 +43,18 @@ already has it), a screen that opens by itself at full time.
 
 - Lines: question, score (numbers either side of a drawn dash), time line, period rows.
 - Lines are stacked by their visible glyphs (80 % of the ascent, half the descent), not by font
-  cells, then checked against the screen edge (`getVisibleHalfWidth`) and the obstacles: the
-  confirmation's action and back icons and the Instinct subscreen.
+  cells. Each line forbids the stack tops where it would cross the round edge (the goal timeline's
+  `getRadius` / `isRectangleScreen`), the confirmation's action and back icons, or the Instinct
+  subscreen, seen as its round window (its bounding box blocked the free corner below it). The
+  allowed tops are kept as intervals and the one closest to the centred position wins: a few
+  operations per line, no scan of every position (watchdog on slow watches).
 - Font sets are tried best first ([question, score, small] from TINY/NUMBER_MILD/TINY down to
-  XTINY/SMALL/XTINY), each centred on the screen, then as high as the question allows
-  (`getTitlePosition`). Period rows are dropped only when no set fits them; the score and the time
-  line always stay.
+  XTINY/SMALL/XTINY). Period rows are dropped only when no set fits them. If nothing fits even
+  without rows, the confirmation shows its plain question, never lines under an icon or the
+  subscreen.
+- First render (3f7ee2e): on Instinct E and Instinct 3 no set fitted with the bounding box and only
+  two positions tried (centred, highest), and the old fallback drew the score and the time line under
+  the subscreen. Fixed by the round window, the interval search and the plain-question fallback.
 - Always-on (AMOLED low power): the low-power match layout with the score and the time line only,
   shifted every minute; the confirmation redraws once a minute while it shows a summary.
 
