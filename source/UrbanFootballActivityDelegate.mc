@@ -343,16 +343,17 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     // VibeProfile takes (duty cycle %, length ms).
-    function playCommandRefusedFeedback() as Void {
-        playExclusionRefusedFeedback();
-    }
-
     function playExclusionRefusedFeedback() as Void {
         vibrateProfiles([
             new Attention.VibeProfile(60, 70),
             new Attention.VibeProfile(0, 90),
             new Attention.VibeProfile(60, 70)
         ]);
+    }
+
+    // Same double short buzz for any command that cannot act now.
+    function playCommandRefusedFeedback() as Void {
+        playExclusionRefusedFeedback();
     }
 
     function openExclusionPicker() as Void {
@@ -525,12 +526,13 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
                 return true;
             }
             _startButtonDownAt = null;
+            // A new press: the onKey action of the previous one has come by now.
+            _startReleasedAt = null;
             if (!shouldStartActOnRelease()) {
                 return false;
             }
             _startButtonDownAt = now;
             _startActionSeen = false;
-            _startReleasedAt = null;
             return true;
         }
 
