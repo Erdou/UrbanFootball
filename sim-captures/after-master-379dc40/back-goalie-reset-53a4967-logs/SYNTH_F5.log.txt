@@ -1,0 +1,221 @@
+DBG 23075 OPEN_GOALIE_MENU n=1 showCancel=false
+DBG 23077 SWITCH goalieMenu returnToMain=false
+DBG 24086 GOALIE_MENU onKey ENTER type=2
+DBG 27118 SWITCH main resetTimer=true warmUp=false goalie=420
+DBG 27120 VIEW onShow
+DBG 29132 MAIN onKeyPressed DOWN adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 29138 MAIN onKey DOWN type=2
+DBG 29138 MAIN onKeyReleased DOWN BEFORE adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 29138 SYNTH armed
+DBG 29138 MAIN onKeyReleased DOWN AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 30650 MAIN onKeyPressed ENTER adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 30654 MAIN onKey ENTER type=2
+DBG 30658 MAIN onKeyReleased ENTER BEFORE adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 30658 MAIN onKeyReleased ENTER AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 32119 SYNTH WU_SWIPE_B begin warmUp=true goalie=420
+DBG 32119 MAIN onBack BEFORE adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 32119 MAIN onBack AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 32119 SYNTH WU_SWIPE_B PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=true/true goalie=420
+DBG 33120 SYNTH WU_FOREIGN_R begin warmUp=true goalie=420
+DBG 33120 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 33120 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 33120 SYNTH WU_FOREIGN_R PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=true/true goalie=420
+DBG 34118 SYNTH WU_LONG_PB_R begin warmUp=true goalie=420
+DBG 34119 MAIN onKeyPressed ESC adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 34119 MAIN onBack BEFORE adj=false pick=false warmUp=true down=34119 goalie=420 resets=0
+DBG 34119 MAIN onBack AFTER adj=false pick=false warmUp=true down=34119 goalie=420 resets=0
+DBG 35118 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=34119 goalie=420 resets=0
+DBG 35118 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 35119 SYNTH WU_LONG_PB_R PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=true/true goalie=420
+DBG 36118 SYNTH WU_LONG_P_RB begin warmUp=true goalie=420
+DBG 36118 MAIN onKeyPressed ESC adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 37118 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=36118 goalie=420 resets=0
+DBG 37118 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 37119 MAIN onBack BEFORE adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 37119 MAIN onBack AFTER adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 37119 SYNTH WU_LONG_P_RB PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=true/true goalie=420
+DBG 38122 SYNTH WU_SHORT_PBR begin warmUp=true goalie=420
+DBG 38124 MAIN onKeyPressed ESC adj=false pick=false warmUp=true down=null goalie=420 resets=0
+DBG 38124 MAIN onBack BEFORE adj=false pick=false warmUp=true down=38124 goalie=420 resets=0
+DBG 38124 MAIN onBack AFTER adj=false pick=false warmUp=true down=38124 goalie=420 resets=0
+DBG 38124 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=38124 goalie=420 resets=0
+DBG 38130 KICKOFF n=1 goalie=420
+DBG 38133 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 38137 SYNTH WU_SHORT_PBR PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=1/1 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 40118 SYNTH re-enter warm-up (artificial)
+DBG 42118 SYNTH WU_SHORT_PRB begin warmUp=true goalie=417
+DBG 42119 MAIN onKeyPressed ESC adj=false pick=false warmUp=true down=null goalie=417 resets=0
+DBG 42119 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=42119 goalie=417 resets=0
+DBG 42120 KICKOFF n=2 goalie=420
+DBG 42120 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 42120 MAIN onBack BEFORE adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 42121 MAIN onBack AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 42121 SYNTH WU_SHORT_PRB PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=1/1 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 44118 SYNTH ADJ_PBR begin warmUp=false goalie=419
+DBG 44119 MAIN onKeyPressed ESC adj=true pick=false warmUp=false down=null goalie=419 resets=0
+DBG 44119 MAIN onBack BEFORE adj=true pick=false warmUp=false down=44119 goalie=418 resets=0
+DBG 44119 MAIN onBack AFTER adj=true pick=false warmUp=false down=44119 goalie=418 resets=0
+DBG 44119 MAIN onKeyReleased ESC BEFORE adj=true pick=false warmUp=false down=44119 goalie=418 resets=0
+DBG 44119 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=418 resets=0
+DBG 44119 SYNTH ADJ_PBR PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=418
+DBG 45119 SYNTH ADJ_PRB begin warmUp=false goalie=417
+DBG 45119 MAIN onKeyPressed ESC adj=true pick=false warmUp=false down=null goalie=417 resets=0
+DBG 45119 MAIN onKeyReleased ESC BEFORE adj=true pick=false warmUp=false down=45119 goalie=417 resets=0
+DBG 45119 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=417 resets=0
+DBG 45119 MAIN onBack BEFORE adj=false pick=false warmUp=false down=null goalie=417 resets=0
+DBG 45119 MAIN onBack AFTER adj=false pick=false warmUp=false down=null goalie=417 resets=0
+DBG 45120 SYNTH ADJ_PRB PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=417
+DBG 46118 SYNTH PICK_PBR begin warmUp=false goalie=417
+DBG 46119 MAIN onKeyPressed ESC adj=false pick=true warmUp=false down=null goalie=416 resets=0
+DBG 46119 MAIN onBack BEFORE adj=false pick=true warmUp=false down=46119 goalie=416 resets=0
+DBG 46119 MAIN onBack AFTER adj=false pick=true warmUp=false down=46119 goalie=416 resets=0
+DBG 46119 MAIN onKeyReleased ESC BEFORE adj=false pick=true warmUp=false down=46119 goalie=416 resets=0
+DBG 46119 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=416 resets=0
+DBG 46120 SYNTH PICK_PBR PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=416
+DBG 47118 SYNTH PICK_PRB begin warmUp=false goalie=416
+DBG 47118 MAIN onKeyPressed ESC adj=false pick=true warmUp=false down=null goalie=416 resets=0
+DBG 47119 MAIN onKeyReleased ESC BEFORE adj=false pick=true warmUp=false down=47118 goalie=415 resets=0
+DBG 47119 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=415 resets=0
+DBG 47119 MAIN onBack BEFORE adj=false pick=false warmUp=false down=null goalie=415 resets=0
+DBG 47119 MAIN onBack AFTER adj=false pick=false warmUp=false down=null goalie=415 resets=0
+DBG 47119 SYNTH PICK_PRB PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=415
+DBG 48118 SYNTH SHORT_PBR begin warmUp=false goalie=415
+DBG 48118 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=415 resets=0
+DBG 48119 MAIN onBack BEFORE adj=false pick=false warmUp=false down=48118 goalie=414 resets=0
+DBG 48119 MAIN onBack AFTER adj=false pick=false warmUp=false down=48118 goalie=414 resets=0
+DBG 48119 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=48118 goalie=414 resets=0
+DBG 48119 GOALIE_RESET n=1 remainingBefore=414
+DBG 48119 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=1
+DBG 48119 SYNTH SHORT_PBR PASS resets=1/1 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 49119 SYNTH SHORT_PRB begin warmUp=false goalie=419
+DBG 49120 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=419 resets=1
+DBG 49126 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=49120 goalie=419 resets=1
+DBG 49127 GOALIE_RESET n=2 remainingBefore=419
+DBG 49127 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=2
+DBG 49127 MAIN onBack BEFORE adj=false pick=false warmUp=false down=null goalie=420 resets=2
+DBG 49127 MAIN onBack AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=2
+DBG 49128 SYNTH SHORT_PRB PASS resets=1/1 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 50122 SYNTH FOREIGN_R begin warmUp=false goalie=420
+DBG 50123 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=null goalie=420 resets=2
+DBG 50123 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=2
+DBG 50123 SYNTH FOREIGN_R PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 51119 SYNTH SWIPE_B begin warmUp=false goalie=419
+DBG 51119 MAIN onBack BEFORE adj=false pick=false warmUp=false down=null goalie=419 resets=2
+DBG 51119 GOALIE_RESET n=3 remainingBefore=419
+DBG 51119 MAIN onBack AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=3
+DBG 51120 SYNTH SWIPE_B PASS resets=1/1 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 52122 SYNTH LONG_PB_R begin warmUp=false goalie=419
+DBG 52122 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=419 resets=3
+DBG 52123 MAIN onBack BEFORE adj=false pick=false warmUp=false down=52122 goalie=419 resets=3
+DBG 52123 MAIN onBack AFTER adj=false pick=false warmUp=false down=52122 goalie=419 resets=3
+DBG 53121 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=52122 goalie=418 resets=3
+DBG 53122 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=418 resets=3
+DBG 53122 SYNTH LONG_PB_R PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=418
+DBG 54119 SYNTH SWIPE_AFTER_LONG_PB_R begin warmUp=false goalie=417
+DBG 54120 MAIN onBack BEFORE adj=false pick=false warmUp=false down=null goalie=417 resets=3
+DBG 54120 GOALIE_RESET n=4 remainingBefore=417
+DBG 54120 MAIN onBack AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=4
+DBG 54120 SYNTH SWIPE_AFTER_LONG_PB_R PASS resets=1/1 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 55118 SYNTH LONG_P_RB begin warmUp=false goalie=420
+DBG 55118 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=420 resets=4
+DBG 56119 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=55118 goalie=419 resets=4
+DBG 56119 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=419 resets=4
+DBG 56119 MAIN onBack BEFORE adj=false pick=false warmUp=false down=null goalie=419 resets=4
+DBG 56119 MAIN onBack AFTER adj=false pick=false warmUp=false down=null goalie=419 resets=4
+DBG 56119 SYNTH LONG_P_RB PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=419
+DBG 57121 SYNTH SWIPE_AFTER_LONG_P_RB begin warmUp=false goalie=417
+DBG 57121 MAIN onBack BEFORE adj=false pick=false warmUp=false down=null goalie=417 resets=4
+DBG 57121 GOALIE_RESET n=5 remainingBefore=417
+DBG 57122 MAIN onBack AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=5
+DBG 57122 SYNTH SWIPE_AFTER_LONG_P_RB PASS resets=1/1 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 58119 SYNTH MENU_HOLD_P_M_R begin warmUp=false goalie=420
+DBG 58120 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=420 resets=5
+DBG 58120 MAIN onMenu BEFORE adj=false pick=false warmUp=false down=58120 goalie=420 resets=5
+DBG 58120 MAIN onMenu AFTER adj=true pick=false warmUp=false down=58120 goalie=420 resets=5
+DBG 59119 MAIN onKeyReleased ESC BEFORE adj=true pick=false warmUp=false down=58120 goalie=419 resets=5
+DBG 59119 MAIN onKeyReleased ESC AFTER adj=true pick=false warmUp=false down=null goalie=419 resets=5
+DBG 59119 SYNTH MENU_HOLD_P_M_R PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=true/true pickOpen=false warmUp=false/false goalie=419
+DBG 60118 SYNTH LOST_HIDE_LATE_R begin warmUp=false goalie=418
+DBG 60118 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=418 resets=5
+DBG 60119 MAIN onBack BEFORE adj=false pick=false warmUp=false down=60119 goalie=418 resets=5
+DBG 60119 MAIN onBack AFTER adj=false pick=false warmUp=false down=60119 goalie=418 resets=5
+DBG 60119 VIEW onHide
+DBG 60119 VIEW onShow
+DBG 61118 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=60119 goalie=417 resets=5
+DBG 61119 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=417 resets=5
+DBG 61119 SYNTH LOST_HIDE_LATE_R PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=417
+DBG 62119 SYNTH LOST_HIDE_THEN_SWIPE begin warmUp=false goalie=416
+DBG 62119 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=416 resets=5
+DBG 62120 MAIN onBack BEFORE adj=false pick=false warmUp=false down=62119 goalie=416 resets=5
+DBG 62120 MAIN onBack AFTER adj=false pick=false warmUp=false down=62119 goalie=416 resets=5
+DBG 62120 VIEW onHide
+DBG 62120 VIEW onShow
+DBG 63119 MAIN onBack BEFORE adj=false pick=false warmUp=false down=62119 goalie=415 resets=5
+DBG 63119 GOALIE_RESET n=6 remainingBefore=415
+DBG 63120 MAIN onBack AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=6
+DBG 63120 SYNTH LOST_HIDE_THEN_SWIPE PASS resets=1/1 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 64118 SYNTH LOST_HIDE_THEN_SHORT begin warmUp=false goalie=420
+DBG 64119 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=419 resets=6
+DBG 64119 MAIN onBack BEFORE adj=false pick=false warmUp=false down=64119 goalie=419 resets=6
+DBG 64119 MAIN onBack AFTER adj=false pick=false warmUp=false down=64119 goalie=419 resets=6
+DBG 64119 VIEW onHide
+DBG 64119 VIEW onShow
+DBG 65122 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=64119 goalie=418 resets=6
+DBG 65122 MAIN onBack BEFORE adj=false pick=false warmUp=false down=65122 goalie=418 resets=6
+DBG 65122 MAIN onBack AFTER adj=false pick=false warmUp=false down=65122 goalie=418 resets=6
+DBG 65123 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=65122 goalie=418 resets=6
+DBG 65123 GOALIE_RESET n=7 remainingBefore=418
+DBG 65124 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=7
+DBG 65124 SYNTH LOST_HIDE_THEN_SHORT PASS resets=1/1 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 66122 SYNTH LOST_TIMEOUT_THEN_SWIPE begin warmUp=false goalie=420
+DBG 66122 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=420 resets=7
+DBG 66122 MAIN onBack BEFORE adj=false pick=false warmUp=false down=66122 goalie=420 resets=7
+DBG 66122 MAIN onBack AFTER adj=false pick=false warmUp=false down=66122 goalie=420 resets=7
+DBG 72118 MAIN onBack BEFORE adj=false pick=false warmUp=false down=66122 goalie=414 resets=7
+DBG 72119 GOALIE_RESET n=8 remainingBefore=414
+DBG 72119 MAIN onBack AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=8
+DBG 72119 SYNTH LOST_TIMEOUT_THEN_SWIPE PASS resets=1/1 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 73119 SYNTH LOST_TIMEOUT_LATE_R begin warmUp=false goalie=419
+DBG 73119 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=419 resets=8
+DBG 73119 MAIN onBack BEFORE adj=false pick=false warmUp=false down=73119 goalie=419 resets=8
+DBG 73119 MAIN onBack AFTER adj=false pick=false warmUp=false down=73119 goalie=419 resets=8
+DBG 79119 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=73119 goalie=413 resets=8
+DBG 79119 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=413 resets=8
+DBG 79119 SYNTH LOST_TIMEOUT_LATE_R PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=413
+DBG 80118 SYNTH re-enter warm-up (artificial)
+DBG 82119 SYNTH WU_LOST_HIDE_LATE_R begin warmUp=true goalie=410
+DBG 82119 MAIN onKeyPressed ESC adj=false pick=false warmUp=true down=null goalie=410 resets=8
+DBG 82119 MAIN onBack BEFORE adj=false pick=false warmUp=true down=82119 goalie=410 resets=8
+DBG 82119 MAIN onBack AFTER adj=false pick=false warmUp=true down=82119 goalie=410 resets=8
+DBG 82119 VIEW onHide
+DBG 82119 VIEW onShow
+DBG 83118 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=82119 goalie=410 resets=8
+DBG 83119 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=true down=null goalie=409 resets=8
+DBG 83119 SYNTH WU_LOST_HIDE_LATE_R PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=true/true goalie=409
+DBG 84119 SYNTH WU_SHORT_AFTER_LOST begin warmUp=true goalie=408
+DBG 84120 MAIN onKeyPressed ESC adj=false pick=false warmUp=true down=null goalie=408 resets=8
+DBG 84120 MAIN onBack BEFORE adj=false pick=false warmUp=true down=84120 goalie=408 resets=8
+DBG 84120 MAIN onBack AFTER adj=false pick=false warmUp=true down=84120 goalie=408 resets=8
+DBG 84120 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=true down=84120 goalie=408 resets=8
+DBG 84122 KICKOFF n=3 goalie=420
+DBG 84122 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=8
+DBG 84123 SYNTH WU_SHORT_AFTER_LOST PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=1/1 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 86120 SYNTH LONG_ADJ_PB_R begin warmUp=false goalie=418
+DBG 86121 MAIN onKeyPressed ESC adj=true pick=false warmUp=false down=null goalie=418 resets=8
+DBG 86121 MAIN onBack BEFORE adj=true pick=false warmUp=false down=86121 goalie=418 resets=8
+DBG 86121 MAIN onBack AFTER adj=true pick=false warmUp=false down=86121 goalie=418 resets=8
+DBG 87126 MAIN onKeyReleased ESC BEFORE adj=true pick=false warmUp=false down=86121 goalie=417 resets=8
+DBG 87126 MAIN onKeyReleased ESC AFTER adj=true pick=false warmUp=false down=null goalie=417 resets=8
+DBG 87127 SYNTH LONG_ADJ_PB_R PASS resets=0/0 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=true/true pickOpen=false warmUp=false/false goalie=417
+DBG 88118 SYNTH P_NO_R_THEN_SHORT begin warmUp=false goalie=417
+DBG 88123 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=416 resets=8
+DBG 88123 MAIN onBack BEFORE adj=false pick=false warmUp=false down=88123 goalie=416 resets=8
+DBG 88123 MAIN onBack AFTER adj=false pick=false warmUp=false down=88123 goalie=416 resets=8
+DBG 89118 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=88123 goalie=416 resets=8
+DBG 89118 MAIN onBack BEFORE adj=false pick=false warmUp=false down=89118 goalie=416 resets=8
+DBG 89118 MAIN onBack AFTER adj=false pick=false warmUp=false down=89118 goalie=416 resets=8
+DBG 89119 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=89118 goalie=416 resets=8
+DBG 89119 GOALIE_RESET n=9 remainingBefore=416
+DBG 89120 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=9
+DBG 89120 SYNTH P_NO_R_THEN_SHORT PASS resets=1/1 goalieMenuOpens=0/0 kickOffs=0/0 adjOpen=false/false pickOpen=false warmUp=false/false goalie=420
+DBG 90119 SYNTH DONE pass=28 fail=0

@@ -304,6 +304,35 @@ Not shown: the clean walk with the "Warm-up?" question answered No (21 screens, 
 379dc40 and 7f02801 except the goalie digit after leaving the goalie menu (master 06:58, fix 06:51: the bug itself) and the brief
 "Activity discarded" screen; the sub-session's PIXEL scenario is identical on 10/10 screens.
 
+`back-goalie-reset-53a4967-*`: fourth round of the BACK fix, head 53a4967 on master 379dc40, after the rule "never use a long
+BACK press" (the system takes that hold on a real fenix 7 Pro). A BACK press released before 700 ms acts once, on release; a
+longer one does nothing; the goalie settings are no longer opened from the match screen. Instrumented runs use the sub-session's
+`instr5` probe applied locally (never committed). SDK 9.3.0, one fresh simulator per run, app logs without errors. All 71
+manifest targets compile with master 379dc40's warnings, target by target.
+`-warm-up-and-holds-fenix7pro`: warm-up: BACK held 1.2 s does nothing, BACK out of the pause menu does not kick off, one short
+BACK kicks off once; match: one short BACK resets the goalie timer, Score Adjust + short BACK closes it without a reset, BACK held
+1.2 s does nothing. Second strip: holds of 0.5 s (logged 508 ms: reset), 1.2 s and 6 s (nothing), then a short press (reset).
+Third strip, around the 700 ms limit: 0.6 s (logged 607 ms) resets, 0.8 s (811 ms) does nothing, 0.25 s resets.
+`-score-adjust-pause-finger-presses-fenix7pro`: Score Adjust and the exclusion picker closed by a short BACK without a reset; a
+BACK hold leaves Score Adjust open (it closes on its own 5 s timeout); pause menu, Matches and Goals left with BACK without a
+reset. Third strip: every BACK press held 0.25 s like a finger: the release that follows a pause-menu BACK is ignored in the
+warm-up and in the match; one kick-off, one reset in total. Last strip: with "My team" set locally (never committed), conceded
+goal (07:00), undo (restored), Score Adjust + short BACK (no reset).
+`-venu2-venusq2`: venu2: a right swipe during the warm-up does nothing, the bottom button kicks off, a swipe during the match
+resets once, the bottom-button hold opens Score Adjust and it stays open after the release. venusq2: swipe and bottom button
+reset once each, the bottom-button hold does nothing; holding the top button opens Score Adjust, a top-button press there opens
+the exclusion picker, a screen hold opens it too: Score Adjust and exclusions stay reachable, without any goalie reset.
+`-walk-06-06b-master-vs-fix-fenix7pro`: the only two screens of the 21-screen clean walk ("Warm-up?" answered No) that differ
+from master 379dc40, on fenix7pro and on fr965: after the long BACK master shows the goalie menu and the fix stays on the match
+screen; the short BACK that follows is then an intended reset with the fix (07:00) and closes the menu on master (06:58).
+`-french-clock-owner-sheet-fenix7pro`: clean build with the French strings (out-of-repo overlay) and the time of day forced
+locally: warm-up, BACK held (nothing), short BACK (kick-off), BACK held in the match (nothing), Score Adjust + short BACK (no
+reset), then a short BACK that restarts the goalie timer (06:58 on the capture).
+`-logs/`: the complete probe logs (`KICKOFF`, `GOALIE_RESET`, `OPEN_GOALIE_MENU`, MAIN callbacks with the press-to-release gap).
+`SYNTH_F5`: 28-case synthetic bench, 28 pass. `HOLD_M5` is master 379dc40 for reference: a 0.5 s press resets twice, a 1.2 s
+hold resets and then opens the goalie menu. Venu Sq 2 touch events are not logged by the probe; they were read from the
+captures. The sub-session's PIXEL scenario is identical on 10/10 screens.
+
 `team-colors-pause-menu-4d946b6-*` (in `after-master-f5123aa/`): the "choose team colors on the watch" branch
 (`claude/team-colors-pause-menu`, head 4d946b6, based on master f5123aa; no PR yet when captured). SDK 9.3.0, one fresh simulator per
 run, all app logs empty. All 71 targets compile with master's warnings only.

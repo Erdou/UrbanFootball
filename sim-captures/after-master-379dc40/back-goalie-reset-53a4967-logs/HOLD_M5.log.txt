@@ -1,0 +1,28 @@
+DBG 22982 OPEN_GOALIE_MENU n=1 showCancel=false
+DBG 22983 SWITCH goalieMenu returnToMain=false
+DBG 23999 GOALIE_MENU onKey ENTER type=2
+DBG 26014 SWITCH main resetTimer=true warmUp=false goalie=420
+DBG 26018 VIEW onShow
+DBG 28035 MAIN onKeyPressed ENTER adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 28035 MAIN onKey ENTER type=2
+DBG 28038 MAIN onKeyReleased ENTER BEFORE adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 28039 MAIN onKeyReleased ENTER AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 35232 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=413 resets=0
+DBG 35234 MAIN onBack BEFORE adj=false pick=false warmUp=false down=35233 goalie=413 resets=0
+DBG 35234 GOALIE_RESET n=1 remainingBefore=413
+DBG 35234 MAIN onBack AFTER adj=false pick=false warmUp=false down=35233 goalie=420 resets=1
+DBG 35750 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=35233 goalie=420 resets=1
+DBG 35751 GOALIE_RESET n=2 remainingBefore=420
+DBG 35752 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=2
+DBG 41355 MAIN onKeyPressed ESC adj=false pick=false warmUp=false down=null goalie=415 resets=2
+DBG 41356 MAIN onBack BEFORE adj=false pick=false warmUp=false down=41355 goalie=415 resets=2
+DBG 41356 GOALIE_RESET n=3 remainingBefore=415
+DBG 41356 MAIN onBack AFTER adj=false pick=false warmUp=false down=41355 goalie=420 resets=3
+DBG 42567 MAIN onKeyReleased ESC BEFORE adj=false pick=false warmUp=false down=41355 goalie=419 resets=3
+DBG 42568 OPEN_GOALIE_MENU n=2 showCancel=true
+DBG 42568 SWITCH goalieMenu returnToMain=true
+DBG 42568 MAIN onKeyReleased ESC AFTER adj=false pick=false warmUp=false down=null goalie=419 resets=3
+DBG 42570 VIEW onHide
+DBG 45098 GOALIE_MENU onBack
+DBG 45099 SWITCH main resetTimer=false warmUp=false goalie=417
+DBG 45099 VIEW onShow

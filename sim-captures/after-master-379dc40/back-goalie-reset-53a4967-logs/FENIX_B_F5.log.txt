@@ -1,0 +1,35 @@
+DBG 23084 OPEN_GOALIE_MENU n=1 showCancel=false
+DBG 23085 SWITCH goalieMenu returnToMain=false
+DBG 24096 GOALIE_MENU onKey ENTER type=2
+DBG 26133 SWITCH main resetTimer=true warmUp=false goalie=420
+DBG 26136 VIEW onShow
+DBG 28154 MAIN onKeyPressed ENTER adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 28154 MAIN onKey ENTER type=2
+DBG 28165 MAIN onKeyReleased ENTER BEFORE adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 28165 MAIN onKeyReleased ENTER AFTER adj=false pick=false warmUp=false down=null goalie=420 resets=0
+DBG 35180 MAIN onKeyPressed ENTER adj=false pick=false warmUp=false down=null goalie=413 resets=0
+DBG 35182 MAIN onKey ENTER type=2
+DBG 35188 MAIN onKeyReleased ENTER BEFORE adj=false pick=false warmUp=false down=null goalie=413 resets=0
+DBG 35189 MAIN onKeyReleased ENTER AFTER adj=false pick=false warmUp=false down=null goalie=413 resets=0
+DBG 36123 SWITCH pauseMenu
+DBG 36134 VIEW onHide
+DBG 38901 PAUSE_MENU onBack
+DBG 38904 SWITCH main (resume) warmUp=false goalie=413
+DBG 38909 VIEW onShow
+DBG 45074 MAIN onKeyPressed ENTER adj=false pick=false warmUp=false down=null goalie=407 resets=0
+DBG 45078 MAIN onKey ENTER type=2
+DBG 45078 MAIN onKeyReleased ENTER BEFORE adj=false pick=false warmUp=false down=null goalie=407 resets=0
+DBG 45078 MAIN onKeyReleased ENTER AFTER adj=false pick=false warmUp=false down=null goalie=407 resets=0
+DBG 46018 SWITCH pauseMenu
+DBG 46020 VIEW onHide
+DBG 49595 PAUSE_MENU onKey ENTER type=2
+DBG 49600 SWITCH matches
+DBG 51806 MATCHES onBack
+DBG 51808 SWITCH pauseMenu
+DBG 55032 PAUSE_MENU onKey ENTER type=2
+DBG 55033 SWITCH goals
+DBG 57201 GOALS onBack
+DBG 57201 SWITCH pauseMenu
+DBG 59210 PAUSE_MENU onBack
+DBG 59211 SWITCH main (resume) warmUp=false goalie=407
+DBG 59211 VIEW onShow
