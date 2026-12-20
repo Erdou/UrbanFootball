@@ -16,6 +16,8 @@ After a score increment, a 3-second undo window opens on that side only. Re-tapp
 - Window auto-expires after 3 seconds
 - Entering score adjust mode clears any active undo window
 - Undoing a goal that restarted the goalie timer (reset on conceded goal) also restores the previous goalie countdown
+- The goal still in its window does not count for the goal limit (see goal-limit): the match ends only once the window has closed, whatever closes it (expiry, pause, exclusion picker). The view reads that goal through `getUndoableGoalSide()` only
+- While the window is open, a goal for the other side is ignored (it neither scores nor opens a new window)
 
 ## Flow
 

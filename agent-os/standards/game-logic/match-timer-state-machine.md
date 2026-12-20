@@ -18,6 +18,7 @@ PRE_MATCH ──kickOff()──> PLAYING (period 1) ──period over──> BRE
 - Count-up mode (`periodCount == 0`, the default): `kickOff()` still moves to `PLAYING` period 1, but `update()` never ends it and `getRemainingSeconds()` returns `null`. The view keeps the activity-based count-up game time.
 - Break of 0 minutes: the next period starts straight after the previous one (no `BREAK` phase).
 - `FINISHED`: the clock no longer drives anything; the activity keeps recording until the user saves or discards.
+- Early end (goal limit, see goal-limit): `finishEarly(now)` goes to `FINISHED` from `PLAYING` or `BREAK`, in count-up mode too. It runs `update(now)` first, so a period that ran out at the same moment ends on time. `reopen(now)` takes such an end back to the phase, period, elapsed time and pre-alert state it stopped at (the time spent over is not counted). `getEndReason()` is `END_REASON_TIME`, `END_REASON_GOAL_LIMIT` or `END_REASON_NONE`; only a goal-limit end can be reopened.
 
 ## Clock model
 
@@ -46,7 +47,8 @@ function getPhaseElapsedMs(nowMs) {
 | `EVENT_PERIOD_START` | Kick-off (period 1) and every later period start |
 | `EVENT_PRE_ALERT` | Once per period, `preAlert` before its end (skipped if the warning is not shorter than the period) |
 | `EVENT_PERIOD_END` | Every period end, including the last one |
-| `EVENT_MATCH_END` | Right after the last `EVENT_PERIOD_END` |
+| `EVENT_MATCH_END` | Right after the last `EVENT_PERIOD_END`, or after `finishEarly()` (preceded by `EVENT_PERIOD_END` when a period was being played) |
+| `EVENT_MATCH_REOPEN` | `reopen()`: a goal-limit end taken back |
 
 The view's `dispatchMatchEvents()` maps them to hooks:
 
@@ -54,8 +56,11 @@ The view's `dispatchMatchEvents()` maps them to hooks:
 function onMatchPeriodStarted(periodIndex) {}            // period 1 at kick-off, then each restart
 function onMatchPreAlert(periodIndex) {}
 function onMatchPeriodEnded(periodIndex, isFinalPeriod) {}
-function onMatchFinished() {}
+function onMatchFinished() {}                            // full time, on the clock or at the goal limit
+function onMatchReopened(periodIndex) {}                 // goal-limit end taken back
 ```
+
+`isFinalPeriod` is true for the last period and for the period an early end stopped (an `EVENT_MATCH_END` follows it in the batch). Read `getMatchEndReason()` in `onMatchFinished()` to tell the two ends apart; everything else (alert, frozen goalie timer and exclusions, `Full time` line) is the same.
 
 Features that act per period (laps, foul counters, side switch, end-of-match summary) add their code to these hooks rather than polling the phase.
 
@@ -91,6 +96,7 @@ Match alerts are runs of single pulses, one per refresh tick (some Forerunners i
 - The goalie timer follows the same rule: `isGoalieClockRunning()` = recording and in play. `onMatchPeriodEnded` snapshots it (`freezeGoalieTimerForMatch`), `onMatchPeriodStarted` for periods after the first resumes it; pause/resume/reset while frozen keep the snapshot (a reset, manual or on a conceded goal, sets it to the full duration). Freeze and release use the exact end and kick-off of the period (`getMatchPhaseStartedAt(now)` = `now - getPhaseElapsedMs(now)`), not the refresh tick that notices them up to a second later: the goalie runs exactly as long as the match clock, keeps its millisecond phase across the break, and a whole-second snapshot (goalie reset during the break) never puts its second boundaries on the ticks. If a whole break goes by between two refreshes, nothing is frozen. Early warning and overtime pulses only run while it runs. The conceded-goal undo works on elapsed time so it crosses a freeze or a release (see goalie-timer-state-machine).
 - The match duration screen moves by 1 minute up to 10, then by 5 up to 120; the break screen stays 1–30 by 1 minute. The App passes everything to the view through `configureMatchTimer`; the format is frozen at kick-off.
 - The model still supports up to 4 periods; only 1 or 2 are offered on screen.
-- Goal minutes (goal timeline) use `getPlayedMs(now)` in period mode: periods already played plus the current one, breaks excluded, capped 1 ms before the end of the period during a break or after full time.
+- Goal minutes (goal timeline) use `getPlayedMs(now)` in period mode: periods already played plus the current one, breaks excluded, capped 1 ms before the end of the period during a break or after full time, and frozen at the time of an early end. In count-up mode the view keeps the game time of a goal-limit end (`_countUpEndGameTimeMs`); `getPlayedGameTimeMs()` gives the frozen value in both modes.
+- The `Full time` line replaces the game time whenever the match is over, count-up mode included (`showsMatchLine()`), on the bright and always-on screens.
 - Pausing the activity pauses the match clock in every phase, so a period or break cannot end while the pause menu is open.
 - Keep the timer free of UI, haptics and session calls; put reactions in the view hooks.

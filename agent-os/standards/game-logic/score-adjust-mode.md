@@ -16,6 +16,7 @@ A modal decrement mode activated by long-press, designed so score corrections wo
 - Each adjustment refreshes the 5-second timeout
 - Entering adjust mode clears any active undo window (mutually exclusive)
 - Back button or timeout exits adjust mode; a BACK press that exits it never also resets the goalie timer (see ui/input-state-machine)
+- Goal limit (see goal-limit): the match never ends while the mode is open (the check runs again when it closes), and a decrement that leaves both scores under the limit takes a goal-limit end back
 
 ## State transitions
 

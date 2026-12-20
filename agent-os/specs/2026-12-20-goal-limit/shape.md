@@ -1,0 +1,67 @@
+# Goal Limit — Shaping Notes
+
+## Scope
+
+Internal idea (Trello "Fin de match à N buts"), not a user request. The usual five-a-side rule when
+teams rotate: the match stops at the first of the two, N goals scored by a team or time up. A setting
+for N, off by default, and a vibration and end screen when it is reached. It blocks the winner-stays
+mode (3 teams or more, queue), which is not coded here: the end of a match is made reusable for it.
+
+## Decisions (owner, 20/12/2026, unless marked)
+
+- **Where N is set: the Settings menu of the pause menu** (PR #18), a "Goal limit" row opening the
+  goalie duration screen re-titled, values No and 1 to 20. It writes the `goalLimit` property, also in
+  the Garmin Connect settings (`Goal limit (0 = off)`, 0–20), so it is kept between sessions. No extra
+  press at setup for anyone. Because the value persists, the pre-start screen shows `Goal limit: N`
+  while it is on. Alternative set aside: a setup question after "Match timer? Yes" (one more press for
+  every match-timer user, nothing without the match timer).
+  The row itself is added once PR #18 is merged; until then the screen exists without an entry point
+  and Garmin Connect sets the value.
+- **The N-th goal ends the match once it can no longer be undone** (orchestration, recommended
+  variant): when its 3-second window closes (expiry, pause, exclusion picker), never while Score Adjust
+  Mode is open. The match ends at that moment (about 3 s after the goal), so no clock jumps back.
+  Alternative set aside: end at the goal and take it back if the goal is undone (a full-time buzz for a
+  mistaken goal, then "un-ending" the clocks).
+- **Correction after the end: the match goes on** (owner). If a Score Adjust correction leaves both
+  teams under N, a goal-limit end is taken back: match timer, goalie timer and exclusions run again from
+  where they stopped, with one long pulse; the time spent over is not counted. A time end never
+  reopens. Alternative set aside: the end stays, Score Adjust only corrects the score.
+- **N applies without the match timer** (orchestration): "first to N goals"; the game line then shows
+  `Full time`.
+- **N reached during the half-time break ends the match** (orchestration), without a second half.
+- **Values No / 1–20 by steps of 1, without plural forms** (orchestration). Nothing shows N during the
+  match.
+- **End screen: the existing `Full time`** state, through the same `onMatchFinished()` hook as a time
+  end. The end-of-match summary (card "Écran de fin de match") builds on it: `getMatchEndReason()`,
+  `getPlayedGameTimeMs()` frozen at the end, goals entered after the end in the last minute.
+- **New match**: nothing automatic at the end; pause menu → Matches → New match as before. The limit
+  stays as set for the next match.
+- Two goals reaching N in a row within 3 s cannot happen: while a goal's undo window is open, a goal for
+  the other side is ignored (existing behaviour).
+
+## Model
+
+- `UrbanFootballGoalLimitModel` (pure): N, `shouldEnd(phase, scores, undoable goal side, Score Adjust
+  open)`, `shouldReopen(end reason, scores)`.
+- `UrbanFootballMatchTimer`: `finishEarly(now)` (from PLAYING or BREAK, count-up mode included; applies
+  due transitions first), `reopen(now)`, `canReopen()`, `getEndReason()`, `EVENT_MATCH_REOPEN`.
+- Activity view: `maybeEndMatchAtGoalLimit()` on each tick and when the undo window or Score Adjust
+  Mode expires; `maybeReopenMatchAfterCorrection()` after a score goes down; `onMatchReopened()` hook;
+  `getUndoableGoalSide()` is the only reader of the undo state (the undo-last-action branch moves it to
+  `UrbanFootballUndoModel`).
+
+## Compatibility with other branches
+
+- Match clock stoppage (claude/match-clock-stoppage) adds stop/restart functions to the timer and a
+  goalie freeze at the exact instant; `finishEarly` / `reopen` are separate functions.
+- Undo last action (claude/undo-last-action): only `getUndoableGoalSide()` has to read the new model.
+- Big timer layout (#19): the match line is chosen by `showsMatchLine()`.
+
+## Standards Applied
+
+- game-logic/goal-limit (new), game-logic/match-timer-state-machine, game-logic/score-undo-window,
+  game-logic/score-adjust-mode
+- app-lifecycle/app-as-coordinator — the App reads and writes the setting and opens the screen
+- ui/timer-state-expiration — end checked in the tick and in the expiry callbacks
+- resources/string-key-naming, resources/localization-scope — `goalLimitTitle`,
+  `settingGoalLimitTitle` in the 36 languages
