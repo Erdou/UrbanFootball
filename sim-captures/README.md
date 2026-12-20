@@ -322,3 +322,25 @@ venusq2 a tap at (160,340), 23 px under the last row, picks that row (Black).
 text, swatches reduced to thin rings; mean luminance computed from the captures 1.7-2.1 %, lit pixels 4-5.5 %.
 `-persistence-after-relaunch-fenix7pro`: Red / Blue chosen, activity discarded, app relaunched in the same simulator: the match
 screen and the COLORS screen still show Red / Blue.
+
+`pr13-match-timer-4e1ae6b-*`: PR #13 (match timer) after its merge of master 379dc40 (PR #6 warm-up). SDK 9.3.0, one fresh
+simulator per run, app logs empty. All 71 manifest targets compile with master 379dc40's warnings, target by target.
+`-warm-up-combined-fenix7pro`: no instrumentation; `matchLengthMinutes` 4 and `matchPreAlertMinutes` 1 forced locally, never
+committed. Match timer Yes, 4 min, half-time Yes, break 1, goalie 3 min, warm-up Yes: pre-start "Period 1/2: 02:00"; warm-up
+(00:04, 00:19, no match-timer line), pause, Goals "No goals", Resume; short BACK: period 1 from 02:00 and goalie from 03:00;
+goalie frozen at 01:00 during the break and at -01:00 after full time; Goals shows 2' 1-0 and 1-1 3', counted from kick-off.
+FIT: lap 1 manual, timer 24.3 s, 0/0; lap 2 session_end, 321.1 s, 1/1; session 2 laps, 345.5 s, 1/1, soccer.
+`-warm-up-combined-french-fenix7pro`: the same flow with the French strings (out-of-repo overlay).
+`-back-navigation-timer-yes-fenix7pro`: answers changed (duration 5, break 2, goalie 6), then BACK from "Warm-up?": Goalie
+duration 6, Goalie timer, Break duration 2, Half-time, Match duration 5, Match timer, Type; forward again every value is kept and
+"Warm-up?" is back on No (Yes had been highlighted, not confirmed); pre-start "Period 1/2: 02:30", goalie 06:00.
+`-back-navigation-timer-no-goalie-no-fenix7pro`: BACK from "Warm-up?": Goalie timer (No), Match timer (No), Type; forward again
+both answers are kept.
+`pr13-match-timer-french-titles-abace01-vs-4e1ae6b-fenix7pro`: French titles of the setup screens before and after the merge.
+On abace01 "Chrono de match" is cut by the round edge on both sides and "Chrono gardien" reaches it; on 4e1ae6b the shared title
+fit that came with PR #6 draws both in a smaller font, about 13 px from the edge. "Mi-temps" and the three duration screens are
+pixel-identical.
+`-always-on-warm-up-fr965`: Always-On with the Screen Heat Map read-out, match timer Yes and warm-up Yes: pre-start 2.68 %,
+warm-up 0.90 % and 0.92 % (title and duration only), period 1 after kick-off 2.85 % at 0-0 and 2.59 % at 1-0, burn-in state NO.
+Not shown: the walk with match timer No and warm-up No, pixel-identical to master 379dc40 with warm-up No on fenix7pro and on
+fr965 (21/21 screens each).
