@@ -43,6 +43,6 @@ change. One explicit press kicks off: it closes the warm-up lap in the FIT file 
 - app-lifecycle/config-flow-return-flag — the question only follows the initial goalie setup.
 - game-logic/activity-session-lifecycle — warm-up state, kick-off and the lap entry point documented there.
 - ui/renderer-pattern — stateless warm-up renderer.
-- ui/input-state-machine — kick-off on the physical key release, `onBack` de-duplicated after kick-off.
+- ui/input-state-machine — kick-off on the physical key release, as one branch of the single BACK command (one action per press, so no separate `onBack` de-duplication after kick-off).
 - resources/string-key-naming, resources/localization-scope — `warmUpModeTitle`, `warmUpTitle`,
   `warmUpKickOffHint` in all 36 languages; Yes/No reuse the goalie question's labels.
