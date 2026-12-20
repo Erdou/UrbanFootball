@@ -471,3 +471,23 @@ goal (390) during the break; in the second half the goalie timer and the exclusi
 `d_identity-head`: unpatched head against master cc72bcc, 8/8 pixel-identical. `a`, `b`, `c`, `e`, `x12`, `x3`: same scenarios
 as on fdc6274 with the fifth set-up press; same trace lines, captures pixel-identical apart from running digits.
 `fr` and `owner-sheet-fenix7pro-francais.png`: French with the clock, fenix7pro (French strings through a second jungle file).
+
+`period-laps-0c74f2b/`: "One lap per period" branch at 0c74f2b (not a PR yet). The builds were made from f341ed0, whose source/ and
+resources/ are identical to 0c74f2b (the two later commits only touch the guide and the changelog). SDK 9.3.0, one fresh simulator
+per run, no error in any app log. All 71 targets compile; warnings identical target by target to a 71-target build of the same
+source tree as master cc72bcc (`compile-warnings-71-targets.txt`). `fit-laps.txt` lists, for every run, the laps decoded from the
+FIT file the simulator saved (timer time, elapsed time, lap score fields, session score); `traces/` holds the TEST lines of the
+test-only builds; `scenarios/` the scripts as played.
+`s1` (30 s halves, 20 s break, warm-up): 5 laps, warm-up 0/0, first half 2/1, break 2/2, second half 3/2, after the match 3/2,
+session 3/2; same laps on fr965 and instincte45mm. `q2`: 4 laps on venusq2 (touch). `s2`: a goal undone just after the whistle
+stays in the first-half lap (2/1), the break lap carries 1/1. `s3`, `s3b`: no half-time or no match timer, a single lap as on
+master. `s4`: "new match" during the break and during a half closes the lap in progress. `s5`: activity pauses across both
+whistles, lap timer times 30 s and 20 s, no lap added while paused. `s7`: Save during the break, 2 laps.
+`s6` (refresh slowed to 8 s): the refresh saw the whistle 0.26 s before the press, so it does not show the race; `s6b` waits 3 s
+longer on the pre-start screen and shows it: PAUSE settle in phase 1, period end, lap added, then the recording stops.
+`s8a` / `s8b` (same slowed refresh): START pressed 1.1 s after the end of the break. On master cc72bcc the goalie timer keeps
+counting while the activity is paused (386, 378, resume at 377, 06:16 on screen); on the branch it stays at 389 (06:28).
+`id-*-en`, `id-*-fr`: unpatched head against master, real durations (2 x 0:30, 1 min break). Screens pixel-identical in English;
+in French two captures differ by one running digit (`id-fr-differing-digits.png`). FIT: 1 lap on master, 4 on the branch.
+`walk-*`: reference walk without the match timer, 21/22 pixel-identical, the other differs by a running digit; 1 lap on both.
+`owner-check`: the owner build (head with a 4 min match by default) offers 4 min, half-time, a 1 min break, then "Period 1/2: 02:00".

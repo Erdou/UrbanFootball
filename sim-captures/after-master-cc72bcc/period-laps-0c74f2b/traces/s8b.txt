@@ -1,0 +1,18 @@
+TEST CONFIG periods=2 periodS=30 breakS=20
+TEST EVT type=0 period=1 now=32744 phaseStartedAt=32744 rec=true
+TEST GOALIE tick now=39619 remaining=414 rec=true phase=1
+TEST GOALIE tick now=47615 remaining=406 rec=true phase=1
+TEST GOALIE tick now=55615 remaining=398 rec=true phase=1
+TEST EVT type=2 period=1 now=63619 phaseStartedAt=62744 rec=true
+TEST GOALIE tick now=63620 remaining=390 rec=true phase=2
+TEST GOALIE tick now=71612 remaining=390 rec=true phase=2
+TEST GOALIE tick now=79615 remaining=390 rec=true phase=2
+TEST PAUSE settle now=83852 phase=2 phaseElapsedMs=21108 rec=true
+TEST EVT type=0 period=2 now=83853 phaseStartedAt=82744 rec=true
+TEST GOALIE pause now=83853 phase=1 snapshotBefore=null
+TEST GOALIE tick now=87615 remaining=389 rec=false phase=1
+TEST GOALIE tick now=95615 remaining=389 rec=false phase=1
+TEST RESUME now=95965 goalieRemaining=389
+TEST PAUSE settle now=99633 phase=1 phaseElapsedMs=4776 rec=true
+TEST GOALIE pause now=99634 phase=1 snapshotBefore=null
+TEST GOALIE tick now=103616 remaining=386 rec=false phase=1

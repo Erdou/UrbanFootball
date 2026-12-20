@@ -1,0 +1,19 @@
+load
+key enter 1
+key up 0.5
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 51
+key enter 2
+sleep 10
+key enter 3
+shot s8a-apres-reprise
+key enter 2
+key down 1
+key enter 1
+key enter 3

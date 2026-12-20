@@ -1,0 +1,25 @@
+load
+key enter 1
+key up 0.5
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key down 0.5
+key enter 1
+key up 0.5
+key enter 1
+shot s1-prestart
+key enter 15
+key esc 5
+key up 5
+key down 10
+key up 15
+shot s1-break
+key down 20
+key up 30
+shot s1-fulltime
+key enter 2
+key down 1
+key enter 1
+key enter 3

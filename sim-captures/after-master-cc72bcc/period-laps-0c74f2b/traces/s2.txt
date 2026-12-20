@@ -1,0 +1,27 @@
+TEST CONFIG periods=2 periodS=30 breakS=20
+TEST FIT held=false lap=0-0 sessionL=0 sessionR=0 now=32130
+TEST EVT type=0 period=1 now=32131 phaseStartedAt=32131 rec=true
+TEST FIT held=false lap=1-0 sessionL=1 sessionR=0 now=42235
+TEST FIT held=false lap=1-1 sessionL=1 sessionR=1 now=52361
+TEST FIT held=false lap=2-1 sessionL=2 sessionR=1 now=61535
+TEST EVT type=2 period=1 now=63006 phaseStartedAt=62131 rec=true
+TEST PERIOD LAP requested, batch of 1
+TEST FIT held=false lap=2-1 sessionL=2 sessionR=1 now=63007
+TEST LAP added=true now=63007 sessionTimerMs=30877 score=2-1 phase=2 period=1
+TEST FIT held=true lap=1-1 sessionL=1 sessionR=1 now=64254
+TEST FIT held=false lap=1-1 sessionL=1 sessionR=1 now=66006
+TEST EVT type=0 period=2 now=83004 phaseStartedAt=82131 rec=true
+TEST PERIOD LAP requested, batch of 1
+TEST FIT held=false lap=1-1 sessionL=1 sessionR=1 now=83005
+TEST LAP added=true now=83005 sessionTimerMs=50875 score=1-1 phase=1 period=2
+TEST FIT held=false lap=1-1 sessionL=1 sessionR=1 now=85005
+TEST FIT held=false lap=1-2 sessionL=1 sessionR=2 now=87767
+TEST EVT type=2 period=2 now=113004 phaseStartedAt=112131 rec=true
+TEST EVT type=3 period=2 now=113005 phaseStartedAt=112131 rec=true
+TEST PERIOD LAP requested, batch of 2
+TEST FIT held=false lap=1-2 sessionL=1 sessionR=2 now=113005
+TEST LAP added=true now=113005 sessionTimerMs=80875 score=1-2 phase=3 period=2
+TEST FIT held=false lap=1-2 sessionL=1 sessionR=2 now=115005
+TEST PAUSE settle now=117886 phase=3 phaseElapsedMs=5755
+TEST SAVE now=122250 sessionTimerMs=85756
+TEST FIT held=false lap=1-2 sessionL=1 sessionR=2 now=122251

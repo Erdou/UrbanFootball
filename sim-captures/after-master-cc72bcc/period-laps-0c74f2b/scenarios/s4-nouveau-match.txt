@@ -1,0 +1,27 @@
+load
+key enter 1
+key up 0.5
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key down 0.5
+key enter 1
+key enter 1
+key enter 10
+key up 25
+key enter 2
+key up 1
+key enter 1
+key enter 1
+key enter 12
+key down 10
+key enter 2
+key up 1
+key enter 1
+key enter 1
+key enter 5
+key enter 2
+key down 1
+key enter 1
+key enter 3

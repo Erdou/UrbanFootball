@@ -1,0 +1,54 @@
+load
+key enter 1
+key up 0.5
+key enter 1
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key enter 1
+key enter 1
+key enter 1
+key down 0.5
+key enter 1
+key enter 1
+shot id-prestart
+key enter 10
+shot id-p1
+key up 25
+shot id-break
+sleep 60
+shot id-p2
+sleep 30
+shot id-fulltime
+key enter 2
+shot id-pause
+key down 1
+key enter 1
+key enter 3

@@ -1,0 +1,7 @@
+TEST CONFIG periods=0 periodS=0 breakS=0
+TEST FIT held=false lap=0-0 sessionL=0 sessionR=0 now=28163
+TEST EVT type=0 period=1 now=28163 phaseStartedAt=28163 rec=true
+TEST FIT held=false lap=1-0 sessionL=1 sessionR=0 now=38260
+TEST PAUSE settle now=68394 phase=1 phaseElapsedMs=40231
+TEST SAVE now=72721 sessionTimerMs=40232
+TEST FIT held=false lap=1-0 sessionL=1 sessionR=0 now=72721

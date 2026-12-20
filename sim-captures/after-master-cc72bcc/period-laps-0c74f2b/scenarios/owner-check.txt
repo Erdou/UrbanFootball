@@ -1,0 +1,16 @@
+load
+key enter 1
+key up 0.5
+key enter 1
+shot o1-length
+key enter 1
+shot o2-half-time
+key enter 1
+shot o3-break
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot o4-prestart
+key enter 4
+shot o5-period1
