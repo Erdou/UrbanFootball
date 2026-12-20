@@ -51,6 +51,11 @@ like every other match screen color; renderers never hard-code them.
 - If a layout leaves no room between the score and the exclusion countdowns (Venu Sq 2 with the
   clock), `drawPanels` reports it and the countdowns on a colored side are outlined in the background
   color; never recolor them (red is their meaning).
+- On round screens the full panel shape runs to the bounding box and lets the glass cut it (the
+  visible edge of a real screen lies slightly outside the computed circle); only the inside of an
+  edge follows the circle. Rectangular screens keep straight edges.
+- Signals drawn over the match screen (the red pause ring and square) get a background-colored
+  border while team colors are on, so they never merge with a panel of the same hue.
 - Low-power (AMOLED always-on) layouts never draw team panels.
 
 ## Devices

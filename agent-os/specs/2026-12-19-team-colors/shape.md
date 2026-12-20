@@ -71,8 +71,13 @@ navy `0000AA` (1.58:1 on black), and any off-palette shade.
 - Bottom: baseline plus 6 px, at most up to 2 px above the single exclusion countdown line (when the
   feature is on) or the game line digits. When countdowns have to be stacked (narrow screens) the
   first one may touch the panel edge; that only happens on Instinct, which has no team colors.
-- Sides: screen edge to `icon width / 2 + 4 px` from the centre; round screens clip the outer side
-  along the bezel. On rectangular screens (Venu Sq 2) the gauge ends sit inside the screen, next to
+- Sides: screen edge to `icon width / 2 + 4 px` from the centre. Round screens: the full shape runs
+  to the bounding box and the glass cuts it (on a real fenix 7 Pro, following the computed circle left
+  a thin background line along the glass); the inside of an edge follows the circle, so an edged or
+  empty panel stays closed along the rim.
+- Pause signal (red ring and square): 4 px background-colored border while team colors are on
+  (it merged with a Red panel on the owner's fenix 7 Pro). The start signal is drawn on the pre-start
+  screen, which has no panels; the status dot sits in the top corner, away from them. On rectangular screens (Venu Sq 2) the gauge ends sit inside the screen, next to
   the panels' outer top corners: when a panel reaches the gauge rows, it is the part inside the
   gauge's inner circle plus the corner below the line that extends each gauge end outwards, 2 px
   below it, down to the screen edge. The gauge end sits in a shallow notch, and two-digit scores keep
