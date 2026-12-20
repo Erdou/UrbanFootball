@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">Truất quyền: START</string>
     <string id="matchListTitle">Các trận đấu</string>
     <string id="newMatchConfirmTitle">Trận đấu mới?</string>
+    <string id="matchSummaryMatchFormat">Trận %1$s</string>
     <string id="settingGoaliePreAlertTitle">Cảnh báo sớm thủ môn</string>
     <string id="settingGoaliePreAlertOff">Tắt</string>
     <string id="settingGoaliePreAlert15s">15 giây</string>

@@ -19,6 +19,8 @@ game-logic:
     description: Clock-reference countdown that survives app suspend/resume
   match-history-model:
     description: Finished matches of the activity as pure data; New match closes a lap and restarts the match
+  match-summary:
+    description: End-of-match summary snapshot (score, time played, goals per period) on the Save and New match confirmations
   match-timer-state-machine:
     description: Period-based match clock with phases, ordered events, per-period hooks and clock stoppages
   overtime-pulse-alert:

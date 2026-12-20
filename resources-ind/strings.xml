@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">Pengusiran: START</string>
     <string id="matchListTitle">Pertandingan</string>
     <string id="newMatchConfirmTitle">Pertandingan baru?</string>
+    <string id="matchSummaryMatchFormat">Pertandingan %1$s</string>
     <string id="settingGoaliePreAlertTitle">Peringatan awal kiper</string>
     <string id="settingGoaliePreAlertOff">Mati</string>
     <string id="settingGoaliePreAlert15s">15 dtk</string>

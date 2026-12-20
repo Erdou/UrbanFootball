@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">Exclusion : START</string>
     <string id="matchListTitle">Matchs</string>
     <string id="newMatchConfirmTitle">Nouveau match ?</string>
+    <string id="matchSummaryMatchFormat">Match %1$s</string>
     <string id="settingGoaliePreAlertTitle">Pré-alerte chrono gardien</string>
     <string id="settingGoaliePreAlertOff">Désactivée</string>
     <string id="settingGoaliePreAlert15s">15 s</string>

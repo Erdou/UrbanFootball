@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">退場: START</string>
     <string id="matchListTitle">試合一覧</string>
     <string id="newMatchConfirmTitle">新しい試合？</string>
+    <string id="matchSummaryMatchFormat">第%1$s試合</string>
     <string id="settingGoaliePreAlertTitle">ゴールキーパー事前アラート</string>
     <string id="settingGoaliePreAlertOff">オフ</string>
     <string id="settingGoaliePreAlert15s">15秒</string>

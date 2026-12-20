@@ -173,6 +173,29 @@ class UrbanFootballMatchTimer {
         return ((_periodIndex - 1) * _periodMs) + playedInPeriod;
     }
 
+    // Length of the match played so far, half-time breaks excluded, for a summary: like
+    // getPlayedMs() but not held 1 ms short, so a finished 2 x 45 reads 90:00, and a period
+    // already over counts in full during the break. 0 before kick-off.
+    function getPlayedDurationMs(nowMs) {
+        if (_phase == UrbanFootballMatch.PHASE_PRE_MATCH || _periodIndex < 1) {
+            return 0;
+        }
+
+        var playedInPeriod = _periodMs;
+        if (_phase == UrbanFootballMatch.PHASE_PLAYING) {
+            var elapsedMs = getPhaseElapsedMs(nowMs);
+            if (elapsedMs < playedInPeriod) {
+                playedInPeriod = elapsedMs;
+            }
+        }
+        return ((_periodIndex - 1) * _periodMs) + playedInPeriod;
+    }
+
+    // Length of one period in whole seconds (0 in count-up mode).
+    function getPeriodSeconds() {
+        return _periodMs / 1000;
+    }
+
     // Starts period 1 with the clock running.
     function kickOff(nowMs) as Lang.Array<Lang.Array<Lang.Number> > {
         var events = [] as Lang.Array<Lang.Array<Lang.Number> >;
