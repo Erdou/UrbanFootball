@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Thème de l’écran de match</string>
     <string id="settingMatchThemeLight">Clair</string>
     <string id="settingMatchThemeDark">Sombre</string>
+    <string id="settingGoalieResetOnConcedeTitle">Relancer le chrono gardien quand mon équipe encaisse un but</string>
+    <string id="settingGoalieResetOnConcedeOff">Désactivé</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mon équipe : score de gauche</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mon équipe : score de droite</string>
     <string id="settingLeftTeamColorTitle">Couleur de l’équipe de gauche</string>
     <string id="settingRightTeamColorTitle">Couleur de l’équipe de droite</string>
     <string id="settingTeamColorNone">Aucune</string>

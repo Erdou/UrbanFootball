@@ -32,6 +32,14 @@
             <listEntry value="1">@Strings.settingMatchThemeDark</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.goalieResetOnConcede"
+             title="@Strings.settingGoalieResetOnConcedeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.settingGoalieResetOnConcedeOff</listEntry>
+            <listEntry value="1">@Strings.settingGoalieResetOnConcedeMyTeamLeft</listEntry>
+            <listEntry value="2">@Strings.settingGoalieResetOnConcedeMyTeamRight</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.leftTeamColor"
              title="@Strings.settingLeftTeamColorTitle">
         <settingConfig type="list">

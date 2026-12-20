@@ -167,6 +167,23 @@ Set **Goalie early warning** in Urban Football's app settings in Connect IQ to *
 - Changing the setting during a match takes effect for the countdown in progress only if the new time is still ahead; otherwise it applies from the next goalie turn.
 - If an exclusion ends at the same moment, its three long buzzes play first and the early warning follows a couple of seconds later.
 
+### Reset on Conceded Goal
+
+A common rule between friends: the team that concedes a goal changes goalie. To have the goalie timer follow it, set **Reset goalie timer when my team concedes** in Urban Football's app settings in Connect IQ and pick which score on the watch is your team's:
+
+| Setting | Goalie timer restarts when |
+|---|---|
+| **Off** (default) | Never on a goal — reset it by hand as before |
+| **My team: left score** | The **right** score goes up |
+| **My team: right score** | The **left** score goes up |
+
+- The countdown restarts from the full duration, exactly like a manual reset, and any overtime vibration stops.
+- Goals scored by your own team leave the goalie timer alone.
+- Undoing the goal within the 3-second undo window also puts the goalie timer back where it was. If you reset the timer by hand after the goal, that reset is kept.
+- The early warning follows the goalie timer: it is re-armed when the goal restarts the timer, and undoing the goal brings its state back, so a warning you already felt does not repeat and a warning still to come is not lost.
+- Lowering a score in Score Adjust Mode does not change the goalie timer.
+- The setting has no effect when the goalie timer is turned off.
+
 ---
 
 ## Button Reference

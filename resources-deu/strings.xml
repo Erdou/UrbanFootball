@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Design des Spielbildschirms</string>
     <string id="settingMatchThemeLight">Hell</string>
     <string id="settingMatchThemeDark">Dunkel</string>
+    <string id="settingGoalieResetOnConcedeTitle">Torwart-Timer zurücksetzen, wenn mein Team ein Tor kassiert</string>
+    <string id="settingGoalieResetOnConcedeOff">Aus</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mein Team: Tore links</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mein Team: Tore rechts</string>
     <string id="settingLeftTeamColorTitle">Farbe linkes Team</string>
     <string id="settingRightTeamColorTitle">Farbe rechtes Team</string>
     <string id="settingTeamColorNone">Keine</string>

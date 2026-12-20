@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Motív obrazovky zápasu</string>
     <string id="settingMatchThemeLight">Svetlý</string>
     <string id="settingMatchThemeDark">Tmavý</string>
+    <string id="settingGoalieResetOnConcedeTitle">Vynulovať časovač brankára, keď môj tím inkasuje gól</string>
+    <string id="settingGoalieResetOnConcedeOff">Vypnuté</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Môj tím: skóre vľavo</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Môj tím: skóre vpravo</string>
     <string id="settingLeftTeamColorTitle">Farba ľavého tímu</string>
     <string id="settingRightTeamColorTitle">Farba pravého tímu</string>
     <string id="settingTeamColorNone">Žiadna</string>

@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">경기 화면 테마</string>
     <string id="settingMatchThemeLight">라이트</string>
     <string id="settingMatchThemeDark">다크</string>
+    <string id="settingGoalieResetOnConcedeTitle">우리 팀 실점 시 골키퍼 타이머 초기화</string>
+    <string id="settingGoalieResetOnConcedeOff">끔</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">우리 팀: 왼쪽 점수</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">우리 팀: 오른쪽 점수</string>
     <string id="settingLeftTeamColorTitle">왼쪽 팀 색상</string>
     <string id="settingRightTeamColorTitle">오른쪽 팀 색상</string>
     <string id="settingTeamColorNone">없음</string>

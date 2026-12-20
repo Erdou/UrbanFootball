@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">ערכת נושא למסך המשחק</string>
     <string id="settingMatchThemeLight">בהירה</string>
     <string id="settingMatchThemeDark">כהה</string>
+    <string id="settingGoalieResetOnConcedeTitle">איפוס טיימר השוער כשהקבוצה שלי סופגת שער</string>
+    <string id="settingGoalieResetOnConcedeOff">כבוי</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">הקבוצה שלי: התוצאה משמאל</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">הקבוצה שלי: התוצאה מימין</string>
     <string id="settingLeftTeamColorTitle">צבע הקבוצה השמאלית</string>
     <string id="settingRightTeamColorTitle">צבע הקבוצה הימנית</string>
     <string id="settingTeamColorNone">ללא</string>

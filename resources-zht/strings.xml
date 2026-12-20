@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">比賽畫面主題</string>
     <string id="settingMatchThemeLight">淺色</string>
     <string id="settingMatchThemeDark">深色</string>
+    <string id="settingGoalieResetOnConcedeTitle">我方失球時重設守門員計時器</string>
+    <string id="settingGoalieResetOnConcedeOff">關閉</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">我方: 左側比分</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">我方: 右側比分</string>
     <string id="settingLeftTeamColorTitle">左側球隊顏色</string>
     <string id="settingRightTeamColorTitle">右側球隊顏色</string>
     <string id="settingTeamColorNone">無</string>

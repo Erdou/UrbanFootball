@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Žaidimo ekrano tema</string>
     <string id="settingMatchThemeLight">Šviesi</string>
     <string id="settingMatchThemeDark">Tamsi</string>
+    <string id="settingGoalieResetOnConcedeTitle">Iš naujo paleisti vartininko laikmatį, kai mano komanda praleidžia įvartį</string>
+    <string id="settingGoalieResetOnConcedeOff">Išjungta</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mano komanda: kairysis rezultatas</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mano komanda: dešinysis rezultatas</string>
     <string id="settingLeftTeamColorTitle">Kairės komandos spalva</string>
     <string id="settingRightTeamColorTitle">Dešinės komandos spalva</string>
     <string id="settingTeamColorNone">Nėra</string>

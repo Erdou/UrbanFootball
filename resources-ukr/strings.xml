@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Тема екрана матчу</string>
     <string id="settingMatchThemeLight">Світла</string>
     <string id="settingMatchThemeDark">Темна</string>
+    <string id="settingGoalieResetOnConcedeTitle">Скидати таймер воротаря, коли моя команда пропускає гол</string>
+    <string id="settingGoalieResetOnConcedeOff">Вимкнено</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Моя команда: рахунок ліворуч</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Моя команда: рахунок праворуч</string>
     <string id="settingLeftTeamColorTitle">Колір лівої команди</string>
     <string id="settingRightTeamColorTitle">Колір правої команди</string>
     <string id="settingTeamColorNone">Немає</string>
