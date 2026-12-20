@@ -33,7 +33,7 @@ Only the live match screen changes: the setup, pre-start, and pause screens are 
 
 On watches with an AMOLED screen (for example Forerunner 965, 265 and 165, epix, Venu, fēnix 8 AMOLED), the watch can dim the screen into a low-power always-on mode. In that mode Garmin turns the screen off if an app lights up too much of it, so Urban Football switches the pre-start and match screens to a reduced black layout instead:
 
-- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey;
+- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey; with the [match timer](#match-timer) on, its line (period, break or full time, with the time left) replaces the game time, before kickoff too;
 - the goalie timer turns red in overtime;
 - running temporary exclusions, as small red countdowns under each team's score (the exclusion picker is not shown);
 - the time of day, if **Show time of day** is enabled.

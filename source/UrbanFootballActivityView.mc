@@ -1149,7 +1149,10 @@ class UrbanFootballActivityView extends WatchUi.View {
         var clockTime = System.getClockTime();
         var remainingSeconds = getGoalieRemainingSeconds();
         var gameTimeText = null;
-        if (activityStarted) {
+        if (isMatchPeriodMode()) {
+            // The match countdown takes the game time's place, before kick-off too, as on the bright screens.
+            gameTimeText = formatMatchLine(System.getTimer());
+        } else if (activityStarted) {
             gameTimeText = formatGameLine(formatGameTime(Activity.getActivityInfo()));
         }
         // Only running countdowns are kept: the exclusion picker and its highlighted scores
