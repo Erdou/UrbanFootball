@@ -971,6 +971,9 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (activityStarted) {
             if (_matchTimer.isPeriodMode()) {
                 playedMs = _matchTimer.getPlayedDurationMs(System.getTimer());
+            } else if (_countUpEndGameTimeMs != null) {
+                // Count-up match ended by the goal limit: the game time of the end.
+                playedMs = _countUpEndGameTimeMs;
             } else {
                 playedMs = getCurrentGameTimeMs(Activity.getActivityInfo());
             }

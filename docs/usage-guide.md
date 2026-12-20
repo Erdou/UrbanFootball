@@ -300,6 +300,7 @@ A common rule when teams rotate: the match stops as soon as one team has scored 
 - If time runs out while that goal is still in its undo window, the match simply ends on time.
 - A goalie timer reset or an exclusion made just before the end can still be [undone](#undo) after it, as after full time on the clock: the goalie timer then shows the time it would have had at the end, and stays stopped.
 - If the limit is reached during the half-time break (a goal entered late), the match ends there: there is no second half.
+- The [end-of-match summary](#end-of-match-summary) (**Save?**, **New match?**) shows the time played up to the end, and only the halves actually played: a match ended in the first half has a single half row.
 - To play the next match, use **Matches** → **New match** in the pause menu, as after any match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 
 ### Goal Disallowed

@@ -46,6 +46,7 @@ shouldReopen(endReason, left, right):
 
 - A new match (`startNewMatch()`) restarts the timer, which clears the end and its reason; the limit stays as set.
 - Features that react to the end of a match use `onMatchFinished()` and `getMatchEndReason()`, never the limit itself. Winner-stays rotation reads the finished matches in `matchHistory`.
+- End-of-match summary (`buildMatchSummary()`): after a goal-limit end, `getPlayedDurationMs()` stops at the time of the end (a period cut short counts only what was played) and the count-up time is the game time of the end; the summary lists the periods reached only, so a match ended in the first half shows one half row.
 - The pre-start screen shows `Goal limit: N` while the limit is on (a value kept from an earlier session must not end a match by surprise). Nothing shows it during the match.
 - Pre-start layout: the line follows the match line. When the icon has reached the top of the screen and the lines would still run into the clock or the bottom edge (Instinct, 166–176 px, with the time of day), the title is left out and the lines move up into its place. Without the goal limit line the pre-start layout is exactly the previous one.
 - Values: 0 (No) and 1 to `UrbanFootballGoalLimit.MAX_GOALS` (20), by steps of 1, shown without a unit so no plural form is needed.

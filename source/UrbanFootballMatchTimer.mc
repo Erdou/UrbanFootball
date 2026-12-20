@@ -168,7 +168,8 @@ class UrbanFootballMatchTimer {
 
     // Length of the match played so far, half-time breaks excluded, for a summary: like
     // getPlayedMs() but not held 1 ms short, so a finished 2 x 45 reads 90:00, and a period
-    // already over counts in full during the break. 0 before kick-off.
+    // already over counts in full during the break. After a goal-limit end it stops at the time the
+    // match stopped. 0 before kick-off.
     function getPlayedDurationMs(nowMs) {
         if (_phase == UrbanFootballMatch.PHASE_PRE_MATCH || _periodIndex < 1) {
             return 0;
@@ -179,6 +180,11 @@ class UrbanFootballMatchTimer {
             var elapsedMs = getPhaseElapsedMs(nowMs);
             if (elapsedMs < playedInPeriod) {
                 playedInPeriod = elapsedMs;
+            }
+        } else if (_phase == UrbanFootballMatch.PHASE_FINISHED && _earlyEndPhase == UrbanFootballMatch.PHASE_PLAYING) {
+            // Goal-limit end during a period: the time played stops where the match stopped.
+            if (_earlyEndElapsedMs < playedInPeriod) {
+                playedInPeriod = _earlyEndElapsedMs;
             }
         }
         return ((_periodIndex - 1) * _periodMs) + playedInPeriod;
