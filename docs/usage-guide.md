@@ -118,9 +118,25 @@ There are two ways to change the score — **buttons** or **screen taps**. Both 
 - **Right half** of the screen — +1 right score.
 - **Bottom ~30%** of the screen — Reset goalie timer (if enabled).
 
-### Score Undo
+### Undo
 
-After any score increase, a **3-second undo window** opens. The scored side is highlighted on screen. Tap that side (or press its button) again during the window to undo.
+A goal, an exclusion and a goalie timer reset can each be undone for **3 seconds**: repeat the same press. What can still be undone is shown in gray.
+
+| Just done | In gray for 3 seconds | To undo it |
+|---|---|---|
+| Goal | That team's score | Press the same button (**UP** or **DOWN**) again, or tap the same half |
+| [Exclusion](#temporary-exclusions) | Its countdown | Press that team's button (**UP** or **DOWN**) again, or tap that team's half |
+| [Goalie timer](#goalie-timer) reset | The **Goalie** line | Short-press **BACK** again, tap the bottom of the screen again, or swipe right |
+
+- Undoing gives one short vibration.
+- An undone exclusion disappears and frees its place among the team's 2.
+- An undone goalie reset puts the countdown back as if the reset had not happened: it goes on from where it was, with the seconds since the reset, overtime and its vibration included. The early warning is neither repeated nor lost.
+- Only the latest goal or exclusion can be undone: a new goal or exclusion takes its place. After an exclusion, the other team's button scores as usual.
+- The goalie reset has its own 3 seconds: after a goal followed by a reset, both can still be undone.
+- Pausing, opening Score Adjust Mode or the exclusion picker, and starting a new match end every undo window.
+- With the match timer, the half-time break and full time change nothing: a reset or an exclusion made there is undone the same way, and the goalie timer and exclusion countdowns stay stopped until the next half. A reset undone just after the half-time whistle or the kick-off of the second half gives back exactly the goalie time of the replaced countdown.
+- Starting a new match cannot be undone (its confirmation screen is there for that), and neither can the kick-off after the warm-up.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no gray: the countdown and the **Goalie** line stay as they are, and the vibration is the only cue. Undoing works the same.
 
 ### Score Adjust Mode
 
@@ -148,6 +164,7 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 - While the picker is open, the game line shows the exclusion length (for example `Exclusion 2:00`) and the teams that can still take an exclusion have their score highlighted in orange.
 - Each running exclusion shows its remaining time in red under the team's score, soonest first. When two countdowns do not fit side by side, they are stacked; when there is no room for that either (Venu Sq 2), the soonest one is shown with the number of other running exclusions, for example `0:32 +1`.
 - Up to **2 exclusions per team** run at the same time. A third one is refused with a double short buzz.
+- An exclusion started by mistake can be [undone](#undo) for 3 seconds: press the same team's button again (or tap the same half). Its countdown is gray meanwhile.
 - When an exclusion ends, the watch gives **three long buzzes**. Exclusions ending at nearly the same time are announced one after the other, and goalie overtime pulses wait until the alert is over.
 - Exclusions pause with the activity (like the goalie timer) and resume when you resume it. With the match timer on, they also stop during the half-time break and after full time. Saving or discarding the activity clears them, and so does starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 - While the picker is open, **START does not pause**; press it again once the picker is closed.
@@ -210,6 +227,8 @@ With the match timer on, the game time line counts down instead:
 
 The match timer does not depend on the goalie timer: resetting or reconfiguring the goalie timer never touches it. The goalie timer, however, stops with the ball: it is frozen during the half-time break and after full time (no early warning or overtime pulse then), and runs again when the second half kicks off. Pausing the activity pauses the match timer (half or break), and resuming continues it where it stopped. Settings changed during a match apply to the next match.
 
+**Left** and **right** always mean the sides of the match screen, and they do not switch at half-time, even if the teams change ends on the pitch: the left score and **UP**, the left team color, **My team: left score** (goalie reset on a conceded goal) and **Left team score** in Garmin Connect all stay with the team that kicked off on the left of the screen, and the same goes for the right side.
+
 Temporary exclusions stop counting during the half-time break and after full time: the rest of an exclusion is served at the start of the second half, as with temporary dismissals in the laws of the game.
 
 ### Match Alerts
@@ -252,6 +271,7 @@ The goalie timer counts down from the configured duration while recording.
 | Action | How |
 |---|---|
 | Reset timer | **Short-press BACK** or tap the **bottom of the screen** |
+| Undo the reset | Within 3 seconds, the same again: **short-press BACK**, tap the **bottom of the screen**, or swipe right (see [Undo](#undo)) |
 | Change timer settings | Pause menu → **Settings** → **Goalie** |
 
 Only a short BACK press made on the match screen itself resets the goalie timer. It keeps running when BACK closes Score Adjust Mode or the exclusion picker, and when BACK brings you back to the match from the pause menu or from another screen.
@@ -282,7 +302,7 @@ A common rule between friends: the team that concedes a goal changes goalie. To 
 
 - The countdown restarts from the full duration, exactly like a manual reset, and any overtime vibration stops.
 - Goals scored by your own team leave the goalie timer alone.
-- Undoing the goal within the 3-second undo window also puts the goalie timer back where it was. If you reset the timer by hand after the goal, that reset is kept.
+- Undoing the goal within the 3-second undo window also puts the goalie timer back where it was. If you reset the timer by hand after the goal, that reset is kept; undoing that reset too goes back to the countdown from before the goal.
 - The early warning follows the goalie timer: it is re-armed when the goal restarts the timer, and undoing the goal brings its state back, so a warning you already felt does not repeat and a warning still to come is not lost.
 - With the [match timer](#match-timer) on, a goal your team concedes during the half-time break or after full time also restarts the goalie timer, which then shows the full duration and stays still until the second half kicks off. Undoing it puts back the time shown before, still stopped. If a goal comes just before the end of the first half and you undo it during the break, the goalie timer goes back to the time it had at half-time and continues from there in the second half.
 - Lowering a score in Score Adjust Mode does not change the goalie timer.
@@ -297,9 +317,9 @@ All five physical buttons on the watch:
 | Button | Short Press | Long Press |
 |---|---|---|
 | **START** (center) | Start / pause recording | — |
-| **UP** (top-left) | +1 left score | Enter Score Adjust Mode |
-| **DOWN** (bottom-left) | +1 right score | — |
-| **BACK** (bottom-right) | Reset goalie timer | — |
+| **UP** (top-left) | +1 left score (within 3 s of a left goal or exclusion: undo it) | Enter Score Adjust Mode |
+| **DOWN** (bottom-left) | +1 right score (within 3 s of a right goal or exclusion: undo it) | — |
+| **BACK** (bottom-right) | Reset goalie timer (within 3 s of a reset: undo it) | — |
 | **BACK** during the warm-up | Kick off the match | — |
 | **BACK** in pause menu | Resume activity | — |
 | **START** in Score Adjust Mode (exclusions enabled) | Open exclusion picker | — |

@@ -36,7 +36,7 @@ Pause menu → Matches (list) → START → New match? → START
       closeScoredLap()              // lap fields = score of the match being closed, then
                                     // addSessionLap(); on success the lap fields are held 2 s
       matchHistory.finishMatch(scoreA, scoreB)
-      score = 0-0, undo / Score Adjust cleared, clearExclusions()
+      score = 0-0, undo records / Score Adjust cleared, clearExclusions()
       syncScoreToFit()              // session fields only while held
       _kickOffTimerMs = session timer  // game clock restarts at 00:00
       goalie timer restarted, start overlay
