@@ -52,8 +52,12 @@ already has it), a screen that opens by itself at full time.
   every position (watchdog on slow watches).
 - Stable layout: room for two period rows is always reserved and the stack is anchored at the top,
   so on one watch the question, the score and the time line keep the same place and fonts on every
-  summary (count-up match, break, full time, New match?); the reserved rows stay empty when there is
-  nothing to show. The first render centred the stack and sized it for the rows present: the title
+  "Save?" summary (count-up match, break, full time, one period, dark theme, 12 - 10, over an hour);
+  the reserved rows stay empty when there is nothing to show. Accepted exception (orchestration,
+  20/12/2026, option 1 of three): from the second match on, "Match 2 · 00:09" (about 143 px in
+  FONT_TINY on fenix 7 Pro) does not fit beside the save icon, so the small lines take FONT_XTINY;
+  the question and the score do not move. The alternative left aside: shift that line about 10 px
+  to the left to keep FONT_TINY. "New match?" (longer question) also uses FONT_XTINY small lines. The first render centred the stack and sized it for the rows present: the title
   was tiny with two periods, and without periods the stack sat mid-screen next to the save icon.
 - Font sets are tried best first ([question, score, small]): the question keeps FONT_TINY longest,
   then the small lines (TINY before XTINY, they carry the period rows), the score shrinking first
@@ -61,6 +65,10 @@ already has it), a screen that opens by itself at full time.
   are dropped only when no set fits them; then, on the smallest screens, the time line keeps only
   the time played. If nothing fits even so, the confirmation shows its plain question, never lines
   under an icon or the subscreen.
+- Third render (65fb50d): conform on fenix 7 Pro (French), fr965, Venu Sq 2, Instinct E 45 mm,
+  Instinct 3 Solar 45 mm and Instinct E 40 mm (everything whole, 7 px from the bezel's hidden zone
+  on the 40 mm), identity with master, team colors, undo window, real always-on on fr965 (1.59 %
+  luminance); 71/71 targets build with master's warnings. Only the "Match 2" exception above.
 - Second render (04dec5d): the time line was sized for "Match 9 · 00:00" so later matches keep the
   first one's fonts; that wider line no longer fitted beside the save icon, which shrank the small
   lines on fenix 7 Pro and dropped the period rows on Venu Sq 2. The template is gone: "Match 2 ·
@@ -70,7 +78,8 @@ already has it), a screen that opens by itself at full time.
   two positions tried (centred, highest), and the old fallback drew the score and the time line under
   the subscreen. Fixed by the round window, the interval search and the plain-question fallback.
 - Always-on (AMOLED low power): the low-power match layout with the score and the time line only,
-  shifted every minute; the confirmation redraws once a minute while it shows a summary.
+  shifted every minute; the match view's 1-second refresh tick redraws the confirmation like every
+  pause screen, so it needs no timer of its own.
 
 ## Contracts with other cards
 

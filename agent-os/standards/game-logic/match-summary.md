@@ -43,7 +43,10 @@ are separate:
   intervals, and the highest wins. Never scan every position: it runs in one onUpdate on slow watches.
 - Keep the layout stable: always reserve two period rows and anchor the stack at the top, so a
   watch shows the question, score and time line at the same place and in the same fonts on every
-  summary. Do not size lines for texts wider than the ones shown: a wider time line no longer fits
+  summary. One accepted exception: from the second match on, "Match N · mm:ss" can be too wide for
+  FONT_TINY beside the save icon (fenix 7 Pro: about 143 px, icon at x = 195); the small lines (time
+  line and period rows) then take FONT_XTINY while the question and the score keep their place and
+  font. Do not size lines for texts wider than the ones shown: a wider time line no longer fits
   beside the save icon and costs the period rows.
 - Period rows go first when space runs out, then the time line's label (time played alone). If even
   the smallest fonts do not fit, draw the plain question (the master screen): never a line under an
