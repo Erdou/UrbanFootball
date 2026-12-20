@@ -38,6 +38,8 @@ class UrbanFootballMainScreenRenderer {
     // Least space between the score digits and a team panel moved out for the foul indicator
     // (the panel edge is 3 px wide).
     const FOUL_DIGIT_PANEL_GAP = 5;
+    // Ring around the subscreen, as a share of its height (1/5).
+    const SUBSCREEN_RING_DIVISOR = 5;
 
     var _exclusionRenderer;
     var _teamPanelRenderer;
@@ -558,14 +560,17 @@ class UrbanFootballMainScreenRenderer {
         return (shift > 0) ? shift : 0;
     }
 
-    // The watch's subscreen (round window of Instinct watches), which hides what is drawn under it.
+    // The watch's subscreen (round window of Instinct watches) and the ring around it, which hide what
+    // is drawn under them. The ring is outside the box getSubscreen() returns: about a fifth of the
+    // window's size on Instinct E and Instinct 3 Solar (13 px on 176 px screens, 8 px on 166 px).
     function getHiddenBox() as Array<Number> or Null {
         if (_hiddenBox == null) {
             _hiddenBox = [] as Array<Number>;
             if (WatchUi has :getSubscreen) {
                 var box = WatchUi.getSubscreen();
                 if (box != null) {
-                    _hiddenBox = [box.x, box.y, box.width, box.height] as Array<Number>;
+                    var ring = box.height / SUBSCREEN_RING_DIVISOR;
+                    _hiddenBox = [box.x - ring, box.y - ring, box.width + (2 * ring), box.height + (2 * ring)] as Array<Number>;
                 }
             }
         }

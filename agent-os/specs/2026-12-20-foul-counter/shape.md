@@ -36,7 +36,9 @@ invisible by default. Internal idea, no user request.
   bitmap does not scale: Forerunner 965, Venu Sq 2), the panels end further out, never closer than
   5 px (260 px reference) to the score digits; the fenix 7 family has the room already. Monochrome: filled squares at the limit, no undo mark. Pips shrink to 4 px (odd diameters,
   so discs and rings match) before giving way to the number. A column under the subscreen
-  (`WatchUi.getSubscreen()`, Instinct E / Instinct 3 Solar) moves down below it.
+  (`WatchUi.getSubscreen()`, Instinct E / Instinct 3 Solar) moves down below it and the ring around
+  it, which lies outside that box: a fifth of the window's height plus the pip spacing (14 px below the
+  box for a ring measured at about 13 px on 176 px screens, 12 px for about 8 px on 166 px).
   Always-on: gray pips outside each score (the space between the scores is the dash's).
 - **Alert:** every foul gives one 150 ms buzz; the foul that reaches the limit and every foul after
   it (each one a 10 m free kick in futsal) give 600 ms + 2 × 120 ms. Goalie pulses, match alert
