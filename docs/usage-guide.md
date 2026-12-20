@@ -42,6 +42,7 @@ With **Large timer**:
 - The goalie timer, the time of day, the exclusion countdowns (under each score), the team colors (behind each score) and the light or dark theme work as with **Large score**.
 - The undo window, Score Adjust Mode and the exclusion picker still color the score. Their reminders (`Exclusion: START`, `Exclusion 2:00`) replace the small label only, so the game time stays on screen.
 - The sizes adapt to the watch: on small screens (fēnix 7S, Instinct), or with the clock and exclusions on, the ball icon between the scores may become a short dash, then the time and the score step down a size; the time is never smaller than the score.
+- With the [match timer](#match-timer) on, the large time is its countdown: the small label shows the period (for example **Period 1/2**, just **Game** without half-time) or **Break**, and at the end **Full time** takes the place of the time.
 - On AMOLED watches, the reduced always-on screen also shows the game time large and the score smaller (see below).
 - Tap zones and buttons do not change.
 
@@ -224,6 +225,7 @@ With the match timer on, the game time line counts down instead:
 - **START** kicks off the first half.
 - During the break the line shows **Break** and the time left; the second half starts on its own when the break ends.
 - When the last period reaches zero the line shows **Full time**. The activity keeps recording and scores can still be changed until you pause and save.
+- With the **Large timer** [match screen layout](#match-screen-layout), the countdown is drawn large under a small **Period 1/2** (or **Break**) label, and **Full time** is shown large in its place.
 
 The match timer does not depend on the goalie timer: resetting or reconfiguring the goalie timer never touches it. The goalie timer, however, stops with the ball: it is frozen during the half-time break and after full time (no early warning or overtime pulse then), and runs again when the second half kicks off. Pausing the activity pauses the match timer (half or break), and resuming continues it where it stopped. Settings changed during a match apply to the next match.
 

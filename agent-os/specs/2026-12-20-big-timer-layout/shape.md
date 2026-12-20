@@ -22,8 +22,11 @@ Out of scope: pre-start, warm-up, pause and setup screens; the on-watch settings
   number font side by side, so the time drops to the score's size and no longer dominates; panels turn
   into narrow strips cut by the glass.
 - **One clock source**: `getMatchClockParts()` returns `[label, time]`; the score layout joins them
-  (`formatTimeLine`), the timer layout draws them apart. The match timer (#13) only has to return its
-  period / break / full-time parts there; "Full time" has no time and is drawn in `FONT_LARGE`.
+  (`formatTimeLine`), the timer layout draws them apart. With the match timer (#13, merged before this
+  card) it returns the period / break / full-time parts of `getMatchLineParts()`; "Full time" has no
+  time and is drawn in `FONT_LARGE`. Longest labels in the 36 languages: "Abschnitt 1/2",
+  "Játékrész 1/2", "Περίοδος 1/2" (label, `FONT_XTINY`); "Rungtynių pabaiga", "Final del partido"
+  (full time, `FONT_LARGE`, stepped down when too wide).
 - **Prompts keep the time on screen**: the exclusion picker prompt and the Score Adjust reminder,
   which replace the whole game line in the score layout, replace only the clock label here. A referee
   never loses the time while pressing buttons.

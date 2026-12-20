@@ -13,8 +13,10 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
 ## One clock source
 
 - `UrbanFootballActivityView.getMatchClockParts(activityInfo)` returns `[label, time or null]`. It is the
-  only place that decides what the match clock says: the game time today, the period countdown, break
-  or full time with the match timer. A new clock state changes this function only.
+  only place that decides what the match clock says: the count-up game time, or with the match timer
+  `getMatchLineParts()` (period countdown under "Period 1/2" or "Game", break countdown under "Break",
+  "Full time" with no time). A new clock state changes these functions only. The pre-start screen's
+  match line (`formatMatchLine`) joins the same parts.
 - The score layout joins the parts with `formatTimeLine(label, time)` ("Game: 12:34", the label alone
   when the time is null); the timer layout and the always-on screen draw the label small and the time
   large from the same parts.
