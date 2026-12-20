@@ -523,3 +523,24 @@ head and on master 4e63e93, played one after the other on a loaded machine: goal
 within 3 s restoring the countdown (PR #21), later reset kept, Score Adjust, pause menu, "Save?". 4/10 captures pixel-identical;
 5 differ only inside the two running time lines (0 px elsewhere) and the reset capture by the simulator's 5 px shift while it
 vibrates. One lap on both. `owner-check`: the owner build offers 4 min, half-time, a 1 min break, then "Period 1/2: 02:00".
+
+`pr18-settings-d0fe145/`: PR #18 (pause-menu Settings: Colors and Goalie timer) at d0fe145, its merge of master 4e63e93 (PRs
+#13, #20, #21 since the last check). SDK 9.3.0, one fresh simulator per run, no error in any app log. All 71 manifest targets
+compile with master 4e63e93's warnings, target by target. Both merges (cc72bcc, then 4e63e93) leave the branch's source diff
+against master unchanged (11 files, +1234 -6); hand-merged: the 36 strings files (no string lost on either side), one block of
+`UrbanFootballApp.mc`, README, CHANGELOG, usage guide.
+`half-time-and-full-time-french-short-match-fenix7pro`: `matchLengthMinutes` 2 forced locally (1 min halves, 1 min break), French
+overlay. Goalie duration changed from Settings during the half-time break: frozen at 05:00 (Pause 00:52, then 00:42), running from
+05:00 in the second half (04:51 at 00:51); changed again after full time: frozen at 03:00. No sleep had to be shifted.
+`undo-window-french-clock-fenix7pro`: reset (gray 07:00), pause within 3 s, Resume: orange 06:57, not undoable, the next short
+BACK is a new reset; then 9 min set from Settings: 08:58 after Resume, BACK = reset (gray 09:00), BACK within 3 s = undo of that
+reset only (08:54). `logs/undo-window-traced.log`: the same script on a build with trace lines (never committed): one undo applied.
+`match-timer-contact-french-fenix7pro` (trace build, script in `logs/`): new duration during period 1 restarts from 05:00 on
+Resume; at half-time a short BACK out of the pause menu leaves the goalie frozen at 04:12 (no reset line in the trace); at full
+time the pause menu still has its six rows and Settings opens.
+`french-clock-fenix7pro`, `warm-up-fenix7pro`: the earlier Settings scenarios with the fifth start-up question ("Match timer?").
+`pause-menu-walk-vs-master-4e63e93-fenix7pro`: branch above, master below: b01-b10 and b17 pixel-identical, then the "more rows"
+arrow, the sixth row and the scrolling.
+`always-on-fr965`: top, low-power drawing forced by a local patch (lit pixels 5.2-6.0 %, mean luminance 2.2-2.8 %, computed from the
+captures); bottom, real Always-On on the unpatched build with the Screen Heat Map: 1.91 %, 1.55 %, 1.60 %, burn-in NO.
+`french-clock-owner-sheet-fenix7pro`: twelve steps in French, enlarged, the last two from the short timed match.
