@@ -1,0 +1,31 @@
+diff --git a/source/UrbanFootballActivityView.mc b/source/UrbanFootballActivityView.mc
+index 9434857d..9290b279 100644
+--- a/source/UrbanFootballActivityView.mc
++++ b/source/UrbanFootballActivityView.mc
+@@ -838,7 +838,7 @@ class UrbanFootballActivityView extends WatchUi.View {
+             }
+         }
+ 
+-        return new UrbanFootballMatchSummaryModel(
++        var testSummary = new UrbanFootballMatchSummaryModel(
+             goalTimeline,
+             scoreA,
+             scoreB,
+@@ -849,6 +849,17 @@ class UrbanFootballActivityView extends WatchUi.View {
+             matchHistory.getCurrentMatchNumber(),
+             activityStarted
+         );
++        // TEST ONLY (orchestration): two-digit scores on both sides and more than an hour played.
++        testSummary._leftScore = 12;
++        testSummary._rightScore = 10;
++        testSummary._playedSeconds = testSummary._playedSeconds + 3723;
++        testSummary._consistent = true;
++        if (testSummary._periodCount == 2) {
++            testSummary._periodsReached = 2;
++            testSummary._periodLeftGoals = [7, 5];
++            testSummary._periodRightGoals = [4, 6];
++        }
++        return testSummary;
+     }
+ 
+     // Closes the match being played and kicks off the next one, without stopping the recording.

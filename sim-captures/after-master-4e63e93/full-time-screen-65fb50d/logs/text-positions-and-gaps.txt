@@ -1,0 +1,28 @@
+fts3-s1/s1-enregistrer-recap.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (8.5, 9.0) px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (54, 83, 95, 164), (91, 108, 78, 180), (119, 137, 57, 185), (144, 162, 57, 200)]
+fts3-s2/s2-enregistrer-pendant-pause.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (9.0, 34.0) px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (54, 83, 99, 164), (91, 108, 78, 180), (119, 137, 57, 185)]
+fts3-s3/s3-enregistrer-match2.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (24.1, 72.4) px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (54, 83, 99, 164), (90, 101, 80, 179)]
+fts3-s3/s3-nouveau-match-recap.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (8.2, 64.6) px, to edge 7.2 px; lines (y0,y1,x0,x1): [(38, 56, 51, 194), (70, 99, 99, 160), (106, 117, 94, 165)]
+fts3-e2/e2-enregistrer-une-periode.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (23.0, 66.5) px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (54, 83, 99, 160), (91, 108, 78, 180)]
+fts3-e1/e1-enregistrer-12-10-1h.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (8.0, 9.0) px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (54, 83, 76, 187), (91, 108, 69, 189), (119, 137, 57, 185), (144, 162, 57, 203)]
+fts3-e1/e1-nouveau-match-12-10-1h.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (8.2, 22.2) px, to edge 7.2 px; lines (y0,y1,x0,x1): [(38, 56, 51, 194), (70, 99, 76, 187), (106, 117, 88, 171), (128, 139, 76, 183), (146, 157, 76, 183)]
+fts3-e4/e4-enregistrer-sombre.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (9.0, 34.0) px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (54, 83, 99, 164), (91, 108, 78, 180), (119, 137, 57, 185)]
+fts3-s13/s13-save-pendant-annulation.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (16.0, 70.6) px, to edge 11.9 px; lines (y0,y1,x0,x1): [(17, 34, 102, 157), (48, 77, 99, 164), (85, 102, 72, 187)]
+fts3-s4/s4-save-couleurs.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (17.1, 72.5) px, to edge 11.9 px; lines (y0,y1,x0,x1): [(17, 34, 102, 157), (44, 67, 101, 155), (71, 74, 99, 160), (83, 100, 72, 187)]
+fts3-ownerfr-check/oc-save.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (9.0, 34.0) px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (54, 83, 99, 164), (91, 108, 78, 180), (119, 137, 57, 185)]
+fts3-owner-check/oc-save.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (9.0, 40.2) px, to edge 11.9 px; lines (y0,y1,x0,x1): [(17, 34, 102, 157), (48, 77, 99, 164), (85, 102, 72, 187), (113, 131, 62, 179)]
+fts3-s7/s7-fr965-save-recap.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (12.0, 37.3) px, to edge 18.9 px; lines (y0,y1,x0,x1): [(27, 55, 176, 278), (72, 134, 160, 281), (145, 173, 118, 337), (191, 220, 105, 319), (231, 260, 105, 350)]
+fts3-s9/s9-venusq2-save-recap.png
+   gap to (top-right icon/arc, bottom-left arrow/arc) (11.0, 25.3) px, to edge 24 px; lines (y0,y1,x0,x1): [(24, 49, 120, 200), (68, 109, 115, 194), (119, 141, 83, 236), (157, 180, 73, 224), (190, 213, 73, 246)]

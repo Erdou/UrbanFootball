@@ -1,0 +1,37 @@
+load
+sleep 2
+shot s6-type
+key enter 1
+shot s6-chrono-match
+key enter 1
+shot s6-gardien
+key enter 1
+shot s6-duree-gardien
+key enter 1
+shot s6-echauffement-question
+key enter 1
+shot s6-avant-match
+key enter
+sleep 3
+key up
+sleep 4
+key down
+sleep 4
+shot s6-match
+key enter
+sleep 2
+shot s6-menu
+key up 1
+key up 1
+key enter 1
+shot s6-buts
+key esc 1
+key down 1
+key enter 1
+shot s6-matchs
+key esc 1
+key down 1
+key down 1
+key down 1
+key enter 1
+shot s6-discard

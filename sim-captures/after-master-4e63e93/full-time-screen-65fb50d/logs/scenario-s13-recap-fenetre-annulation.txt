@@ -1,0 +1,23 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 1
+key enter
+sleep 2
+shot s13-menu
+key down 1
+key enter
+sleep 1
+shot s13-save-pendant-annulation
+key esc
+sleep 1
+key esc
+sleep 3
+shot s13-match-apres-reprise

@@ -1,0 +1,23 @@
+load
+sleep 2
+key enter 1
+key up 1
+key enter 1
+shot oc-duree
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot oc-avant-match
+key enter
+sleep 3
+key up
+sleep 4
+key enter
+sleep 2
+key down 1
+key enter
+sleep 1
+shot oc-save

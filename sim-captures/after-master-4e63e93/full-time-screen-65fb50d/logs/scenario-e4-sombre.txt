@@ -1,0 +1,22 @@
+load
+sleep 2
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 5
+shot e4-match-sombre
+key enter
+sleep 2
+key down 1
+key enter
+sleep 1
+shot e4-enregistrer-sombre

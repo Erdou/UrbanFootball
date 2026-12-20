@@ -1,0 +1,25 @@
+load
+sleep 2
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 5
+key down
+sleep 117
+key up
+sleep 3
+key enter
+sleep 2
+key down 1
+key enter
+sleep 1
+shot s12-instincte40-save-recap

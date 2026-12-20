@@ -1,0 +1,22 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key up 1
+key enter 1
+shot s5-avant-match
+key enter
+sleep 3
+shot s5-echauffement
+key enter
+sleep 2
+shot s5-menu
+key down 1
+key enter
+sleep 1
+shot s5-save-echauffement
+key esc
+sleep 1
+shot s5-retour-menu

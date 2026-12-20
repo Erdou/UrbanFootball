@@ -1,0 +1,21 @@
+load
+sleep 2
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 62
+key enter
+sleep 2
+key down 1
+key enter
+sleep 1
+shot s2-enregistrer-pendant-pause
