@@ -1,0 +1,18 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 2
+sleep 3
+shot d1-en-jeu
+hold enter 1.2
+sleep 0.5
+shot d2-arrete
+hold enter 1.2
+sleep 1
+shot d3-relance

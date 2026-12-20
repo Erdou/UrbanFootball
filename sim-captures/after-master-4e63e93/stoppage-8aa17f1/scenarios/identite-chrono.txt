@@ -1,0 +1,23 @@
+load
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot b1-avant-match
+key enter 2
+shot b2-match
+key up 1
+shot b3-but
+sleep 3
+hold up 1
+shot b4-score-adjust
+key esc 1
+key enter 2
+shot b5-menu-pause
+key esc 2
+shot b6-repris

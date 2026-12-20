@@ -1,0 +1,15 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 2
+sleep 3
+shot e1-en-jeu
+hold enter 1.2
+sleep 1.5
+shot e2-maintien-sans-arret

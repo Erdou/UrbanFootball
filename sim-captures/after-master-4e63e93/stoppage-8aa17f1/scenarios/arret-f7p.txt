@@ -1,0 +1,43 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot c01-avant-match
+key enter 2
+sleep 3
+shot c02-en-jeu
+hold enter 1.2
+sleep 0.5
+shot c03-arrete
+sleep 5
+shot c04-toujours-arrete
+key down 1
+shot c05-but-pendant-arret
+sleep 3
+hold enter 1.2
+sleep 1
+shot c06-relance
+sleep 2
+hold enter 1.2
+sleep 0.5
+key enter 2
+shot c07-menu-pause-pendant-arret
+key esc 2
+shot c08-repris-toujours-arrete
+hold enter 1.2
+sleep 1
+shot c09-relance-2
+sleep 55
+shot c10-mi-temps
+hold enter 1.2
+sleep 1.5
+shot c11-maintien-a-la-mi-temps
+key up 1
+key up 1
+key enter 1
+shot c12-buts

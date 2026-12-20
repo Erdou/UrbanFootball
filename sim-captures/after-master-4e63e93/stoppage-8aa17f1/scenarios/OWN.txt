@@ -1,0 +1,28 @@
+load
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot o0-avant-match
+key enter 2
+sleep 3
+shot o1-en-jeu
+hold enter 1.2
+sleep 0.5
+shot o2-arret
+key up 1
+shot o2b-but-pendant-arret
+sleep 3
+shot o2c-but-confirme
+hold enter 1.2
+sleep 1
+shot o3-relance
+key enter 2
+shot o4-menu-pause
+key esc 2
+shot o5-retour-trace-appui-court

@@ -1,0 +1,16 @@
+load
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot m0-avant-match
+key enter 2
+sleep 3
+shot m1-en-jeu
+hold enter 1.2
+sleep 1.5
+shot m2-apres-maintien

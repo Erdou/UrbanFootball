@@ -1,0 +1,125 @@
+approachs50: WARNING: approachs50: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'approachs50' (56x56). The image will be scaled to the target size.
+approachs50: WARNING: approachs50: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+approachs7042mm: WARNING: approachs7042mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'approachs7042mm' (60x60). The image will be scaled to the target size.
+approachs7042mm: WARNING: approachs7042mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+approachs7047mm: WARNING: approachs7047mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'approachs7047mm' (70x70). The image will be scaled to the target size.
+approachs7047mm: WARNING: approachs7047mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+approachs7243mm: WARNING: approachs7243mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'approachs7243mm' (60x60). The image will be scaled to the target size.
+approachs7243mm: WARNING: approachs7243mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+approachs7247mm: WARNING: approachs7247mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'approachs7247mm' (65x65). The image will be scaled to the target size.
+approachs7247mm: WARNING: approachs7247mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+d2airx10: WARNING: d2airx10: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'd2airx10' (70x70). The image will be scaled to the target size.
+d2airx10: WARNING: d2airx10: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+d2mach1: WARNING: d2mach1: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'd2mach1' (60x60). The image will be scaled to the target size.
+d2mach1: WARNING: d2mach1: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+d2mach2: WARNING: d2mach2: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'd2mach2' (65x65). The image will be scaled to the target size.
+d2mach2: WARNING: d2mach2: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+d2mach2pro: WARNING: d2mach2pro: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'd2mach2pro' (65x65). The image will be scaled to the target size.
+d2mach2pro: WARNING: d2mach2pro: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+descentg2: WARNING: descentg2: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'descentg2' (60x60). The image will be scaled to the target size.
+descentg2: WARNING: descentg2: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+descentmk343mm: WARNING: descentmk343mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'descentmk343mm' (60x60). The image will be scaled to the target size.
+descentmk343mm: WARNING: descentmk343mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+descentmk351mm: WARNING: descentmk351mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'descentmk351mm' (60x60). The image will be scaled to the target size.
+descentmk351mm: WARNING: descentmk351mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+enduro3: WARNING: enduro3: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+enduro4: WARNING: enduro4: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+epix2: WARNING: epix2: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'epix2' (60x60). The image will be scaled to the target size.
+epix2: WARNING: epix2: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+epix2pro42mm: WARNING: epix2pro42mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'epix2pro42mm' (60x60). The image will be scaled to the target size.
+epix2pro42mm: WARNING: epix2pro42mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+epix2pro47mm: WARNING: epix2pro47mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'epix2pro47mm' (60x60). The image will be scaled to the target size.
+epix2pro47mm: WARNING: epix2pro47mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+epix2pro51mm: WARNING: epix2pro51mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'epix2pro51mm' (60x60). The image will be scaled to the target size.
+epix2pro51mm: WARNING: epix2pro51mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix7: WARNING: fenix7: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix7pro: WARNING: fenix7pro: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix7pronowifi: WARNING: fenix7pronowifi: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix7s: WARNING: fenix7s: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix7spro: WARNING: fenix7spro: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix7x: WARNING: fenix7x: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix7xpro: WARNING: fenix7xpro: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix7xpronowifi: WARNING: fenix7xpronowifi: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix843mm: WARNING: fenix843mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fenix843mm' (60x60). The image will be scaled to the target size.
+fenix843mm: WARNING: fenix843mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix847mm: WARNING: fenix847mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fenix847mm' (65x65). The image will be scaled to the target size.
+fenix847mm: WARNING: fenix847mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix8pro47mm: WARNING: fenix8pro47mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fenix8pro47mm' (65x65). The image will be scaled to the target size.
+fenix8pro47mm: WARNING: fenix8pro47mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix8solar47mm: WARNING: fenix8solar47mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix8solar51mm: WARNING: fenix8solar51mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix943mm: WARNING: fenix943mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fenix943mm' (60x60). The image will be scaled to the target size.
+fenix943mm: WARNING: fenix943mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix947mm: WARNING: fenix947mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fenix947mm' (65x65). The image will be scaled to the target size.
+fenix947mm: WARNING: fenix947mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix9pro43mm: WARNING: fenix9pro43mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fenix9pro43mm' (60x60). The image will be scaled to the target size.
+fenix9pro43mm: WARNING: fenix9pro43mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix9pro47mm: WARNING: fenix9pro47mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fenix9pro47mm' (65x65). The image will be scaled to the target size.
+fenix9pro47mm: WARNING: fenix9pro47mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix9pro51mm: WARNING: fenix9pro51mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fenix9pro51mm' (65x65). The image will be scaled to the target size.
+fenix9pro51mm: WARNING: fenix9pro51mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix9prosolar47mm: WARNING: fenix9prosolar47mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenix9prosolar51mm: WARNING: fenix9prosolar51mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fenixe: WARNING: fenixe: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fenixe' (60x60). The image will be scaled to the target size.
+fenixe: WARNING: fenixe: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr165: WARNING: fr165: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr165' (54x54). The image will be scaled to the target size.
+fr165: WARNING: fr165: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr165m: WARNING: fr165m: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr165m' (54x54). The image will be scaled to the target size.
+fr165m: WARNING: fr165m: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr170: WARNING: fr170: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr170' (54x54). The image will be scaled to the target size.
+fr170: WARNING: fr170: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr170m: WARNING: fr170m: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr170m' (54x54). The image will be scaled to the target size.
+fr170m: WARNING: fr170m: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr265: WARNING: fr265: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr265' (60x60). The image will be scaled to the target size.
+fr265: WARNING: fr265: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr265s: WARNING: fr265s: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr265s' (60x60). The image will be scaled to the target size.
+fr265s: WARNING: fr265s: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr57042mm: WARNING: fr57042mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr57042mm' (54x54). The image will be scaled to the target size.
+fr57042mm: WARNING: fr57042mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr57047mm: WARNING: fr57047mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr57047mm' (65x65). The image will be scaled to the target size.
+fr57047mm: WARNING: fr57047mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr70: WARNING: fr70: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr70' (54x54). The image will be scaled to the target size.
+fr70: WARNING: fr70: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr955: WARNING: fr955: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr965: WARNING: fr965: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr965' (65x65). The image will be scaled to the target size.
+fr965: WARNING: fr965: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+fr970: WARNING: fr970: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'fr970' (65x65). The image will be scaled to the target size.
+fr970: WARNING: fr970: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+instinct3amoled45mm: WARNING: instinct3amoled45mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'instinct3amoled45mm' (60x60). The image will be scaled to the target size.
+instinct3amoled45mm: WARNING: instinct3amoled45mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+instinct3amoled50mm: WARNING: instinct3amoled50mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'instinct3amoled50mm' (60x60). The image will be scaled to the target size.
+instinct3amoled50mm: WARNING: instinct3amoled50mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+instinct3solar45mm: WARNING: instinct3solar45mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'instinct3solar45mm' (62x62). The image will be scaled to the target size.
+instinct3solar45mm: WARNING: instinct3solar45mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+instincte40mm: WARNING: instincte40mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'instincte40mm' (52x52). The image will be scaled to the target size.
+instincte40mm: WARNING: instincte40mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+instincte45mm: WARNING: instincte45mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'instincte45mm' (62x62). The image will be scaled to the target size.
+instincte45mm: WARNING: instincte45mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+marq2: WARNING: marq2: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'marq2' (60x60). The image will be scaled to the target size.
+marq2: WARNING: marq2: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+marq2aviator: WARNING: marq2aviator: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'marq2aviator' (60x60). The image will be scaled to the target size.
+marq2aviator: WARNING: marq2aviator: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+marq3: WARNING: marq3: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'marq3' (65x65). The image will be scaled to the target size.
+marq3: WARNING: marq3: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+venu2: WARNING: venu2: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'venu2' (70x70). The image will be scaled to the target size.
+venu2: WARNING: venu2: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+venu2plus: WARNING: venu2plus: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'venu2plus' (70x70). The image will be scaled to the target size.
+venu2plus: WARNING: venu2plus: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+venu2s: WARNING: venu2s: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'venu2s' (61x61). The image will be scaled to the target size.
+venu2s: WARNING: venu2s: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+venu3: WARNING: venu3: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'venu3' (70x70). The image will be scaled to the target size.
+venu3: WARNING: venu3: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+venu3s: WARNING: venu3s: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'venu3s' (70x70). The image will be scaled to the target size.
+venu3s: WARNING: venu3s: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+venu441mm: WARNING: venu441mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'venu441mm' (54x54). The image will be scaled to the target size.
+venu441mm: WARNING: venu441mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+venu445mm: WARNING: venu445mm: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'venu445mm' (65x65). The image will be scaled to the target size.
+venu445mm: WARNING: venu445mm: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+venusq2: WARNING: venusq2: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+venusq2m: WARNING: venusq2m: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+venux1: WARNING: venux1: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'venux1' (65x65). The image will be scaled to the target size.
+venux1: WARNING: venux1: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+vivoactive5: WARNING: vivoactive5: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'vivoactive5' (56x56). The image will be scaled to the target size.
+vivoactive5: WARNING: vivoactive5: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.
+vivoactive6: WARNING: vivoactive6: The launcher icon (40x40) isn't compatible with the specified launcher icon size of the device 'vivoactive6' (54x54). The image will be scaled to the target size.
+vivoactive6: WARNING: vivoactive6: String id 'fitScoreUnitLabel' has an empty string for language 'DEFAULT'.

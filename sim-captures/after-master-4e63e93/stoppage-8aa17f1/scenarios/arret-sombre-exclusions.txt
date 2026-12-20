@@ -1,0 +1,27 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 2
+sleep 1
+hold up 1
+key enter 1
+key up 1
+sleep 4
+shot h1-en-jeu-exclusion
+hold enter 1.2
+sleep 0.5
+shot h2-arrete
+sleep 4
+shot h3-toujours-arrete
+hold up 1
+shot h4-score-adjust-pendant-arret
+key esc 1
+hold enter 1.2
+sleep 2
+shot h5-relance

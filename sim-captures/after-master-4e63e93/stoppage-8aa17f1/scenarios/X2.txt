@@ -1,0 +1,32 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 2
+sleep 3
+hold enter 1.2
+sleep 0.5
+shot v1-arrete
+key enter 2
+key up 1
+key enter 1
+shot v2-matchs
+key enter 1
+shot v3-nouveau-match-question
+key enter 3
+shot v4-nouveau-match
+sleep 2
+hold enter 1.2
+sleep 0.5
+shot v5-arrete-2
+key enter 2
+key down 1
+key enter 1
+shot v6-save-question
+key enter 3
+shot v7-saved

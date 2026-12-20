@@ -1,0 +1,37 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 2
+sleep 4
+key esc 0.2
+hold enter 1.2
+sleep 0.3
+shot k1-reset-puis-arret
+key esc 1
+shot k2-reset-annule-pendant-arret
+sleep 3
+key esc 0.5
+shot k3-reset-pendant-arret
+key esc 1
+shot k4-reset-pendant-arret-annule
+sleep 3
+hold up 1
+key enter 1
+key down 0.5
+shot k5-exclusion-pendant-arret
+sleep 3.5
+shot k6-exclusion-figee
+hold up 1
+key enter 1
+key down 0.3
+key down 1
+shot k7-seconde-exclusion-annulee
+hold enter 1.2
+sleep 2
+shot k8-relance

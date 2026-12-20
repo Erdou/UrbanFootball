@@ -1,0 +1,17 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot a1-avant-match
+key enter 2
+shot a2-match
+key up 1
+shot a3-but
+sleep 3
+hold enter 1.2
+sleep 1.5
+shot a4-apres-maintien
+key esc 2
+shot a5-retour

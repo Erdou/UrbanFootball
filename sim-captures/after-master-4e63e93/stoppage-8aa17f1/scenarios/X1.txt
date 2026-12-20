@@ -1,0 +1,25 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 2
+sleep 3
+hold enter 0.5
+sleep 1.5
+shot x1-maintien-05-pause
+key esc 2
+shot x2-repris
+sleep 2
+hold enter 3
+sleep 0.5
+shot x3-maintien-3s
+sleep 65
+shot x4-arrete-apres-65s
+hold enter 1.2
+sleep 2
+shot x5-relance
