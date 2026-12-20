@@ -34,8 +34,9 @@ invisible by default. Internal idea, no user request.
   straddling the panel edge, half the pips sat on the color and a score state's panel frame cut the
   count). Where that space is narrower than a count digit or a full pip plus margins (the ball
   bitmap does not scale: Forerunner 965, Venu Sq 2), the panels end further out, never closer than
-  5 px (260 px reference) to the score digits; the fenix 7 family has the room already. Monochrome: filled squares at the limit, no undo mark. Pips shrink to 4 px (odd diameters,
-  so discs and rings match) before giving way to the number. A column under the subscreen
+  5 px (260 px reference) to the score digits; the fenix 7 family has the room already. Monochrome: filled squares at the limit, no undo mark. Pips are rounded squares (fillCircle at
+  5-9 px came out as a square with a spur on MIP screens) with odd sizes, and shrink to 4 px before
+  giving way to the number. A column under the subscreen
   (`WatchUi.getSubscreen()`, Instinct E / Instinct 3 Solar) moves down below it and the ring around
   it, which lies outside that box: a fifth of the window's height plus the pip spacing (14 px below the
   box for a ring measured at about 13 px on 176 px screens, 12 px for about 8 px on 166 px).

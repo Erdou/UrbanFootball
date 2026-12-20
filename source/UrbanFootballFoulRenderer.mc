@@ -200,23 +200,23 @@ class UrbanFootballFoulRenderer {
         return overlaps ? (boxBottom + spacing) : top;
     }
 
-    // One pip in the diameter x diameter square at (x, y): a disc, a ring, or a square.
+    // One pip in the diameter x diameter square at (x, y): a round lamp (filled or outlined), or a
+    // square. Rounded rectangles rather than circles: at 5-9 px, fillCircle comes out as a square
+    // with a 1 px spur on MIP screens, and a rounded rectangle matches its outlined twin exactly.
     function drawPip(dc, x, y, diameter, color, halo, filled, square) as Void {
-        var radius = (diameter - 1) / 2;
-        var centerX = x + radius;
-        var centerY = y + radius;
+        var corner = diameter / 3;
         if (halo != null) {
             dc.setColor(halo, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(centerX, centerY, radius + 1);
+            dc.fillRoundedRectangle(x - 1, y - 1, diameter + 2, diameter + 2, corner + 1);
         }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         if (square) {
             dc.fillRectangle(x, y, diameter, diameter);
         } else if (filled) {
-            dc.fillCircle(centerX, centerY, radius);
+            dc.fillRoundedRectangle(x, y, diameter, diameter, corner);
         } else {
             dc.setPenWidth(1);
-            dc.drawCircle(centerX, centerY, radius);
+            dc.drawRoundedRectangle(x, y, diameter, diameter, corner);
         }
     }
 
