@@ -1,0 +1,47 @@
+---
+name: Match Summary
+description: End-of-match summary snapshot (score, time played, goals per period) shown by the Save and New match confirmations
+type: standard
+---
+
+# Match Summary
+
+The **Save?** and **New match?** confirmations show the summary of the match they close: score,
+time played and, with a match timer split into periods, the goals of each period. Data and drawing
+are separate:
+
+- `UrbanFootballMatchSummaryModel`: pure data, built once by `UrbanFootballActivityView.buildMatchSummary()`
+  when the App opens a confirmation (`openSaveConfirmView`, `openNewMatchConfirmView`), while the
+  activity is paused. No reference to the timeline is kept.
+- `UrbanFootballMatchSummaryRenderer`: stateless drawing; the confirmation views keep their arcs,
+  icons, buttons and tap zones and pass the icon rectangles as obstacles.
+
+## Data
+
+| Value | Source |
+|---|---|
+| Score | `scoreA` / `scoreB` (the screen, not the timeline) |
+| Time played | period mode: `UrbanFootballMatchTimer.getPlayedDurationMs(now)` (breaks excluded, not held 1 ms short); count-up: `getCurrentGameTimeMs()` |
+| Goals per period | goal timeline: `getGameSeconds(i) / periodSeconds`, last period at most |
+| Rows | periods reached (`getPeriodIndex()`), only with 2 periods or more |
+| Match number | `matchHistory.getCurrentMatchNumber()`; named only when > 1 |
+| Kicked off | `activityStarted`; false (warm-up only) shows the plain question |
+
+- Goals entered during a break count in the period just ended, after full time in the last period:
+  the stamping (`getPlayedMs`) already caps them there.
+- If the per-side totals of the timeline differ from the score, or a goal falls in a period not yet
+  reached, no period row is shown (`isConsistent()`), and the score stays the screen's.
+
+## Rules
+
+- A match end other than the clock (goal limit) must use the same finished state and freeze the time
+  played; the summary never listens to match events, it reads state when the confirmation opens.
+- A half-time side swap must keep the timeline's sides consistent with the scores it moves.
+- Lines are stacked by visible glyphs and checked against the round edge and every obstacle (icons,
+  Instinct subscreen). Period rows go first when space runs out; the score and the time line stay.
+- Team colors: a bar under each score, colors from `UrbanFootballMatchPalette(MATCH_THEME_DARK)` (black
+  and blue get the light gray edge); `(:colorDisplay)` only, with a `(:monochromeDisplay)` twin.
+- AMOLED low power: reuse `UrbanFootballLowPowerRenderer` (score and time line only); the view redraws
+  every minute while a summary is shown, for the burn-in shift.
+- New texts only through string resources; the time line uses `gameTimeLabel` + `gameTimeSeparator`,
+  or `matchSummaryMatchFormat` (`%1$s` = match number) + " · ".
