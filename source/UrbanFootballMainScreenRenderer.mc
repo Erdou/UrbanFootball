@@ -209,6 +209,8 @@ class UrbanFootballMainScreenRenderer {
         clockTop,
         exclusionRows as Array<Array<String>> or Null,
         teamColors as Array<Number> or Null,
+        goalieUndoable,
+        exclusionUndoMark as Array<Number> or Null,
         clockStopped as Boolean
     ) as Void {
         var centerX = width / 2;
@@ -361,6 +363,9 @@ class UrbanFootballMainScreenRenderer {
         if (goalieTimerEnabled) {
             if (goalieTimerOvertime) {
                 dc.setColor(palette.goalieOvertime, Graphics.COLOR_TRANSPARENT);
+            } else if (goalieUndoable) {
+                // A reset that can still be undone, like a goal's score.
+                dc.setColor(palette.scoreUndo, Graphics.COLOR_TRANSPARENT);
             } else {
                 dc.setColor(palette.goalie, Graphics.COLOR_TRANSPARENT);
             }
@@ -394,7 +399,9 @@ class UrbanFootballMainScreenRenderer {
                 exclusionRows[1],
                 palette.exclusionCountdown,
                 leftHalo,
-                rightHalo
+                rightHalo,
+                exclusionUndoMark,
+                palette.scoreUndo
             );
         }
 

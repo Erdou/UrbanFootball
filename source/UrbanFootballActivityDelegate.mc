@@ -135,6 +135,15 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             return;
         }
 
+        // An exclusion just started is taken back by its team's control, like a goal.
+        if (delta > 0 && _view.isExclusionUndoSide(isLeft)) {
+            if (_view.undoLastExclusion()) {
+                vibrate(25, 60);
+            }
+            WatchUi.requestUpdate();
+            return;
+        }
+
         if (_view.isScoreUndoWindowActive()) {
             if (delta > 0 && _view.isScoreUndoSide(isLeft)) {
                 if (_view.undoLastScoreIncrease()) {
@@ -228,6 +237,15 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
 
     function resetGoalieTimer(withVibration) {
         if (!_view.goalieTimerEnabled) {
+            return;
+        }
+
+        // The same control again within 3 seconds takes the reset back.
+        if (_view.isGoalieResetUndoActive()) {
+            if (_view.undoGoalieReset() && withVibration) {
+                vibrate(25, 60);
+            }
+            WatchUi.requestUpdate();
             return;
         }
 
