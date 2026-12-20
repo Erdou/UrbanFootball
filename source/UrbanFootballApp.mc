@@ -42,6 +42,9 @@ class UrbanFootballApp extends Application.AppBase {
     var _goaliePreAlertSeconds = 0;
     var _matchTheme = MATCH_THEME_LIGHT;
     var _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
+    // TEAM_COLOR_* of team 0 (left at kick-off) and team 1 (right at kick-off).
+    var _team0Color = TEAM_COLOR_NONE;
+    var _team1Color = TEAM_COLOR_NONE;
     // Match timer: chosen on the watch before the goalie timer, off by default (count-up game time).
     // The duration screen starts from the Garmin Connect default and the break screen from a share of
     // the match length; the warning before a period ends comes from settings.
@@ -130,8 +133,27 @@ class UrbanFootballApp extends Application.AppBase {
             _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
         }
 
+        _team0Color = loadTeamColor("leftTeamColor");
+        _team1Color = loadTeamColor("rightTeamColor");
+
         _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 120);
         _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
+    }
+
+    // Monochrome watches ignore the setting: they cannot show the colors.
+    function loadTeamColor(propertyKey) {
+        if (!UrbanFootballMatchPalette.supportsTeamColors()) {
+            return TEAM_COLOR_NONE;
+        }
+        try {
+            var colorId = Application.Properties.getValue(propertyKey);
+            if ((colorId instanceof Toybox.Lang.Number) && colorId > TEAM_COLOR_NONE && colorId < TEAM_COLOR_COUNT) {
+                return colorId;
+            }
+        } catch (ex) {
+            // Missing or unreadable setting: no team color.
+        }
+        return TEAM_COLOR_NONE;
     }
 
     function readNumberSetting(key, defaultValue, minValue, maxValue) {
@@ -300,6 +322,11 @@ class UrbanFootballApp extends Application.AppBase {
             return scorerIsLeft;
         }
         return false;
+    }
+
+    // TEAM_COLOR_* chosen for a team (0 = left at kick-off, 1 = right at kick-off).
+    function getTeamColor(team) {
+        return (team == 0) ? _team0Color : _team1Color;
     }
 
     function onStop(state) {

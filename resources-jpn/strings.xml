@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">オフ</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">自チーム: 左のスコア</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">自チーム: 右のスコア</string>
+    <string id="settingLeftTeamColorTitle">左チームの色</string>
+    <string id="settingRightTeamColorTitle">右チームの色</string>
+    <string id="settingTeamColorNone">なし</string>
+    <string id="settingTeamColorWhite">白</string>
+    <string id="settingTeamColorBlack">黒</string>
+    <string id="settingTeamColorRed">赤</string>
+    <string id="settingTeamColorOrange">オレンジ</string>
+    <string id="settingTeamColorYellow">黄</string>
+    <string id="settingTeamColorGreen">緑</string>
+    <string id="settingTeamColorSkyBlue">水色</string>
+    <string id="settingTeamColorBlue">青</string>
+    <string id="settingTeamColorPurple">紫</string>
+    <string id="settingTeamColorPink">ピンク</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">ピリオド</string>

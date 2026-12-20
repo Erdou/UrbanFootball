@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">Изключено</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Моят отбор: резултат вляво</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Моят отбор: резултат вдясно</string>
+    <string id="settingLeftTeamColorTitle">Цвят на левия отбор</string>
+    <string id="settingRightTeamColorTitle">Цвят на десния отбор</string>
+    <string id="settingTeamColorNone">Няма</string>
+    <string id="settingTeamColorWhite">Бял</string>
+    <string id="settingTeamColorBlack">Черен</string>
+    <string id="settingTeamColorRed">Червен</string>
+    <string id="settingTeamColorOrange">Оранжев</string>
+    <string id="settingTeamColorYellow">Жълт</string>
+    <string id="settingTeamColorGreen">Зелен</string>
+    <string id="settingTeamColorSkyBlue">Небесносин</string>
+    <string id="settingTeamColorBlue">Син</string>
+    <string id="settingTeamColorPurple">Лилав</string>
+    <string id="settingTeamColorPink">Розов</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Период</string>

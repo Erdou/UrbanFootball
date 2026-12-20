@@ -11,15 +11,86 @@ class UrbanFootballMainScreenRenderer {
     const STATUS_DOT_RADIUS = 5;
     const CLOCK_CLEARANCE = 4;
     const PAUSE_SQUARE_HALF_SIZE = 34;
+    // Background-colored border of the pause ring and square over team color panels.
+    const PAUSE_OVERLAY_BORDER = 4;
     // Scaled screens: gaps of the 260 px reference, measured from the score baseline.
     const SCORE_TO_GAME_TIME_GAP = 15;
     const GAME_TIME_TO_GOALIE_GAP = 7;
     const BOTTOM_MARGIN = 24;
 
+    // Free space kept between the team color panels and the line below the score.
+    const TEAM_PANEL_BOTTOM_CLEARANCE = 2;
+
     var _exclusionRenderer;
+    var _teamPanelRenderer;
 
     function initialize() {
         _exclusionRenderer = new UrbanFootballExclusionRenderer();
+    }
+
+    // Team color panels under the score band. Monochrome builds have no team colors: they leave out
+    // the panel renderer and get the empty variant below (see monkey.jungle).
+    (:colorDisplay)
+    function drawTeamPanels(
+        dc,
+        width,
+        height,
+        palette,
+        heartRateRenderer,
+        scoreFont,
+        scoreY,
+        gameTimeY,
+        hasExclusionRows,
+        iconWidth,
+        leftTeamColor,
+        rightTeamColor,
+        leftFilled,
+        rightFilled
+    ) as Boolean {
+        if (_teamPanelRenderer == null) {
+            _teamPanelRenderer = new UrbanFootballTeamPanelRenderer();
+        }
+        var scoreAscent = Graphics.getFontAscent(scoreFont);
+        var scoreBaseline = scoreY + scoreAscent;
+        var bottomLimit = _exclusionRenderer.getDigitTop(Graphics.FONT_TINY, gameTimeY);
+        if (hasExclusionRows) {
+            bottomLimit = _exclusionRenderer.getRowDigitTop(scoreBaseline, gameTimeY, Graphics.FONT_TINY);
+        }
+        return _teamPanelRenderer.drawPanels(
+            dc,
+            width,
+            height,
+            palette,
+            heartRateRenderer,
+            scoreAscent,
+            scoreBaseline,
+            bottomLimit - UrbanFootballLayout.scaleY(TEAM_PANEL_BOTTOM_CLEARANCE, height),
+            iconWidth,
+            leftTeamColor,
+            rightTeamColor,
+            leftFilled,
+            rightFilled
+        );
+    }
+
+    (:monochromeDisplay)
+    function drawTeamPanels(
+        dc,
+        width,
+        height,
+        palette,
+        heartRateRenderer,
+        scoreFont,
+        scoreY,
+        gameTimeY,
+        hasExclusionRows,
+        iconWidth,
+        leftTeamColor,
+        rightTeamColor,
+        leftFilled,
+        rightFilled
+    ) as Boolean {
+        return false;
     }
 
     // How far the score block must move up so its lowest line clears the time-of-day clock.
@@ -134,7 +205,8 @@ class UrbanFootballMainScreenRenderer {
         isRecording,
         activityStarted,
         clockTop,
-        exclusionRows as Array<Array<String>> or Null
+        exclusionRows as Array<Array<String>> or Null,
+        teamColors as Array<Number> or Null
     ) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
@@ -197,12 +269,52 @@ class UrbanFootballMainScreenRenderer {
             scoreY -= _exclusionRenderer.getScoreLift(scoreY + scoreAscent, gameTimeY, Graphics.FONT_TINY, scoreY - minScoreY);
         }
 
+        var iconWidth = 40;
+        var iconHeight = 40;
+        if (footIcon != null) {
+            iconWidth = footIcon.getWidth();
+            iconHeight = footIcon.getHeight();
+        }
+
+        // Team colors: [left, right] TEAM_COLOR_* values, or null when neither team has one.
+        var leftTeamColor = TEAM_COLOR_NONE;
+        var rightTeamColor = TEAM_COLOR_NONE;
+        if (teamColors != null) {
+            leftTeamColor = teamColors[0];
+            rightTeamColor = teamColors[1];
+        }
+
         dc.setColor(palette.background, palette.background);
         dc.clear();
 
+        var countdownsOverPanels = false;
+        if (teamColors != null) {
+            // Under the header, so the heart rate gauge always stays on top.
+            countdownsOverPanels = drawTeamPanels(
+                dc,
+                width,
+                height,
+                palette,
+                heartRateRenderer,
+                scoreFont,
+                scoreY,
+                gameTimeY,
+                exclusionRows != null,
+                iconWidth,
+                leftTeamColor,
+                rightTeamColor,
+                !(highlightLeftScore || toggleLeftScore),
+                !(highlightRightScore || toggleRightScore)
+            );
+        }
+
         heartRateRenderer.drawHeader(dc, width, height, hrValue, palette);
 
+        // Undo and Score Adjust colors win over the team text color: their panel is drawn empty.
         var leftScoreColor = palette.primaryText;
+        if (leftTeamColor != TEAM_COLOR_NONE) {
+            leftScoreColor = palette.getTeamText(leftTeamColor);
+        }
         if (highlightLeftScore) {
             leftScoreColor = palette.scoreUndo;
         }
@@ -212,6 +324,9 @@ class UrbanFootballMainScreenRenderer {
         dc.setColor(leftScoreColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX - scoreXOffset, scoreY, scoreFont, scoreA.toString(), Graphics.TEXT_JUSTIFY_CENTER);
         var rightScoreColor = palette.primaryText;
+        if (rightTeamColor != TEAM_COLOR_NONE) {
+            rightScoreColor = palette.getTeamText(rightTeamColor);
+        }
         if (highlightRightScore) {
             rightScoreColor = palette.scoreUndo;
         }
@@ -221,12 +336,6 @@ class UrbanFootballMainScreenRenderer {
         dc.setColor(rightScoreColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX + scoreXOffset, scoreY, scoreFont, scoreB.toString(), Graphics.TEXT_JUSTIFY_CENTER);
 
-        var iconWidth = 40;
-        var iconHeight = 40;
-        if (footIcon != null) {
-            iconWidth = footIcon.getWidth();
-            iconHeight = footIcon.getHeight();
-        }
         var iconX = centerX - (iconWidth / 2);
         var iconY = scoreY + ((scoreHeight - iconHeight) / 2);
 
@@ -255,6 +364,18 @@ class UrbanFootballMainScreenRenderer {
         }
 
         if (exclusionRows != null) {
+            // Countdowns that cross a team panel get a background-colored outline, so a red countdown
+            // stays readable on a Red panel.
+            var leftHalo = null;
+            var rightHalo = null;
+            if (countdownsOverPanels) {
+                if (leftTeamColor != TEAM_COLOR_NONE) {
+                    leftHalo = palette.background;
+                }
+                if (rightTeamColor != TEAM_COLOR_NONE) {
+                    rightHalo = palette.background;
+                }
+            }
             _exclusionRenderer.drawRows(
                 dc,
                 width,
@@ -266,7 +387,9 @@ class UrbanFootballMainScreenRenderer {
                 Graphics.FONT_TINY,
                 exclusionRows[0],
                 exclusionRows[1],
-                palette.exclusionCountdown
+                palette.exclusionCountdown,
+                leftHalo,
+                rightHalo
             );
         }
 
@@ -285,7 +408,9 @@ class UrbanFootballMainScreenRenderer {
         }
     }
 
-    function drawPauseAnimationOverlay(dc, width, height, palette) as Void {
+    // outlined: team color panels are on screen; a background-colored border keeps the red stop signal
+    // apart from a Red (or Orange, Pink) panel. Without team colors the overlay is drawn as before.
+    function drawPauseAnimationOverlay(dc, width, height, palette, outlined) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
         var minDimension = width;
@@ -295,6 +420,14 @@ class UrbanFootballMainScreenRenderer {
         var penWidth = UrbanFootballLayout.scaleX(OVERLAY_RING_PEN_WIDTH, width, height);
         var ringRadius = (minDimension / 2) - (penWidth / 2) + UrbanFootballLayout.scaleX(OVERLAY_RING_EDGE_BLEED, width, height);
         var halfSize = UrbanFootballLayout.scaleX(PAUSE_SQUARE_HALF_SIZE, width, height);
+
+        if (outlined) {
+            var border = UrbanFootballLayout.scaleX(PAUSE_OVERLAY_BORDER, width, height);
+            dc.setColor(palette.background, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(penWidth + (2 * border));
+            dc.drawCircle(centerX, centerY, ringRadius);
+            dc.fillRectangle(centerX - halfSize - border, centerY - halfSize - border, (halfSize + border) * 2, (halfSize + border) * 2);
+        }
 
         dc.setColor(palette.pauseOverlay, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(penWidth);

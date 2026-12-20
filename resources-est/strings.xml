@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">Väljas</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Minu meeskond: vasak skoor</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Minu meeskond: parem skoor</string>
+    <string id="settingLeftTeamColorTitle">Vasaku meeskonna värv</string>
+    <string id="settingRightTeamColorTitle">Parema meeskonna värv</string>
+    <string id="settingTeamColorNone">Puudub</string>
+    <string id="settingTeamColorWhite">Valge</string>
+    <string id="settingTeamColorBlack">Must</string>
+    <string id="settingTeamColorRed">Punane</string>
+    <string id="settingTeamColorOrange">Oranž</string>
+    <string id="settingTeamColorYellow">Kollane</string>
+    <string id="settingTeamColorGreen">Roheline</string>
+    <string id="settingTeamColorSkyBlue">Helesinine</string>
+    <string id="settingTeamColorBlue">Sinine</string>
+    <string id="settingTeamColorPurple">Lilla</string>
+    <string id="settingTeamColorPink">Roosa</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Periood</string>

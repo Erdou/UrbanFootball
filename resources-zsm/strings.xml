@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">Mati</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Pasukan saya: skor kiri</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Pasukan saya: skor kanan</string>
+    <string id="settingLeftTeamColorTitle">Warna pasukan kiri</string>
+    <string id="settingRightTeamColorTitle">Warna pasukan kanan</string>
+    <string id="settingTeamColorNone">Tiada</string>
+    <string id="settingTeamColorWhite">Putih</string>
+    <string id="settingTeamColorBlack">Hitam</string>
+    <string id="settingTeamColorRed">Merah</string>
+    <string id="settingTeamColorOrange">Oren</string>
+    <string id="settingTeamColorYellow">Kuning</string>
+    <string id="settingTeamColorGreen">Hijau</string>
+    <string id="settingTeamColorSkyBlue">Biru langit</string>
+    <string id="settingTeamColorBlue">Biru</string>
+    <string id="settingTeamColorPurple">Ungu</string>
+    <string id="settingTeamColorPink">Merah jambu</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Babak</string>

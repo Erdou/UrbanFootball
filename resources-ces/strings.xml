@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">Vypnuto</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Můj tým: skóre vlevo</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Můj tým: skóre vpravo</string>
+    <string id="settingLeftTeamColorTitle">Barva levého týmu</string>
+    <string id="settingRightTeamColorTitle">Barva pravého týmu</string>
+    <string id="settingTeamColorNone">Žádná</string>
+    <string id="settingTeamColorWhite">Bílá</string>
+    <string id="settingTeamColorBlack">Černá</string>
+    <string id="settingTeamColorRed">Červená</string>
+    <string id="settingTeamColorOrange">Oranžová</string>
+    <string id="settingTeamColorYellow">Žlutá</string>
+    <string id="settingTeamColorGreen">Zelená</string>
+    <string id="settingTeamColorSkyBlue">Světle modrá</string>
+    <string id="settingTeamColorBlue">Modrá</string>
+    <string id="settingTeamColorPurple">Fialová</string>
+    <string id="settingTeamColorPink">Růžová</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Perioda</string>

@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">Disattivato</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">La mia squadra: punteggio a sinistra</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">La mia squadra: punteggio a destra</string>
+    <string id="settingLeftTeamColorTitle">Colore squadra di sinistra</string>
+    <string id="settingRightTeamColorTitle">Colore squadra di destra</string>
+    <string id="settingTeamColorNone">Nessuno</string>
+    <string id="settingTeamColorWhite">Bianco</string>
+    <string id="settingTeamColorBlack">Nero</string>
+    <string id="settingTeamColorRed">Rosso</string>
+    <string id="settingTeamColorOrange">Arancione</string>
+    <string id="settingTeamColorYellow">Giallo</string>
+    <string id="settingTeamColorGreen">Verde</string>
+    <string id="settingTeamColorSkyBlue">Azzurro</string>
+    <string id="settingTeamColorBlue">Blu</string>
+    <string id="settingTeamColorPurple">Viola</string>
+    <string id="settingTeamColorPink">Rosa</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Tempo</string>

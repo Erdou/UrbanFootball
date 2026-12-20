@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">Desativado</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Meu time: placar da esquerda</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Meu time: placar da direita</string>
+    <string id="settingLeftTeamColorTitle">Cor do time da esquerda</string>
+    <string id="settingRightTeamColorTitle">Cor do time da direita</string>
+    <string id="settingTeamColorNone">Nenhuma</string>
+    <string id="settingTeamColorWhite">Branco</string>
+    <string id="settingTeamColorBlack">Preto</string>
+    <string id="settingTeamColorRed">Vermelho</string>
+    <string id="settingTeamColorOrange">Laranja</string>
+    <string id="settingTeamColorYellow">Amarelo</string>
+    <string id="settingTeamColorGreen">Verde</string>
+    <string id="settingTeamColorSkyBlue">Azul-celeste</string>
+    <string id="settingTeamColorBlue">Azul</string>
+    <string id="settingTeamColorPurple">Roxo</string>
+    <string id="settingTeamColorPink">Rosa</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Período</string>

@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">إيقاف</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">فريقي: النتيجة اليسرى</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">فريقي: النتيجة اليمنى</string>
+    <string id="settingLeftTeamColorTitle">لون الفريق الأيسر</string>
+    <string id="settingRightTeamColorTitle">لون الفريق الأيمن</string>
+    <string id="settingTeamColorNone">بلا لون</string>
+    <string id="settingTeamColorWhite">أبيض</string>
+    <string id="settingTeamColorBlack">أسود</string>
+    <string id="settingTeamColorRed">أحمر</string>
+    <string id="settingTeamColorOrange">برتقالي</string>
+    <string id="settingTeamColorYellow">أصفر</string>
+    <string id="settingTeamColorGreen">أخضر</string>
+    <string id="settingTeamColorSkyBlue">أزرق سماوي</string>
+    <string id="settingTeamColorBlue">أزرق</string>
+    <string id="settingTeamColorPurple">بنفسجي</string>
+    <string id="settingTeamColorPink">وردي</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">الفترة</string>

@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">Ανενεργό</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Η ομάδα μου: σκορ αριστερά</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Η ομάδα μου: σκορ δεξιά</string>
+    <string id="settingLeftTeamColorTitle">Χρώμα αριστερής ομάδας</string>
+    <string id="settingRightTeamColorTitle">Χρώμα δεξιάς ομάδας</string>
+    <string id="settingTeamColorNone">Κανένα</string>
+    <string id="settingTeamColorWhite">Λευκό</string>
+    <string id="settingTeamColorBlack">Μαύρο</string>
+    <string id="settingTeamColorRed">Κόκκινο</string>
+    <string id="settingTeamColorOrange">Πορτοκαλί</string>
+    <string id="settingTeamColorYellow">Κίτρινο</string>
+    <string id="settingTeamColorGreen">Πράσινο</string>
+    <string id="settingTeamColorSkyBlue">Γαλάζιο</string>
+    <string id="settingTeamColorBlue">Μπλε</string>
+    <string id="settingTeamColorPurple">Μωβ</string>
+    <string id="settingTeamColorPink">Ροζ</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Περίοδος</string>

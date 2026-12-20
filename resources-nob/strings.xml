@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">Av</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: venstre poengsum</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Mitt lag: høyre poengsum</string>
+    <string id="settingLeftTeamColorTitle">Farge for venstre lag</string>
+    <string id="settingRightTeamColorTitle">Farge for høyre lag</string>
+    <string id="settingTeamColorNone">Ingen</string>
+    <string id="settingTeamColorWhite">Hvit</string>
+    <string id="settingTeamColorBlack">Svart</string>
+    <string id="settingTeamColorRed">Rød</string>
+    <string id="settingTeamColorOrange">Oransje</string>
+    <string id="settingTeamColorYellow">Gul</string>
+    <string id="settingTeamColorGreen">Grønn</string>
+    <string id="settingTeamColorSkyBlue">Lyseblå</string>
+    <string id="settingTeamColorBlue">Blå</string>
+    <string id="settingTeamColorPurple">Lilla</string>
+    <string id="settingTeamColorPink">Rosa</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Periode</string>

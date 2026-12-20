@@ -55,6 +55,19 @@
     <string id="settingGoalieResetOnConcedeOff">關閉</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">我方: 左側比分</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">我方: 右側比分</string>
+    <string id="settingLeftTeamColorTitle">左側球隊顏色</string>
+    <string id="settingRightTeamColorTitle">右側球隊顏色</string>
+    <string id="settingTeamColorNone">無</string>
+    <string id="settingTeamColorWhite">白色</string>
+    <string id="settingTeamColorBlack">黑色</string>
+    <string id="settingTeamColorRed">紅色</string>
+    <string id="settingTeamColorOrange">橙色</string>
+    <string id="settingTeamColorYellow">黃色</string>
+    <string id="settingTeamColorGreen">綠色</string>
+    <string id="settingTeamColorSkyBlue">天藍色</string>
+    <string id="settingTeamColorBlue">藍色</string>
+    <string id="settingTeamColorPurple">紫色</string>
+    <string id="settingTeamColorPink">粉紅色</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">時段</string>
