@@ -1,0 +1,14 @@
+GL LOAD 0
+GL CONFIG 0
+EV ms=35356 type=0 per=1
+GL SET 2
+GL CONFIG 2
+GL RETURN 2
+EV ms=61548 type=2 per=1
+EV ms=61548 type=3 per=1
+GL END ms=61548 reason=2 sc=2-0 played=14315 gk=407 rec=true
+GL SET 0
+GL CONFIG 0
+EV ms=74392 type=4 per=1
+GL REOPEN ms=74392 ph=1 rem=46 sc=2-0 gk=407 N=0 rec=false
+GL RETURN 0
