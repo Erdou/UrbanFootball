@@ -1,0 +1,60 @@
+load
+sleep 1
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 1
+shot s2_00_prestart
+hold esc 0.05
+sleep 1
+shot s2_01_q_005
+key enter
+sleep 1
+hold esc 0.1
+sleep 1
+shot s2_02_q_010
+key enter
+sleep 1
+hold esc 0.2
+sleep 1
+shot s2_03_q_020
+key enter
+sleep 1
+hold esc 0.3
+sleep 1
+shot s2_04_q_030
+key enter
+sleep 1
+hold esc 0.45
+sleep 1
+shot s2_05_q_045
+key enter
+sleep 1
+hold esc 0.6
+sleep 1
+shot s2_06_q_060
+key enter
+sleep 1
+hold esc 1.0
+sleep 1
+shot s2_07_prestart_hold_1s
+key esc
+sleep 1
+shot s2_08_q_click
+key esc
+sleep 0.5
+shot s2_09_goaliedur_7
+key enter
+sleep 0.5
+key enter
+sleep 1
+hold esc 0.1
+key esc
+sleep 1
+shot s2_10_double_press

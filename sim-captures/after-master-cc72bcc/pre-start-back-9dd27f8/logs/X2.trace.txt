@@ -1,0 +1,30 @@
+UF 24034 env confirmed outdoor=true
+UF 24035 gps CONTINUOUS
+UF 24036 open MatchMode yes=false
+UF 24745 open GoalieMode yes=true returnToMain=false
+UF 25457 open GoalieDuration min=7
+UF 26165 open WarmUp (forward) yes=false
+UF 27532 open Main goalie=true/7min matchTimer=false matchMin=90 halfTime=true breakMin=15 warmUp=true gps=true
+UF 27532 match format periods=0 periodSec=0 breakSec=0
+UF 28988 match ESC pressed
+UF 28991 match onBack pressDown=true releasedAt=none
+UF 29106 match ESC released held=118 lost=false onBackSeen=true
+UF 29106 match BACK command preStart=true warmUp=false started=false
+UF 29107 open WarmUp (BACK from pre-start) yes=true
+UF 31425 open Main goalie=true/7min matchTimer=false matchMin=90 halfTime=true breakMin=15 warmUp=true gps=true
+UF 31425 match format periods=0 periodSec=0 breakSec=0
+UF 33038 gps CONTINUOUS
+UF 33039 session created name=Urban Football Ext warmUp=true
+UF 38676 match ESC pressed
+UF 38678 match onBack pressDown=true releasedAt=none
+UF 38896 match ESC released held=220 lost=false onBackSeen=true
+UF 38896 match BACK command preStart=false warmUp=true started=false
+UF 38896 KICK-OFF after warm-up
+UF 47418 match ESC pressed
+UF 47419 match onBack pressDown=true releasedAt=none
+UF 47529 match ESC released held=111 lost=false onBackSeen=true
+UF 47529 match BACK command preStart=false warmUp=false started=true
+UF 47530 goalie timer RESET
+UF 49824 match ESC pressed
+UF 49824 match onBack pressDown=true releasedAt=none
+UF 50839 match ESC released held=1015 lost=false onBackSeen=true

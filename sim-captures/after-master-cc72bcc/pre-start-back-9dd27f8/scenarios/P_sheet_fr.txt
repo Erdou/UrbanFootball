@@ -1,0 +1,31 @@
+load
+sleep 1
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 1
+shot p01_avant_match
+hold esc 0.1
+sleep 1
+shot p02_echauffement
+key esc 0.7
+shot p03_duree_gardien
+key esc 0.7
+shot p04_chrono_gardien
+key esc 0.7
+shot p05_chrono_match
+key esc 0.7
+shot p06_type
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key down 0.3
+key down 0.3
+shot p07_duree_5
+key enter 0.6
+key enter 1
+shot p08_avant_match_5
+key enter 2
+sleep 3
+shot p09_match

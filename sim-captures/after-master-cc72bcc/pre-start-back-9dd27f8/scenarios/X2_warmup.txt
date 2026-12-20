@@ -1,0 +1,27 @@
+load
+sleep 1
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key up 0.5
+key enter 1
+shot x2_01_prestart_warmup_yes
+hold esc 0.1
+sleep 1
+shot x2_02_warmup_q_yes
+key enter 1
+shot x2_03_prestart_again
+key enter 2
+sleep 3
+shot x2_04_warmup_running
+hold esc 0.2
+sleep 3
+shot x2_05_kicked_off
+sleep 4
+hold esc 0.1
+sleep 1
+shot x2_06_goalie_reset
+hold esc 1.0
+sleep 1
+shot x2_07_after_hold_1s

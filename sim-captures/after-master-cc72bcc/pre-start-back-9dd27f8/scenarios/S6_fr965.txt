@@ -1,0 +1,32 @@
+load
+sleep 1
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 1
+shot f_01_prestart
+hold esc 0.1
+sleep 1
+shot f_02_warmup_q
+key enter
+sleep 1
+swipe 60 227 400 227
+sleep 1
+shot f_03_warmup_q_swipe
+key esc
+sleep 0.5
+shot f_04_goaliedur_7
+key enter
+sleep 0.5
+key enter
+sleep 1
+shot f_05_prestart_again
+key enter
+sleep 3
+shot f_06_match

@@ -1,0 +1,27 @@
+load
+sleep 1
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 1
+shot i_01_prestart
+hold esc 0.1
+sleep 1
+shot i_02_warmup_q
+key esc
+sleep 0.5
+shot i_03_goaliedur_7
+key enter
+sleep 0.5
+key enter
+sleep 1
+shot i_04_prestart_again
+key enter
+sleep 3
+shot i_05_match

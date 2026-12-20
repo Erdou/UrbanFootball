@@ -1,0 +1,68 @@
+UF 24042 env confirmed outdoor=true
+UF 24042 gps CONTINUOUS
+UF 24043 open MatchMode yes=false
+UF 25574 open GoalieMode yes=true returnToMain=false
+UF 28096 open WarmUp (forward) yes=false
+UF 29635 open Main goalie=false/7min matchTimer=false matchMin=90 halfTime=true breakMin=15 warmUp=false gps=true
+UF 29635 match format periods=0 periodSec=0 breakSec=0
+UF 31977 match ESC pressed
+UF 31977 match onBack pressDown=true releasedAt=none
+UF 31978 match ESC released held=1 lost=false onBackSeen=true
+UF 31978 match BACK command preStart=true warmUp=false started=false
+UF 31978 open WarmUp (BACK from pre-start) yes=false
+UF 33498 WarmUpQ ESC pressed (guard cleared)
+UF 33499 question onBack consumed=false
+UF 33499 WarmUpQ BACK acts
+UF 33499 open GoalieMode yes=false returnToMain=false
+UF 35026 question onBack consumed=false
+UF 35026 open MatchMode yes=false
+UF 36586 question onBack consumed=false
+UF 36586 open Environment outdoor=true
+UF 38566 env confirmed outdoor=true
+UF 38566 gps CONTINUOUS
+UF 38567 open MatchMode yes=false
+UF 41099 open MatchDuration min=90
+UF 42619 open HalfTime yes=true
+UF 44141 open BreakDuration min=15
+UF 45657 open GoalieMode yes=false returnToMain=false
+UF 47166 open WarmUp (forward) yes=false
+UF 48686 open Main goalie=false/7min matchTimer=true matchMin=90 halfTime=true breakMin=15 warmUp=false gps=true
+UF 48686 match format periods=2 periodSec=2700 breakSec=900
+UF 51026 match ESC pressed
+UF 51026 match onBack pressDown=true releasedAt=none
+UF 51026 match ESC released held=0 lost=false onBackSeen=true
+UF 51026 match BACK command preStart=true warmUp=false started=false
+UF 51026 open WarmUp (BACK from pre-start) yes=false
+UF 52540 WarmUpQ ESC pressed (guard cleared)
+UF 52540 question onBack consumed=false
+UF 52540 WarmUpQ BACK acts
+UF 52540 open GoalieMode yes=false returnToMain=false
+UF 54052 question onBack consumed=false
+UF 54052 open BreakDuration min=15
+UF 55570 duration onBack consumed=false
+UF 55570 open HalfTime yes=true
+UF 58165 open GoalieMode yes=false returnToMain=false
+UF 60704 open GoalieDuration min=7
+UF 62216 open WarmUp (forward) yes=false
+UF 63730 open Main goalie=true/7min matchTimer=true matchMin=90 halfTime=false breakMin=15 warmUp=false gps=true
+UF 63730 match format periods=1 periodSec=5400 breakSec=0
+UF 65991 match ESC pressed
+UF 65991 match onBack pressDown=true releasedAt=none
+UF 65992 match ESC released held=1 lost=false onBackSeen=true
+UF 65992 match BACK command preStart=true warmUp=false started=false
+UF 65992 open WarmUp (BACK from pre-start) yes=false
+UF 67526 WarmUpQ ESC pressed (guard cleared)
+UF 67527 question onBack consumed=false
+UF 67527 WarmUpQ BACK acts
+UF 67527 open GoalieDuration min=7
+UF 69034 duration onBack consumed=false
+UF 69034 open GoalieMode yes=true returnToMain=false
+UF 70559 question onBack consumed=false
+UF 70560 open HalfTime yes=false
+UF 72082 question onBack consumed=false
+UF 72083 open MatchDuration min=90
+UF 73592 duration onBack consumed=false
+UF 73593 open MatchMode yes=true
+UF 75098 question onBack consumed=false
+UF 75099 open Environment outdoor=true
+UF 77004 onStop gps DISABLE

@@ -1,0 +1,42 @@
+UF 24030 env confirmed outdoor=true
+UF 24030 gps CONTINUOUS
+UF 24030 open MatchMode yes=false
+UF 25382 open MatchDuration min=90
+UF 26091 open HalfTime yes=true
+UF 26815 open BreakDuration min=15
+UF 27554 open GoalieMode yes=true returnToMain=false
+UF 28264 open GoalieDuration min=7
+UF 28979 open WarmUp (forward) yes=false
+UF 29706 open Main goalie=true/7min matchTimer=true matchMin=90 halfTime=true breakMin=15 warmUp=false gps=true
+UF 29706 match format periods=2 periodSec=2700 breakSec=900
+UF 31525 match ESC pressed
+UF 31530 match onBack pressDown=true releasedAt=none
+UF 31530 match ESC released held=5 lost=false onBackSeen=true
+UF 31531 match BACK command preStart=true warmUp=false started=false
+UF 31531 open WarmUp (BACK from pre-start) yes=false
+UF 32338 WarmUpQ ESC pressed (guard cleared)
+UF 32339 question onBack consumed=false
+UF 32339 WarmUpQ BACK acts
+UF 32339 open GoalieDuration min=7
+UF 33159 duration onBack consumed=false
+UF 33159 open GoalieMode yes=true returnToMain=false
+UF 33960 question onBack consumed=false
+UF 33961 open BreakDuration min=15
+UF 34799 duration onBack consumed=false
+UF 34799 open HalfTime yes=true
+UF 35611 question onBack consumed=false
+UF 35612 open MatchDuration min=90
+UF 46572 open HalfTime yes=true
+UF 47278 open BreakDuration min=1
+UF 55039 open GoalieMode yes=true returnToMain=false
+UF 55755 open GoalieDuration min=7
+UF 58121 open WarmUp (forward) yes=false
+UF 58836 open Main goalie=true/3min matchTimer=true matchMin=1 halfTime=true breakMin=1 warmUp=false gps=true
+UF 58837 match format periods=2 periodSec=30 breakSec=60
+UF 60228 gps CONTINUOUS
+UF 60228 session created name=Urban Football Ext warmUp=false
+UF 68739 match ESC pressed
+UF 68740 match onBack pressDown=true releasedAt=none
+UF 68836 match ESC released held=97 lost=false onBackSeen=true
+UF 68836 match BACK command preStart=false warmUp=false started=true
+UF 68836 goalie timer RESET

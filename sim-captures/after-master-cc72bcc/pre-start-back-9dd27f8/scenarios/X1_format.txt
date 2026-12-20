@@ -1,0 +1,95 @@
+load
+sleep 1
+key enter 0.6
+key up 0.5
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 1
+shot x1_01_prestart_90
+key esc 0.7
+key esc 0.7
+key esc 0.7
+key esc 0.7
+key esc 0.7
+key esc 0.7
+shot x1_02_matchdur_90_back
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+shot x1_03_matchdur_1
+key enter 0.6
+key enter 0.6
+shot x1_04_break_default
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+key down 0.2
+shot x1_05_break_1
+key enter 0.6
+key enter 0.6
+key down 0.3
+key down 0.3
+key down 0.3
+key down 0.3
+key enter 0.6
+key enter 1
+shot x1_06_prestart_1min
+key enter 2
+sleep 6
+shot x1_07_period1
+hold esc 0.1
+sleep 1
+shot x1_08_after_short_back
+sleep 22
+shot x1_09_break
+sleep 62
+shot x1_10_period2
+sleep 30
+shot x1_11_fulltime

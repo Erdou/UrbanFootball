@@ -1,0 +1,60 @@
+load
+sleep 1
+shot v_01_env_outdoor
+tap 160 250
+sleep 0.7
+shot v_02_matchmode_no
+tap 160 130
+sleep 0.7
+key enter
+sleep 0.7
+tap 160 250
+sleep 0.7
+tap 160 250
+sleep 0.7
+key enter
+sleep 1
+shot v_03_prestart
+swipe 40 180 290 180
+sleep 1
+shot v_04_warmup_no
+swipe 40 180 290 180
+sleep 1
+shot v_05_goaliemode_no
+swipe 40 180 290 180
+sleep 1
+shot v_06_halftime_no
+swipe 40 180 290 180
+sleep 1
+shot v_07_matchdur_90
+swipe 40 180 290 180
+sleep 1
+shot v_08_matchmode_yes
+swipe 40 180 290 180
+sleep 1
+shot v_09_env_indoor
+tap 160 130
+sleep 0.7
+tap 160 250
+sleep 0.7
+tap 160 130
+sleep 0.7
+key enter
+sleep 0.7
+key enter
+sleep 1
+shot v_10_prestart_goalie
+hold esc 0.1
+sleep 1
+shot v_11_warmup_q_button
+key enter
+sleep 1
+hold esc 1.0
+sleep 1
+shot v_12_prestart_after_hold
+key enter
+sleep 3
+shot v_13_match
+swipe 40 180 290 180
+sleep 1
+shot v_14_match_after_swipe
