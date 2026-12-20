@@ -13,19 +13,23 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     const BACK_LONG_PRESS_THRESHOLD_MS = 700;
     const LONG_PRESS_DEDUPE_MS = 300;
     const BACK_RESET_DEDUPE_MS = 250;
+    // The onBack of a BACK press that follows its key release comes right after it, or not at all.
+    const BACK_PRESS_ON_BACK_AFTER_RELEASE_MS = 500;
     // A touch hold may be followed by a tap from the same contact; ignore it.
     const HOLD_RELEASE_TAP_GUARD_MS = 400;
 
     var _view;
     var _leftButtonDownAt = null;
     var _holdOpenedExclusionPicker = false;
-    var _consumeBackReleasePressedAt = null;
-    var _exclusionPickerClosedByBackAt = null;
     var _ignoreTapsUntil = null;
+    // One BACK button press reaches this delegate as onKeyPressed(ESC), then onBack and
+    // onKeyReleased(ESC) in either order. It acts once, on its release, which knows whether the
+    // press was long; onBack acts on its own only when no button press accounts for it (swipe right).
     var _backButtonDownAt = null;
+    var _backPressOnBackSeen = false;
+    var _backPressReleasedAt = null;
     var _lastLeftLongPressAt = -LONG_PRESS_DEDUPE_MS;
     var _consumeNextUpRelease = false;
-    var _suppressNextOnBack = false;
     var _lastBackResetAt = -BACK_RESET_DEDUPE_MS;
     var _pauseMenuTimer = null;
     var _sessionNameGeneric = null;
@@ -91,6 +95,8 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onPauseOverlayFinished() as Void {
+        // A BACK press still held now is released on the pause menu, not here.
+        _backButtonDownAt = null;
         var app = Application.getApp() as UrbanFootballApp;
         if (app != null) {
             app.openPauseMenuView();
@@ -214,6 +220,21 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
 
         _lastBackResetAt = now;
         resetGoalieTimer(true);
+    }
+
+    // The single action of one BACK press or swipe right: close the open mode; otherwise open the
+    // goalie settings (long press) or reset the goalie timer (short press).
+    function handleBackCommand(isLongPress) as Void {
+        if (_view.isScoreAdjustModeActive()) {
+            _view.clearScoreAdjustMode();
+            WatchUi.requestUpdate();
+        } else if (_view.isExclusionPickerActive()) {
+            cancelExclusionPicker();
+        } else if (isLongPress) {
+            openGoalieConfiguration();
+        } else {
+            handleBackReset();
+        }
     }
 
     function areExclusionsEnabled() {
@@ -402,6 +423,8 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
 
         if (key == WatchUi.KEY_ESC) {
             _backButtonDownAt = now;
+            _backPressOnBackSeen = false;
+            _backPressReleasedAt = null;
             return true;
         }
 
@@ -446,40 +469,17 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (key == WatchUi.KEY_ESC) {
-            if (_consumeBackReleasePressedAt != null) {
-                // onBack already closed the exclusion picker for this very press.
-                var sameBackPress = (_consumeBackReleasePressedAt == _backButtonDownAt);
-                _consumeBackReleasePressedAt = null;
-                if (sameBackPress) {
-                    _backButtonDownAt = null;
-                    return true;
-                }
-            }
-
-            if (_view.isScoreAdjustModeActive()) {
-                _view.clearScoreAdjustMode();
-                WatchUi.requestUpdate();
+            if (_backButtonDownAt == null) {
+                // The press went down on another screen (pause menu, goalie settings) whose BACK
+                // brought the match screen back: it is not a command here.
                 return true;
             }
 
-            if (_view.isExclusionPickerActive()) {
-                _backButtonDownAt = null;
-                // An onBack for the same press may still follow; it must not reset the goalie timer.
-                _exclusionPickerClosedByBackAt = now;
-                cancelExclusionPicker();
-                return true;
-            }
-
-            var backLongPress = (_backButtonDownAt != null) && ((now - _backButtonDownAt) >= BACK_LONG_PRESS_THRESHOLD_MS);
+            var backLongPress = (now - _backButtonDownAt) >= BACK_LONG_PRESS_THRESHOLD_MS;
             _backButtonDownAt = null;
-
-            if (backLongPress) {
-                // Consume the paired onBack callback after opening settings.
-                _suppressNextOnBack = true;
-                openGoalieConfiguration();
-            } else {
-                handleBackReset();
-            }
+            // If this press's onBack has not come yet, it must not act again.
+            _backPressReleasedAt = _backPressOnBackSeen ? null : now;
+            handleBackCommand(backLongPress);
             return true;
         }
 
@@ -494,33 +494,23 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onBack() {
-        if (_suppressNextOnBack) {
-            _suppressNextOnBack = false;
+        if (_backButtonDownAt != null) {
+            // The release of this press has not been handled yet: it acts for the whole press.
+            _backPressOnBackSeen = true;
             return true;
         }
 
-        if (_view.isScoreAdjustModeActive()) {
-            _view.clearScoreAdjustMode();
-            WatchUi.requestUpdate();
-            return true;
-        }
-
-        if (_view.isExclusionPickerActive()) {
-            // onBack can arrive before the key release: swallow that release so it does not reset the goalie timer.
-            _consumeBackReleasePressedAt = _backButtonDownAt;
-            cancelExclusionPicker();
-            return true;
-        }
-
-        if (_exclusionPickerClosedByBackAt != null) {
-            var closedSameBackPress = (System.getTimer() - _exclusionPickerClosedByBackAt) < BACK_RESET_DEDUPE_MS;
-            _exclusionPickerClosedByBackAt = null;
-            if (closedSameBackPress) {
+        if (_backPressReleasedAt != null) {
+            var sameBackPress = (System.getTimer() - _backPressReleasedAt) < BACK_PRESS_ON_BACK_AFTER_RELEASE_MS;
+            _backPressReleasedAt = null;
+            if (sameBackPress) {
+                // The release of this press has already acted.
                 return true;
             }
         }
 
-        handleBackReset();
+        // Swipe right on touch watches: no key events, so onBack is the command.
+        handleBackCommand(false);
         return true;
     }
 
