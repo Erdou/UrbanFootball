@@ -82,6 +82,10 @@
     <string id="matchBreakDurationTitle">Продължителност на почивката</string>
     <string id="settingMatchLengthMinutesTitle">Стандартна продължителност на мача (мин)</string>
     <string id="settingMatchPreAlertMinutesTitle">Предупреждение преди края на периода (мин, 0 = изкл.)</string>
+    <string id="settingsMenuTitle">Настройки</string>
+    <string id="teamColorsTitle">Цветове</string>
+    <string id="teamColorsLeft">Вляво</string>
+    <string id="teamColorsRight">Вдясно</string>
     <string id="goalLimitTitle">Лимит голове</string>
     <string id="settingGoalLimitTitle">Лимит голове (0 = изкл.)</string>
 </strings>

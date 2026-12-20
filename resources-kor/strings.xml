@@ -82,6 +82,10 @@
     <string id="matchBreakDurationTitle">휴식 시간</string>
     <string id="settingMatchLengthMinutesTitle">기본 경기 시간(분)</string>
     <string id="settingMatchPreAlertMinutesTitle">피리어드 종료 전 알림(분, 0 = 끄기)</string>
+    <string id="settingsMenuTitle">설정</string>
+    <string id="teamColorsTitle">색상</string>
+    <string id="teamColorsLeft">왼쪽</string>
+    <string id="teamColorsRight">오른쪽</string>
     <string id="goalLimitTitle">골 제한</string>
     <string id="settingGoalLimitTitle">골 제한(0 = 끄기)</string>
 </strings>

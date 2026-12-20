@@ -82,6 +82,10 @@
     <string id="matchBreakDurationTitle">Tempoh rehat</string>
     <string id="settingMatchLengthMinutesTitle">Tempoh perlawanan lalai (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Amaran sebelum babak tamat (min, 0 = mati)</string>
+    <string id="settingsMenuTitle">Tetapan</string>
+    <string id="teamColorsTitle">Warna</string>
+    <string id="teamColorsLeft">Kiri</string>
+    <string id="teamColorsRight">Kanan</string>
     <string id="goalLimitTitle">Had gol</string>
     <string id="settingGoalLimitTitle">Had gol (0 = mati)</string>
 </strings>

@@ -82,6 +82,10 @@
     <string id="matchBreakDurationTitle">休息時長</string>
     <string id="settingMatchLengthMinutesTitle">預設比賽時長(分鐘)</string>
     <string id="settingMatchPreAlertMinutesTitle">時段結束前提醒(分鐘,0 = 關閉)</string>
+    <string id="settingsMenuTitle">設定</string>
+    <string id="teamColorsTitle">顏色</string>
+    <string id="teamColorsLeft">左側</string>
+    <string id="teamColorsRight">右側</string>
     <string id="goalLimitTitle">進球上限</string>
     <string id="settingGoalLimitTitle">進球上限(0 = 關閉)</string>
 </strings>

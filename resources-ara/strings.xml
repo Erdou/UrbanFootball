@@ -82,6 +82,10 @@
     <string id="matchBreakDurationTitle">مدة الاستراحة</string>
     <string id="settingMatchLengthMinutesTitle">مدة المباراة الافتراضية (د)</string>
     <string id="settingMatchPreAlertMinutesTitle">تنبيه قبل نهاية الفترة (د، 0 = إيقاف)</string>
+    <string id="settingsMenuTitle">الإعدادات</string>
+    <string id="teamColorsTitle">الألوان</string>
+    <string id="teamColorsLeft">اليسار</string>
+    <string id="teamColorsRight">اليمين</string>
     <string id="goalLimitTitle">حد الأهداف</string>
     <string id="settingGoalLimitTitle">حد الأهداف (0 = إيقاف)</string>
 </strings>

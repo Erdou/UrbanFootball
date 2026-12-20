@@ -82,6 +82,10 @@
     <string id="matchBreakDurationTitle">Délka přestávky</string>
     <string id="settingMatchLengthMinutesTitle">Výchozí délka zápasu (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Upozornění před koncem periody (min, 0 = vyp.)</string>
+    <string id="settingsMenuTitle">Nastavení</string>
+    <string id="teamColorsTitle">Barvy</string>
+    <string id="teamColorsLeft">Vlevo</string>
+    <string id="teamColorsRight">Vpravo</string>
     <string id="goalLimitTitle">Limit gólů</string>
     <string id="settingGoalLimitTitle">Limit gólů (0 = vyp.)</string>
 </strings>

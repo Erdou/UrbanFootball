@@ -10,6 +10,14 @@ class UrbanFootballApp extends Application.AppBase {
     const DISCARD_EXIT_DELAY_MS = 2000;
     const EXCLUSION_DEFAULT_MINUTES = 2;
     const EXCLUSION_MAX_MINUTES = 20;
+    // Settings that store the color of team 0 (left at kick-off) and team 1 (right at kick-off).
+    const TEAM0_COLOR_PROPERTY = "leftTeamColor";
+    const TEAM1_COLOR_PROPERTY = "rightTeamColor";
+    // Pause menu row of Settings (last row).
+    const PAUSE_MENU_SETTINGS_INDEX = 5;
+    // Rows of the Settings menu (color watches).
+    const SETTINGS_ROW_COLORS = 0;
+    const SETTINGS_ROW_GOALIE = 1;
     // Values of the goalieResetOnConcede setting: which score is the wearer's team.
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
@@ -35,6 +43,8 @@ class UrbanFootballApp extends Application.AppBase {
     var _saveExitTimer = null;
     var _discardExitTimer = null;
     var _goalieSettingsReturnToMain = false;
+    // Goalie settings opened from the pause menu (Settings): confirming or BACK returns there.
+    var _goalieSettingsFromPause = false;
     var _touchscreenDisabled = false;
     var _timeOfDayVisible = false;
     var _exclusionsEnabled = false;
@@ -137,8 +147,8 @@ class UrbanFootballApp extends Application.AppBase {
             _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
         }
 
-        _team0Color = loadTeamColor("leftTeamColor");
-        _team1Color = loadTeamColor("rightTeamColor");
+        _team0Color = loadTeamColor(TEAM0_COLOR_PROPERTY);
+        _team1Color = loadTeamColor(TEAM1_COLOR_PROPERTY);
 
         _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 120);
         _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
@@ -402,11 +412,41 @@ class UrbanFootballApp extends Application.AppBase {
     // Goalie settings confirmed: the initial setup goes on to the warm-up question, while settings
     // opened from the activity (long-press BACK) return straight to it.
     function finishGoalieSettings() as Void {
+        if (_goalieSettingsFromPause) {
+            applyGoalieSettingsFromPause();
+            return;
+        }
         if (_goalieSettingsReturnToMain) {
             openMainView();
         } else {
             openWarmUpModeView();
         }
+    }
+
+    // Color chosen on the watch: applied at once and written to the same setting as Garmin Connect,
+    // so it is kept for the next sessions and shown in the phone's settings.
+    (:colorDisplay)
+    function setTeamColor(team, colorId) as Void {
+        if (!(colorId instanceof Toybox.Lang.Number) || colorId < TEAM_COLOR_NONE || colorId >= TEAM_COLOR_COUNT) {
+            return;
+        }
+        if (team == 0) {
+            _team0Color = colorId;
+        } else {
+            _team1Color = colorId;
+        }
+        try {
+            Application.Properties.setValue((team == 0) ? TEAM0_COLOR_PROPERTY : TEAM1_COLOR_PROPERTY, colorId);
+        } catch (ex) {
+            // The color still applies to this session if the setting cannot be stored.
+        }
+    }
+
+    // Team playing on a side of the match screen (see UrbanFootballActivityView.getTeamOnSide).
+    (:colorDisplay)
+    function getTeamOnSide(isLeft) {
+        ensureMainActivityComponents();
+        return _mainView.getTeamOnSide(isLeft);
     }
 
     function onStop(state) {
@@ -484,6 +524,30 @@ class UrbanFootballApp extends Application.AppBase {
 
     function openGoalieModeView(showCancelOption) as Void {
         _goalieSettingsReturnToMain = (showCancelOption != null) && showCancelOption;
+        _goalieSettingsFromPause = false;
+        showGoalieModeView(showCancelOption);
+    }
+
+    // Pause menu → Settings → Goalie timer (monochrome watches: pause menu → Settings): the same
+    // Yes / No and duration screens as the setup, without Cancel since BACK leaves them unchanged.
+    function openGoalieSettingsFromPause() as Void {
+        _goalieSettingsReturnToMain = false;
+        _goalieSettingsFromPause = true;
+        showGoalieModeView(false);
+    }
+
+    // Confirmed from the pause menu: same effect as the in-activity settings, which reopen the match
+    // view with configureGoalieTimer(..., reset): the countdown restarts from the full duration (kept
+    // frozen until Resume), the early warning is re-armed and a goal undone afterwards no longer brings
+    // the previous countdown back. During the warm-up the new duration simply applies from kick-off.
+    function applyGoalieSettingsFromPause() as Void {
+        ensureMainActivityComponents();
+        _mainView.configureGoalieTimer(_goalieTimerEnabled, _goalieTimerDurationMinutes, true);
+        _goalieSettingsFromPause = false;
+        returnFromPauseGoalieSettings();
+    }
+
+    function showGoalieModeView(showCancelOption) as Void {
         var view = new UrbanFootballGoalieModeView(_goalieTimerEnabled, showCancelOption);
         var delegate = new UrbanFootballGoalieModeDelegate(self, view);
         WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
@@ -496,6 +560,15 @@ class UrbanFootballApp extends Application.AppBase {
     }
 
     function handleBackFromGoalieMode() as Void {
+        if (_goalieSettingsFromPause) {
+            // Nothing changes: "Yes" already set the flag before the duration screen, so it goes
+            // back to what the match view uses.
+            ensureMainActivityComponents();
+            _goalieTimerEnabled = _mainView.goalieTimerEnabled;
+            _goalieSettingsFromPause = false;
+            returnFromPauseGoalieSettings();
+            return;
+        }
         if (_goalieSettingsReturnToMain) {
             openMainViewPreservingGoalieTimer();
             return;
@@ -512,7 +585,7 @@ class UrbanFootballApp extends Application.AppBase {
     }
 
     function handleBackFromGoalieDuration() as Void {
-        openGoalieModeView(_goalieSettingsReturnToMain);
+        showGoalieModeView(_goalieSettingsReturnToMain);
     }
 
     function openMainViewPreservingGoalieTimer() as Void {
@@ -609,6 +682,80 @@ class UrbanFootballApp extends Application.AppBase {
 
     function returnToPauseMenuFromMatchList() as Void {
         openPauseMenuViewWithSelection(4);
+    }
+
+    // Pause menu → Settings. Color watches: a menu with Colors and Goalie timer, Colors selected.
+    (:colorDisplay)
+    function openPauseMenuSettings() as Void {
+        openSettingsView(SETTINGS_ROW_COLORS);
+    }
+
+    // Monochrome watches have no team colors: Settings opens the goalie timer settings directly.
+    (:monochromeDisplay)
+    function openPauseMenuSettings() as Void {
+        openGoalieSettingsFromPause();
+    }
+
+    // Back from the goalie timer settings opened from the pause menu, to the row that opened them.
+    (:colorDisplay)
+    function returnFromPauseGoalieSettings() as Void {
+        openSettingsView(SETTINGS_ROW_GOALIE);
+    }
+
+    (:monochromeDisplay)
+    function returnFromPauseGoalieSettings() as Void {
+        openPauseMenuViewWithSelection(PAUSE_MENU_SETTINGS_INDEX);
+    }
+
+    // Fresh view each time, like the other screens of the pause menu.
+    (:colorDisplay)
+    function openSettingsView(selectedRow) as Void {
+        var view = new UrbanFootballSettingsView(selectedRow);
+        var delegate = new UrbanFootballSettingsDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function returnToPauseMenuFromSettings() as Void {
+        openPauseMenuViewWithSelection(PAUSE_MENU_SETTINGS_INDEX);
+    }
+
+    // Settings → Colors: the team on each side with its color, left side selected.
+    (:colorDisplay)
+    function openTeamColorsView() as Void {
+        openTeamColorsViewWithSelection(true);
+    }
+
+    (:colorDisplay)
+    function openTeamColorsViewWithSelection(leftSelected) as Void {
+        var view = new UrbanFootballTeamColorsView(leftSelected);
+        var delegate = new UrbanFootballTeamColorsDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    (:colorDisplay)
+    function returnToSettingsFromTeamColors() as Void {
+        openSettingsView(SETTINGS_ROW_COLORS);
+    }
+
+    // Color list of the team on one side, opening on its current color.
+    (:colorDisplay)
+    function openTeamColorPickerView(isLeftSide) as Void {
+        var view = new UrbanFootballTeamColorPickerView(isLeftSide, getTeamColor(getTeamOnSide(isLeftSide)));
+        var delegate = new UrbanFootballTeamColorPickerDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // Confirmed color: stored at once, then back to the Colors screen on the right side, so setting
+    // both teams reads left then right (after the right side, the selection simply stays there).
+    (:colorDisplay)
+    function chooseTeamColor(isLeftSide, colorId) as Void {
+        setTeamColor(getTeamOnSide(isLeftSide), colorId);
+        openTeamColorsViewWithSelection(false);
+    }
+
+    (:colorDisplay)
+    function returnToTeamColorsFromPicker(isLeftSide) as Void {
+        openTeamColorsViewWithSelection(isLeftSide);
     }
 
     function openNewMatchConfirmView() as Void {

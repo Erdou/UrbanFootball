@@ -82,6 +82,10 @@
     <string id="matchBreakDurationTitle">Pausendauer</string>
     <string id="settingMatchLengthMinutesTitle">Standard-Spieldauer (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Warnung vor Abschnittsende (min, 0 = aus)</string>
+    <string id="settingsMenuTitle">Einstellungen</string>
+    <string id="teamColorsTitle">Farben</string>
+    <string id="teamColorsLeft">Links</string>
+    <string id="teamColorsRight">Rechts</string>
     <string id="goalLimitTitle">Torlimit</string>
     <string id="settingGoalLimitTitle">Torlimit (0 = aus)</string>
 </strings>

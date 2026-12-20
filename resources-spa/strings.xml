@@ -82,6 +82,10 @@
     <string id="matchBreakDurationTitle">Duración del descanso</string>
     <string id="settingMatchLengthMinutesTitle">Duración predeterminada del partido (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Aviso antes del final de la parte (min, 0 = desactivado)</string>
+    <string id="settingsMenuTitle">Ajustes</string>
+    <string id="teamColorsTitle">Colores</string>
+    <string id="teamColorsLeft">Izquierda</string>
+    <string id="teamColorsRight">Derecha</string>
     <string id="goalLimitTitle">Límite de goles</string>
     <string id="settingGoalLimitTitle">Límite de goles (0 = desactivado)</string>
 </strings>

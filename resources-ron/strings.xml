@@ -82,6 +82,10 @@
     <string id="matchBreakDurationTitle">Durata pauzei</string>
     <string id="settingMatchLengthMinutesTitle">Durata implicită a meciului (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Avertizare înainte de finalul reprizei (min, 0 = oprit)</string>
+    <string id="settingsMenuTitle">Setări</string>
+    <string id="teamColorsTitle">Culori</string>
+    <string id="teamColorsLeft">Stânga</string>
+    <string id="teamColorsRight">Dreapta</string>
     <string id="goalLimitTitle">Limită de goluri</string>
     <string id="settingGoalLimitTitle">Limită de goluri (0 = oprită)</string>
 </strings>
