@@ -18,7 +18,7 @@ class UrbanFootballSettingsView extends WatchUi.View {
     var _title = null;
     var _labels as Array<String> = [] as Array<String>;
     var _goalieOffText = null;
-    var _goalieMinutesFormat = null;
+    var _goalieMinutesSuffix = null;
     var _selectedIndex = ROW_COLORS;
     var _burnInProtected = false;
     // Rows of the last draw, for taps: [firstRowTop, rowSpacing, rowHeight].
@@ -36,7 +36,8 @@ class UrbanFootballSettingsView extends WatchUi.View {
             WatchUi.loadResource(Rez.Strings.goalieModeTitle)
         ] as Array<String>;
         _goalieOffText = WatchUi.loadResource(Rez.Strings.goalieModeNo);
-        _goalieMinutesFormat = WatchUi.loadResource(Rez.Strings.goalieDurationValueFormat);
+        // Same text as the goalie duration screen: the number, then " min".
+        _goalieMinutesSuffix = WatchUi.loadResource(Rez.Strings.goalieDurationValueSuffix);
 
         var deviceSettings = System.getDeviceSettings();
         if (deviceSettings has :requiresBurnInProtection) {
@@ -89,7 +90,7 @@ class UrbanFootballSettingsView extends WatchUi.View {
         ] as Array<Number>;
         var goalieValue = _goalieOffText;
         if (app.isGoalieTimerEnabled()) {
-            goalieValue = Lang.format(_goalieMinutesFormat, [app.getGoalieTimerDurationMinutes()]);
+            goalieValue = app.getGoalieTimerDurationMinutes().toString() + _goalieMinutesSuffix;
         }
         var lowPower = isLowPowerDisplay();
         var shiftX = 0;
