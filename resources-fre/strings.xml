@@ -71,4 +71,15 @@
     <string id="warmUpModeTitle">Échauffement ?</string>
     <string id="warmUpTitle">Échauffement</string>
     <string id="warmUpKickOffHint">BACK : coup d’envoi</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Période</string>
+    <string id="matchBreakLabel">Pause</string>
+    <string id="matchFullTimeLabel">Fin du match</string>
+    <string id="matchModeTitle">Chrono de match</string>
+    <string id="matchDurationTitle">Durée du match</string>
+    <string id="matchHalfTimeTitle">Mi-temps</string>
+    <string id="matchBreakDurationTitle">Durée de la pause</string>
+    <string id="settingMatchLengthMinutesTitle">Durée de match par défaut (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Alerte avant la fin de période (min, 0 = désactivée)</string>
 </strings>

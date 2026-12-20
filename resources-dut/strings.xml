@@ -71,4 +71,15 @@
     <string id="warmUpModeTitle">Warming-up?</string>
     <string id="warmUpTitle">Warming-up</string>
     <string id="warmUpKickOffHint">BACK: aftrap</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Periode</string>
+    <string id="matchBreakLabel">Rust</string>
+    <string id="matchFullTimeLabel">Einde wedstrijd</string>
+    <string id="matchModeTitle">Wedstrijdtimer</string>
+    <string id="matchDurationTitle">Wedstrijdduur</string>
+    <string id="matchHalfTimeTitle">Rust</string>
+    <string id="matchBreakDurationTitle">Duur van de rust</string>
+    <string id="settingMatchLengthMinutesTitle">Standaard wedstrijdduur (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Waarschuwing voor einde periode (min, 0 = uit)</string>
 </strings>

@@ -74,4 +74,15 @@
     <string id="warmUpModeTitle">Warm-up?</string>
     <string id="warmUpTitle">Warm-up</string>
     <string id="warmUpKickOffHint">BACK: kick-off</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Period</string>
+    <string id="matchBreakLabel">Break</string>
+    <string id="matchFullTimeLabel">Full time</string>
+    <string id="matchModeTitle">Match timer</string>
+    <string id="matchDurationTitle">Match duration</string>
+    <string id="matchHalfTimeTitle">Half-time</string>
+    <string id="matchBreakDurationTitle">Break duration</string>
+    <string id="settingMatchLengthMinutesTitle">Default match length (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Warning before period end (min, 0 = off)</string>
 </strings>

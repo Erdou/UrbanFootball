@@ -1,0 +1,96 @@
+---
+name: Match Timer State Machine
+description: Period-based match clock with explicit phases and ordered events; per-period features hook into the view's match handlers
+type: standard
+---
+
+# Match Timer State Machine
+
+`UrbanFootballMatchTimer` models the match: which period is played, whether play is on, in a break or over, and how much time is left. It is pure state (no drawing, haptics or navigation) and is independent of the goalie timer and of the activity timer. The activity view owns one instance and reacts to its events.
+
+## Phases
+
+```
+PRE_MATCH ──kickOff()──> PLAYING (period 1) ──period over──> BREAK ──break over──> PLAYING (period 2) ... ──last period over──> FINISHED
+```
+
+- `UrbanFootballMatch.PHASE_*` and `UrbanFootballMatch.EVENT_*` constants live in a module (class constants cannot be read through the class name).
+- Count-up mode (`periodCount == 0`, the default): `kickOff()` still moves to `PLAYING` period 1, but `update()` never ends it and `getRemainingSeconds()` returns `null`. The view keeps the activity-based count-up game time.
+- Break of 0 minutes: the next period starts straight after the previous one (no `BREAK` phase).
+- `FINISHED`: the clock no longer drives anything; the activity keeps recording until the user saves or discards.
+
+## Clock model
+
+Same principle as the goalie timer: absolute `System.getTimer()` references, never accumulated ticks.
+
+```monkeyc
+var _phaseElapsedMs = 0;   // time spent in the phase before _runningSince
+var _runningSince = null;  // null while stopped
+
+function getPhaseElapsedMs(nowMs) {
+    if (_runningSince == null) { return _phaseElapsedMs; }
+    return _phaseElapsedMs + (nowMs - _runningSince);
+}
+```
+
+- `pause(now)` folds the running time into `_phaseElapsedMs`; `resume(now)` sets `_runningSince`.
+- A transition carries the overflow into the next phase (`elapsed - duration`), so a late tick never shifts the rest of the match.
+- `update(now)` loops until no transition is due, so one call may cross several phases.
+
+## Events
+
+`kickOff()` and `update()` return the transitions that happened, in order, as `[eventType, periodIndex]` pairs. The timer never calls back into views (no reference cycle).
+
+| Event | When |
+|---|---|
+| `EVENT_PERIOD_START` | Kick-off (period 1) and every later period start |
+| `EVENT_PRE_ALERT` | Once per period, `preAlert` before its end (skipped if the warning is not shorter than the period) |
+| `EVENT_PERIOD_END` | Every period end, including the last one |
+| `EVENT_MATCH_END` | Right after the last `EVENT_PERIOD_END` |
+
+The view's `dispatchMatchEvents()` maps them to hooks:
+
+```monkeyc
+function onMatchPeriodStarted(periodIndex) {}            // period 1 at kick-off, then each restart
+function onMatchPreAlert(periodIndex) {}
+function onMatchPeriodEnded(periodIndex, isFinalPeriod) {}
+function onMatchFinished() {}
+```
+
+Features that act per period (laps, foul counters, side switch, end-of-match summary) add their code to these hooks rather than polling the phase.
+
+A half-time side switch changes `getTeamOnSide()` in the view, the only side ↔ team mapping (team colors follow it), from `onMatchPeriodStarted(periodIndex)` for the period that starts, and moves the scores with it.
+
+## Integration points
+
+| Activity event | Call |
+|---|---|
+| First START (`markActivityStarted`) | `kickOffMatch()` |
+| Pause (START while recording) | `pauseMatchTimer()`: flushes due transitions, then stops the clock |
+| Resume (pause menu or START) | `resumeMatchTimer()` |
+| Save / discard | `resetMatchTimer()` |
+| New match (pause menu, same activity) | `restartMatchTimer()`: reset, latest format, kick-off |
+| Every refresh tick (1 s) | `update()` + dispatch, then one match alert pulse |
+| Settings / main view opened | `configureMatchTimer(periodCount, matchMinutes, break, warning)`: ignored after kick-off |
+
+## Haptics
+
+Match alerts are runs of single pulses, one per refresh tick (some Forerunners ignore vibration patterns). While a match pulse plays on a tick, the goalie overtime pulse is skipped for that tick. Hooks call `requestMatchAlert(level)`; when several transitions land in one batch (a 0-minute break ends a period and starts the next), only the highest level plays: full time > period end > period start > pre-alert.
+
+| Alert | Pulses |
+|---|---|
+| Pre-alert | 2 × 300 ms |
+| Period end (not last) | 3 × 600 ms |
+| Next period starts | 1 × 800 ms |
+| Full time | 5 × 600 ms |
+
+## Rules
+
+- The format is chosen on the watch during setup (Match Timer → Match Duration → Half-time → Break Duration, before the goalie question; views and delegates subclass the goalie screens). Half-time maps to 2 equal periods, no half-time to 1; the total duration is split in seconds (45 min → 2 × 22:30). The break (1–30 min) defaults to match / 6 (nearest minute, at least 1) and follows later changes of the duration until the user confirms a different value. The warning and the duration screen's starting value come from Garmin Connect settings (`readNumberSetting` with clamping).
+- Temporary exclusions run only while the match is in play: `shouldExclusionClockRun()` also requires `isMatchInPlay()` (false during `BREAK` and `FINISHED`). The tick dispatches match events before syncing the exclusion clock.
+- The goalie timer follows the same rule: `isGoalieClockRunning()` = recording and in play. `onMatchPeriodEnded` snapshots it (`freezeGoalieTimerForMatch`), `onMatchPeriodStarted` for periods after the first resumes it; pause/resume/reset while frozen keep the snapshot (a reset, manual or on a conceded goal, sets it to the full duration). Freeze and release use the exact end and kick-off of the period (`getMatchPhaseStartedAt(now)` = `now - getPhaseElapsedMs(now)`), not the refresh tick that notices them up to a second later: the goalie runs exactly as long as the match clock, keeps its millisecond phase across the break, and a whole-second snapshot (goalie reset during the break) never puts its second boundaries on the ticks. If a whole break goes by between two refreshes, nothing is frozen. Early warning and overtime pulses only run while it runs. The conceded-goal undo works on elapsed time so it crosses a freeze or a release (see goalie-timer-state-machine).
+- The match duration screen moves by 1 minute up to 10, then by 5 up to 120; the break screen stays 1–30 by 1 minute. The App passes everything to the view through `configureMatchTimer`; the format is frozen at kick-off.
+- The model still supports up to 4 periods; only 1 or 2 are offered on screen.
+- Goal minutes (goal timeline) use `getPlayedMs(now)` in period mode: periods already played plus the current one, breaks excluded, capped 1 ms before the end of the period during a break or after full time.
+- Pausing the activity pauses the match clock in every phase, so a period or break cannot end while the pause menu is open.
+- Keep the timer free of UI, haptics and session calls; put reactions in the view hooks.

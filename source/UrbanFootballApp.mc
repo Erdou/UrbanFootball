@@ -47,6 +47,16 @@ class UrbanFootballApp extends Application.AppBase {
     var _team1Color = TEAM_COLOR_NONE;
     // Answer to the "Warm-up?" setup question (No by default); read at the first START.
     var _warmUpEnabled = false;
+    // Match timer: chosen on the watch before the goalie timer, off by default (count-up game time).
+    // The duration screen starts from the Garmin Connect default and the break screen from a share of
+    // the match length; the warning before a period ends comes from settings.
+    var _matchTimerEnabled = false;
+    var _matchDurationMinutes = null;
+    var _matchHalfTimeEnabled = true;
+    // Null while the break follows the match length; set once the user picks another value.
+    var _matchBreakMinutes = null;
+    var _matchDefaultMinutes = 90;
+    var _matchPreAlertMinutes = 2;
 
     function initialize() {
         AppBase.initialize();
@@ -127,6 +137,9 @@ class UrbanFootballApp extends Application.AppBase {
 
         _team0Color = loadTeamColor("leftTeamColor");
         _team1Color = loadTeamColor("rightTeamColor");
+
+        _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 120);
+        _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
     }
 
     // Monochrome watches ignore the setting: they cannot show the colors.
@@ -145,8 +158,28 @@ class UrbanFootballApp extends Application.AppBase {
         return TEAM_COLOR_NONE;
     }
 
+    function readNumberSetting(key, defaultValue, minValue, maxValue) {
+        try {
+            var value = Application.Properties.getValue(key);
+            if (value instanceof Toybox.Lang.Number || value instanceof Toybox.Lang.Long || value instanceof Toybox.Lang.Float || value instanceof Toybox.Lang.Double) {
+                var number = value.toNumber();
+                if (number < minValue) {
+                    return minValue;
+                }
+                if (number > maxValue) {
+                    return maxValue;
+                }
+                return number;
+            }
+        } catch (ex) {
+            // Fall back to the default when the property is missing or has another type.
+        }
+        return defaultValue;
+    }
+
     function onSettingsChanged() as Void {
         loadSettings();
+        applyMatchTimerSettings();
         if (!_exclusionsEnabled && _mainView != null) {
             // Turning the feature off mid-match drops running exclusions and their alerts.
             _mainView.clearExclusions();
@@ -166,6 +199,103 @@ class UrbanFootballApp extends Application.AppBase {
     // leaves its low-power always-on mode, so the match view swaps layouts immediately.
     function onDisplayModeChanged() as Void {
         WatchUi.requestUpdate();
+    }
+
+    // The view ignores a new format once the match has kicked off.
+    function applyMatchTimerSettings() as Void {
+        if (_mainView == null) {
+            return;
+        }
+
+        var periodCount = 0;
+        var breakMinutes = 0;
+        if (_matchTimerEnabled) {
+            periodCount = 1;
+            if (_matchHalfTimeEnabled) {
+                periodCount = 2;
+                breakMinutes = getMatchBreakMinutes();
+            }
+        }
+        _mainView.configureMatchTimer(periodCount, getMatchDurationMinutes(), breakMinutes, _matchPreAlertMinutes);
+    }
+
+    function setMatchTimerEnabled(enabled) as Void {
+        _matchTimerEnabled = enabled;
+    }
+
+    function setMatchDurationMinutes(minutes) as Void {
+        if (minutes < 1) {
+            _matchDurationMinutes = 1;
+        } else if (minutes > 120) {
+            _matchDurationMinutes = 120;
+        } else {
+            _matchDurationMinutes = minutes;
+        }
+    }
+
+    // Total match length; halves split it equally.
+    function getMatchDurationMinutes() {
+        if (_matchDurationMinutes == null) {
+            return _matchDefaultMinutes;
+        }
+        return _matchDurationMinutes;
+    }
+
+    function setMatchHalfTimeEnabled(enabled) as Void {
+        _matchHalfTimeEnabled = enabled;
+    }
+
+    // Keeping the proposed value leaves the break proportional, so a later change of match length
+    // updates it; any other value is the user's choice and is kept.
+    function setMatchBreakMinutes(minutes) as Void {
+        if (minutes < 1) {
+            minutes = 1;
+        } else if (minutes > 30) {
+            minutes = 30;
+        }
+        _matchBreakMinutes = (minutes == getProportionalBreakMinutes()) ? null : minutes;
+    }
+
+    function getMatchBreakMinutes() {
+        if (_matchBreakMinutes != null) {
+            return _matchBreakMinutes;
+        }
+        return getProportionalBreakMinutes();
+    }
+
+    // Half-time break: 15 min for a 90 min match, in proportion otherwise (match / 6, nearest minute, 1 to 30).
+    function getProportionalBreakMinutes() {
+        var minutes = (getMatchDurationMinutes() + 3) / 6;
+        if (minutes < 1) {
+            minutes = 1;
+        } else if (minutes > 30) {
+            minutes = 30;
+        }
+        return minutes;
+    }
+
+    function openMatchModeView() as Void {
+        var view = new UrbanFootballMatchModeView(_matchTimerEnabled);
+        var delegate = new UrbanFootballMatchModeDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function openMatchDurationView() as Void {
+        var view = new UrbanFootballMatchDurationView(getMatchDurationMinutes());
+        var delegate = new UrbanFootballMatchDurationDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function openHalfTimeView() as Void {
+        var view = new UrbanFootballHalfTimeView(_matchHalfTimeEnabled);
+        var delegate = new UrbanFootballHalfTimeDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    function openBreakDurationView() as Void {
+        var view = new UrbanFootballBreakDurationView(getMatchBreakMinutes());
+        var delegate = new UrbanFootballBreakDurationDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
     function isTimeOfDayVisible() {
@@ -326,7 +456,14 @@ class UrbanFootballApp extends Application.AppBase {
             return;
         }
 
-        openEnvironmentView();
+        // Back to the previous setup question.
+        if (!_matchTimerEnabled) {
+            openMatchModeView();
+        } else if (_matchHalfTimeEnabled) {
+            openBreakDurationView();
+        } else {
+            openHalfTimeView();
+        }
     }
 
     function handleBackFromGoalieDuration() as Void {
@@ -350,6 +487,7 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         _mainView.configureGoalieTimer(_goalieTimerEnabled, _goalieTimerDurationMinutes, shouldResetTimer);
+        applyMatchTimerSettings();
         WatchUi.switchToView(_mainView, _mainDelegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
@@ -500,6 +638,7 @@ class UrbanFootballApp extends Application.AppBase {
 
             _mainView.clearRecordingSession();
             _mainView.clearExclusions();
+            _mainView.resetMatchTimer();
         }
 
         if (_savedView == null || _savedDelegate == null) {
@@ -534,6 +673,7 @@ class UrbanFootballApp extends Application.AppBase {
 
             _mainView.clearRecordingSession();
             _mainView.clearExclusions();
+            _mainView.resetMatchTimer();
         }
 
         if (_discardedView == null || _discardedDelegate == null) {
@@ -569,6 +709,7 @@ class UrbanFootballApp extends Application.AppBase {
         _mainView.isRecording = true;
         _mainView.resumeGoalieTimer();
         _mainView.syncExclusionClock();
+        _mainView.resumeMatchTimer();
         _mainView.triggerStartAnimation();
         _mainDelegate.playStartFeedback();
 
