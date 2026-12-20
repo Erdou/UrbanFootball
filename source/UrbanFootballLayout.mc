@@ -1,8 +1,6 @@
 using Toybox.Graphics;
-using Toybox.Lang;
 using Toybox.Math;
 using Toybox.System;
-using Toybox.WatchUi;
 
 // Shared sizing rules for every screen.
 // Screens up to 280 px tall keep the hand-tuned pixel layout validated on fenix 7 devices.
@@ -19,13 +17,6 @@ module UrbanFootballLayout {
     const LIST_ROW_HEIGHT = 40;
     const LIST_MARKER_BELOW_ROW = 2;
     const LIST_BOTTOM_MARGIN = 40;
-
-    // Semi-octagonal screens (Instinct E, Instinct 3 Solar) show a circle of about 9/16 of the width
-    // in radius, cut by the square display (99 to 101 px on a 176 px screen in the simulator).
-    const SEMI_OCTAGON_RADIUS_SIXTEENTHS = 9;
-    // Gap kept between a title and a subscreen, in hundredths of the width (as the goal timeline).
-    const SUBSCREEN_CLEARANCE_PERCENT = 4;
-    const SUBSCREEN_MIN_CLEARANCE = 3;
 
     function isScaled(height) {
         return height > FIXED_LAYOUT_MAX_HEIGHT;
@@ -52,44 +43,21 @@ module UrbanFootballLayout {
         return System.getDeviceSettings().screenShape == System.SCREEN_SHAPE_ROUND;
     }
 
-    function isSemiOctagonScreen() {
-        return System.getDeviceSettings().screenShape == System.SCREEN_SHAPE_SEMI_OCTAGON;
-    }
-
     // Half of the visible width at row y: round screens narrow towards the top and bottom.
     function getVisibleHalfWidth(width, height, y) {
+        var half = width / 2;
         if (!isRoundScreen()) {
-            return width / 2;
+            return half;
         }
-        return getChordHalfWidth(width, height, y, width / 2);
-    }
 
-    // Half of the chord at row y of a circle of the given radius centred on the screen, at most half
-    // the screen width.
-    function getChordHalfWidth(width, height, y, radius) {
         var dy = y - (height / 2);
         if (dy < 0) {
             dy = -dy;
         }
-        if (dy >= radius) {
+        if (dy >= half) {
             return 0;
         }
-        var half = Math.sqrt((radius * radius) - (dy * dy)).toNumber();
-        if (half > width / 2) {
-            return width / 2;
-        }
-        return half;
-    }
-
-    // Subscreen area (Instinct), or null when the device has none.
-    function getSubscreen() {
-        if (WatchUi has :getSubscreen) {
-            var subscreen = WatchUi.getSubscreen();
-            if (subscreen != null && subscreen.x != null && subscreen.y != null && subscreen.height != null) {
-                return subscreen;
-            }
-        }
-        return null;
+        return Math.sqrt((half * half) - (dy * dy)).toNumber();
     }
 
     // Lowest row where a point at horizontal distance dx from the centre stays inside a centred circle.
@@ -214,81 +182,32 @@ module UrbanFootballLayout {
     // would be drawn, not against the preferred font's rows: centred in the slot first, then lower
     // in the slot (never below it), where a round screen is wider. The first font that fits wins,
     // at the highest of those rows; XTINY is the last resort, centred in the slot.
-    // A subscreen (Instinct) over the title's rows ends the usable width at its left edge: the title
-    // then moves left just enough to clear it, and a title that cannot clear it even in XTINY starts
-    // at the left edge of the screen.
     function drawFittedTitle(dc, centerX, y, font, text, width, height) as Void {
         var slotHeight = dc.getFontHeight(font);
         var drawFont = font;
-        var placement = getTitlePlacement(dc, text, drawFont, centerX, y, slotHeight, width, height);
-        while (placement == null && drawFont != Graphics.FONT_XTINY) {
+        var drawY = getFittedTitleY(dc, text, drawFont, y, slotHeight, width, height);
+        while (drawY < 0 && drawFont != Graphics.FONT_XTINY) {
             drawFont = getSmallerFont(drawFont);
-            placement = getTitlePlacement(dc, text, drawFont, centerX, y, slotHeight, width, height);
+            drawY = getFittedTitleY(dc, text, drawFont, y, slotHeight, width, height);
         }
-        if (placement == null) {
-            var fontHeight = dc.getFontHeight(drawFont);
-            var drawY = y + ((slotHeight - fontHeight) / 2);
-            placement = [centerX, drawY, Graphics.TEXT_JUSTIFY_CENTER] as Lang.Array<Lang.Number>;
-            if (getSubscreenLimit(width, drawY, fontHeight) != null) {
-                placement = [centerX - (getTitleLineWidth(width, height, drawY, fontHeight) / 2), drawY, Graphics.TEXT_JUSTIFY_LEFT] as Lang.Array<Lang.Number>;
-            }
+        if (drawY < 0) {
+            drawY = y + ((slotHeight - dc.getFontHeight(drawFont)) / 2);
         }
-        var position = placement as Lang.Array<Lang.Number>;
-        dc.drawText(position[0], position[1], drawFont, text, position[2]);
+        dc.drawText(centerX, drawY, drawFont, text, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
-    // [x, y, justification] for text in font as a title, at the highest row, from centred in the slot
-    // [y, y + slotHeight) down to its bottom, where it fits the visible width; null when it fits on
-    // none of them. The preferred font fills the slot, so it is only checked at y. The title stays
-    // centred on centerX unless a subscreen is in the way; it then ends at the subscreen's limit.
-    function getTitlePlacement(dc, text, font, centerX, y, slotHeight, width, height) {
+    // Highest row, from centred in the slot [y, y + slotHeight) down to its bottom, where text in
+    // font fits the visible width; -1 when it fits on none of them. The preferred font fills the
+    // slot, so it is only checked at y.
+    function getFittedTitleY(dc, text, font, y, slotHeight, width, height) {
         var fontHeight = dc.getFontHeight(font);
         var textWidth = dc.getTextWidthInPixels(text, font);
         var lowestY = y + slotHeight - fontHeight;
         for (var drawY = y + ((slotHeight - fontHeight) / 2); drawY <= lowestY; drawY += 1) {
-            var halfWidth = getTitleLineWidth(width, height, drawY, fontHeight) / 2;
-            var left = centerX - halfWidth;
-            var right = centerX + halfWidth;
-            var limit = getSubscreenLimit(width, drawY, fontHeight);
-            if (limit != null && limit < right) {
-                right = limit;
-            }
-            if (textWidth <= right - left) {
-                if (centerX - (textWidth / 2) + textWidth <= right) {
-                    return [centerX, drawY, Graphics.TEXT_JUSTIFY_CENTER] as Lang.Array<Lang.Number>;
-                }
-                return [right - textWidth, drawY, Graphics.TEXT_JUSTIFY_LEFT] as Lang.Array<Lang.Number>;
+            if (textWidth <= getVisibleLineWidth(width, height, drawY, fontHeight)) {
+                return drawY;
             }
         }
-        return null;
-    }
-
-    // Visible width for a title line whose slot starts at y: getVisibleLineWidth, and on
-    // semi-octagonal screens the chord of their visible circle at the same rows.
-    function getTitleLineWidth(width, height, y, lineHeight) {
-        if (!isSemiOctagonScreen()) {
-            return getVisibleLineWidth(width, height, y, lineHeight);
-        }
-        var radius = (width * SEMI_OCTAGON_RADIUS_SIXTEENTHS) / 16;
-        var halfWidth = getChordHalfWidth(width, height, y + (lineHeight / 4), radius);
-        var bottomHalfWidth = getChordHalfWidth(width, height, y + lineHeight - (lineHeight / 8), radius);
-        if (bottomHalfWidth < halfWidth) {
-            halfWidth = bottomHalfWidth;
-        }
-        return 2 * halfWidth;
-    }
-
-    // Rightmost x a line in rows [y, y + lineHeight) may reach to stay clear of a subscreen
-    // (Instinct) over those rows, or null when no subscreen is in the way.
-    function getSubscreenLimit(width, y, lineHeight) {
-        var subscreen = getSubscreen();
-        if (subscreen == null || y >= subscreen.y + subscreen.height || y + lineHeight <= subscreen.y) {
-            return null;
-        }
-        var clearance = (width * SUBSCREEN_CLEARANCE_PERCENT) / 100;
-        if (clearance < SUBSCREEN_MIN_CLEARANCE) {
-            clearance = SUBSCREEN_MIN_CLEARANCE;
-        }
-        return subscreen.x - clearance;
+        return -1;
     }
 }
