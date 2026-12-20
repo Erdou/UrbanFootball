@@ -1061,7 +1061,9 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (isStartAnimationActive()) {
             _preStartRenderer.drawStartAnimationOverlay(dc, width, height);
         } else if (isPauseAnimationActive()) {
-            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height, palette, getSideTeamColors(app) != null);
+            // The outline keeps the red sign apart from team panels; the dark warm-up screen has none,
+            // and a light theme's white outline would stand out on it.
+            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height, palette, !showWarmUpScreen && getSideTeamColors(app) != null);
         }
     }
 
