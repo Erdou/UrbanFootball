@@ -824,6 +824,13 @@ class UrbanFootballActivityView extends WatchUi.View {
     // half-time break excluded, so a goal 1:30 into the second half of 2 x 45 reads 47'.
     // A goal entered during the break or after full time takes the last minute of that period.
     function getGoalGameTimeMs(activityInfo) {
+        return getPlayedGameTimeMs(activityInfo);
+    }
+
+    // Time played in the match being played, frozen once it is over: with the match timer, the
+    // periods played (breaks excluded, 1 ms short of the end of a period that ran out, or the exact
+    // time of a goal-limit end); without it, the game time, which stops at a goal-limit end.
+    function getPlayedGameTimeMs(activityInfo) {
         if (_matchTimer.isPeriodMode()) {
             return _matchTimer.getPlayedMs(System.getTimer());
         }
