@@ -59,6 +59,8 @@ function onMatchFinished() {}
 
 Features that act per period (laps, foul counters, side switch, end-of-match summary) add their code to these hooks rather than polling the phase.
 
+A half-time side switch changes `getTeamOnSide()` in the view, the only side ↔ team mapping (team colors follow it), from `onMatchPeriodStarted(periodIndex)` for the period that starts, and moves the scores with it.
+
 ## Integration points
 
 | Activity event | Call |
