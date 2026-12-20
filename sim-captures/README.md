@@ -175,3 +175,21 @@ fonts. Labels give the font chosen and the smallest margin to the round edge, le
 (not rendered), Vietnamese only partly. `-before-097b543-after-ab0ed9a-fenix7pro`: the eight languages rendered at both heads.
 `-instinct3solar45mm`: titles fit the 176 px width; the subscreen ring still covers part of them, as on master. `-fr965`: scaled
 layout, unchanged.
+
+## after-master-f16ef07
+
+Re-runs after `master` reached f16ef07 (PR #7, goalie rotation on a conceded goal); a fresh simulator per run.
+
+`pr16-team-colors-*.png`: PR #16 (team colours) at b8b590a (panels drawn out to the edge of round screens; STOP signal bordered in
+the background colour when a team colour is set), and at 9cb840b (the head before that change) where noted.
+`-start-stop-signals-fenix7pro`: red/blue and green/blue, light and dark (colours set locally, never committed): the red STOP ring
+and 68 px square get a 4 px white (light) or black (dark) border; the green start/resume signal is drawn on the dark pre-start
+screen, with no panel; without colours the STOP signal is pixel-identical to master. The simulator shakes the watch image when the
+app vibrates, so some STOP shots are offset by 5 px.
+`-stop-signal-before-9cb840b-after-b8b590a-fenix7pro`: the same STOP shot at both heads (the 9cb840b one re-cropped by 5 px).
+`-round-edge-zoom-before-9cb840b-after-b8b590a-fenix7pro`: ×10 zoom on the outer end of the panels: the white sliver between
+panel and bezel is gone; the only pixels that differ are the outermost ring (within 1 px of the round edge).
+`-fr965`: emptied Blue panel closed along the glass, pause menu, 10-12 with exclusions.
+`-9cb840b-goalie-rotation-contact-fenix7pro`: red/blue with "My team: left score" set locally: a right goal resets the goalie timer
+(07:00) and empties the right panel for the undo window; undoing it restores the timer (06:46) and both panels; a left goal does
+not reset it.
