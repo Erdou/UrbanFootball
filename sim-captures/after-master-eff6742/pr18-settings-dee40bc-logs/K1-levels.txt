@@ -1,0 +1,33 @@
+load
+sleep 3
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 3
+sleep 4
+key enter 3
+key up 1
+key enter 1
+key down 1
+key enter 1
+key enter 1
+shot k1-01-duration
+key esc 1.5
+shot k1-02-after-back-mode
+key esc 1.5
+shot k1-03-after-back-settings
+key up 1
+key enter 1
+key enter 1
+shot k1-04-picker
+key esc 1.5
+shot k1-05-after-back-colors
+key esc 1.5
+shot k1-06-after-back-settings
+key esc 1.5
+shot k1-07-after-back-pause
+key esc 3
+shot k1-08-after-back-match
+sleep 4
+shot k1-09-match-later

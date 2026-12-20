@@ -1,0 +1,33 @@
+load
+sleep 3
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 3
+sleep 4
+key enter 3
+key up 1
+key enter 1
+key down 1
+key enter 1
+key enter 1
+key down 0.5
+key down 0.5
+key enter 1
+shot k3-01-settings-5min
+key esc 1.5
+key down 1
+key enter 3
+sleep 8
+shot k3-02-match-before-back
+key esc 1
+sleep 4
+shot k3-03-after-short-back
+sleep 3
+shot k3-04-before-hold
+hold esc 1.0
+sleep 3
+shot k3-05-after-hold-1s
+sleep 3
+shot k3-06-later

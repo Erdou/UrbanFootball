@@ -416,3 +416,23 @@ from the captures); bottom, real Always-On on the unpatched build with the Scree
 b01-b10 pixel-identical, b11 differs by the "more rows" arrow only, "Einstellungen" is reduced in b12 and b14 only. fenix7pro and
 fr965: b01-b10 pixel-identical, then the arrow, the sixth row and the scrolling.
 `-settings-row-instincte45mm`: the Settings row on the monochrome watch; "Matches" is back at master's size.
+
+## after-master-eff6742
+
+Master eff6742 = PR #17 (a short BACK acts once, on release; a BACK of 0.7 s or more does nothing; the long-BACK goalie menu is gone).
+
+`pr18-settings-dee40bc-*`: PR #18 (pause-menu Settings: Colors and Goalie timer) at dee40bc, its merge of master eff6742. SDK 9.3.0,
+one fresh simulator per run, no error in any app log. All 71 manifest targets compile with master eff6742's warnings, target by
+target. The merge leaves the two source files changed by #17 exactly as on master and touches no source file of the branch; the
+hand-merged files are README, CHANGELOG, usage guide and two agent-os standards.
+`-french-clock-fenix7pro`, `-warm-up-fenix7pro`, `-touch-french-venusq2`: the scenarios of 51f66ae again, unpatched builds; the
+screens are pixel-identical to 51f66ae apart from the clock and the running timers.
+`-pause-menu-walk-vs-master-eff6742-fenix7pro`: branch above, master below: b01-b10 and b17 pixel-identical, then the "more rows"
+arrow, the sixth row and the scrolling.
+`-back-press-contact-french-fenix7pro`: four runs on a build with trace lines only (never committed; scripts and traces in `-logs`).
+K1: from the goalie duration screen, the color list, the Colors screen, Settings and the pause menu, each short BACK goes up exactly
+one screen, and the goalie timer is not reset on the way back to the match. K2: five returns from the pause menu to the match with
+BACK held 0.05, 0.2, 0.35, 0.5 and 0.6 s: the match resumes each time and the goalie timer keeps running (06:50, 06:44, 06:38, 06:32,
+06:26), no reset in the trace. K3: after a new duration (5 min) set from Settings and Resume, one short BACK gives one reset (one
+trace line); BACK held 1 s then does nothing. K4: during the warm-up, Settings then BACK twice returns to the warm-up without
+kick-off; after Settings and Resume, one short BACK gives a single kick-off (one trace line) and no goalie reset after it.

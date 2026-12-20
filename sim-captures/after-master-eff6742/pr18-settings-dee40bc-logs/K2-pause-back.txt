@@ -1,0 +1,39 @@
+load
+sleep 3
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 3
+sleep 5
+shot k2-00-match
+key enter 3
+shot k2-1a-pause
+hold esc 0.05
+sleep 2
+shot k2-1b-after-back-0.05
+sleep 3
+key enter 3
+shot k2-2a-pause
+hold esc 0.2
+sleep 2
+shot k2-2b-after-back-0.2
+sleep 3
+key enter 3
+shot k2-3a-pause
+hold esc 0.35
+sleep 2
+shot k2-3b-after-back-0.35
+sleep 3
+key enter 3
+shot k2-4a-pause
+hold esc 0.5
+sleep 2
+shot k2-4b-after-back-0.5
+sleep 3
+key enter 3
+shot k2-5a-pause
+hold esc 0.6
+sleep 2
+shot k2-5b-after-back-0.6
+sleep 3

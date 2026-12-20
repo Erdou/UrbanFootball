@@ -1,0 +1,30 @@
+load
+sleep 3
+key enter 1
+key enter 1
+key enter 1
+key up 1
+key enter 1
+key enter 3
+sleep 3
+key enter 3
+key up 1
+key enter 1
+shot k4-01-settings
+key esc 1.5
+shot k4-02-pause
+key esc 3
+shot k4-03-warm-up-after-back
+sleep 3
+shot k4-04-warm-up-still
+key enter 3
+key up 1
+key enter 1
+key esc 1.5
+key down 1
+key enter 3
+shot k4-05-warm-up-after-resume
+key esc 3
+shot k4-06-after-kick-off
+sleep 5
+shot k4-07-match-later
