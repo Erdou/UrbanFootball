@@ -1,0 +1,9 @@
+FOUL 30380 periodStarted 1 counts=0-0
+FOUL 37047 pickerOpen action=0 actions=[0, 1, 2]
+FOUL 38843 pickerNext action=1 actions=[0, 1, 2]
+FOUL 42716 pickerOpen action=0 actions=[0, 1, 2]
+FOUL 43381 pickerNext action=1 actions=[0, 1, 2]
+FOUL 47856 pickerOpen action=0 actions=[0, 1, 2]
+FOUL 48479 add R period=1 counts=3-6 limitAlert=true match=3-6 lap=3-6 activity=3-6
+FOUL 48479 limitAlert
+FOUL 53877 goalRecorded R

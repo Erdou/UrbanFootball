@@ -1,0 +1,12 @@
+FOUL 35169 periodStarted 1 counts=0-0
+FOUL 40410 pickerOpen action=0 actions=[0]
+FOUL 41032 add L period=1 counts=1-0 limitAlert=false match=1-0 lap=1-0 activity=1-0
+FOUL 44292 pickerOpen action=0 actions=[0, 2]
+FOUL 44905 add L period=1 counts=2-0 limitAlert=false match=2-0 lap=2-0 activity=2-0
+FOUL 48145 pickerOpen action=0 actions=[0, 2]
+FOUL 48768 add R period=1 counts=2-1 limitAlert=false match=2-1 lap=2-1 activity=2-1
+FOUL 77918 pickerOpen action=0 actions=[0, 2]
+FOUL 78536 add L period=1 counts=3-1 limitAlert=false match=3-1 lap=3-1 activity=3-1
+FOUL 126027 periodStarted 2 counts=0-0
+FOUL 175436 pickerOpen action=0 actions=[0]
+FOUL 176054 add R period=2 counts=0-1 limitAlert=false match=3-2 lap=3-2 activity=3-2

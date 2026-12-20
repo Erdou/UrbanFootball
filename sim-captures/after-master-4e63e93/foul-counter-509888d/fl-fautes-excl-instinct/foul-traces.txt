@@ -1,0 +1,10 @@
+FOUL 30556 periodStarted 1 counts=0-0
+FOUL 36174 pickerOpen action=0 actions=[0, 1]
+FOUL 36984 pickerNext action=1 actions=[0, 1]
+FOUL 37972 pickerNext action=0 actions=[0, 1]
+FOUL 38891 pickerNext action=1 actions=[0, 1]
+FOUL 43266 pickerOpen action=0 actions=[0, 1]
+FOUL 43888 add L period=1 counts=1-0 limitAlert=false match=1-0 lap=1-0 activity=1-0
+FOUL 47111 pickerOpen action=0 actions=[0, 1, 2]
+FOUL 47725 pickerNext action=1 actions=[0, 1, 2]
+FOUL 48335 pickerNext action=2 actions=[0, 1, 2]
