@@ -45,7 +45,7 @@ Give each team a color to see at a glance which team plays on which side: on the
 #### Choosing Colors on the Watch
 
 1. Pause the activity (**START**), then select **Colors**, the last row of the pause menu (one **UP** press from **Resume**), and press **START**, or tap it.
-2. The **Colors** screen shows two rows: **Left** and **Right**, each with the team's color and its name. Press **UP**/**DOWN** to choose a side and **START** to change it, or tap the side.
+2. The **Colors** screen shows two rows: **Left** and **Right**, each with the team's color and its name. Press **UP**/**DOWN** (or swipe up/down) to choose a side and **START** to change it, or tap the side.
 3. The list of colors opens on the team's current color, in the middle of the screen, with the colors before and after it above and below. Press **UP**/**DOWN**, or swipe up/down, to move through the list (it loops: after **Pink** comes **None**). Press **START** to pick the color in the middle, or tap any color shown.
 4. Back on the **Colors** screen, the right side is selected, so setting both teams reads left then right. Press **BACK** (or swipe right) to return to the pause menu.
 

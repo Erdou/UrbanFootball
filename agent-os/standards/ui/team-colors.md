@@ -62,10 +62,12 @@ like every other match screen color; renderers never hard-code them.
 
 - **Colors** is the last row of the pause menu (index 5, color builds only) and opens
   `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
-  and color name. START or a tap opens `UrbanFootballTeamColorPickerView` for that side: the eleven
+  and color name; UP/DOWN or a vertical swipe moves to the other side. START or a tap opens
+  `UrbanFootballTeamColorPickerView` for that side: the eleven
   choices in `TEAM_COLOR_*` order, the current one in the middle, neighbors above and below as whole
-  rows only, looping (UP/DOWN, vertical swipes). START or a tap on any shown color confirms; BACK
-  cancels. After a confirmation the Colors screen comes back with the right side selected. Both views
+  rows only, looping (UP/DOWN, vertical swipes). START or a tap on any shown color confirms (a tap
+  away from the rows, on the title for example, does nothing); BACK cancels. Swipes follow the
+  "Disable touchscreen" setting, like the match list and goal timeline. After a confirmation the Colors screen comes back with the right side selected. Both views
   are created fresh; the App opens them and owns every return (`openTeamColorsView`,
   `openTeamColorPickerView`, `chooseTeamColor`, `returnToTeamColorsFromPicker`,
   `returnToPauseMenuFromTeamColors`).
