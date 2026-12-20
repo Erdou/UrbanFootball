@@ -71,4 +71,15 @@
     <string id="warmUpModeTitle">Uppvärmning?</string>
     <string id="warmUpTitle">Uppvärmning</string>
     <string id="warmUpKickOffHint">BACK: avspark</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Period</string>
+    <string id="matchBreakLabel">Paus</string>
+    <string id="matchFullTimeLabel">Slutsignal</string>
+    <string id="matchModeTitle">Matchtimer</string>
+    <string id="matchDurationTitle">Matchlängd</string>
+    <string id="matchHalfTimeTitle">Två halvlekar</string>
+    <string id="matchBreakDurationTitle">Pausens längd</string>
+    <string id="settingMatchLengthMinutesTitle">Standardmatchlängd (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Varning före periodens slut (min, 0 = av)</string>
 </strings>

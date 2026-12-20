@@ -71,4 +71,15 @@
     <string id="warmUpModeTitle">Розминка?</string>
     <string id="warmUpTitle">Розминка</string>
     <string id="warmUpKickOffHint">BACK: початок матчу</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Період</string>
+    <string id="matchBreakLabel">Перерва</string>
+    <string id="matchFullTimeLabel">Кінець матчу</string>
+    <string id="matchModeTitle">Таймер матчу</string>
+    <string id="matchDurationTitle">Тривалість матчу</string>
+    <string id="matchHalfTimeTitle">Два тайми</string>
+    <string id="matchBreakDurationTitle">Тривалість перерви</string>
+    <string id="settingMatchLengthMinutesTitle">Тривалість матчу за замовчуванням (хв)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Попередження до кінця періоду (хв, 0 = вимк.)</string>
 </strings>

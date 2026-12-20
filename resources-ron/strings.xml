@@ -71,4 +71,15 @@
     <string id="warmUpModeTitle">Încălzire?</string>
     <string id="warmUpTitle">Încălzire</string>
     <string id="warmUpKickOffHint">BACK: lovitura de începere</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Repriză</string>
+    <string id="matchBreakLabel">Pauză</string>
+    <string id="matchFullTimeLabel">Final de meci</string>
+    <string id="matchModeTitle">Cronometru meci</string>
+    <string id="matchDurationTitle">Durata meciului</string>
+    <string id="matchHalfTimeTitle">Două reprize</string>
+    <string id="matchBreakDurationTitle">Durata pauzei</string>
+    <string id="settingMatchLengthMinutesTitle">Durata implicită a meciului (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Avertizare înainte de finalul reprizei (min, 0 = oprit)</string>
 </strings>

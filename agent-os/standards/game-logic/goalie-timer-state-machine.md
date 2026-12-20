@@ -51,21 +51,22 @@ function resetGoalieTimer() {
 
 ## Undoing a goalie cycle
 
-A cycle that a reset replaced is kept as an **offset**: how long it had run when the new one started (`newStart - oldStart` while recording), with its two pre-alert flags. `restoreGoalieCycle(offsetMs, armed, fired)` moves the new start back by that offset (or lowers the paused remaining time), so the old countdown goes on with the time since the reset, overtime and pulses included. The offset stays right across a pause, since resuming rebuilds the start from the remaining time.
+A cycle that a reset replaced is kept as its **elapsed time** when the new one started (`getGoalieElapsedMs(now)` just before `restartGoalieCycle()`), with its two pre-alert flags. `restoreGoalieCycle(offsetMs, armed, fired)` adds it to whatever the new cycle has run since (`setGoalieElapsedMs(now, getGoalieElapsedMs(now) + offsetMs)`), so the old countdown goes on with the time since the reset, overtime and pulses included. It works on the running clock as on a snapshot: an activity pause, the half-time break or full time (match timer freeze, `_goalieFrozenElapsedMs` keeps its millisecond phase), and a period that ends or starts inside the 3-second window.
 
-The offset is only valid while the cycle it points from is still running: every other restart must drop it (`_undo.dropGoalieCycles()` on reconfiguration; new match and kick-off clear every undo record).
+The elapsed time is only valid while the cycle that replaced it is still the current one: every other restart must drop it (`_undo.dropGoalieCycles()` on reconfiguration; new match and kick-off clear every undo record).
 
 ## Manual reset undo
 
 ```monkeyc
-// View: BACK, bottom tap or swipe right during the match
+// View: BACK, bottom tap or swipe right while recording (match, half-time break, full time)
 function resetGoalieTimer() {
-    var startBefore = goalieTimerStart;
+    var now = System.getTimer();
+    var elapsedBefore = getGoalieElapsedMs(now);
     var armed = _goaliePreAlertArmed;
     var fired = _goaliePreAlertFired;
     restartGoalieCycle();
     if (activityStarted && isRecording) {
-        _undo.recordGoalieReset(goalieTimerStart - startBefore, armed, fired, goalieTimerStart + GOALIE_RESET_UNDO_WINDOW_MS);
+        _undo.recordGoalieReset(elapsedBefore, armed, fired, now + GOALIE_RESET_UNDO_WINDOW_MS);
     } else {
         _undo.dropGoalieCycles();
     }
@@ -91,18 +92,23 @@ maybeResetGoalieTimerOnGoal(isLeft);  // -> _view.resetGoalieTimerForConcededGoa
 
 // View: same restart as the manual reset (pre-alert re-armed), plus the replaced cycle for the goal undo
 function resetGoalieTimerForConcededGoal() {
-    var startBeforeGoal = goalieTimerStart;
+    var elapsedBeforeGoal = getGoalieElapsedMs(System.getTimer());
     var armed = _goaliePreAlertArmed;
     var fired = _goaliePreAlertFired;
     restartGoalieCycle();
     _undo.clearGoalieReset();  // an earlier manual reset no longer points at the cycle in progress
-    _undo.setGoalGoalieCycle(goalieTimerStart - startBeforeGoal, armed, fired);
+    _undo.setGoalGoalieCycle(elapsedBeforeGoal, armed, fired);
 }
+
+// Undo (restoreGoalieCycle): the new cycle's elapsed time plus the old one's, applied to whatever
+// state the clock is in now
+setGoalieElapsedMs(now, getGoalieElapsedMs(now) + offsetMs);
 ```
 
 - The automatic restart goes through `restartGoalieCycle()` so it is a new goalie cycle like a manual reset (overtime pulse stops)
-- The goal's cycle lives exactly as long as the goal's undo record; undoing that goal restores the countdown and both pre-alert flags, so a warning already played is not repeated and a warning still due is not lost
-- A manual reset takes the goal's cycle away (the goal undo then keeps the new countdown) and holds it: undoing that reset gives it back to the goal while the goal can still be undone; undoing the goal first chains the two offsets, so undoing the reset afterwards goes back to the cycle from before the goal
+- The goal's cycle lives exactly as long as the goal's undo record; undoing that goal restores the elapsed time of the previous cycle and both pre-alert flags, so a warning already played is not repeated and a warning still due is not lost
+- The cycle is an elapsed time, not a clock reference, because the match timer can freeze or release the goalie clock inside the 3-second window. `getGoalieElapsedMs` / `setGoalieElapsedMs` read and write either the running clock or the frozen snapshot (`_goalieFrozenElapsedMs` with its millisecond phase), never switching between them: a goal in the half-time break or after full time leaves the goalie frozen at the full duration and its undo puts the frozen value back; a goal just before half-time undone in the break restores the half-time value, which the second half resumes from
+- A manual reset takes the goal's cycle away (the goal undo then keeps the new countdown) and holds it: undoing that reset gives it back to the goal while the goal can still be undone; undoing the goal first chains the two elapsed times, so undoing the reset afterwards goes back to the cycle from before the goal
 - A goalie reconfiguration or a new match drops it
 - Score Adjust Mode decrements never touch the goalie timer
 - No effect when the goalie timer is disabled

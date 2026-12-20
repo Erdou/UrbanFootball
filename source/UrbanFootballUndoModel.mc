@@ -27,10 +27,11 @@ enum {
 // keeps it until then.
 //
 // Goalie cycles are stored as offsets, not clock references: the elapsed time of the replaced
-// goalie cycle when the new one started. Undoing moves the new cycle's start back by that offset,
-// which stays right across a pause (resuming rebuilds the start from the remaining time). Any
-// other restart of the goalie cycle (new match, settings, a conceded-goal reset after a manual
-// one) must drop the records that point at the cycle it replaced.
+// goalie cycle when the new one started. Undoing adds that offset to what the new cycle has run
+// since, on the running clock or on a frozen snapshot (activity pause, half-time break, full
+// time), so it stays right whatever the match timer did inside the window. Any other restart of
+// the goalie cycle (new match, settings, a conceded-goal reset after a manual one) must drop the
+// records that point at the cycle it replaced.
 class UrbanFootballUndoModel {
 
     // Team record.

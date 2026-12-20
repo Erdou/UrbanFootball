@@ -5,12 +5,11 @@
 When you launch the app, these configuration screens appear before the main activity screen:
 
 1. **Environment** — Choose **Outdoor** (GPS enabled) or **Indoor** (GPS off).
-2. **Goalie Timer** — Choose **Yes** to enable or **No** to disable. If enabled, pick a duration (1–99 minutes, default 7).
-3. **Warm-up?** — Choose **Yes** to record a warm-up before kick-off (see [Warm-up Phase](#warm-up-phase-optional)), or keep **No** (preselected) to start the match directly.
+2. **Match Timer** — Choose **No** (default) to keep the game time counting up, or **Yes** to count the match down. If enabled, pick the **total** match duration (1–120 minutes, default 90; 1-minute steps up to 10, then 5-minute steps), then answer **Half-time**: **Yes** (default) splits it into two equal halves and asks for the break length, **No** plays it in one go. See [Match Timer](#match-timer).
+3. **Goalie Timer** — Choose **Yes** to enable or **No** to disable. If enabled, pick a duration (1–99 minutes, default 7).
+4. **Warm-up?** — Choose **Yes** to record a warm-up before kick-off (see [Warm-up Phase](#warm-up-phase-optional)), or keep **No** (preselected) to start the match directly.
 
-BACK returns to the previous screen.
-
-Navigate these screens with the **UP/DOWN** buttons to move between options and **START** to confirm. You can also tap an option directly on the touchscreen.
+Navigate these screens with the **UP/DOWN** buttons to move between options and **START** to confirm. You can also tap an option directly on the touchscreen. **BACK** returns to the previous screen.
 
 ---
 
@@ -48,7 +47,7 @@ Set **Left team color** and **Right team color** in Urban Football's app setting
 
 On watches with an AMOLED screen (for example Forerunner 965, 265 and 165, epix, Venu, fēnix 8 AMOLED), the watch can dim the screen into a low-power always-on mode. In that mode Garmin turns the screen off if an app lights up too much of it, so Urban Football switches the pre-start and match screens to a reduced black layout instead:
 
-- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey;
+- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey; with the [match timer](#match-timer) on, its line (period, break or full time, with the time left) replaces the game time, before kickoff too;
 - the goalie timer turns red in overtime;
 - running temporary exclusions, as small red countdowns under each team's score (the exclusion picker is not shown);
 - the time of day, if **Show time of day** is enabled.
@@ -72,6 +71,8 @@ With **Yes**:
 
 1. Press **START** on the pre-start screen. Recording begins (GPS, heart rate) and the **Warm-up** screen shows your heart rate and how long you have been warming up. The game clock and goalie timer do not run, the score cannot change, and no exclusion can be started.
 2. Short-press **BACK** to kick off. A green arc next to the BACK button reminds you. The match starts from 00:00 with the usual start cue, exactly as if you had pressed START without a warm-up.
+
+With the [match timer](#match-timer) on, its countdown starts at this kick-off, not when the warm-up starts: the warm-up never eats into the first half.
 
 | Action during the warm-up | How |
 |---|---|
@@ -164,7 +165,7 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 - Up to **2 exclusions per team** run at the same time. A third one is refused with a double short buzz.
 - An exclusion started by mistake can be [undone](#undo) for 3 seconds: press the same team's button again (or tap the same half). Its countdown is gray meanwhile.
 - When an exclusion ends, the watch gives **three long buzzes**. Exclusions ending at nearly the same time are announced one after the other, and goalie overtime pulses wait until the alert is over.
-- Exclusions pause with the activity (like the goalie timer) and resume when you resume it. Saving or discarding the activity clears them, and so does starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
+- Exclusions pause with the activity (like the goalie timer) and resume when you resume it. With the match timer on, they also stop during the half-time break and after full time. Saving or discarding the activity clears them, and so does starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 - While the picker is open, **START does not pause**; press it again once the picker is closed.
 - Holding DOWN is not used: on fenix, epix and Forerunner watches it opens the watch's own music controls.
 - Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10): hold the bottom button (Score Adjust Mode, where available), press the top button, then tap the team's half; or hold the screen, then tap. Exclusions are not available there when the touchscreen is disabled.
@@ -186,6 +187,7 @@ To review it, pause the activity and choose **Goals** in the pause menu:
 
 - One row per goal, oldest first. The **centre column** is the score after that goal; the **minute** sits on the side that scored (left team on the left, as on the match screen), and the scorer's number is brighter.
 - Minutes follow the football convention: the minute being played, so a goal at **12:03** on the game clock is shown as **13'**.
+- With the [match timer](#match-timer) on, minutes count the time played in the match, half-time break excluded: a goal 1:30 into the second half of a 2 × 45 match is **47'**. A goal entered during the break or after full time gets the last minute of the half or of the match (**45'**, **90'**).
 - Scroll with **UP/DOWN** or by **swiping up/down**: each step moves one page and keeps the last row of the previous page on screen. A bar on the right edge shows where you are in a long list.
 - Press **BACK** or **START** (or swipe right) to go back to the pause menu.
 
@@ -196,6 +198,46 @@ The timeline always matches the score:
 - A goal added later as a correction (a normal +1 after the undo window) is stamped with the time it was entered.
 
 The timeline belongs to the match being played: its minutes count from that match's kick-off, and starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)) empties it.
+
+---
+
+## Match Timer
+
+By default the game time counts up from kick-off, exactly as before. To count the match down instead, answer **Yes** to **Match timer** during setup:
+
+- **Match duration** is the total length of the match, 1–120 minutes: UP/DOWN (or + / −) move by 1 minute up to 10, then by 5 minutes. It starts at 90, or at **Default match length** from the app settings.
+- **Half-time: Yes** splits it into two equal halves (90 → 2 × 45:00, 45 → 2 × 22:30), then **Break duration** sets the half-time break (1–30 minutes): 15 minutes for a 90-minute match, in proportion otherwise (match length ÷ 6, rounded to the nearest minute: 60 → 10, 45 → 8, 30 → 5), at least 1 minute. **No** plays a single period of the full length.
+
+Your answers are kept while the app stays open (going back through setup shows them again) and reset to the defaults the next time it starts. If you go back and change the match duration, the proposed break follows it, unless you had set a different break yourself.
+
+Two options live in Urban Football's app settings in Connect IQ (Garmin Connect app or Garmin Express):
+
+| Setting | Values | Default |
+|---|---|---|
+| **Default match length (min)** | 1–120 | 90 |
+| **Warning before period end (min, 0 = off)** | 0–10 | 2 |
+
+With the match timer on, the game time line counts down instead:
+
+- Before kick-off, the pre-start screen shows the first half, e.g. **Period 1/2: 45:00** (just **Game: 90:00** without half-time).
+- **START** kicks off the first half.
+- During the break the line shows **Break** and the time left; the second half starts on its own when the break ends.
+- When the last period reaches zero the line shows **Full time**. The activity keeps recording and scores can still be changed until you pause and save.
+
+The match timer does not depend on the goalie timer: resetting or reconfiguring the goalie timer never touches it. The goalie timer, however, stops with the ball: it is frozen during the half-time break and after full time (no early warning or overtime pulse then), and runs again when the second half kicks off. Pausing the activity pauses the match timer (half or break), and resuming continues it where it stopped. Settings changed during a match apply to the next match.
+
+Temporary exclusions stop counting during the half-time break and after full time: the rest of an exclusion is served at the start of the second half, as with temporary dismissals in the laws of the game.
+
+### Match Alerts
+
+| Moment | Vibration |
+|---|---|
+| Warning before the end of a period | 2 short pulses |
+| End of the first half (break starts) | 3 pulses |
+| Second half starts (end of break) | 1 long pulse |
+| Full time | 5 pulses |
+
+Match alerts take priority over goalie overtime pulses: the goalie pulses pause while a match alert plays, then carry on.
 
 ---
 
@@ -239,6 +281,7 @@ A common rule between friends: the team that concedes a goal changes goalie. To 
 - Goals scored by your own team leave the goalie timer alone.
 - Undoing the goal within the 3-second undo window also puts the goalie timer back where it was. If you reset the timer by hand after the goal, that reset is kept; undoing that reset too goes back to the countdown from before the goal.
 - The early warning follows the goalie timer: it is re-armed when the goal restarts the timer, and undoing the goal brings its state back, so a warning you already felt does not repeat and a warning still to come is not lost.
+- With the [match timer](#match-timer) on, a goal your team concedes during the half-time break or after full time also restarts the goalie timer, which then shows the full duration and stays still until the second half kicks off. Undoing it puts back the time shown before, still stopped. If a goal comes just before the end of the first half and you undo it during the break, the goalie timer goes back to the time it had at half-time and continues from there in the second half.
 - Lowering a score in Score Adjust Mode does not change the goalie timer.
 - The setting has no effect when the goalie timer is turned off.
 
@@ -296,7 +339,7 @@ Play several matches in a row without stopping the recording: each match keeps i
 3. The match list opens. Press **START**, or tap the green **+** next to it.
 4. The **New match?** screen asks for confirmation. Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
 
-The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. Running temporary exclusions are cleared, without their end-of-exclusion buzz, and the [goal timeline](#goal-timeline) starts empty. The match you just finished is closed with its score.
+The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. With the match timer on, it starts again from the first half with the same duration, half-time and break. Running temporary exclusions are cleared, without their end-of-exclusion buzz, and the [goal timeline](#goal-timeline) starts empty. The match you just finished is closed with its score.
 
 Start the new match when it kicks off: until then, stay on the pause menu (the activity stays paused) or keep the previous match running.
 
@@ -332,5 +375,5 @@ For the full Garmin store listing with features and controls, see the [Store Lis
 
 - Touchscreen input can be disabled in the app settings if you prefer buttons only.
 - Button-triggered scores give a short vibration; screen taps do not.
-- The goalie timer pauses automatically when the activity is paused and resumes when you continue.
+- The goalie timer pauses automatically when the activity is paused and resumes when you continue. The match timer does the same.
 - Maximum score per side is 99 in each match.

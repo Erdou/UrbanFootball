@@ -12,8 +12,9 @@ A simple boolean flag (`_goalieSettingsReturnToMain`) determines where back navi
 
 ```
 Initial setup:
-  Environment → Goalie Mode → Goalie Duration → Warm-up? → Main Activity
-  (back returns to previous config screen; finishGoalieSettings() leads on to Warm-up?)
+  Environment → Match Timer → [Match Duration → Half-time → [Break Duration] →] Goalie Mode → Goalie Duration → Warm-up? → Main Activity
+  (back returns to previous config screen; the match screens only appear when Match Timer is Yes,
+   Break Duration only when Half-time is Yes; finishGoalieSettings() leads on to Warm-up?)
 
 In-activity settings (from the pause menu; no longer a long BACK press, which the app never uses):
   Main Activity → Goalie Mode → Goalie Duration → Main Activity
@@ -25,7 +26,7 @@ In-activity settings (from the pause menu; no longer a long BACK press, which th
 ```monkeyc
 var _goalieSettingsReturnToMain = false;
 
-// From initial setup: back goes to environment
+// From initial setup: back goes to the previous setup question
 function openGoalieModeView(showCancelOption) {
     _goalieSettingsReturnToMain = showCancelOption == true;
     // ...
@@ -35,8 +36,12 @@ function openGoalieModeView(showCancelOption) {
 function handleBackFromGoalieMode() {
     if (_goalieSettingsReturnToMain) {
         openMainViewPreservingGoalieTimer();  // Return to game
+    } else if (!_matchTimerEnabled) {
+        openMatchModeView();  // Previous setup question
+    } else if (_matchHalfTimeEnabled) {
+        openBreakDurationView();
     } else {
-        openEnvironmentView();  // Restart config flow
+        openHalfTimeView();
     }
 }
 ```
