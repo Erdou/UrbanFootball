@@ -37,4 +37,4 @@ Real usable width left of the ring on the title rows: 88 px on the 45 mm models 
 ## Not verified
 
 Real watches (fonts, the physical ring of an Instinct), Arabic, Hebrew and Vietnamese rendering, the other
-64 targets beyond compilation.
+63 targets beyond compilation.
