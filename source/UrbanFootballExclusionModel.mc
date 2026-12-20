@@ -5,6 +5,8 @@ import Toybox.Lang;
 // Interface for the coordinator (the activity view) and for future features:
 // - add(isLeft, durationMs, nowMs): start one exclusion; false when the team already has MAX_PER_SIDE.
 // - canAdd(isLeft), count(isLeft), size().
+// - getLastAddedId(): identifier of the exclusion the latest successful add() started (null after clear()).
+// - remove(id): drop that exclusion if it is still running; returns its side or null.
 // - removeLast(): drop the most recently started exclusion still running; returns its side or null.
 // - pauseAll(nowMs) / resumeAll(nowMs) / isPaused(): freeze or restart every countdown at once.
 // - list(isLeft, nowMs): remaining milliseconds of one team's exclusions, soonest first.
@@ -22,11 +24,17 @@ class UrbanFootballExclusionModel {
 
     var _sides as Array<Boolean>;
     var _endsAt as Array<Number>;
+    // Identifier of each running exclusion, so an undo removes that exclusion and no other, even
+    // after others ended. Identifiers are never reused, not even after clear().
+    var _ids as Array<Number>;
+    var _nextId as Number = 1;
+    var _lastAddedId as Number or Null = null;
     var _pausedAt as Number or Null = null;
 
     function initialize() {
         _sides = [] as Array<Boolean>;
         _endsAt = [] as Array<Number>;
+        _ids = [] as Array<Number>;
     }
 
     function getReference(nowMs as Number) as Number {
@@ -61,7 +69,29 @@ class UrbanFootballExclusionModel {
 
         _sides.add(isLeft);
         _endsAt.add(getReference(nowMs) + durationMs);
+        _ids.add(_nextId);
+        _lastAddedId = _nextId;
+        _nextId += 1;
         return true;
+    }
+
+    function getLastAddedId() as Number or Null {
+        return _lastAddedId;
+    }
+
+    function remove(id as Number or Null) as Boolean or Null {
+        if (id == null) {
+            return null;
+        }
+
+        for (var i = 0; i < _ids.size(); i += 1) {
+            if (_ids[i] == id) {
+                var side = _sides[i];
+                removeAt(i);
+                return side;
+            }
+        }
+        return null;
     }
 
     function removeLast() as Boolean or Null {
@@ -71,9 +101,15 @@ class UrbanFootballExclusionModel {
         }
 
         var side = _sides[total - 1];
-        _sides = _sides.slice(0, total - 1);
-        _endsAt = _endsAt.slice(0, total - 1);
+        removeAt(total - 1);
         return side;
+    }
+
+    function removeAt(index as Number) as Void {
+        var total = _sides.size();
+        _sides = _sides.slice(0, index).addAll(_sides.slice(index + 1, total));
+        _endsAt = _endsAt.slice(0, index).addAll(_endsAt.slice(index + 1, total));
+        _ids = _ids.slice(0, index).addAll(_ids.slice(index + 1, total));
     }
 
     function isPaused() as Boolean {
@@ -128,6 +164,7 @@ class UrbanFootballExclusionModel {
         var reference = getReference(nowMs);
         var keptSides = [] as Array<Boolean>;
         var keptEndsAt = [] as Array<Number>;
+        var keptIds = [] as Array<Number>;
         var ended = 0;
         for (var i = 0; i < _sides.size(); i += 1) {
             if (_endsAt[i] - reference <= 0) {
@@ -135,12 +172,14 @@ class UrbanFootballExclusionModel {
             } else {
                 keptSides.add(_sides[i]);
                 keptEndsAt.add(_endsAt[i]);
+                keptIds.add(_ids[i]);
             }
         }
 
         if (ended > 0) {
             _sides = keptSides;
             _endsAt = keptEndsAt;
+            _ids = keptIds;
         }
         return ended;
     }
@@ -148,6 +187,8 @@ class UrbanFootballExclusionModel {
     function clear() as Void {
         _sides = [] as Array<Boolean>;
         _endsAt = [] as Array<Number>;
+        _ids = [] as Array<Number>;
+        _lastAddedId = null;
         _pausedAt = null;
     }
 }
