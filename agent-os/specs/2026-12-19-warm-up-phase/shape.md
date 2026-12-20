@@ -18,7 +18,7 @@ change. One explicit press kicks off: it closes the warm-up lap in the FIT file 
 - **Kick-off: short press on the physical BACK key.** START keeps its job everywhere (pause menu), BACK
   is the only other key on every supported watch (two-button Venu/vívoactive, Instinct without touch),
   and it is Garmin's LAP key. Swipes (`onBack` on touch watches) and taps are ignored during the
-  warm-up so a wrist or ball contact cannot kick off. Long-press BACK still opens the goalie settings.
+  warm-up so a wrist or ball contact cannot kick off. Long-press BACK still opens the goalie settings (later removed: the app never uses a BACK hold, see ui/input-state-machine).
 - **State:** `activityStarted` keeps meaning "match kicked off", so the existing guards (scoring, goalie
   timer, game clock) already keep the warm-up idle. The view adds `_warmUpActive` and
   `_kickOffTimerMs`; the game clock is the session timer minus the timer value at kick-off.

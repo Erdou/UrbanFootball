@@ -16,8 +16,11 @@
 - **Team colors** — choose a **Left team color** and a **Right team color** in app settings (**None** by default, ten colors) to color each team's half of the score area on the match screen, in both themes. The score stays black or white for contrast, and a score in the undo window, Score Adjust Mode or the exclusion picker keeps its usual gray or orange. With **None** the screen looks exactly as before. Not available on monochrome Instinct watches.
 - **Optional warm-up phase** — answer **Yes** to the new **Warm-up?** question at the end of the setup on the watch: START then begins recording (GPS, heart rate) without starting the match, and a short press on **BACK** kicks off. The warm-up is saved as its own lap, so the match lap in Garmin Connect only covers the match. **No** is preselected; with it, START kicks off directly as before.
 
+### Changed
+- **Holding BACK no longer opens the goalie timer settings** — on some watches (fēnix 7 Pro) the watch itself uses a BACK hold to show its glances, so Urban Football no longer uses a long BACK press at all: a BACK hold that reaches the app does nothing, during the match and the warm-up. The goalie timer settings are reached from the pause menu (**Settings** → **Goalie**).
+
 ### Fixed
-- **BACK no longer resets the goalie timer by mistake** — leaving Score Adjust Mode with BACK, and coming back to the match from the goalie timer settings or the pause menu with BACK, could also restart the goalie countdown. Only a short BACK press on the match screen itself resets it now; a long press still opens the goalie timer settings without resetting it.
+- **BACK no longer resets the goalie timer by mistake** — leaving Score Adjust Mode with BACK, and coming back to the match from the goalie timer settings or the pause menu with BACK, could also restart the goalie countdown. Only a short BACK press on the match screen itself resets it now.
 - **Score Adjust Mode stays open on Venu 2-style watches** — on two-button watches where holding the bottom button opens Score Adjust Mode, releasing that same button no longer closes it straight away.
 
 ## [1.0.2] - 2026-04-06
