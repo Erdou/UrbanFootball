@@ -1,0 +1,22 @@
+load
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot o1-avant-match
+key enter 2
+sleep 3
+shot o2-en-jeu
+hold enter 1.2
+sleep 0.5
+shot o3-arrete
+key up 1
+shot o4-but
+hold enter 1.2
+sleep 1
+shot o5-relance

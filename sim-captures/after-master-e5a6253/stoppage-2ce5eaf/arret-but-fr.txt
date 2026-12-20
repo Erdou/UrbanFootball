@@ -1,0 +1,22 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 2
+sleep 3
+shot f1-en-jeu
+hold enter 1.2
+sleep 0.5
+shot f2-arrete
+key up 1
+shot f3-but-pendant-arret
+sleep 4
+shot f4-toujours-fige
+hold enter 1.2
+sleep 2
+shot f5-relance

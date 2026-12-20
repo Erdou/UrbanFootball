@@ -1,0 +1,4 @@
+st4-B prg 71 compared 71 differ [] errors [] [(" String id 'fitScoreUnitLabel' has an empty string", 71), (" The launcher icon (40x40) isn't compatible with t", 54)]
+lp3-B prg 71 compared 71 differ [] errors [] [(" String id 'fitScoreUnitLabel' has an empty string", 71), (" The launcher icon (40x40) isn't compatible with t", 54)]
+st3-B prg 34 compared 35 differ [] errors [] [(" String id 'fitScoreUnitLabel' has an empty string", 35), (" The launcher icon (40x40) isn't compatible with t", 23)]
+me5a-sdk930 prg 40 compared 41 differ [] errors [] [(" String id 'fitScoreUnitLabel' has an empty string", 41), (" The launcher icon (40x40) isn't compatible with t", 27)]

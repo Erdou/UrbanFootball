@@ -1,0 +1,23 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot p1-avant-match
+key esc 1
+shot p2-question-echauffement
+key enter 1
+shot p3-avant-match-de-nouveau
+key enter 2
+sleep 3
+shot p4-en-jeu
+hold enter 1.2
+sleep 0.5
+shot p5-arrete
+hold enter 1.2
+sleep 1
+shot p6-relance

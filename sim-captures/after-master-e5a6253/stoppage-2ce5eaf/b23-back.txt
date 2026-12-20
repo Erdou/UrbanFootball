@@ -1,0 +1,25 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot q1-avant-match
+key esc 1
+shot q2-echauffement
+key enter 1
+shot q3-avant-match
+hold esc 1.0
+sleep 1
+shot q4-apres-maintien-back
+key enter 2
+sleep 4
+shot q5-match
+key esc 0.8
+shot q6-reset-gris
+key esc 0.8
+shot q7-annule
+sleep 4
+key esc 0.8
+shot q8-nouveau-reset

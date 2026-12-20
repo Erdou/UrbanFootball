@@ -1,0 +1,17 @@
+load
+key enter 1
+key up 1
+key enter 1
+shot o1-duree
+key enter 1
+shot o2-mi-temps
+key enter 1
+shot o3-pause
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot o4-avant-match
+key enter 2
+sleep 3
+shot o5-en-jeu

@@ -1,0 +1,33 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 2
+sleep 3
+hold enter 1.2
+sleep 0.5
+shot r1-arrete
+key enter 2
+key up 1
+key enter 1
+key down 1
+shot r2-reglages
+key enter 1
+key enter 1
+key down 0.5
+key down 0.5
+shot r3-duree-5
+key enter 1
+key esc 1
+key esc 2
+shot r4-repris-arrete
+sleep 3
+shot r5-toujours-fige
+hold enter 1.2
+sleep 2
+shot r6-relance

@@ -1,0 +1,23 @@
+BUTTONS inputButtons=143 startHold=true
+TICK t=32842 ph=1 el=894 stopped=false stopMs=0 rec=true gk=894 gkUndo=false exL=[] exR=[] played=894
+TICK t=33842 ph=1 el=1894 stopped=false stopMs=0 rec=true gk=1894 gkUndo=false exL=[] exR=[] played=1894
+TICK t=34845 ph=1 el=2897 stopped=false stopMs=0 rec=true gk=2897 gkUndo=false exL=[] exR=[] played=2897
+TICK t=35842 ph=1 el=3894 stopped=false stopMs=0 rec=true gk=3894 gkUndo=false exL=[] exR=[] played=3894
+TICK t=36842 ph=1 el=4894 stopped=false stopMs=0 rec=true gk=4894 gkUndo=false exL=[] exR=[] played=4894
+TICK t=37845 ph=1 el=5897 stopped=false stopMs=0 rec=true gk=5897 gkUndo=false exL=[] exR=[] played=5897
+START THRESHOLD t=37899
+STOP t=37899 ph=1 el=5951 stopped=true stopMs=0 rec=true gk=5951 gkUndo=false exL=[] exR=[] played=5951
+START REL held=1214 acted=true
+TICK t=38842 ph=1 el=5951 stopped=true stopMs=943 rec=true gk=5951 gkUndo=false exL=[] exR=[] played=5951
+TICK t=39845 ph=1 el=5951 stopped=true stopMs=1946 rec=true gk=5951 gkUndo=false exL=[] exR=[] played=5951
+TICK t=40842 ph=1 el=5951 stopped=true stopMs=2943 rec=true gk=5951 gkUndo=false exL=[] exR=[] played=5951
+TICK t=41845 ph=1 el=5951 stopped=true stopMs=3946 rec=true gk=5951 gkUndo=false exL=[] exR=[] played=5951
+TICK t=42842 ph=1 el=5951 stopped=true stopMs=4943 rec=true gk=5951 gkUndo=false exL=[] exR=[] played=5951
+TICK t=43845 ph=1 el=5951 stopped=true stopMs=5946 rec=true gk=5951 gkUndo=false exL=[] exR=[] played=5951
+TICK t=44842 ph=1 el=5951 stopped=true stopMs=6943 rec=true gk=5951 gkUndo=false exL=[] exR=[] played=5951
+START THRESHOLD t=45385
+RESTART t=45385 ph=1 el=5951 stopped=false stopMs=7486 rec=true gk=5951 gkUndo=false exL=[] exR=[] played=5951
+TICK t=45843 ph=1 el=6409 stopped=false stopMs=7486 rec=true gk=6409 gkUndo=false exL=[] exR=[] played=6409
+START REL held=1207 acted=true
+TICK t=46843 ph=1 el=7409 stopped=false stopMs=7486 rec=true gk=7409 gkUndo=false exL=[] exR=[] played=7409
+TICK t=47843 ph=1 el=8409 stopped=false stopMs=7486 rec=true gk=8409 gkUndo=false exL=[] exR=[] played=8409

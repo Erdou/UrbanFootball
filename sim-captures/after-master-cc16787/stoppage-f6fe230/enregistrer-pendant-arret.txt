@@ -1,0 +1,30 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 2
+sleep 5
+hold enter 1.2
+sleep 0.5
+shot s1-arrete
+sleep 6
+key enter 2
+key down 1
+key enter 1
+shot s2-enregistrer-recap
+key esc 1
+key esc 2
+shot s3-repris-toujours-arrete
+hold enter 1.2
+sleep 4
+key enter 2
+key down 1
+key enter 1
+shot s4-enregistrer-apres-relance
+key esc 1
+key esc 2

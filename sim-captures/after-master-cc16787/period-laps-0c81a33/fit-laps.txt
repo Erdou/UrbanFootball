@@ -1,0 +1,7 @@
+== lp3-s1-recap (1 fit)
+   T1 timer=  15.1 elapsed=  15.1 score=0/0 (manual)
+   T2 timer=  30.5 elapsed=  30.5 score=2/1 (manual)
+   T3 timer=  20.0 elapsed=  20.0 score=2/2 (manual)
+   T4 timer=  30.0 elapsed=  30.0 score=3/2 (manual)
+   T5 timer=   5.5 elapsed=   5.5 score=3/2 (session_end)
+   session timer=101.2 elapsed=101.2 num_laps=5 score=3/2
