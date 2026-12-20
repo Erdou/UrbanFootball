@@ -17,6 +17,8 @@ class UrbanFootballMainScreenRenderer {
     const SCORE_TO_GAME_TIME_GAP = 15;
     const GAME_TIME_TO_GOALIE_GAP = 7;
     const BOTTOM_MARGIN = 24;
+    // Stopped match clock: room on each side of the text inside its band (260 px reference).
+    const STOPPED_BAND_PAD_X = 6;
 
     // Free space kept between the team color panels and the line below the score.
     const TEAM_PANEL_BOTTOM_CLEARANCE = 2;
@@ -206,7 +208,8 @@ class UrbanFootballMainScreenRenderer {
         activityStarted,
         clockTop,
         exclusionRows as Array<Array<String>> or Null,
-        teamColors as Array<Number> or Null
+        teamColors as Array<Number> or Null,
+        clockStopped as Boolean
     ) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
@@ -346,7 +349,9 @@ class UrbanFootballMainScreenRenderer {
         }
 
         dc.setColor(palette.secondaryText, Graphics.COLOR_TRANSPARENT);
-        if (exclusionRows != null && !UrbanFootballLayout.isScaled(height)) {
+        if (clockStopped) {
+            drawStoppedClockLine(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height, palette);
+        } else if (exclusionRows != null && !UrbanFootballLayout.isScaled(height)) {
             // The exclusion prompt and reminder can be wider than a game time, and fixed layouts never shrink text.
             _exclusionRenderer.drawFittedLine(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
         } else {
@@ -406,6 +411,25 @@ class UrbanFootballMainScreenRenderer {
             dc.setColor(palette.pausedDot, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(pausedDotX, pausedDotY, statusDotRadius);
         }
+    }
+
+    // The match clock line during a stoppage, on a filled band that reads at a glance. Same slot as the
+    // game line; the font steps down only when the text and its band would be cut by the round edge.
+    function drawStoppedClockLine(dc, centerX, y, font, text, width, height, palette) as Void {
+        var slotHeight = dc.getFontHeight(font);
+        var pad = UrbanFootballLayout.scaleX(STOPPED_BAND_PAD_X, width, height);
+        var maxWidth = UrbanFootballLayout.getVisibleLineWidth(width, height, y, slotHeight) - (2 * pad);
+        var drawFont = font;
+        while (drawFont != Graphics.FONT_XTINY && dc.getTextWidthInPixels(text, drawFont) > maxWidth) {
+            drawFont = UrbanFootballLayout.getSmallerFont(drawFont);
+        }
+        var fontHeight = dc.getFontHeight(drawFont);
+        var drawY = y + ((slotHeight - fontHeight) / 2);
+        var textWidth = dc.getTextWidthInPixels(text, drawFont);
+        dc.setColor(palette.clockStoppedFill, Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(centerX - (textWidth / 2) - pad, drawY, textWidth + (2 * pad), fontHeight, fontHeight / 4);
+        dc.setColor(palette.clockStoppedText, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(centerX, drawY, drawFont, text, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     // outlined: team color panels are on screen; a background-colored border keeps the red stop signal

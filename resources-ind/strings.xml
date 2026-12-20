@@ -76,6 +76,7 @@
     <string id="matchPeriodLabel">Babak</string>
     <string id="matchBreakLabel">Jeda</string>
     <string id="matchFullTimeLabel">Laga selesai</string>
+    <string id="matchStoppedLabel">Berhenti</string>
     <string id="matchModeTitle">Timer pertandingan</string>
     <string id="matchDurationTitle">Durasi pertandingan</string>
     <string id="matchHalfTimeTitle">Dua babak</string>

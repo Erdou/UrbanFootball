@@ -76,6 +76,7 @@
     <string id="matchPeriodLabel">Časť</string>
     <string id="matchBreakLabel">Prestávka</string>
     <string id="matchFullTimeLabel">Koniec zápasu</string>
+    <string id="matchStoppedLabel">Zastavené</string>
     <string id="matchModeTitle">Časovač zápasu</string>
     <string id="matchDurationTitle">Dĺžka zápasu</string>
     <string id="matchHalfTimeTitle">Dva polčasy</string>

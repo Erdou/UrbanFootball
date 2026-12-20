@@ -76,6 +76,7 @@
     <string id="matchPeriodLabel">الفترة</string>
     <string id="matchBreakLabel">استراحة</string>
     <string id="matchFullTimeLabel">نهاية المباراة</string>
+    <string id="matchStoppedLabel">توقف</string>
     <string id="matchModeTitle">مؤقت المباراة</string>
     <string id="matchDurationTitle">مدة المباراة</string>
     <string id="matchHalfTimeTitle">شوطان</string>

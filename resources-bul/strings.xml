@@ -76,6 +76,7 @@
     <string id="matchPeriodLabel">Период</string>
     <string id="matchBreakLabel">Почивка</string>
     <string id="matchFullTimeLabel">Край на мача</string>
+    <string id="matchStoppedLabel">Спиране</string>
     <string id="matchModeTitle">Таймер за мача</string>
     <string id="matchDurationTitle">Продължителност на мача</string>
     <string id="matchHalfTimeTitle">Полувреме</string>

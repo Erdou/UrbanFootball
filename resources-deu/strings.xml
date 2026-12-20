@@ -76,6 +76,7 @@
     <string id="matchPeriodLabel">Abschnitt</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Spielende</string>
+    <string id="matchStoppedLabel">Gestoppt</string>
     <string id="matchModeTitle">Spiel-Timer</string>
     <string id="matchDurationTitle">Spieldauer</string>
     <string id="matchHalfTimeTitle">Halbzeit</string>

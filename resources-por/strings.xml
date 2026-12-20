@@ -76,6 +76,7 @@
     <string id="matchPeriodLabel">Período</string>
     <string id="matchBreakLabel">Intervalo</string>
     <string id="matchFullTimeLabel">Fim de jogo</string>
+    <string id="matchStoppedLabel">Parado</string>
     <string id="matchModeTitle">Cronômetro da partida</string>
     <string id="matchDurationTitle">Duração da partida</string>
     <string id="matchHalfTimeTitle">Dois tempos</string>

@@ -76,6 +76,7 @@
     <string id="matchPeriodLabel">Del</string>
     <string id="matchBreakLabel">Odmor</string>
     <string id="matchFullTimeLabel">Konec tekme</string>
+    <string id="matchStoppedLabel">Ustavljeno</string>
     <string id="matchModeTitle">Časovnik tekme</string>
     <string id="matchDurationTitle">Trajanje tekme</string>
     <string id="matchHalfTimeTitle">Dva polčasa</string>

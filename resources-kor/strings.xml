@@ -76,6 +76,7 @@
     <string id="matchPeriodLabel">피리어드</string>
     <string id="matchBreakLabel">휴식</string>
     <string id="matchFullTimeLabel">경기 종료</string>
+    <string id="matchStoppedLabel">정지</string>
     <string id="matchModeTitle">경기 타이머</string>
     <string id="matchDurationTitle">경기 시간</string>
     <string id="matchHalfTimeTitle">하프타임</string>

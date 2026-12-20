@@ -76,6 +76,7 @@
     <string id="matchPeriodLabel">Periode</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Slutfløjt</string>
+    <string id="matchStoppedLabel">Stoppet</string>
     <string id="matchModeTitle">Kamptimer</string>
     <string id="matchDurationTitle">Kampens længde</string>
     <string id="matchHalfTimeTitle">Halvleg</string>

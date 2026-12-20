@@ -76,6 +76,7 @@
     <string id="matchPeriodLabel">Repriză</string>
     <string id="matchBreakLabel">Pauză</string>
     <string id="matchFullTimeLabel">Final de meci</string>
+    <string id="matchStoppedLabel">Oprit</string>
     <string id="matchModeTitle">Cronometru meci</string>
     <string id="matchDurationTitle">Durata meciului</string>
     <string id="matchHalfTimeTitle">Două reprize</string>

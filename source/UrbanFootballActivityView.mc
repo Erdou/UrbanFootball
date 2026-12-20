@@ -82,6 +82,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _matchPeriodLabel = null;
     var _matchBreakLabel = null;
     var _matchFullTimeLabel = null;
+    var _matchStoppedLabel = null;
     var _startAnimationUntil = null;
     var _pauseAnimationUntil = null;
     var _lastGoalieAlertAt = null;
@@ -152,6 +153,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         _matchPeriodLabel = WatchUi.loadResource(Rez.Strings.matchPeriodLabel);
         _matchBreakLabel = WatchUi.loadResource(Rez.Strings.matchBreakLabel);
         _matchFullTimeLabel = WatchUi.loadResource(Rez.Strings.matchFullTimeLabel);
+        _matchStoppedLabel = WatchUi.loadResource(Rez.Strings.matchStoppedLabel);
         _matchTimer = new UrbanFootballMatchTimer();
 
         _heartRateRenderer = new UrbanFootballHeartRateRenderer();
@@ -387,6 +389,9 @@ class UrbanFootballActivityView extends WatchUi.View {
         var label = _gameTimeLabel;
         if (phase == UrbanFootballMatch.PHASE_BREAK) {
             label = _matchBreakLabel;
+        } else if (_matchTimer.isClockStopped()) {
+            // Stoppage: the label says the time is stopped, the time stays where it stopped.
+            label = _matchStoppedLabel;
         } else if (_matchTimer.getPeriodCount() > 1) {
             var periodIndex = _matchTimer.getPeriodIndex();
             if (periodIndex < 1) {
@@ -1356,7 +1361,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             showGoalieLine,
             formatGoalieLine(formatGoalieTime(remainingSeconds)),
             remainingSeconds < 0,
-            clockText
+            clockText,
+            gameTimeText != null && !_warmUpActive && isMatchClockStopped()
         );
     }
 
@@ -1406,6 +1412,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             if (gameTimeText == null) {
                 gameTimeText = formatGameLine(formatGameTime(activityInfo));
             }
+            // A stopped match clock is drawn on a band; a prompt in its place (exclusions) is not.
+            var gameLineStopped = isMatchClockStopped();
             var toggleLeftScore = isScoreAdjustModeLeftSide();
             var toggleRightScore = isScoreAdjustModeRightSide();
             var exclusionRows = null;
@@ -1418,11 +1426,13 @@ class UrbanFootballActivityView extends WatchUi.View {
                 if (isExclusionPickerActive()) {
                     // Teams that can still take an exclusion are highlighted; the prompt replaces the game line.
                     gameTimeText = formatExclusionPickerLine(app.getExclusionDurationMs());
+                    gameLineStopped = false;
                     toggleLeftScore = _exclusions.canAdd(true);
                     toggleRightScore = _exclusions.canAdd(false);
                 } else if (isScoreAdjustModeActive() && _exclusionScoreAdjustHint != null) {
                     // Reminder: in Score Adjust Mode, START opens the exclusion picker.
                     gameTimeText = _exclusionScoreAdjustHint;
+                    gameLineStopped = false;
                 }
             }
             _mainScreenRenderer.drawScreen(
@@ -1447,7 +1457,8 @@ class UrbanFootballActivityView extends WatchUi.View {
                 activityStarted,
                 clockTop,
                 exclusionRows,
-                getSideTeamColors(app)
+                getSideTeamColors(app),
+                gameLineStopped
             );
         }
 
