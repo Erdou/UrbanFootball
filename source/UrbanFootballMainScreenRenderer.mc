@@ -11,6 +11,8 @@ class UrbanFootballMainScreenRenderer {
     const STATUS_DOT_RADIUS = 5;
     const CLOCK_CLEARANCE = 4;
     const PAUSE_SQUARE_HALF_SIZE = 34;
+    // Background-colored border of the pause ring and square over team color panels.
+    const PAUSE_OVERLAY_BORDER = 4;
     // Scaled screens: gaps of the 260 px reference, measured from the score baseline.
     const SCORE_TO_GAME_TIME_GAP = 15;
     const GAME_TIME_TO_GOALIE_GAP = 7;
@@ -406,7 +408,9 @@ class UrbanFootballMainScreenRenderer {
         }
     }
 
-    function drawPauseAnimationOverlay(dc, width, height, palette) as Void {
+    // outlined: team color panels are on screen; a background-colored border keeps the red stop signal
+    // apart from a Red (or Orange, Pink) panel. Without team colors the overlay is drawn as before.
+    function drawPauseAnimationOverlay(dc, width, height, palette, outlined) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
         var minDimension = width;
@@ -416,6 +420,14 @@ class UrbanFootballMainScreenRenderer {
         var penWidth = UrbanFootballLayout.scaleX(OVERLAY_RING_PEN_WIDTH, width, height);
         var ringRadius = (minDimension / 2) - (penWidth / 2) + UrbanFootballLayout.scaleX(OVERLAY_RING_EDGE_BLEED, width, height);
         var halfSize = UrbanFootballLayout.scaleX(PAUSE_SQUARE_HALF_SIZE, width, height);
+
+        if (outlined) {
+            var border = UrbanFootballLayout.scaleX(PAUSE_OVERLAY_BORDER, width, height);
+            dc.setColor(palette.background, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(penWidth + (2 * border));
+            dc.drawCircle(centerX, centerY, ringRadius);
+            dc.fillRectangle(centerX - halfSize - border, centerY - halfSize - border, (halfSize + border) * 2, (halfSize + border) * 2);
+        }
 
         dc.setColor(palette.pauseOverlay, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(penWidth);

@@ -905,7 +905,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (isStartAnimationActive()) {
             _preStartRenderer.drawStartAnimationOverlay(dc, width, height);
         } else if (isPauseAnimationActive()) {
-            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height, palette);
+            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height, palette, getSideTeamColors(app) != null);
         }
     }
 
