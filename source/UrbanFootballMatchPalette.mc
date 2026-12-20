@@ -161,6 +161,20 @@ class UrbanFootballMatchPalette {
         return false;
     }
 
+    // Gray marks on what can still be undone (goalie line after a reset, countdown of a new
+    // exclusion). Monochrome screens have no gray: it comes out black like the red countdowns, and
+    // on Instinct the goalie line would then cover the game line. Those watches keep the screen as
+    // it was and rely on the vibration.
+    (:colorDisplay)
+    static function showsUndoMarks() {
+        return true;
+    }
+
+    (:monochromeDisplay)
+    static function showsUndoMarks() {
+        return false;
+    }
+
     (:colorDisplay)
     function getTeamFill(colorId) {
         return TEAM_COLOR_FILLS[colorId];

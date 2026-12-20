@@ -1145,7 +1145,9 @@ class UrbanFootballActivityView extends WatchUi.View {
                     formatExclusionTexts(_exclusions.list(true, now)),
                     formatExclusionTexts(_exclusions.list(false, now))
                 ];
-                exclusionUndoMark = getUndoableExclusionMark(now);
+                if (UrbanFootballMatchPalette.showsUndoMarks()) {
+                    exclusionUndoMark = getUndoableExclusionMark(now);
+                }
                 if (isExclusionPickerActive()) {
                     // Teams that can still take an exclusion are highlighted; the prompt replaces the game line.
                     gameTimeText = formatExclusionPickerLine(app.getExclusionDurationMs());
@@ -1179,7 +1181,7 @@ class UrbanFootballActivityView extends WatchUi.View {
                 clockTop,
                 exclusionRows,
                 getSideTeamColors(app),
-                goalieTimerEnabled && isGoalieResetUndoActive(),
+                goalieTimerEnabled && isGoalieResetUndoActive() && UrbanFootballMatchPalette.showsUndoMarks(),
                 exclusionUndoMark
             );
         }
