@@ -33,7 +33,10 @@ Out of scope: match list and goal timeline colors, pre-start screen, half-time s
 - **AMOLED always-on (#12)**: the low-power layout returns before the normal renderer, so it never
   draws panels.
 - **Half-time side switch (future card)**: colors belong to teams; `getTeamOnSide()` in the
-  activity view is the single mapping to flip.
+  activity view is the single mapping to flip. The goalie reset on a conceded goal (#7) is set as
+  "My team: left / right score" and checked with the side that scored; today left score = team 0 =
+  left team color, so both agree. After a switch, that check must also go through `getTeamOnSide()`
+  (my team = the team that kicked off on the chosen side), like the FIT "Left / Right team score".
 
 ## Colors and contrast
 

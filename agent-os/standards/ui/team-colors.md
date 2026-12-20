@@ -72,6 +72,9 @@ like every other match screen color; renderers never hard-code them.
 
 - Colors belong to teams, not sides. Team 0 kicks off on the left. `UrbanFootballActivityView.getTeamOnSide()`
   is the only side-to-team mapping: a half-time side switch changes it (and moves the scores) so the
-  colors follow the teams.
+  colors follow the teams. Other side-based settings must then go through the same mapping: the goalie
+  reset on a conceded goal (#7, `goalieResetOnConcede`, "My team: left / right score") is checked
+  with the side that scored (`doesGoalResetGoalieTimer(scorerIsLeft)`), and the FIT fields are "Left /
+  Right team score". Without a side switch, left score = team 0 = left team color, so all agree.
 - The match list, goal timeline and pre-start screens do not use team colors yet; if they do, reuse
   `getTeamFill()` / `getTeamText()` / `getTeamEdge()` from the palette instead of new values.
