@@ -28,6 +28,17 @@ Set **Match screen theme** in Urban Football's app settings in Connect IQ to cho
 
 Only the live match screen changes: the setup, pre-start, and pause screens are always dark. Scores, game time, goalie timer, heart rate gauge, and the time-of-day clock all follow the chosen theme. The watch applies a new theme as soon as it receives the updated settings, even mid-match.
 
+### Always-On Screen (AMOLED Watches)
+
+On watches with an AMOLED screen (for example Forerunner 965, 265 and 165, epix, Venu, fēnix 8 AMOLED), the watch can dim the screen into a low-power always-on mode. In that mode Garmin turns the screen off if an app lights up too much of it, so Urban Football switches the pre-start and match screens to a reduced black layout instead:
+
+- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey;
+- the goalie timer turns red in overtime;
+- running temporary exclusions, as small red countdowns under each team's score (the exclusion picker is not shown);
+- the time of day, if **Show time of day** is enabled.
+
+This reduced screen is the same whatever the **Match screen theme**: even with **Light**, it never uses the white background. The whole layout moves by a few pixels every minute so that no pixel stays lit in the same place. As soon as the watch brings the screen back to full brightness, the full match screen returns in the theme you chose. Nothing changes on watches with a MIP screen (for example fēnix 7 or Forerunner 955).
+
 ### Starting & Stopping
 
 | Action | How |
