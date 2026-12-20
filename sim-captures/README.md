@@ -193,3 +193,20 @@ panel and bezel is gone; the only pixels that differ are the outermost ring (wit
 `-9cb840b-goalie-rotation-contact-fenix7pro`: red/blue with "My team: left score" set locally: a right goal resets the goalie timer
 (07:00) and empties the right panel for the undo window; undoing it restores the timer (06:46) and both panels; a left goal does
 not reset it.
+
+## after-master-314d9c6
+
+`pr6-warm-up-fa6017f-*`: PR #6 (warm-up, head fa6017f) after `master` reached 314d9c6 (PR #7 goalie reset on conceded goal and
+PR #12 AMOLED always-on merged), SDK 9.3.0, one fresh simulator per run, app logs empty.
+`-french-fenix7pro` and `-french-fr965`: the whole flow with the French strings (out-of-repo resource overlay, branch as is
+otherwise): setup questions, "Échauffement ?" question, pre-start, warm-up, pause in warm-up, goalie settings from the warm-up,
+kick-off, match, pause menu, Goals, save. No text is cut by the round edge on these screens; the brief "Activité enregistrée"
+screen (not changed by the PR) reaches the green ring on both sides.
+`-french-time-of-day-fenix7pro`: the same flow with the time of day shown (property set locally, never committed).
+`-rotation-contact-fenix7pro`: with "My team: left score" set locally: DOWN during the warm-up changes nothing; after kick-off a
+conceded goal resets the goalie timer (06:51 -> 07:00), undoing it restores it (06:49), a goal for the left team leaves it running.
+`-always-on-fr965`: simulator Always-On mode with the Screen Heat Map read-out: branch in English, branch in French with the time
+of day, and master 314d9c6 for comparison. Luminance: pre-start 1.84 %, warm-up 0.92 % (French + time of day 1.61 %), match
+2.72 % at 0-0 and 2.15 % at 1-1; master gives the same figures for pre-start and match; burn-in state NO everywhere.
+Not shown: the "No" path, pixel-identical to master 314d9c6 on fenix7pro (18/19 screens) and fr965 (17/19) apart from the
+brief saved/discarded screens and the known goalie-timer digit after leaving the goalie settings.
