@@ -47,6 +47,38 @@ function resetGoalieTimer() {
 - On resume, reconstruct `goalieTimerStart` from the snapshot, don't use the snapshot as a new countdown base
 - Clear alert state (`_lastGoalieAlertAt`) on pause, resume, and reset
 - Re-arm the pre-alert (`rearmGoaliePreAlert()`) wherever the goalie countdown restarts (activity start, reset, conceded-goal reset, new match), not on pause or resume (see goalie-pre-alert)
+- Every restart goes through `restartGoalieCycle()`; callers then say what the undo records keep (see below and score-undo-window)
+
+## Undoing a goalie cycle
+
+A cycle that a reset replaced is kept as an **offset**: how long it had run when the new one started (`newStart - oldStart` while recording), with its two pre-alert flags. `restoreGoalieCycle(offsetMs, armed, fired)` moves the new start back by that offset (or lowers the paused remaining time), so the old countdown goes on with the time since the reset, overtime and pulses included. The offset stays right across a pause, since resuming rebuilds the start from the remaining time.
+
+The offset is only valid while the cycle it points from is still running: every other restart must drop it (`_undo.dropGoalieCycles()` on reconfiguration; new match and kick-off clear every undo record).
+
+## Manual reset undo
+
+```monkeyc
+// View: BACK, bottom tap or swipe right during the match
+function resetGoalieTimer() {
+    var startBefore = goalieTimerStart;
+    var armed = _goaliePreAlertArmed;
+    var fired = _goaliePreAlertFired;
+    restartGoalieCycle();
+    if (activityStarted && isRecording) {
+        _undo.recordGoalieReset(goalieTimerStart - startBefore, armed, fired, goalieTimerStart + GOALIE_RESET_UNDO_WINDOW_MS);
+    } else {
+        _undo.dropGoalieCycles();
+    }
+}
+
+// Delegate: the same control within 3 s undoes it instead of resetting again
+if (_view.isGoalieResetUndoActive()) {
+    _view.undoGoalieReset();  // restoreGoalieCycle(...) + _undo.finishGoalieResetUndo(now)
+}
+```
+
+- While the reset can be undone, the goalie line is drawn in `palette.scoreUndo` (not on monochrome builds)
+- Pausing closes it (`pauseGoalieTimer()`), like the goal undo
 
 ## Reset on conceded goal (optional)
 
@@ -57,20 +89,20 @@ The `goalieResetOnConcede` app setting says which score is the wearer's team (of
 _view.startScoreUndoWindow(isLeft);
 maybeResetGoalieTimerOnGoal(isLeft);  // -> _view.resetGoalieTimerForConcededGoal()
 
-// View: same restart as the manual reset (pre-alert re-armed), plus a snapshot of the goalie cycle
+// View: same restart as the manual reset (pre-alert re-armed), plus the replaced cycle for the goal undo
 function resetGoalieTimerForConcededGoal() {
     var startBeforeGoal = goalieTimerStart;
-    var preAlertArmedBeforeGoal = _goaliePreAlertArmed;
-    var preAlertFiredBeforeGoal = _goaliePreAlertFired;
-    resetGoalieTimer();
-    _scoreUndoGoalieTimerStart = startBeforeGoal;
-    _scoreUndoGoaliePreAlertArmed = preAlertArmedBeforeGoal;
-    _scoreUndoGoaliePreAlertFired = preAlertFiredBeforeGoal;
+    var armed = _goaliePreAlertArmed;
+    var fired = _goaliePreAlertFired;
+    restartGoalieCycle();
+    _undo.clearGoalieReset();  // an earlier manual reset no longer points at the cycle in progress
+    _undo.setGoalGoalieCycle(goalieTimerStart - startBeforeGoal, armed, fired);
 }
 ```
 
-- The automatic restart goes through `resetGoalieTimer()` so it is a new goalie cycle like a manual reset (overtime pulse stops)
-- The snapshot lives exactly as long as the score undo window; undoing that goal restores `goalieTimerStart` and both pre-alert flags, so a warning already played is not repeated and a warning still due is not lost
-- A manual reset, a goalie reconfiguration or a new match drops the snapshot: the undo then keeps the new countdown
+- The automatic restart goes through `restartGoalieCycle()` so it is a new goalie cycle like a manual reset (overtime pulse stops)
+- The goal's cycle lives exactly as long as the goal's undo record; undoing that goal restores the countdown and both pre-alert flags, so a warning already played is not repeated and a warning still due is not lost
+- A manual reset takes the goal's cycle away (the goal undo then keeps the new countdown) and holds it: undoing that reset gives it back to the goal while the goal can still be undone; undoing the goal first chains the two offsets, so undoing the reset afterwards goes back to the cycle from before the goal
+- A goalie reconfiguration or a new match drops it
 - Score Adjust Mode decrements never touch the goalie timer
 - No effect when the goalie timer is disabled
