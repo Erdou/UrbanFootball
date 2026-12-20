@@ -1,0 +1,20 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 4
+key enter
+sleep 2
+key down 1
+key enter
+sleep 1
+shot s8-fr965-save-aod
+key down
+sleep 1
+shot s8-fr965-menu

@@ -491,3 +491,18 @@ counting while the activity is paused (386, 378, resume at 377, 06:16 on screen)
 in French two captures differ by one running digit (`id-fr-differing-digits.png`). FIT: 1 lap on master, 4 on the branch.
 `walk-*`: reference walk without the match timer, 21/22 pixel-identical, the other differs by a running digit; 1 lap on both.
 `owner-check`: the owner build (head with a 4 min match by default) offers 4 min, half-time, a 1 min break, then "Period 1/2: 02:00".
+
+`after-master-cc72bcc/full-time-screen-3f7ee2e/`: "End-of-match summary" branch (not a PR yet) at 3f7ee2e: the Save and New match
+confirmations show the score, the time played and the goals per period. SDK 9.3.0, one fresh simulator per run, no error in any
+app log. All 71 targets compile; warnings identical target by target to a 71-target build of master cc72bcc's source tree.
+Test-only patches from the branch (2-minute match, self-test, layout trace; never committed); `logs/` holds every SUMMARY line
+and the scenarios.
+Not conforming on the Instinct watches: `s9-venusq2-s10-s11-instinct` and `instinct-master-vs-head-save` show the summary drawn
+beside the round sub-screen on instincte45mm and instinct3solar45mm, with the right score and the end of the game time hidden
+under it; master draws "Save?" alone, whole, below the sub-screen.
+Conforming elsewhere: `s1`-`s3` French on fenix7pro (full match with half-time 3-3, during the break, without a match timer,
+"New match?", second match with its middle dot), `s4` team color marks, `s5`/`s6` unpatched head against master (5/5 and 10/11
+pixel-identical, the 11th differs by the pause-menu timer digit), `s7` fr965, `s8` forced low-power drawing, `s9` venusq2.
+`x1`: 12-10 and 1:02:13 played (forced), nothing closer than 12 px to an icon. `x2`: single period (no rows) and dark theme (the
+confirmation stays black). `x3`: real Always-On on fr965 with Save? shown: head 1.59 % (score and game time in gray, no icons),
+master 2.21 %; the pause menu reads 5.45 % / 5.37 % on both (unchanged by the branch). `owner-sheet`: before / after in French.
