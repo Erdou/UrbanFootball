@@ -40,4 +40,36 @@
             <listEntry value="2">@Strings.settingGoalieResetOnConcedeMyTeamRight</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.leftTeamColor"
+             title="@Strings.settingLeftTeamColorTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.settingTeamColorNone</listEntry>
+            <listEntry value="1">@Strings.settingTeamColorWhite</listEntry>
+            <listEntry value="2">@Strings.settingTeamColorBlack</listEntry>
+            <listEntry value="3">@Strings.settingTeamColorRed</listEntry>
+            <listEntry value="4">@Strings.settingTeamColorOrange</listEntry>
+            <listEntry value="5">@Strings.settingTeamColorYellow</listEntry>
+            <listEntry value="6">@Strings.settingTeamColorGreen</listEntry>
+            <listEntry value="7">@Strings.settingTeamColorSkyBlue</listEntry>
+            <listEntry value="8">@Strings.settingTeamColorBlue</listEntry>
+            <listEntry value="9">@Strings.settingTeamColorPurple</listEntry>
+            <listEntry value="10">@Strings.settingTeamColorPink</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.rightTeamColor"
+             title="@Strings.settingRightTeamColorTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.settingTeamColorNone</listEntry>
+            <listEntry value="1">@Strings.settingTeamColorWhite</listEntry>
+            <listEntry value="2">@Strings.settingTeamColorBlack</listEntry>
+            <listEntry value="3">@Strings.settingTeamColorRed</listEntry>
+            <listEntry value="4">@Strings.settingTeamColorOrange</listEntry>
+            <listEntry value="5">@Strings.settingTeamColorYellow</listEntry>
+            <listEntry value="6">@Strings.settingTeamColorGreen</listEntry>
+            <listEntry value="7">@Strings.settingTeamColorSkyBlue</listEntry>
+            <listEntry value="8">@Strings.settingTeamColorBlue</listEntry>
+            <listEntry value="9">@Strings.settingTeamColorPurple</listEntry>
+            <listEntry value="10">@Strings.settingTeamColorPink</listEntry>
+        </settingConfig>
+    </setting>
 </settings>

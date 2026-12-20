@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">Wyłączone</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Moja drużyna: wynik po lewej</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Moja drużyna: wynik po prawej</string>
+    <string id="settingLeftTeamColorTitle">Kolor lewej drużyny</string>
+    <string id="settingRightTeamColorTitle">Kolor prawej drużyny</string>
+    <string id="settingTeamColorNone">Brak</string>
+    <string id="settingTeamColorWhite">Biały</string>
+    <string id="settingTeamColorBlack">Czarny</string>
+    <string id="settingTeamColorRed">Czerwony</string>
+    <string id="settingTeamColorOrange">Pomarańczowy</string>
+    <string id="settingTeamColorYellow">Żółty</string>
+    <string id="settingTeamColorGreen">Zielony</string>
+    <string id="settingTeamColorSkyBlue">Błękitny</string>
+    <string id="settingTeamColorBlue">Niebieski</string>
+    <string id="settingTeamColorPurple">Fioletowy</string>
+    <string id="settingTeamColorPink">Różowy</string>
 </strings>

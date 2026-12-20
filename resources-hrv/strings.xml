@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">Isključeno</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Moja momčad: rezultat lijevo</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Moja momčad: rezultat desno</string>
+    <string id="settingLeftTeamColorTitle">Boja lijeve ekipe</string>
+    <string id="settingRightTeamColorTitle">Boja desne ekipe</string>
+    <string id="settingTeamColorNone">Bez boje</string>
+    <string id="settingTeamColorWhite">Bijela</string>
+    <string id="settingTeamColorBlack">Crna</string>
+    <string id="settingTeamColorRed">Crvena</string>
+    <string id="settingTeamColorOrange">Narančasta</string>
+    <string id="settingTeamColorYellow">Žuta</string>
+    <string id="settingTeamColorGreen">Zelena</string>
+    <string id="settingTeamColorSkyBlue">Svijetloplava</string>
+    <string id="settingTeamColorBlue">Plava</string>
+    <string id="settingTeamColorPurple">Ljubičasta</string>
+    <string id="settingTeamColorPink">Ružičasta</string>
 </strings>

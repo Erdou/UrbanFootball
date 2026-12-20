@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">Выкл.</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Моя команда: счёт слева</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Моя команда: счёт справа</string>
+    <string id="settingLeftTeamColorTitle">Цвет левой команды</string>
+    <string id="settingRightTeamColorTitle">Цвет правой команды</string>
+    <string id="settingTeamColorNone">Нет</string>
+    <string id="settingTeamColorWhite">Белый</string>
+    <string id="settingTeamColorBlack">Чёрный</string>
+    <string id="settingTeamColorRed">Красный</string>
+    <string id="settingTeamColorOrange">Оранжевый</string>
+    <string id="settingTeamColorYellow">Жёлтый</string>
+    <string id="settingTeamColorGreen">Зелёный</string>
+    <string id="settingTeamColorSkyBlue">Голубой</string>
+    <string id="settingTeamColorBlue">Синий</string>
+    <string id="settingTeamColorPurple">Фиолетовый</string>
+    <string id="settingTeamColorPink">Розовый</string>
 </strings>

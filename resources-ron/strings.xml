@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">Dezactivat</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Echipa mea: scorul din stânga</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Echipa mea: scorul din dreapta</string>
+    <string id="settingLeftTeamColorTitle">Culoarea echipei din stânga</string>
+    <string id="settingRightTeamColorTitle">Culoarea echipei din dreapta</string>
+    <string id="settingTeamColorNone">Niciuna</string>
+    <string id="settingTeamColorWhite">Alb</string>
+    <string id="settingTeamColorBlack">Negru</string>
+    <string id="settingTeamColorRed">Roșu</string>
+    <string id="settingTeamColorOrange">Portocaliu</string>
+    <string id="settingTeamColorYellow">Galben</string>
+    <string id="settingTeamColorGreen">Verde</string>
+    <string id="settingTeamColorSkyBlue">Albastru deschis</string>
+    <string id="settingTeamColorBlue">Albastru</string>
+    <string id="settingTeamColorPurple">Mov</string>
+    <string id="settingTeamColorPink">Roz</string>
 </strings>

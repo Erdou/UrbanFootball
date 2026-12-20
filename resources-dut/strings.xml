@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">Uit</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mijn team: linkerscore</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Mijn team: rechterscore</string>
+    <string id="settingLeftTeamColorTitle">Kleur linkerteam</string>
+    <string id="settingRightTeamColorTitle">Kleur rechterteam</string>
+    <string id="settingTeamColorNone">Geen</string>
+    <string id="settingTeamColorWhite">Wit</string>
+    <string id="settingTeamColorBlack">Zwart</string>
+    <string id="settingTeamColorRed">Rood</string>
+    <string id="settingTeamColorOrange">Oranje</string>
+    <string id="settingTeamColorYellow">Geel</string>
+    <string id="settingTeamColorGreen">Groen</string>
+    <string id="settingTeamColorSkyBlue">Lichtblauw</string>
+    <string id="settingTeamColorBlue">Blauw</string>
+    <string id="settingTeamColorPurple">Paars</string>
+    <string id="settingTeamColorPink">Roze</string>
 </strings>

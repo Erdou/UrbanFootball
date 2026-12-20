@@ -13,6 +13,7 @@
 - **Goal timeline** — every goal is stamped with the game time and the scoring side. Open **Goals** from the pause menu to review the goals by minute (13'), with the running score after each goal. Undone goals and goals removed in Score Adjust Mode disappear from it.
 - **Goalie timer reset on conceded goal** — set **Reset goalie timer when my team concedes** in app settings to say which score is your team's; the goalie countdown then restarts by itself each time the other side scores. Undoing that goal within the 3-second window brings the previous countdown back. Off by default.
 - **Always-on screen on AMOLED watches** — when an AMOLED watch (Forerunner 965/265/165, epix, Venu, fēnix 8 AMOLED, …) dims the screen into its low-power always-on mode, the pre-start and match screens switch to a reduced black layout (score, running exclusion countdowns, game time, goalie timer, optional clock) whatever the match screen theme, that stays under Garmin's 10% luminance limit and shifts a few pixels every minute against burn-in. Watches with a MIP screen are unchanged.
+- **Team colors** — choose a **Left team color** and a **Right team color** in app settings (**None** by default, ten colors) to color each team's half of the score area on the match screen, in both themes. The score stays black or white for contrast, and a score in the undo window, Score Adjust Mode or the exclusion picker keeps its usual gray or orange. With **None** the screen looks exactly as before. Not available on monochrome Instinct watches.
 
 ## [1.0.2] - 2026-04-06
 
