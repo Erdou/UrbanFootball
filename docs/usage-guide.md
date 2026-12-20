@@ -9,7 +9,19 @@ When you launch the app, these configuration screens appear before the main acti
 3. **Goalie Timer** — Choose **Yes** to enable or **No** to disable. If enabled, pick a duration (1–99 minutes, default 7).
 4. **Warm-up?** — Choose **Yes** to record a warm-up before kick-off (see [Warm-up Phase](#warm-up-phase-optional)), or keep **No** (preselected) to start the match directly.
 
-Navigate these screens with the **UP/DOWN** buttons to move between options and **START** to confirm. You can also tap an option directly on the touchscreen. **BACK** returns to the previous screen.
+Navigate these screens with the **UP/DOWN** buttons to move between options and **START** to confirm. You can also tap an option directly on the touchscreen. **BACK** (or a swipe right on touchscreen watches) returns to the previous screen, with the answer you gave there selected.
+
+### Changing an Answer Before the Start
+
+After the last question, the pre-start screen waits for **START**. Until you press it, nothing is recorded and you can still change any answer:
+
+1. Short-press **BACK** (or swipe right) on the pre-start screen: the **Warm-up?** question comes back, with your answer selected.
+2. Press **BACK** again to go further back, one question at a time, up to **Environment**. Every question shows the answer you gave.
+3. Change what you need and confirm each question with **START** (or a tap) to reach the pre-start screen again. The match uses the answers you confirmed last: environment (GPS on or off), match timer, duration, half-time and break, goalie timer and its duration, warm-up.
+
+**BACK** on the **Environment** question closes the app. Holding BACK on the pre-start screen does nothing, as on the match screen: press and release it briskly (within 0.7 s).
+
+Once you have pressed **START**, BACK goes back to its usual job: it kicks off the match after a [warm-up](#warm-up-phase-optional) and resets the [goalie timer](#goalie-timer) during the match.
 
 ---
 
@@ -225,7 +237,7 @@ By default the game time counts up from kick-off, exactly as before. To count th
 - **Match duration** is the total length of the match, 1–120 minutes: UP/DOWN (or + / −) move by 1 minute up to 10, then by 5 minutes. It starts at 90, or at **Default match length** from the app settings.
 - **Half-time: Yes** splits it into two equal halves (90 → 2 × 45:00, 45 → 2 × 22:30), then **Break duration** sets the half-time break (1–30 minutes): 15 minutes for a 90-minute match, in proportion otherwise (match length ÷ 6, rounded to the nearest minute: 60 → 10, 45 → 8, 30 → 5), at least 1 minute. **No** plays a single period of the full length.
 
-Your answers are kept while the app stays open (going back through setup shows them again) and reset to the defaults the next time it starts. If you go back and change the match duration, the proposed break follows it, unless you had set a different break yourself.
+Your answers are kept while the app stays open (going back through setup, including from the pre-start screen, shows them again) and reset to the defaults the next time it starts. If you go back and change the match duration, the proposed break follows it, unless you had set a different break yourself.
 
 Two options live in Urban Football's app settings in Connect IQ (Garmin Connect app or Garmin Express):
 
@@ -270,7 +282,7 @@ The goalie timer counts down from the configured duration while recording.
 | Undo the reset | Within 3 seconds, the same again: **short-press BACK**, tap the **bottom of the screen**, or swipe right (see [Undo](#undo)) |
 | Change timer settings | Pause menu → **Settings** → **Goalie timer** (see [below](#changing-the-goalie-timer-from-the-pause-menu)) |
 
-Only a short BACK press made on the match screen itself resets the goalie timer. It keeps running when BACK closes Score Adjust Mode or the exclusion picker, and when BACK brings you back to the match from the pause menu or from another screen.
+Only a short BACK press made on the match screen itself resets the goalie timer. It keeps running when BACK closes Score Adjust Mode or the exclusion picker, and when BACK brings you back to the match from the pause menu or from another screen. Before the first **START**, BACK on the pre-start screen goes back to the setup questions instead (see [Changing an Answer Before the Start](#changing-an-answer-before-the-start)).
 
 Holding BACK does nothing in Urban Football: on some watches, such as the fēnix 7 Pro, the watch itself uses a BACK hold (to show its glances). A BACK press counts as short when it is released within 0.7 s; a slightly longer press is ignored, without any vibration, so press and release BACK briskly.
 
@@ -328,6 +340,7 @@ All five physical buttons on the watch:
 | **UP** (top-left) | +1 left score (within 3 s of a left goal or exclusion: undo it) | Enter Score Adjust Mode |
 | **DOWN** (bottom-left) | +1 right score (within 3 s of a right goal or exclusion: undo it) | — |
 | **BACK** (bottom-right) | Reset goalie timer (within 3 s of a reset: undo it) | — |
+| **BACK** on the pre-start screen | Back to the setup questions (**Warm-up?** first) | — |
 | **BACK** during the warm-up | Kick off the match | — |
 | **BACK** in pause menu | Resume activity | — |
 | **START** in Score Adjust Mode (exclusions enabled) | Open exclusion picker | — |

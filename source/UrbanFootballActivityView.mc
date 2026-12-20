@@ -1254,6 +1254,12 @@ class UrbanFootballActivityView extends WatchUi.View {
         return _warmUpActive;
     }
 
+    // Pre-start screen: setup is done but START has not been pressed yet (no session, no warm-up,
+    // no kick-off). The setup answers can still be changed from here.
+    function isPreStart() {
+        return session == null && !activityStarted && !_warmUpActive;
+    }
+
     // Ends the warm-up: it keeps its own lap and the match starts from 00:00.
     function kickOff() as Void {
         if (!_warmUpActive) {
