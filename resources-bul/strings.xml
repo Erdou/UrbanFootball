@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Син</string>
     <string id="settingTeamColorPurple">Лилав</string>
     <string id="settingTeamColorPink">Розов</string>
+    <string id="teamColorsTitle">Цветове</string>
+    <string id="teamColorsLeft">Вляво</string>
+    <string id="teamColorsRight">Вдясно</string>
 </strings>

@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Albastru</string>
     <string id="settingTeamColorPurple">Mov</string>
     <string id="settingTeamColorPink">Roz</string>
+    <string id="teamColorsTitle">Culori</string>
+    <string id="teamColorsLeft">Stânga</string>
+    <string id="teamColorsRight">Dreapta</string>
 </strings>

@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Xanh dương</string>
     <string id="settingTeamColorPurple">Tím</string>
     <string id="settingTeamColorPink">Hồng</string>
+    <string id="teamColorsTitle">Màu sắc</string>
+    <string id="teamColorsLeft">Bên trái</string>
+    <string id="teamColorsRight">Bên phải</string>
 </strings>

@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Plava</string>
     <string id="settingTeamColorPurple">Ljubičasta</string>
     <string id="settingTeamColorPink">Ružičasta</string>
+    <string id="teamColorsTitle">Boje</string>
+    <string id="teamColorsLeft">Lijevo</string>
+    <string id="teamColorsRight">Desno</string>
 </strings>

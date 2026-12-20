@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">藍色</string>
     <string id="settingTeamColorPurple">紫色</string>
     <string id="settingTeamColorPink">粉紅色</string>
+    <string id="teamColorsTitle">顏色</string>
+    <string id="teamColorsLeft">左側</string>
+    <string id="teamColorsRight">右側</string>
 </strings>

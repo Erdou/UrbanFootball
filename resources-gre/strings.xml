@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Μπλε</string>
     <string id="settingTeamColorPurple">Μωβ</string>
     <string id="settingTeamColorPink">Ροζ</string>
+    <string id="teamColorsTitle">Χρώματα</string>
+    <string id="teamColorsLeft">Αριστερά</string>
+    <string id="teamColorsRight">Δεξιά</string>
 </strings>

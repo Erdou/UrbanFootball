@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Biru</string>
     <string id="settingTeamColorPurple">Ungu</string>
     <string id="settingTeamColorPink">Merah jambu</string>
+    <string id="teamColorsTitle">Warna</string>
+    <string id="teamColorsLeft">Kiri</string>
+    <string id="teamColorsRight">Kanan</string>
 </strings>

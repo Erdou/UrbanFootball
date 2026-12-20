@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">כחול</string>
     <string id="settingTeamColorPurple">סגול</string>
     <string id="settingTeamColorPink">ורוד</string>
+    <string id="teamColorsTitle">צבעים</string>
+    <string id="teamColorsLeft">שמאל</string>
+    <string id="teamColorsRight">ימין</string>
 </strings>

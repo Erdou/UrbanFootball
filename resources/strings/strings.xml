@@ -71,4 +71,7 @@
     <string id="settingTeamColorBlue">Blue</string>
     <string id="settingTeamColorPurple">Purple</string>
     <string id="settingTeamColorPink">Pink</string>
+    <string id="teamColorsTitle">Colors</string>
+    <string id="teamColorsLeft">Left</string>
+    <string id="teamColorsRight">Right</string>
 </strings>

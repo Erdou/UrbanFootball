@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">파란색</string>
     <string id="settingTeamColorPurple">보라색</string>
     <string id="settingTeamColorPink">분홍색</string>
+    <string id="teamColorsTitle">색상</string>
+    <string id="teamColorsLeft">왼쪽</string>
+    <string id="teamColorsRight">오른쪽</string>
 </strings>

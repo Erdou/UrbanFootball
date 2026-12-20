@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Blå</string>
     <string id="settingTeamColorPurple">Lilla</string>
     <string id="settingTeamColorPink">Rosa</string>
+    <string id="teamColorsTitle">Farger</string>
+    <string id="teamColorsLeft">Venstre</string>
+    <string id="teamColorsRight">Høyre</string>
 </strings>

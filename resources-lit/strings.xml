@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Mėlyna</string>
     <string id="settingTeamColorPurple">Violetinė</string>
     <string id="settingTeamColorPink">Rožinė</string>
+    <string id="teamColorsTitle">Spalvos</string>
+    <string id="teamColorsLeft">Kairė</string>
+    <string id="teamColorsRight">Dešinė</string>
 </strings>

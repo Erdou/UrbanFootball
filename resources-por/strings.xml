@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Azul</string>
     <string id="settingTeamColorPurple">Roxo</string>
     <string id="settingTeamColorPink">Rosa</string>
+    <string id="teamColorsTitle">Cores</string>
+    <string id="teamColorsLeft">Esquerda</string>
+    <string id="teamColorsRight">Direita</string>
 </strings>

@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Kék</string>
     <string id="settingTeamColorPurple">Lila</string>
     <string id="settingTeamColorPink">Rózsaszín</string>
+    <string id="teamColorsTitle">Színek</string>
+    <string id="teamColorsLeft">Bal</string>
+    <string id="teamColorsRight">Jobb</string>
 </strings>

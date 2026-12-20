@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Синій</string>
     <string id="settingTeamColorPurple">Фіолетовий</string>
     <string id="settingTeamColorPink">Рожевий</string>
+    <string id="teamColorsTitle">Кольори</string>
+    <string id="teamColorsLeft">Ліворуч</string>
+    <string id="teamColorsRight">Праворуч</string>
 </strings>
