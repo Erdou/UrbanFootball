@@ -31,8 +31,11 @@ Out of scope: pre-start, warm-up, pause and setup screens; the on-watch settings
   the game line; no new palette entry.
 - **Always-on (AMOLED)**: the low-power renderer swaps its fonts the same way (time in
   `FONT_NUMBER_MEDIUM`, score in `FONT_NUMBER_MILD`, label `FONT_XTINY`), since a referee glancing at a
-  dimmed Forerunner 965 sees that screen most. Four gray digits instead of two: estimated 2–3 % of the
-  luminance at 454 px, under the 5 % target.
+  dimmed Forerunner 965 sees that screen most. Four gray digits instead of two: 3.5–3.7 % of the
+  luminance at 454 px with exclusions and clock (simulator capture, linear light), against 2.6–2.8 % for
+  the score layout, under the 5 % target. That stack is taller: the time tucks under its label, and the
+  line gaps go when the score row would come within the burn-in shift of the round edge (it was 2.5 px
+  from it on the first render).
 
 ## Geometry
 

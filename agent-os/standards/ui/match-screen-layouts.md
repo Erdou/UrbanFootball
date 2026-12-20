@@ -63,8 +63,12 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
 - Timer layout: clock label in `FONT_XTINY`, time in the score layout's score font
   (`FONT_NUMBER_MEDIUM`), score one step down (`FONT_NUMBER_MILD`). Same gray text, same burn-in
   shift, no team colors. The pre-start and warm-up always-on screens ignore the layout.
+- The stack is taller than in the score layout: the time's empty band above its digits (a fifth of
+  the ascent) tucks under the label, and when the score row, at the top, would come within the burn-in
+  shift (4 px) plus 2 px of the round edge, the line gaps are dropped.
 - More lit pixels than the score layout (four digits large instead of two): stay under 5 % of the
-  screen's luminance (Garmin blanks the app above 10 %).
+  screen's luminance (Garmin blanks the app above 10 %). Measured on Forerunner 965 with exclusions
+  and clock: about 3.6 % (linear), against 2.7 % for the score layout.
 
 ## On-watch setting
 
