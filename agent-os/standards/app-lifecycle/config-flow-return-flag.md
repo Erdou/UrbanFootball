@@ -15,8 +15,9 @@ Initial setup:
   Environment → Goalie Mode → Goalie Duration → Warm-up? → Main Activity
   (back returns to previous config screen; finishGoalieSettings() leads on to Warm-up?)
 
-In-activity settings (long-press back):
-  Main Activity → Goalie Mode → Goalie Duration → Main Activity
+In-activity settings, openGoalieModeView(true) — no caller since the long BACK press was removed (#17);
+the pause menu entry below replaces it:
+  Main Activity → Goalie Mode (with Cancel) → Goalie Duration → Main Activity
   (back returns to main activity, preserving timer)
 
 Pause menu settings (match or warm-up), openGoalieSettingsFromPause():

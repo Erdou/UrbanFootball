@@ -67,7 +67,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `START` or `ENTER`: start/stop activity recording
 - Pause menu → `Matches`: match list; `START` there, then `START` again to confirm, starts a new match
 - `ESC` short press: reset goalie timer (during the optional warm-up: kick off the match)
-- `ESC` long press: open goalie timer configuration
+- `ESC` long press: nothing (some watches use a BACK hold themselves); goalie timer settings are in the pause menu (Settings → Goalie timer)
 - Pause menu → **Goals**: goal timeline (`UP`/`DOWN` or swipe to scroll, `BACK` to return)
 - Pause menu → **Settings** → **Colors**: `UP`/`DOWN` choose the left or right team, `START` opens its colors, `UP`/`DOWN` then `START` (or a tap) picks one, `BACK` returns without change
 - Pause menu → **Settings** → **Goalie timer**: turn the goalie timer on or off and change its duration during the match or the warm-up (monochrome Instinct: **Settings** opens it directly)

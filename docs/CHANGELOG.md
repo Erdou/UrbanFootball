@@ -17,6 +17,13 @@
 - **Optional warm-up phase** — answer **Yes** to the new **Warm-up?** question at the end of the setup on the watch: START then begins recording (GPS, heart rate) without starting the match, and a short press on **BACK** kicks off. The warm-up is saved as its own lap, so the match lap in Garmin Connect only covers the match. **No** is preselected; with it, START kicks off directly as before.
 - **Settings in the pause menu: team colors and goalie timer** — **Settings**, the new last row of the pause menu, opens **Colors** and **Goalie timer**, each with its current value, during the match and during the warm-up. **Colors** shows the left and right team with their color; pick a side, then a color from the list (UP/DOWN or swipe, START or tap; BACK changes nothing). The match screen uses the new colors as soon as you resume, and they are saved to the same **Left team color** / **Right team color** settings as Garmin Connect, so they are kept for the next sessions. **Goalie timer** reuses the setup screens (Yes / No, duration); confirming restarts the countdown from the new duration, as a reset does. Matches is now two UP presses from Resume. Monochrome Instinct watches have no team colors: there **Settings** opens the goalie timer directly.
 
+### Changed
+- **Holding BACK no longer opens the goalie timer settings** — on some watches (fēnix 7 Pro) the watch itself uses a BACK hold to show its glances, so Urban Football no longer uses a long BACK press at all: a BACK hold that reaches the app does nothing, during the match and the warm-up. The goalie timer settings are reached from the pause menu (**Settings** → **Goalie timer**).
+
+### Fixed
+- **BACK no longer resets the goalie timer by mistake** — leaving Score Adjust Mode with BACK, and coming back to the match from the goalie timer settings or the pause menu with BACK, could also restart the goalie countdown. Only a short BACK press on the match screen itself resets it now.
+- **Score Adjust Mode stays open on Venu 2-style watches** — on two-button watches where holding the bottom button opens Score Adjust Mode, releasing that same button no longer closes it straight away.
+
 ## [1.0.2] - 2026-04-06
 
 ### Added

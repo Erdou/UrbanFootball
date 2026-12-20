@@ -52,6 +52,9 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _lapFieldsHeldUntil = null;
     // Warm-up: the session records but the match (game clock, goalie timer, scoring) waits for kick-off.
     var _warmUpActive = false;
+    // When the view last left the screen (another screen, or a system overlay on top): a key press
+    // that went down before then is no longer the match screen's.
+    var lastHiddenAt = null;
 
     var _footIcon = null;
     var _gameTimeLabel = null;
@@ -1068,5 +1071,6 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function onHide() {
+        lastHiddenAt = System.getTimer();
     }
 }
