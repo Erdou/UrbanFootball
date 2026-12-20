@@ -11,6 +11,7 @@
 - **Dark match screen** — set **Match screen theme** to **Dark** in app settings for a black background with light text during the match. **Light** stays the default and looks exactly as before; the time-of-day clock follows the chosen theme.
 - **More supported watches** — fēnix 9, fēnix 9 Pro and fēnix 9 Pro Solar, Enduro 4, Forerunner 70, 170 and 170 Music, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3) and MARQ Aviator (Gen 2).
 - **Goal timeline** — every goal is stamped with the game time and the scoring side. Open **Goals** from the pause menu to review the goals by minute (13'), with the running score after each goal. Undone goals and goals removed in Score Adjust Mode disappear from it.
+- **Goalie timer reset on conceded goal** — set **Reset goalie timer when my team concedes** in app settings to say which score is your team's; the goalie countdown then restarts by itself each time the other side scores. Undoing that goal within the 3-second window brings the previous countdown back. Off by default.
 
 ## [1.0.2] - 2026-04-06
 

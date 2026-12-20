@@ -51,4 +51,8 @@
     <string id="settingMatchThemeTitle">Тема на екрана на мача</string>
     <string id="settingMatchThemeLight">Светла</string>
     <string id="settingMatchThemeDark">Тъмна</string>
+    <string id="settingGoalieResetOnConcedeTitle">Нулиране на таймера за вратар, когато отборът ми допусне гол</string>
+    <string id="settingGoalieResetOnConcedeOff">Изключено</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Моят отбор: резултат вляво</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Моят отбор: резултат вдясно</string>
 </strings>

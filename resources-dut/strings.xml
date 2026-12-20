@@ -51,4 +51,8 @@
     <string id="settingMatchThemeTitle">Thema van wedstrijdscherm</string>
     <string id="settingMatchThemeLight">Licht</string>
     <string id="settingMatchThemeDark">Donker</string>
+    <string id="settingGoalieResetOnConcedeTitle">Keepertimer resetten als mijn team een doelpunt tegenkrijgt</string>
+    <string id="settingGoalieResetOnConcedeOff">Uit</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mijn team: linkerscore</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mijn team: rechterscore</string>
 </strings>

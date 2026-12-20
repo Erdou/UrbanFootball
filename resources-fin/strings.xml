@@ -51,4 +51,8 @@
     <string id="settingMatchThemeTitle">Ottelunäytön teema</string>
     <string id="settingMatchThemeLight">Vaalea</string>
     <string id="settingMatchThemeDark">Tumma</string>
+    <string id="settingGoalieResetOnConcedeTitle">Nollaa maalivahtiajastin, kun joukkueeni päästää maalin</string>
+    <string id="settingGoalieResetOnConcedeOff">Pois</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Oma joukkue: vasen tulos</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Oma joukkue: oikea tulos</string>
 </strings>
