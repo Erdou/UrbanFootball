@@ -359,7 +359,10 @@ class UrbanFootballApp extends Application.AppBase {
     // the answers given so far preselected. BACK keeps going up the questions from there, and the
     // answers confirmed on the way forward again are the ones the match uses (openMainView()).
     function returnToSetupFromPreStart() as Void {
+        // Setup entry point: the goalie questions on the way back belong to the setup, never to the
+        // in-activity or pause menu settings (finishGoalieSettings / handleBackFromGoalieMode).
         _goalieSettingsReturnToMain = false;
+        _goalieSettingsFromPause = false;
         var view = new UrbanFootballWarmUpModeView(_warmUpEnabled);
         var delegate = new UrbanFootballWarmUpModeDelegate(self, view);
         delegate.ignoreBackPressInProgress();
