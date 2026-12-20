@@ -27,6 +27,11 @@ class UrbanFootballMainScreenRenderer {
     const FOUL_DIGIT_PERCENT_SCALED = 80;
     // Transparent columns on each side of foot-icon-score.png (56 px wide, ball drawn on 6-49).
     const FOOT_ICON_SIDE_PADDING = 6;
+    // Space a team color panel leaves before the centre icon (ICON_CLEARANCE of the team panel
+    // renderer, which monochrome builds leave out): foul pips of a colored team go in that space.
+    const TEAM_PANEL_ICON_CLEARANCE = 4;
+    // Margin kept from the panel and from the ball when the pips sit between them (little room there).
+    const FOUL_PANEL_SIDE_MARGIN = 1;
 
     var _exclusionRenderer;
     var _teamPanelRenderer;
@@ -370,10 +375,8 @@ class UrbanFootballMainScreenRenderer {
                 iconWidth,
                 (footIcon != null) ? FOOT_ICON_SIDE_PADDING : 0,
                 foulMarks,
-                leftTeamColor,
-                rightTeamColor,
-                !(highlightLeftScore || toggleLeftScore),
-                !(highlightRightScore || toggleRightScore)
+                leftTeamColor != TEAM_COLOR_NONE,
+                rightTeamColor != TEAM_COLOR_NONE
             );
         }
 
@@ -445,9 +448,12 @@ class UrbanFootballMainScreenRenderer {
         }
     }
 
-    // Foul pips of each team in the space between its score and the ball icon, centred on the digits.
+    // Foul pips of each team between its score and the ball icon, centred on the digits.
     // foulMarks: [left count, right count, limit, left latest foul undoable, right latest foul undoable].
-    // leftFilled / rightFilled: that team's color panel is drawn filled (no score state).
+    // leftPanel / rightPanel: that side has a team color panel. The pips then go between the panel and
+    // the ball, on the screen background like everything but the score digits, so their colors (red at
+    // the limit, gray under undo) never meet a team color and the panel edge of a score state never
+    // crosses them.
     function drawFoulIndicators(
         dc,
         width,
@@ -461,10 +467,8 @@ class UrbanFootballMainScreenRenderer {
         iconWidth,
         iconPadding,
         foulMarks as Array,
-        leftTeamColor,
-        rightTeamColor,
-        leftFilled,
-        rightFilled
+        leftPanel,
+        rightPanel
     ) as Void {
         if (_foulRenderer == null) {
             _foulRenderer = new UrbanFootballFoulRenderer();
@@ -476,28 +480,33 @@ class UrbanFootballMainScreenRenderer {
         var bandTop = baseline - (ascent * digitPercent / 100);
         var ballLeft = centerX - (iconWidth / 2) + iconPadding;
         var ballRight = centerX - (iconWidth / 2) + iconWidth - iconPadding;
-        var leftScoreEnd = centerX - scoreXOffset + (dc.getTextWidthInPixels(scoreA.toString(), scoreFont) / 2);
-        var rightScoreStart = centerX + scoreXOffset - (dc.getTextWidthInPixels(scoreB.toString(), scoreFont) / 2);
+        var panelInner = (iconWidth / 2) + UrbanFootballLayout.scaleX(TEAM_PANEL_ICON_CLEARANCE, width, height);
+        var colors = [palette.primaryText, palette.secondaryText, palette.foulLimit, palette.scoreUndo, null];
+        var margin = _foulRenderer.getSideMargin(width, height);
 
-        _foulRenderer.drawIndicator(
-            dc, width, height, leftScoreEnd, ballLeft, true, bandTop, baseline,
-            foulMarks[0], foulMarks[2], foulMarks[3], getFoulColors(palette, leftTeamColor, leftFilled)
-        );
-        _foulRenderer.drawIndicator(
-            dc, width, height, ballRight, rightScoreStart, false, bandTop, baseline,
-            foulMarks[1], foulMarks[2], foulMarks[4], getFoulColors(palette, rightTeamColor, rightFilled)
-        );
-    }
-
-    // On a filled team panel the pips take the score digits' color, and the alert and undo marks get a
-    // background-colored outline (a red pip stays readable on a Red panel).
-    function getFoulColors(palette, teamColor, panelFilled) as Array {
-        if (teamColor != TEAM_COLOR_NONE && panelFilled) {
-            var onPanel = palette.getTeamText(teamColor);
-            return [onPanel, onPanel, palette.foulLimit, palette.scoreUndo, palette.background];
+        var leftStart = centerX - scoreXOffset + (dc.getTextWidthInPixels(scoreA.toString(), scoreFont) / 2);
+        var leftMargin = margin;
+        if (leftPanel) {
+            leftStart = centerX - panelInner;
+            leftMargin = FOUL_PANEL_SIDE_MARGIN;
         }
-        return [palette.primaryText, palette.secondaryText, palette.foulLimit, palette.scoreUndo, null];
+        _foulRenderer.drawIndicator(
+            dc, width, height, leftStart, ballLeft, leftMargin, true, bandTop, baseline,
+            foulMarks[0], foulMarks[2], foulMarks[3], colors
+        );
+
+        var rightEnd = centerX + scoreXOffset - (dc.getTextWidthInPixels(scoreB.toString(), scoreFont) / 2);
+        var rightMargin = margin;
+        if (rightPanel) {
+            rightEnd = centerX + panelInner;
+            rightMargin = FOUL_PANEL_SIDE_MARGIN;
+        }
+        _foulRenderer.drawIndicator(
+            dc, width, height, ballRight, rightEnd, rightMargin, false, bandTop, baseline,
+            foulMarks[1], foulMarks[2], foulMarks[4], colors
+        );
     }
+
 
     // outlined: team color panels are on screen; a background-colored border keeps the red stop signal
     // apart from a Red (or Orange, Pink) panel. Without team colors the overlay is drawn as before.

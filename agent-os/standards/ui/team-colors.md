@@ -32,7 +32,8 @@ like every other match screen color; renderers never hard-code them.
 - `teamColors == null` (both teams `None`) means no extra drawing call: the screen must stay
   pixel-identical to the screen without the feature. A side set to `None` is drawn as before.
 - Only the score digits sit on a team color. The heart rate header, centre icon, game and goalie
-  lines, exclusion countdowns, clock, status dot and pause overlay stay on the theme background.
+  lines, exclusion countdowns, foul pips (between the panel and the centre icon), clock, status dot
+  and pause overlay stay on the theme background.
   Panels are drawn before the header, stay inside the gauge ring above `getGaugeBottom()`, and end
   above the exclusion countdown line (or the game line when exclusions are off).
 - A score in a state (undo window, Score Adjust Mode, team highlighted in the exclusion picker) gets

@@ -46,6 +46,11 @@ class UrbanFootballFoulRenderer {
         return true;
     }
 
+    // Space kept between an indicator and what is next to it, unless the caller has less room.
+    function getSideMargin(width, height) {
+        return UrbanFootballLayout.scaleX(SIDE_MARGIN, width, height);
+    }
+
     // Width wanted for a two-column indicator: used where the space is free to choose (always-on screen).
     function getPreferredWidth(width, height) {
         return (MAX_COLUMNS * UrbanFootballLayout.scaleX(PIP_DIAMETER, width, height))
@@ -74,15 +79,16 @@ class UrbanFootballFoulRenderer {
         return best;
     }
 
-    // areaStart / areaEnd: horizontal space between the score and its neighbour (ball icon, or the
-    // edge side on the always-on screen); scoreBeforeArea: the score is left of that space.
-    // bandTop / bandBottom: the rows of the score digits, which the indicator is centred on.
+    // areaStart / areaEnd: horizontal space for the indicator, kept margin away from both ends;
+    // scoreBeforeArea: the score is left of that space. bandTop / bandBottom: the rows of the score
+    // digits, which the indicator is centred on.
     function drawIndicator(
         dc,
         width,
         height,
         areaStart,
         areaEnd,
+        margin,
         scoreBeforeArea,
         bandTop,
         bandBottom,
@@ -95,7 +101,6 @@ class UrbanFootballFoulRenderer {
             return;
         }
 
-        var margin = UrbanFootballLayout.scaleX(SIDE_MARGIN, width, height);
         var spacing = UrbanFootballLayout.scaleX(PIP_SPACING, width, height);
         var left = areaStart + margin;
         var right = areaEnd - margin;
@@ -134,6 +139,10 @@ class UrbanFootballFoulRenderer {
         var columns = pips[0];
         var rows = pips[1];
         var diameter = pips[2];
+        if (diameter % 2 == 0 && diameter > MIN_PIP_DIAMETER) {
+            // An odd diameter puts each pip on a pixel centre: discs and rings come out the same size.
+            diameter -= 1;
+        }
         var blockWidth = (columns * diameter) + ((columns - 1) * spacing);
         var blockHeight = (rows * diameter) + ((rows - 1) * spacing);
         var blockLeft = centerX - (blockWidth / 2);

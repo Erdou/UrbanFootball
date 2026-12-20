@@ -185,12 +185,13 @@ class UrbanFootballLowPowerRenderer {
         var leftScoreStart = centerX - scoreOffset - (dc.getTextWidthInPixels(scoreA.toString(), SCORE_FONT) / 2);
         var rightScoreEnd = centerX + scoreOffset + (dc.getTextWidthInPixels(scoreB.toString(), SCORE_FONT) / 2);
         var colors = [TEXT_COLOR, TEXT_COLOR, ALERT_COLOR, TEXT_COLOR, null];
+        var margin = _foulRenderer.getSideMargin(width, height);
         _foulRenderer.drawIndicator(
-            dc, width, height, leftScoreStart - areaWidth, leftScoreStart, false, bandTop, baseline,
+            dc, width, height, leftScoreStart - areaWidth, leftScoreStart, margin, false, bandTop, baseline,
             foulMarks[0], foulMarks[2], false, colors
         );
         _foulRenderer.drawIndicator(
-            dc, width, height, rightScoreEnd, rightScoreEnd + areaWidth, true, bandTop, baseline,
+            dc, width, height, rightScoreEnd, rightScoreEnd + areaWidth, margin, true, bandTop, baseline,
             foulMarks[1], foulMarks[2], false, colors
         );
     }
