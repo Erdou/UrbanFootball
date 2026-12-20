@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Tema ecranului de meci</string>
     <string id="settingMatchThemeLight">Luminoasă</string>
     <string id="settingMatchThemeDark">Întunecată</string>
+    <string id="settingGoalieResetOnConcedeTitle">Resetează cronometrul portarului când echipa mea primește gol</string>
+    <string id="settingGoalieResetOnConcedeOff">Dezactivat</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Echipa mea: scorul din stânga</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Echipa mea: scorul din dreapta</string>
     <string id="warmUpModeTitle">Încălzire?</string>
     <string id="warmUpTitle">Încălzire</string>
     <string id="warmUpKickOffHint">BACK: lovitura de începere</string>

@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">試合画面のテーマ</string>
     <string id="settingMatchThemeLight">ライト</string>
     <string id="settingMatchThemeDark">ダーク</string>
+    <string id="settingGoalieResetOnConcedeTitle">自チームの失点時にキーパータイマーをリセット</string>
+    <string id="settingGoalieResetOnConcedeOff">オフ</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">自チーム: 左のスコア</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">自チーム: 右のスコア</string>
     <string id="warmUpModeTitle">ウォームアップ？</string>
     <string id="warmUpTitle">ウォームアップ</string>
     <string id="warmUpKickOffHint">BACK: キックオフ</string>

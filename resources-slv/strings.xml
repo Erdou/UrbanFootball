@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Tema zaslona tekme</string>
     <string id="settingMatchThemeLight">Svetla</string>
     <string id="settingMatchThemeDark">Temna</string>
+    <string id="settingGoalieResetOnConcedeTitle">Ponastavi časovnik vratarja, ko moja ekipa prejme gol</string>
+    <string id="settingGoalieResetOnConcedeOff">Izklopljeno</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Moja ekipa: rezultat levo</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Moja ekipa: rezultat desno</string>
     <string id="warmUpModeTitle">Ogrevanje?</string>
     <string id="warmUpTitle">Ogrevanje</string>
     <string id="warmUpKickOffHint">BACK: začetni udarec</string>

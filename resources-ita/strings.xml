@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Tema della schermata partita</string>
     <string id="settingMatchThemeLight">Chiaro</string>
     <string id="settingMatchThemeDark">Scuro</string>
+    <string id="settingGoalieResetOnConcedeTitle">Azzera il timer portiere quando la mia squadra subisce gol</string>
+    <string id="settingGoalieResetOnConcedeOff">Disattivato</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">La mia squadra: punteggio a sinistra</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">La mia squadra: punteggio a destra</string>
     <string id="warmUpModeTitle">Riscaldamento?</string>
     <string id="warmUpTitle">Riscaldamento</string>
     <string id="warmUpKickOffHint">BACK: calcio d’inizio</string>

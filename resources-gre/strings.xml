@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Θέμα οθόνης αγώνα</string>
     <string id="settingMatchThemeLight">Φωτεινό</string>
     <string id="settingMatchThemeDark">Σκούρο</string>
+    <string id="settingGoalieResetOnConcedeTitle">Μηδενισμός χρονομέτρου τερματοφύλακα όταν η ομάδα μου δέχεται γκολ</string>
+    <string id="settingGoalieResetOnConcedeOff">Ανενεργό</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Η ομάδα μου: σκορ αριστερά</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Η ομάδα μου: σκορ δεξιά</string>
     <string id="warmUpModeTitle">Προθέρμανση;</string>
     <string id="warmUpTitle">Προθέρμανση</string>
     <string id="warmUpKickOffHint">BACK: σέντρα</string>

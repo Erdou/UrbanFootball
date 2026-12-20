@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Tema for kampskærm</string>
     <string id="settingMatchThemeLight">Lys</string>
     <string id="settingMatchThemeDark">Mørk</string>
+    <string id="settingGoalieResetOnConcedeTitle">Nulstil målmandstimer, når mit hold får et mål imod</string>
+    <string id="settingGoalieResetOnConcedeOff">Fra</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mit hold: venstre score</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mit hold: højre score</string>
     <string id="warmUpModeTitle">Opvarmning?</string>
     <string id="warmUpTitle">Opvarmning</string>
     <string id="warmUpKickOffHint">BACK: afspark</string>
