@@ -51,4 +51,8 @@
     <string id="settingMatchThemeTitle">مظهر شاشة المباراة</string>
     <string id="settingMatchThemeLight">فاتح</string>
     <string id="settingMatchThemeDark">داكن</string>
+    <string id="settingGoalieResetOnConcedeTitle">إعادة ضبط مؤقت الحارس عندما يستقبل فريقي هدفًا</string>
+    <string id="settingGoalieResetOnConcedeOff">إيقاف</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">فريقي: النتيجة اليسرى</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">فريقي: النتيجة اليمنى</string>
 </strings>

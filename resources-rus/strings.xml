@@ -51,4 +51,8 @@
     <string id="settingMatchThemeTitle">Тема экрана матча</string>
     <string id="settingMatchThemeLight">Светлая</string>
     <string id="settingMatchThemeDark">Тёмная</string>
+    <string id="settingGoalieResetOnConcedeTitle">Сбрасывать таймер вратаря, когда моя команда пропускает гол</string>
+    <string id="settingGoalieResetOnConcedeOff">Выкл.</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Моя команда: счёт слева</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Моя команда: счёт справа</string>
 </strings>

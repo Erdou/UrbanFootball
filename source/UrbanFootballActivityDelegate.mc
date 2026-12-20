@@ -141,12 +141,25 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
 
         if (delta > 0) {
             _view.startScoreUndoWindow(isLeft);
+            maybeResetGoalieTimerOnGoal(isLeft);
         }
 
         if (withVibration) {
             vibrate(25, 60);
         }
         WatchUi.requestUpdate();
+    }
+
+    function maybeResetGoalieTimerOnGoal(scorerIsLeft) as Void {
+        // Optional rotation rule (app setting): a conceded goal sends a new goalie in.
+        if (!_view.goalieTimerEnabled) {
+            return;
+        }
+
+        var baseApp = Application.getApp();
+        if (baseApp instanceof UrbanFootballApp && (baseApp as UrbanFootballApp).doesGoalResetGoalieTimer(scorerIsLeft)) {
+            _view.resetGoalieTimerForConcededGoal();
+        }
     }
 
     function handleToggleModeLongPress() {
