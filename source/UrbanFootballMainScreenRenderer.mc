@@ -38,6 +38,9 @@ class UrbanFootballMainScreenRenderer {
     // Least space between the score digits and a team panel moved out for the foul indicator
     // (the panel edge is 3 px wide).
     const FOUL_DIGIT_PANEL_GAP = 5;
+    // Score digits leave about this share of their advance empty on each side (side bearing): text
+    // widths overstate where the visible digits end.
+    const FOUL_DIGIT_BEARING_DIVISOR = 8;
     // Ring around the subscreen, as a share of its height (1/5).
     const SUBSCREEN_RING_DIVISOR = 5;
 
@@ -306,7 +309,7 @@ class UrbanFootballMainScreenRenderer {
         // when the foul indicator needs the room between a panel and the ball.
         var panelInner = (iconWidth / 2) + UrbanFootballLayout.scaleX(TEAM_PANEL_ICON_CLEARANCE, width, height);
         if (foulMarks != null && teamColors != null) {
-            panelInner += getFoulPanelShift(dc, width, height, scoreFont, panelInner, iconWidth, iconPadding);
+            panelInner += getFoulPanelShift(dc, width, height, scoreFont, panelInner, iconWidth, iconPadding, scoreXOffset, scoreA, scoreB);
         }
 
         // Team colors: [left, right] TEAM_COLOR_* values, or null when neither team has one.
@@ -532,9 +535,10 @@ class UrbanFootballMainScreenRenderer {
 
     // How much further from the centre the team panels end so the foul indicator (a count digit or a
     // full-size pip, plus margins) fits between a panel and the ball. Never closer than
-    // FOUL_DIGIT_PANEL_GAP to the score digits, for either score offset and the widest digits.
+    // FOUL_DIGIT_PANEL_GAP to the visible score digits on screen (so the panels may move by a few
+    // pixels when a score reaches 10, on watches where this limit applies, such as Venu Sq 2).
     // 0 where the room is already there (fenix 7 family).
-    function getFoulPanelShift(dc, width, height, scoreFont, panelInner, iconWidth, iconPadding) {
+    function getFoulPanelShift(dc, width, height, scoreFont, panelInner, iconWidth, iconPadding, scoreXOffset, scoreA, scoreB) {
         if (_foulRenderer == null) {
             _foulRenderer = new UrbanFootballFoulRenderer();
         }
@@ -548,11 +552,10 @@ class UrbanFootballMainScreenRenderer {
             return 0;
         }
 
-        var singleInner = UrbanFootballLayout.scaleX(SCORE_SINGLE_DIGIT_X_OFFSET, width, height)
-            - (dc.getTextWidthInPixels("8", scoreFont) / 2);
-        var doubleInner = UrbanFootballLayout.scaleX(SCORE_DOUBLE_DIGIT_X_OFFSET, width, height)
-            - (dc.getTextWidthInPixels("88", scoreFont) / 2);
-        var digitsInner = (singleInner < doubleInner) ? singleInner : doubleInner;
+        var bearing = dc.getTextWidthInPixels("8", scoreFont) / FOUL_DIGIT_BEARING_DIVISOR;
+        var leftInner = scoreXOffset - (dc.getTextWidthInPixels(scoreA.toString(), scoreFont) / 2) + bearing;
+        var rightInner = scoreXOffset - (dc.getTextWidthInPixels(scoreB.toString(), scoreFont) / 2) + bearing;
+        var digitsInner = (leftInner < rightInner) ? leftInner : rightInner;
         var maxShift = digitsInner - UrbanFootballLayout.scaleX(FOUL_DIGIT_PANEL_GAP, width, height) - panelInner;
         if (shift > maxShift) {
             shift = maxShift;
