@@ -394,6 +394,12 @@ class UrbanFootballActivityView extends WatchUi.View {
         return isRecording && isMatchInPlay();
     }
 
+    // Clock time at which the match timer entered its current phase. The refresh tick notices a
+    // transition up to a second late; the goalie timer stops and restarts at the exact moment.
+    function getMatchPhaseStartedAt(nowMs) {
+        return nowMs - _matchTimer.getPhaseElapsedMs(nowMs);
+    }
+
     // Match hook side: snapshot the goalie time when a period ends (break or full time).
     // A paused activity has already taken its snapshot.
     function freezeGoalieTimerForMatch() as Void {
@@ -401,33 +407,47 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
 
-        var now = System.getTimer();
-        _goaliePausedRemainingSeconds = computeGoalieRemainingFromClock(now);
-        _goalieFrozenElapsedMs = now - goalieTimerStart;
+        var phase = _matchTimer.getPhase();
+        if (phase != UrbanFootballMatch.PHASE_BREAK && phase != UrbanFootballMatch.PHASE_FINISHED) {
+            // The whole break went by between two refreshes and the next period has started:
+            // the goalie timer keeps running.
+            return;
+        }
+
+        var endedAt = getMatchPhaseStartedAt(System.getTimer());
+        if (endedAt < goalieTimerStart) {
+            // Goalie timer restarted after the end of the period, before the refresh noticed it.
+            endedAt = goalieTimerStart;
+        }
+        _goaliePausedRemainingSeconds = computeGoalieRemainingFromClock(endedAt);
+        _goalieFrozenElapsedMs = endedAt - goalieTimerStart;
         _lastGoalieAlertAt = null;
     }
 
-    // Match hook side: the goalie timer runs again when the next period kicks off.
+    // Match hook side: the goalie timer runs again when the next period kicks off, from the exact
+    // kick-off, so it runs exactly as long as the match clock and keeps its phase (no second skipped
+    // or repeated after the break).
     function releaseGoalieTimerForMatch() as Void {
         if (!activityStarted || !isRecording) {
             return;
         }
 
         var now = System.getTimer();
+        var startedAt = now;
+        if (_matchTimer.getPhase() == UrbanFootballMatch.PHASE_PLAYING) {
+            startedAt = getMatchPhaseStartedAt(now);
+        }
         if (_goalieFrozenElapsedMs != null && _goaliePausedRemainingSeconds != null) {
-            // Whole-second snapshots would make the countdown skip or repeat a second after the break.
-            goalieTimerStart = now - _goalieFrozenElapsedMs;
+            goalieTimerStart = startedAt - _goalieFrozenElapsedMs;
             _goaliePausedRemainingSeconds = null;
             _goalieFrozenElapsedMs = null;
             _lastGoalieAlertAt = null;
             return;
         }
         if (_goaliePausedRemainingSeconds != null) {
-            // A whole-second snapshot (goalie reset during the break): count from the period's own
-            // kick-off, which the refresh tick sees a little late. Starting on the tick itself would
-            // put the second boundaries on the ticks and make the countdown skip or repeat a second.
+            // A whole-second snapshot: the goalie timer was reset or reconfigured during the break.
             var elapsedSeconds = goalieTimerDurationSeconds - _goaliePausedRemainingSeconds;
-            goalieTimerStart = (now - _matchTimer.getPhaseElapsedMs(now)) - (elapsedSeconds * 1000);
+            goalieTimerStart = startedAt - (elapsedSeconds * 1000);
             _goaliePausedRemainingSeconds = null;
             _lastGoalieAlertAt = null;
         }
