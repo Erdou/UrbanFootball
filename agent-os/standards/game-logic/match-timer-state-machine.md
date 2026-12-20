@@ -98,5 +98,6 @@ Match alerts are runs of single pulses, one per refresh tick (some Forerunners i
 - The model still supports up to 4 periods; only 1 or 2 are offered on screen.
 - Goal minutes (goal timeline) use `getPlayedMs(now)` in period mode: periods already played plus the current one, breaks excluded, capped 1 ms before the end of the period during a break or after full time, and frozen at the time of an early end. In count-up mode the view keeps the game time of a goal-limit end (`_countUpEndGameTimeMs`); `getPlayedGameTimeMs()` gives the frozen value in both modes.
 - The `Full time` line replaces the game time whenever the match is over, count-up mode included (`showsMatchLine()`), on the bright and always-on screens.
+- The end-of-match summary uses `getPlayedDurationMs(now)`: the same time played, but a period already over counts in full (a finished 2 × 45 reads 90:00). A match ended before its planned length (goal limit) must make both return the time really played.
 - Pausing the activity pauses the match clock in every phase, so a period or break cannot end while the pause menu is open.
 - Keep the timer free of UI, haptics and session calls; put reactions in the view hooks.

@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">Wykluczenie: START</string>
     <string id="matchListTitle">Mecze</string>
     <string id="newMatchConfirmTitle">Nowy mecz?</string>
+    <string id="matchSummaryMatchFormat">Mecz %1$s</string>
     <string id="settingGoaliePreAlertTitle">Wczesne ostrzeżenie bramkarza</string>
     <string id="settingGoaliePreAlertOff">Wył.</string>
     <string id="settingGoaliePreAlert15s">15 s</string>

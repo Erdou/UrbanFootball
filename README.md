@@ -14,7 +14,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Garmin wearable targets defined in `manifest.xml` (min API level `3.4.0`)
 
 ## Features
-- Indoor/Outdoor mode, match timer and goalie timer selection before session start
+- Indoor/Outdoor mode, match timer and goalie timer selection before session start; `BACK` on the pre-start screen goes back through these questions, answers preselected, to change one before starting
 - GPS mode toggle based on selected environment
 - Live score tracking for both teams
 - Game timer display tied to recording state
@@ -30,6 +30,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Several matches in one activity: **Matches** in the pause menu lists the scores of the session's matches and starts a new match (score back to 0 – 0, game time and goalie timer restarted, recording kept); each match is its own lap with its score in Garmin Connect
 - Light or dark theme for the live match screen (light by default)
 - Goal timeline: every goal is stamped with the game time (undo and score corrections included) and listed by minute, with the running score, from the pause menu (**Goals**)
+- End-of-match summary on the **Save?** confirmation (and on **New match?** for the match it closes): score, time played and, with a two-half match timer, the goals of each half; same buttons, no extra press
 - AMOLED always-on support: when an AMOLED watch dims the screen into its low-power mode, the match screen switches to a reduced black layout that stays within Garmin's burn-in limits (MIP watches are unaffected)
 - Optional team colors: each team's half of the score area takes the color chosen for it, on the watch from **Settings** → **Colors** in the pause menu or in the settings (none by default, remembered between sessions; color watches only)
 - Undo for 3 seconds, by repeating the same press: a goal, an exclusion started by mistake, or a goalie timer reset (shown in gray meanwhile)
@@ -70,7 +71,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `DOWN` in Score Adjust Mode: -1 selected score
 - `START` or `ENTER`: start/stop activity recording
 - Pause menu → `Matches`: match list; `START` there, then `START` again to confirm, starts a new match
-- `ESC` short press: reset goalie timer (during the optional warm-up: kick off the match)
+- `ESC` short press: reset goalie timer (during the optional warm-up: kick off the match; on the pre-start screen, before START: back to the setup questions to change an answer)
 - `ESC` long press: nothing (some watches use a BACK hold themselves); goalie timer settings are in the pause menu (Settings → Goalie timer)
 - Pause menu → **Goals**: goal timeline (`UP`/`DOWN` or swipe to scroll, `BACK` to return)
 - Pause menu → **Settings** → **Colors**: `UP`/`DOWN` choose the left or right team, `START` opens its colors, `UP`/`DOWN` then `START` (or a tap) picks one, `BACK` returns without change
