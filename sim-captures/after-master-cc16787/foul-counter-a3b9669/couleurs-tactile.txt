@@ -1,0 +1,13 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 3
+shot v01-couleurs
+taphold 160 150 1.5
+tap 240 150 1
+sleep 3.5
+shot v02-six-droite

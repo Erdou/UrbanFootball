@@ -1,0 +1,14 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 3
+shot i01-depart
+hold up 1.2
+key enter 0.5
+key down 1
+sleep 3.5
+shot i02-six-droite

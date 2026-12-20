@@ -1,0 +1,30 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 3
+shot fr01-depart
+hold up 1.2
+shot fr02-scoreadjust
+key enter 0.5
+shot fr03-faute
+key up 0.3
+shot fr04-faute-g-grise
+sleep 3.5
+hold up 1.2
+key enter 0.5
+key enter 0.5
+shot fr05-exclusion
+key down 1
+shot fr06-exclusion-d
+sleep 3.5
+hold up 1.2
+key enter 0.5
+key enter 0.5
+key enter 0.5
+shot fr07-faute-moins
+key esc 1
+shot fr08-ferme

@@ -1,0 +1,23 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 3
+shot id01-match
+key up 1
+shot id02-but
+sleep 3.5
+hold up 1.2
+shot id03-scoreadjust
+key esc 1
+key enter 2.5
+shot id04-pause
+key up 1
+key enter 1
+shot id05-reglages
+key esc 1
+key esc 1
+shot id06-reprise

@@ -1,0 +1,21 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 3
+shot o1-depart
+hold up 1.2
+key enter 0.5
+key up 0.3
+shot o2-faute-grise
+sleep 3.5
+shot o3-faute-noire
+hold up 1.2
+key enter 0.5
+key enter 0.5
+shot o4-exclusion
+key esc 1
+shot o5-ferme

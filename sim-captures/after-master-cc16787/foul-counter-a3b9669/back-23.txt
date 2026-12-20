@@ -1,0 +1,20 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot b01-avant-match
+key esc 1
+shot b02-retour-installation
+key enter 1
+shot b03-avant-match
+key enter 3
+hold up 1.2
+key enter 0.5
+shot b04-selecteur
+key esc 1
+shot b05-ferme
+key esc 1
+shot b06-reset-gardien
