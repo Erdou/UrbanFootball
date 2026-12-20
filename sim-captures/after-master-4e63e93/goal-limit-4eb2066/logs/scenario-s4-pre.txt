@@ -1,0 +1,12 @@
+load
+key enter
+key up
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+shot s4-pre
