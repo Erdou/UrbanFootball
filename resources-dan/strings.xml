@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">Fra</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mit hold: venstre score</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Mit hold: højre score</string>
+    <string id="settingLeftTeamColorTitle">Venstre holds farve</string>
+    <string id="settingRightTeamColorTitle">Højre holds farve</string>
+    <string id="settingTeamColorNone">Ingen</string>
+    <string id="settingTeamColorWhite">Hvid</string>
+    <string id="settingTeamColorBlack">Sort</string>
+    <string id="settingTeamColorRed">Rød</string>
+    <string id="settingTeamColorOrange">Orange</string>
+    <string id="settingTeamColorYellow">Gul</string>
+    <string id="settingTeamColorGreen">Grøn</string>
+    <string id="settingTeamColorSkyBlue">Lyseblå</string>
+    <string id="settingTeamColorBlue">Blå</string>
+    <string id="settingTeamColorPurple">Lilla</string>
+    <string id="settingTeamColorPink">Lyserød</string>
 </strings>

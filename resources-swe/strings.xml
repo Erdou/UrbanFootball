@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">Av</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: resultat till vänster</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Mitt lag: resultat till höger</string>
+    <string id="settingLeftTeamColorTitle">Vänster lags färg</string>
+    <string id="settingRightTeamColorTitle">Höger lags färg</string>
+    <string id="settingTeamColorNone">Ingen</string>
+    <string id="settingTeamColorWhite">Vit</string>
+    <string id="settingTeamColorBlack">Svart</string>
+    <string id="settingTeamColorRed">Röd</string>
+    <string id="settingTeamColorOrange">Orange</string>
+    <string id="settingTeamColorYellow">Gul</string>
+    <string id="settingTeamColorGreen">Grön</string>
+    <string id="settingTeamColorSkyBlue">Ljusblå</string>
+    <string id="settingTeamColorBlue">Blå</string>
+    <string id="settingTeamColorPurple">Lila</string>
+    <string id="settingTeamColorPink">Rosa</string>
 </strings>

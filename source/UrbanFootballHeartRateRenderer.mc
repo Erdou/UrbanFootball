@@ -1,4 +1,5 @@
 using Toybox.Graphics;
+using Toybox.Math;
 
 class UrbanFootballHeartRateRenderer {
 
@@ -42,6 +43,37 @@ class UrbanFootballHeartRateRenderer {
             return heartBottom;
         }
         return textBottom;
+    }
+
+    // Inner edge of the gauge ring; the cursor is its widest stroke. Used by the team color panels.
+    (:colorDisplay)
+    function getGaugeInnerRadius(width, height) {
+        return (height / 2)
+            - UrbanFootballLayout.scaleX(GAUGE_INSET, width, height)
+            - (UrbanFootballLayout.scaleX(CURSOR_PEN_WIDTH, width, height) / 2);
+    }
+
+    // Angle above the horizontal of the radius that bounds one end of the gauge from below:
+    // the outer edge of the cursor at that end of its travel, border included.
+    (:colorDisplay)
+    function getGaugeEndDegrees(isLeft) {
+        var cursorReachDeg = CURSOR_HALF_SPAN_DEG + CURSOR_BORDER_DEG;
+        if (isLeft) {
+            return 180 - (HR_ZONE_1_START_DEG + cursorReachDeg);
+        }
+        return HR_ZONE_5_END_DEG - cursorReachDeg;
+    }
+
+    // Lowest row the gauge reaches: the inner corner of the cursor at either end of its travel.
+    (:colorDisplay)
+    function getGaugeBottom(width, height) {
+        var lowestDeg = getGaugeEndDegrees(true);
+        var rightDeg = getGaugeEndDegrees(false);
+        if (rightDeg < lowestDeg) {
+            lowestDeg = rightDeg;
+        }
+        var rise = getGaugeInnerRadius(width, height) * Math.sin(lowestDeg * Math.PI / 180);
+        return (height / 2) - rise.toNumber();
     }
 
     function getHeartRateValue(activityInfo) {

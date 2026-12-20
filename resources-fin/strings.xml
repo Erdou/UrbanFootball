@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">Pois</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Oma joukkue: vasen tulos</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Oma joukkue: oikea tulos</string>
+    <string id="settingLeftTeamColorTitle">Vasemman joukkueen väri</string>
+    <string id="settingRightTeamColorTitle">Oikean joukkueen väri</string>
+    <string id="settingTeamColorNone">Ei mitään</string>
+    <string id="settingTeamColorWhite">Valkoinen</string>
+    <string id="settingTeamColorBlack">Musta</string>
+    <string id="settingTeamColorRed">Punainen</string>
+    <string id="settingTeamColorOrange">Oranssi</string>
+    <string id="settingTeamColorYellow">Keltainen</string>
+    <string id="settingTeamColorGreen">Vihreä</string>
+    <string id="settingTeamColorSkyBlue">Vaaleansininen</string>
+    <string id="settingTeamColorBlue">Sininen</string>
+    <string id="settingTeamColorPurple">Violetti</string>
+    <string id="settingTeamColorPink">Pinkki</string>
 </strings>

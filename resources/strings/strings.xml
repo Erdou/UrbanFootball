@@ -58,4 +58,17 @@
     <string id="settingGoalieResetOnConcedeOff">Off</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">My team: left score</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">My team: right score</string>
+    <string id="settingLeftTeamColorTitle">Left team color</string>
+    <string id="settingRightTeamColorTitle">Right team color</string>
+    <string id="settingTeamColorNone">None</string>
+    <string id="settingTeamColorWhite">White</string>
+    <string id="settingTeamColorBlack">Black</string>
+    <string id="settingTeamColorRed">Red</string>
+    <string id="settingTeamColorOrange">Orange</string>
+    <string id="settingTeamColorYellow">Yellow</string>
+    <string id="settingTeamColorGreen">Green</string>
+    <string id="settingTeamColorSkyBlue">Sky blue</string>
+    <string id="settingTeamColorBlue">Blue</string>
+    <string id="settingTeamColorPurple">Purple</string>
+    <string id="settingTeamColorPink">Pink</string>
 </strings>

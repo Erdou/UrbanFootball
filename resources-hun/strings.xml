@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">Ki</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Csapatom: bal oldali eredmény</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Csapatom: jobb oldali eredmény</string>
+    <string id="settingLeftTeamColorTitle">Bal oldali csapat színe</string>
+    <string id="settingRightTeamColorTitle">Jobb oldali csapat színe</string>
+    <string id="settingTeamColorNone">Nincs</string>
+    <string id="settingTeamColorWhite">Fehér</string>
+    <string id="settingTeamColorBlack">Fekete</string>
+    <string id="settingTeamColorRed">Piros</string>
+    <string id="settingTeamColorOrange">Narancssárga</string>
+    <string id="settingTeamColorYellow">Sárga</string>
+    <string id="settingTeamColorGreen">Zöld</string>
+    <string id="settingTeamColorSkyBlue">Világoskék</string>
+    <string id="settingTeamColorBlue">Kék</string>
+    <string id="settingTeamColorPurple">Lila</string>
+    <string id="settingTeamColorPink">Rózsaszín</string>
 </strings>

@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">כבוי</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">הקבוצה שלי: התוצאה משמאל</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">הקבוצה שלי: התוצאה מימין</string>
+    <string id="settingLeftTeamColorTitle">צבע הקבוצה השמאלית</string>
+    <string id="settingRightTeamColorTitle">צבע הקבוצה הימנית</string>
+    <string id="settingTeamColorNone">ללא</string>
+    <string id="settingTeamColorWhite">לבן</string>
+    <string id="settingTeamColorBlack">שחור</string>
+    <string id="settingTeamColorRed">אדום</string>
+    <string id="settingTeamColorOrange">כתום</string>
+    <string id="settingTeamColorYellow">צהוב</string>
+    <string id="settingTeamColorGreen">ירוק</string>
+    <string id="settingTeamColorSkyBlue">תכלת</string>
+    <string id="settingTeamColorBlue">כחול</string>
+    <string id="settingTeamColorPurple">סגול</string>
+    <string id="settingTeamColorPink">ורוד</string>
 </strings>

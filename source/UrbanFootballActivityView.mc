@@ -804,6 +804,22 @@ class UrbanFootballActivityView extends WatchUi.View {
         return PAUSE_ANIMATION_DURATION_MS;
     }
 
+    // Colors belong to teams, not sides: team 0 kicks off on the left. A half-time side switch
+    // only has to change this mapping (and move the scores) for the colors to follow the teams.
+    function getTeamOnSide(isLeft) {
+        return isLeft ? 0 : 1;
+    }
+
+    // [left, right] team colors for the match screen, or null when neither team has one.
+    function getSideTeamColors(app) {
+        var leftColor = app.getTeamColor(getTeamOnSide(true));
+        var rightColor = app.getTeamColor(getTeamOnSide(false));
+        if (leftColor == TEAM_COLOR_NONE && rightColor == TEAM_COLOR_NONE) {
+            return null;
+        }
+        return [leftColor, rightColor];
+    }
+
     // Rebuilt only when the theme setting changes.
     function getMatchPalette(theme) {
         if (_matchPalette == null || _matchPalette.theme != theme) {
@@ -946,7 +962,8 @@ class UrbanFootballActivityView extends WatchUi.View {
                 isRecording,
                 activityStarted,
                 clockTop,
-                exclusionRows
+                exclusionRows,
+                getSideTeamColors(app)
             );
         }
 
@@ -961,7 +978,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (isStartAnimationActive()) {
             _preStartRenderer.drawStartAnimationOverlay(dc, width, height);
         } else if (isPauseAnimationActive()) {
-            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height, palette);
+            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height, palette, getSideTeamColors(app) != null);
         }
     }
 

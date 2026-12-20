@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">끔</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">우리 팀: 왼쪽 점수</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">우리 팀: 오른쪽 점수</string>
+    <string id="settingLeftTeamColorTitle">왼쪽 팀 색상</string>
+    <string id="settingRightTeamColorTitle">오른쪽 팀 색상</string>
+    <string id="settingTeamColorNone">없음</string>
+    <string id="settingTeamColorWhite">흰색</string>
+    <string id="settingTeamColorBlack">검은색</string>
+    <string id="settingTeamColorRed">빨간색</string>
+    <string id="settingTeamColorOrange">주황색</string>
+    <string id="settingTeamColorYellow">노란색</string>
+    <string id="settingTeamColorGreen">초록색</string>
+    <string id="settingTeamColorSkyBlue">하늘색</string>
+    <string id="settingTeamColorBlue">파란색</string>
+    <string id="settingTeamColorPurple">보라색</string>
+    <string id="settingTeamColorPink">분홍색</string>
 </strings>

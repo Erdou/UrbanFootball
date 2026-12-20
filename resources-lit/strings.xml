@@ -55,4 +55,17 @@
     <string id="settingGoalieResetOnConcedeOff">Išjungta</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mano komanda: kairysis rezultatas</string>
     <string id="settingGoalieResetOnConcedeMyTeamRight">Mano komanda: dešinysis rezultatas</string>
+    <string id="settingLeftTeamColorTitle">Kairės komandos spalva</string>
+    <string id="settingRightTeamColorTitle">Dešinės komandos spalva</string>
+    <string id="settingTeamColorNone">Nėra</string>
+    <string id="settingTeamColorWhite">Balta</string>
+    <string id="settingTeamColorBlack">Juoda</string>
+    <string id="settingTeamColorRed">Raudona</string>
+    <string id="settingTeamColorOrange">Oranžinė</string>
+    <string id="settingTeamColorYellow">Geltona</string>
+    <string id="settingTeamColorGreen">Žalia</string>
+    <string id="settingTeamColorSkyBlue">Žydra</string>
+    <string id="settingTeamColorBlue">Mėlyna</string>
+    <string id="settingTeamColorPurple">Violetinė</string>
+    <string id="settingTeamColorPink">Rožinė</string>
 </strings>

@@ -48,6 +48,17 @@ class UrbanFootballExclusionRenderer {
         return lift;
     }
 
+    // Baseline of one countdown line centred between the score digits and the game line digits.
+    function getRowBaseline(scoreBaseline, bandBottom) {
+        return (scoreBaseline + bandBottom + getDigitHeight(ROW_FONT)) / 2;
+    }
+
+    // Top of the digits of that single countdown line: team color panels stop above it.
+    (:colorDisplay)
+    function getRowDigitTop(scoreBaseline, gameTimeY, gameTimeFont) {
+        return getRowBaseline(scoreBaseline, getDigitTop(gameTimeFont, gameTimeY)) - getDigitHeight(ROW_FONT);
+    }
+
     function drawRows(
         dc,
         width,
@@ -59,15 +70,17 @@ class UrbanFootballExclusionRenderer {
         gameTimeFont,
         leftTexts as Array<String>,
         rightTexts as Array<String>,
-        color
+        color,
+        leftHalo,
+        rightHalo
     ) as Void {
         var bandBottom = getDigitTop(gameTimeFont, gameTimeY);
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        drawTeam(dc, width, height, true, leftAnchorX, scoreBaseline, bandBottom, leftTexts);
-        drawTeam(dc, width, height, false, rightAnchorX, scoreBaseline, bandBottom, rightTexts);
+        drawTeam(dc, width, height, true, leftAnchorX, scoreBaseline, bandBottom, leftTexts, color, leftHalo);
+        drawTeam(dc, width, height, false, rightAnchorX, scoreBaseline, bandBottom, rightTexts, color, rightHalo);
     }
 
-    function drawTeam(dc, width, height, isLeft, anchorX, scoreBaseline, bandBottom, texts as Array<String>) as Void {
+    // halo: null, or a color drawn 1 px around the text (where the countdowns cross a team color panel).
+    function drawTeam(dc, width, height, isLeft, anchorX, scoreBaseline, bandBottom, texts as Array<String>, color, halo) as Void {
         var count = texts.size();
         if (count == 0) {
             return;
@@ -81,11 +94,11 @@ class UrbanFootballExclusionRenderer {
         }
 
         // Preferred: one line centred between the score and the game line.
-        var baseline = (scoreBaseline + bandBottom + digitHeight) / 2;
+        var baseline = getRowBaseline(scoreBaseline, bandBottom);
         var span = getSideSpan(width, height, isLeft, baseline - digitHeight, baseline);
         var textWidth = dc.getTextWidthInPixels(text, ROW_FONT);
         if (count == 1 || textWidth <= (span[1] - span[0])) {
-            drawClamped(dc, text, textWidth, anchorX, span, baseline - ascent);
+            drawClamped(dc, text, textWidth, anchorX, span, baseline - ascent, color, halo);
             return;
         }
 
@@ -96,7 +109,7 @@ class UrbanFootballExclusionRenderer {
             for (var i = 0; i < count; i += 1) {
                 var lineSpan = getSideSpan(width, height, isLeft, lineBaseline - digitHeight, lineBaseline);
                 var lineWidth = dc.getTextWidthInPixels(texts[i], ROW_FONT);
-                drawClamped(dc, texts[i], lineWidth, anchorX, lineSpan, lineBaseline - ascent);
+                drawClamped(dc, texts[i], lineWidth, anchorX, lineSpan, lineBaseline - ascent, color, halo);
                 lineBaseline += digitHeight + STACK_LINE_SPACING;
             }
             return;
@@ -106,11 +119,11 @@ class UrbanFootballExclusionRenderer {
         var shortText = texts[0] + " +" + (count - 1).toString();
         var shortWidth = dc.getTextWidthInPixels(shortText, ROW_FONT);
         if (shortWidth <= (span[1] - span[0])) {
-            drawClamped(dc, shortText, shortWidth, anchorX, span, baseline - ascent);
+            drawClamped(dc, shortText, shortWidth, anchorX, span, baseline - ascent, color, halo);
             return;
         }
 
-        drawClamped(dc, text, textWidth, anchorX, span, baseline - ascent);
+        drawClamped(dc, text, textWidth, anchorX, span, baseline - ascent, color, halo);
     }
 
     // One centred line in a slot sized for font; drops to the row font when the text would be cut by the
@@ -128,7 +141,7 @@ class UrbanFootballExclusionRenderer {
     }
 
     // Centres the text on anchorX, moved as little as needed to stay within span (inner edge wins).
-    function drawClamped(dc, text, textWidth, anchorX, span as Array<Number>, y) as Void {
+    function drawClamped(dc, text, textWidth, anchorX, span as Array<Number>, y, color, halo) as Void {
         var centerX = anchorX;
         if (centerX - (textWidth / 2) < span[0]) {
             centerX = span[0] + (textWidth / 2);
@@ -136,6 +149,14 @@ class UrbanFootballExclusionRenderer {
         if (centerX + (textWidth / 2) > span[1]) {
             centerX = span[1] - (textWidth / 2);
         }
+        if (halo != null) {
+            dc.setColor(halo, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(centerX - 1, y, ROW_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(centerX + 1, y, ROW_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(centerX, y - 1, ROW_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(centerX, y + 1, ROW_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
+        }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX, y, ROW_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
     }
 

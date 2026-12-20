@@ -45,6 +45,8 @@ ui:
     description: Stateless renderer classes for non-trivial drawing logic
   responsive-layout:
     description: Fixed pixel layout up to 280 px, scaled and font-aware layout on taller screens
+  team-colors:
+    description: Team panels behind the scores, MIP-exact closed color list, contrast-derived text and edges, empty panel for score states
   timer-state-expiration:
     description: Dual-trigger pattern for time-limited UI states
   view-caching-strategy:
