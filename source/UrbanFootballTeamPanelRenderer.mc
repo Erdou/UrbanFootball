@@ -120,9 +120,9 @@ class UrbanFootballTeamPanelRenderer {
     }
 
     // Fills the panel shape shrunk by inset on every side (0 for the full shape): the rectangle cut by
-    // the inner circle of the gauge above splitY and by the round screen edge below it (outerRadius;
-    // null on rectangular screens), plus, when endDegrees is set (rectangular screens), the corner below
-    // the line that extends the gauge end outwards, clearance below it.
+    // the inner circle of the gauge above splitY; below it the full shape runs to the bounding box, and an
+    // inset shape follows the round screen edge (outerRadius; null on rectangular screens). When endDegrees
+    // is set (rectangular screens), plus the corner below the line that extends the gauge end outwards.
     function fillShape(dc, color, isLeft, left, right, top, bottom, splitY, innerRadius, outerRadius, endDegrees, clearance, inset) as Void {
         left += inset;
         right -= inset;
@@ -167,7 +167,10 @@ class UrbanFootballTeamPanelRenderer {
         }
         if (bottom > splitY) {
             var partTop = (splitY > top) ? splitY : top;
-            if (outerRadius == null) {
+            // The full shape runs to the bounding box and lets the round glass cut it: the visible edge of a
+            // real screen lies slightly outside the computed circle, which left a thin background line there.
+            // Inset shapes (the inside of an edge) keep following the circle, so edges stay closed along the rim.
+            if (outerRadius == null || inset == 0) {
                 dc.fillRectangle(left, partTop, right - left, bottom - partTop);
             } else {
                 dc.setClip(left, partTop, right - left, bottom - partTop);
