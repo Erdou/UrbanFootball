@@ -40,7 +40,7 @@ ui:
   custom-icon-drawing:
     description: Draw icons with primitives for scalability across devices
   input-state-machine:
-    description: Long-press detection, ESC/onBack consume flags, dedupe patterns
+    description: Long-press detection, ESC/onBack consume flags, one action per short BACK press (no BACK hold), dedupe patterns
   match-screen-layouts:
     description: Score or timer layout of the match screen, one clock formatter, timer layout stacked from font metrics
   renderer-pattern:
