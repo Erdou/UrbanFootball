@@ -4,7 +4,7 @@ app-lifecycle:
   app-as-coordinator:
     description: App owns all navigation and settings state; delegates communicate through it
   config-flow-return-flag:
-    description: Boolean flag determines back navigation target for goalie settings
+    description: Boolean flags determine back navigation target for goalie settings (setup, activity, pause menu)
   defensive-gps-mode:
     description: Double-applied GPS with capability checks, try/catch, SDK callback
   haptic-feedback-conventions:
@@ -48,7 +48,7 @@ ui:
   responsive-layout:
     description: Fixed pixel layout up to 280 px, scaled and font-aware layout on taller screens
   team-colors:
-    description: Team panels behind the scores, MIP-exact closed color list, contrast-derived text and edges, empty panel for score states
+    description: Team panels behind the scores, MIP-exact closed color list, contrast-derived text and edges, empty panel for score states, on-watch picker writing the same setting
   timer-state-expiration:
     description: Dual-trigger pattern for time-limited UI states
   view-caching-strategy:

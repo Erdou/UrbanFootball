@@ -85,4 +85,8 @@
     <string id="matchBreakDurationTitle">Break duration</string>
     <string id="settingMatchLengthMinutesTitle">Default match length (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Warning before period end (min, 0 = off)</string>
+    <string id="settingsMenuTitle">Settings</string>
+    <string id="teamColorsTitle">Colors</string>
+    <string id="teamColorsLeft">Left</string>
+    <string id="teamColorsRight">Right</string>
 </strings>

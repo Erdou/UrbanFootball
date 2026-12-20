@@ -82,4 +82,8 @@
     <string id="matchBreakDurationTitle">Pauselengde</string>
     <string id="settingMatchLengthMinutesTitle">Standard kamplengde (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Varsel før periodeslutt (min, 0 = av)</string>
+    <string id="settingsMenuTitle">Innstillinger</string>
+    <string id="teamColorsTitle">Farger</string>
+    <string id="teamColorsLeft">Venstre</string>
+    <string id="teamColorsRight">Høyre</string>
 </strings>

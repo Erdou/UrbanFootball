@@ -82,4 +82,8 @@
     <string id="matchBreakDurationTitle">משך ההפסקה</string>
     <string id="settingMatchLengthMinutesTitle">משך משחק ברירת מחדל (דק)</string>
     <string id="settingMatchPreAlertMinutesTitle">התראה לפני סוף הפרק (דק, 0 = כבוי)</string>
+    <string id="settingsMenuTitle">הגדרות</string>
+    <string id="teamColorsTitle">צבעים</string>
+    <string id="teamColorsLeft">שמאל</string>
+    <string id="teamColorsRight">ימין</string>
 </strings>

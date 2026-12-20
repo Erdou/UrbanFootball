@@ -58,6 +58,39 @@ like every other match screen color; renderers never hard-code them.
   border while team colors are on, so they never merge with a panel of the same hue.
 - Low-power (AMOLED always-on) layouts never draw team panels.
 
+## Choosing colors on the watch
+
+- **Settings** is the last row of the pause menu (index 5). On color builds it opens
+  `UrbanFootballSettingsView` (Colors, with the two swatches under it, and Goalie timer, with its
+  duration or No); Colors opens `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
+  and color name; UP/DOWN or a vertical swipe moves to the other side. START or a tap opens
+  `UrbanFootballTeamColorPickerView` for that side: the eleven
+  choices in `TEAM_COLOR_*` order, the current one in the middle, neighbors above and below as whole
+  rows only, looping (UP/DOWN, vertical swipes). START or a tap on any shown color confirms (a tap
+  away from the rows, on the title for example, does nothing); BACK cancels. Swipes follow the
+  "Disable touchscreen" setting, like the match list and goal timeline. After a confirmation the Colors screen comes back with the right side selected; BACK goes up
+  one level each time (list → Colors → Settings → pause menu). Every view is created fresh; the App
+  opens them and owns every return (`openPauseMenuSettings`, `openSettingsView`, `openTeamColorsView`,
+  `openTeamColorPickerView`, `chooseTeamColor`, `returnToTeamColorsFromPicker`,
+  `returnToSettingsFromTeamColors`, `returnToPauseMenuFromSettings`).
+- A choice always goes through `UrbanFootballApp.setTeamColor(team, colorId)`: it updates the
+  session value and writes **the same property** as Garmin Connect (`leftTeamColor` for team 0,
+  `rightTeamColor` for team 1) with `Application.Properties.setValue`, in a try/catch. Never add a
+  separate storage: the phone reads the property from the watch, and `onSettingsChanged` reloads it.
+- Rows are sides; the team behind a side is resolved with `getTeamOnSide()` when the list opens and
+  when the choice is confirmed, so a future side switch keeps colors attached to teams.
+- These screens are dark like the other pause screens: swatches come from a `MATCH_THEME_DARK`
+  palette (`getTeamFill`, `isTeamPanelOutlined`, `getTeamEdge`: Black and Blue get a light gray ring).
+  None is a slashed gray ring. Color names are the `settingTeamColor*` strings, shared with the
+  Garmin Connect list, so a new color adds one string used in both places.
+- Titles (`SETTINGS`, `COLORS`, `LEFT`, `RIGHT`) start at the 260 px reference height and move down
+  until they fit `getVisibleLineWidth()` (they are XTINY already, so `drawFittedTitle` could not shrink
+  them); row texts step down a font size on every screen size, never past the edge.
+- AMOLED low power: the three views check `requiresBurnInProtection` and `DISPLAY_MODE_LOW_POWER`, like the
+  match view, and the renderer then draws dim gray text, 2 px ring swatches (a filled disc lights far
+  more pixels) and the same minute shift as `UrbanFootballLowPowerRenderer`. The activity view's
+  1-second refresh keeps redrawing them.
+
 ## Devices
 
 - Monochrome products are built without the feature: `monkey.jungle` sets
@@ -67,8 +100,11 @@ like every other match screen color; renderers never hard-code them.
   by Garmin Connect but have no effect, and `UrbanFootballTeamPanelRenderer` and the palette's contrast
   code are left out of the build (`(:colorDisplay)`), since these watches have a 128 KB app memory limit.
   Every call into excluded code must itself sit in `(:colorDisplay)` code, with a `(:monochromeDisplay)`
-  twin when the caller is shared (`drawTeamPanels`, `initTeamStyles`): the compiler rejects a method
-  symbol that no longer exists in the build, even on a branch that never runs.
+  twin when the caller is shared (`drawTeamPanels`, `initTeamStyles`, `openPauseMenuSettings`,
+  `returnFromPauseGoalieSettings`): the compiler rejects a method symbol that no longer exists in the
+  build, even on a branch that never runs. The Settings, Colors and color list views, their delegates
+  and `UrbanFootballSettingsRenderer` are `(:colorDisplay)` classes. Monochrome builds keep the
+  Settings row, which opens the goalie timer settings directly (their only setting).
 - Monochrome = `bitsPerPixel` 1 in the SDK's `compiler.json`. Today: instincte40mm, instincte45mm and
   instinct3solar45mm (complete for the 55 and 71-product manifests). Other 1 bpp devices to list if they
   join the manifest: descentg1, edge130, edge130plus, instinct2, instinct2s, instinct2x, instinctcrossover.
