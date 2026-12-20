@@ -83,4 +83,8 @@
     <string id="matchBreakDurationTitle">Pausens längd</string>
     <string id="settingMatchLengthMinutesTitle">Standardmatchlängd (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Varning före periodens slut (min, 0 = av)</string>
+    <string id="settingsMenuTitle">Inställningar</string>
+    <string id="teamColorsTitle">Färger</string>
+    <string id="teamColorsLeft">Vänster</string>
+    <string id="teamColorsRight">Höger</string>
 </strings>

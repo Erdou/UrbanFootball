@@ -20,7 +20,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Game timer display tied to recording state
 - Optional match timer, chosen at setup: total match duration counting down, optional half-time with a break, a warning before each half ends and vibration alerts at half-time and full time (off by default; the game time then counts up as before)
 - Clock stoppage with the match timer: hold START during a half to stop the match clock while the activity keeps recording (exclusions and goalie timer stop too), hold it again to restart
-- Goalie timer: enable/disable, custom duration (1-99 min), quick reset
+- Goalie timer: enable/disable, custom duration (1-99 min), quick reset; can be changed during the match from the pause menu (**Settings**)
 - Overtime pulse vibration alerts when goalie time is exceeded
 - Optional goalie early warning: one short double vibration 15 s to 2 min before goalie time runs out (off by default)
 - Optional goalie timer reset when your team concedes (app setting, off by default; undoing the goal restores the timer)
@@ -32,7 +32,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Light or dark theme for the live match screen (light by default)
 - Goal timeline: every goal is stamped with the game time (undo and score corrections included) and listed by minute, with the running score, from the pause menu (**Goals**)
 - AMOLED always-on support: when an AMOLED watch dims the screen into its low-power mode, the match screen switches to a reduced black layout that stays within Garmin's burn-in limits (MIP watches are unaffected)
-- Optional team colors: each team's half of the score area takes the color chosen for it in the settings (none by default; color watches only)
+- Optional team colors: each team's half of the score area takes the color chosen for it, on the watch from **Settings** → **Colors** in the pause menu or in the settings (none by default, remembered between sessions; color watches only)
 - Undo for 3 seconds, by repeating the same press: a goal, an exclusion started by mistake, or a goalie timer reset (shown in gray meanwhile)
 - Optional warm-up phase before kick-off, chosen on the watch with the **Warm-up?** setup question (No by default): recording starts with START, `BACK` kicks off the match, and the warm-up gets its own lap in Garmin Connect
 
@@ -72,8 +72,10 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `START` held about 1 s during a half (match timer on): stop / restart the match clock, recording continues
 - Pause menu → `Matches`: match list; `START` there, then `START` again to confirm, starts a new match
 - `ESC` short press: reset goalie timer (during the optional warm-up: kick off the match)
-- `ESC` long press: nothing (some watches use a BACK hold themselves); goalie timer settings are in the pause menu (Settings → Goalie)
+- `ESC` long press: nothing (some watches use a BACK hold themselves); goalie timer settings are in the pause menu (Settings → Goalie timer)
 - Pause menu → **Goals**: goal timeline (`UP`/`DOWN` or swipe to scroll, `BACK` to return)
+- Pause menu → **Settings** → **Colors**: `UP`/`DOWN` choose the left or right team, `START` opens its colors, `UP`/`DOWN` then `START` (or a tap) picks one, `BACK` returns without change
+- Pause menu → **Settings** → **Goalie timer**: turn the goalie timer on or off and change its duration during the match or the warm-up (monochrome Instinct: **Settings** opens it directly)
 
 ## Project Structure
 - `source/`: app logic (`UrbanFootballApp`, views, delegates, renderers)

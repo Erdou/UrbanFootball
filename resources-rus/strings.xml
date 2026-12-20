@@ -83,4 +83,8 @@
     <string id="matchBreakDurationTitle">Длительность перерыва</string>
     <string id="settingMatchLengthMinutesTitle">Длительность матча по умолчанию (мин)</string>
     <string id="settingMatchPreAlertMinutesTitle">Предупреждение до конца периода (мин, 0 = выкл.)</string>
+    <string id="settingsMenuTitle">Настройки</string>
+    <string id="teamColorsTitle">Цвета</string>
+    <string id="teamColorsLeft">Слева</string>
+    <string id="teamColorsRight">Справа</string>
 </strings>
