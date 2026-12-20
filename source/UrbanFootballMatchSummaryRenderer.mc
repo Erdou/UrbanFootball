@@ -1,0 +1,490 @@
+using Toybox.Graphics;
+using Toybox.Lang;
+using Toybox.System;
+using Toybox.WatchUi;
+
+// Draws the end-of-match summary inside a confirmation screen (Save?, New match?): the screen's
+// question, the score, the time played and, with a match timer split into periods, one row per
+// period. The confirmation keeps its arcs and action icons; the caller passes their rectangles
+// (obstacles) so no line runs into them.
+//
+// Holds no match state. Fonts are chosen from the real font metrics: the largest combination
+// whose lines all fit inside the screen edge, clear of the obstacles, wins; period rows are
+// dropped last, so the score and the time played are always shown.
+class UrbanFootballMatchSummaryRenderer {
+
+    // 260 px reference values, scaled on tall screens.
+    const TITLE_GAP = 6;
+    const INFO_GAP = 6;
+    const ROWS_GAP = 8;
+    const ROW_GAP = 4;
+    const DASH_WIDTH = 12;
+    const DASH_HEIGHT = 4;
+    const DASH_GAP = 8;
+    const TEAM_BAR_HEIGHT = 4;
+    const TEAM_BAR_GAP = 4;
+    const ROW_COLUMN_GAP = 16;
+    const OBSTACLE_CLEARANCE = 4;
+
+    // Letters and digits cover about 80% of a system font's ascent (the SDK does not expose the
+    // internal leading); used to stack lines by what is really drawn, not by their font cells.
+    const GLYPH_HEIGHT_PERCENT = 80;
+    // Score digits, to centre the dash on them: about 2/3 of the ascent with the MIP number fonts
+    // of the fixed layouts, 4/5 on scaled screens (see the team-colors standard).
+    const FIXED_DIGIT_HEIGHT_PERCENT = 66;
+    const SCALED_DIGIT_HEIGHT_PERCENT = 80;
+
+    const TITLE_COLOR = Graphics.COLOR_WHITE;
+    const SCORE_COLOR = Graphics.COLOR_WHITE;
+    const INFO_COLOR = Graphics.COLOR_LT_GRAY;
+    const ROW_LABEL_COLOR = Graphics.COLOR_LT_GRAY;
+    const ROW_SCORE_COLOR = Graphics.COLOR_WHITE;
+
+    const INFO_MATCH_SEPARATOR = " · ";
+    const PLACEHOLDER = "%1$s";
+
+    var _gameTimeLabel = null;
+    var _gameTimeSeparator = null;
+    var _periodLabel = null;
+    var _matchFormat = null;
+    var _frame as UrbanFootballGoalTimelineRenderer;
+    var _lowPowerRenderer = null;
+    var _teamPalette = null;
+    // Layout of the last summary drawn: the screen is redrawn every second while it shows, and
+    // the summary is a snapshot, so the fonts and positions are only searched once.
+    var _layoutSummary = null;
+    var _layout = null;
+
+    function initialize() {
+        _gameTimeLabel = WatchUi.loadResource(Rez.Strings.gameTimeLabel);
+        _gameTimeSeparator = WatchUi.loadResource(Rez.Strings.gameTimeSeparator);
+        _periodLabel = WatchUi.loadResource(Rez.Strings.matchPeriodLabel);
+        _matchFormat = WatchUi.loadResource(Rez.Strings.matchSummaryMatchFormat);
+        // Edge margins, side padding, title placement and the Instinct subscreen, shared with the
+        // goal timeline so both screens sit the same way inside the round edge.
+        _frame = new UrbanFootballGoalTimelineRenderer();
+    }
+
+    // ---- Texts ----
+
+    function formatDuration(totalSeconds) {
+        if (totalSeconds < 0) {
+            totalSeconds = 0;
+        }
+        var hours = totalSeconds / 3600;
+        var minutes = (totalSeconds % 3600) / 60;
+        var seconds = totalSeconds % 60;
+        if (hours > 0) {
+            return hours.toString() + ":" + minutes.format("%02d") + ":" + seconds.format("%02d");
+        }
+        return minutes.format("%02d") + ":" + seconds.format("%02d");
+    }
+
+    // "Game: 90:00" for the only match of the activity, "Match 3 · 52:13" once there are several.
+    function formatInfoLine(summary) {
+        var duration = formatDuration(summary.getPlayedSeconds());
+        if (summary.hasSeveralMatches()) {
+            return formatMatchName(summary.getMatchNumber()) + INFO_MATCH_SEPARATOR + duration;
+        }
+        return _gameTimeLabel + _gameTimeSeparator + duration;
+    }
+
+    function formatMatchName(matchNumber) {
+        var format = _matchFormat as Lang.String;
+        var index = format.find(PLACEHOLDER);
+        if (index == null) {
+            return format + " " + matchNumber.toString();
+        }
+        return format.substring(0, index) + matchNumber.toString() + format.substring(index + PLACEHOLDER.length(), format.length());
+    }
+
+    function formatPeriodLabel(periodIndex) {
+        return _periodLabel + " " + (periodIndex + 1).toString();
+    }
+
+    function formatPeriodScore(summary, periodIndex) {
+        return summary.getPeriodLeftGoals(periodIndex).toString() + " - " + summary.getPeriodRightGoals(periodIndex).toString();
+    }
+
+    // ---- Vertical metrics, relative to the top of a font cell ----
+
+    function getGlyphTop(font) {
+        var ascent = Graphics.getFontAscent(font);
+        return ascent - ((ascent * GLYPH_HEIGHT_PERCENT) / 100);
+    }
+
+    // Baseline plus half the descent: room for descenders without the full empty cell bottom.
+    function getTextBottom(font) {
+        return Graphics.getFontAscent(font) + (Graphics.getFontDescent(font) / 2);
+    }
+
+    function getScoreBottom(font, height, withBars) {
+        var bottom = Graphics.getFontAscent(font);
+        if (withBars) {
+            bottom += UrbanFootballLayout.scaleY(TEAM_BAR_GAP + TEAM_BAR_HEIGHT, height);
+        }
+        return bottom;
+    }
+
+    function getDigitHeight(font, height) {
+        var percent = UrbanFootballLayout.isScaled(height) ? SCALED_DIGIT_HEIGHT_PERCENT : FIXED_DIGIT_HEIGHT_PERCENT;
+        return (Graphics.getFontAscent(font) * percent) / 100;
+    }
+
+    // ---- Horizontal fit ----
+
+    // Half-width of the score: each number sits on its side of a centred dash.
+    function getScoreHalfWidth(dc, font, leftText, rightText, width, height) {
+        var side = dc.getTextWidthInPixels(leftText, font);
+        var rightWidth = dc.getTextWidthInPixels(rightText, font);
+        if (rightWidth > side) {
+            side = rightWidth;
+        }
+        return (UrbanFootballLayout.scaleX(DASH_WIDTH, width, height) / 2) + UrbanFootballLayout.scaleX(DASH_GAP, width, height) + side;
+    }
+
+    // [label column width, score column width] of the period rows.
+    function getRowColumns(dc, font, labels as Lang.Array<Lang.String>, scores as Lang.Array<Lang.String>) as Lang.Array<Lang.Number> {
+        var labelWidth = 0;
+        var scoreWidth = 0;
+        for (var i = 0; i < labels.size(); i += 1) {
+            var w = dc.getTextWidthInPixels(labels[i], font);
+            if (w > labelWidth) {
+                labelWidth = w;
+            }
+            w = dc.getTextWidthInPixels(scores[i], font);
+            if (w > scoreWidth) {
+                scoreWidth = w;
+            }
+        }
+        return [labelWidth, scoreWidth] as Lang.Array<Lang.Number>;
+    }
+
+    // True when a line centred on centerX, halfWidth wide, between rows top and bottom, stays
+    // inside the screen edge and clear of every obstacle ([left, top, right, bottom]).
+    function isLineClear(width, height, centerX, halfWidth, top, bottom, obstacles as Lang.Array<Lang.Array<Lang.Number> >) {
+        var margin = _frame.getEdgeMargin(height);
+        if (top < margin || bottom > height - margin) {
+            return false;
+        }
+
+        var padding = _frame.getSidePadding(width);
+        var offset = centerX - (width / 2);
+        if (offset < 0) {
+            offset = -offset;
+        }
+        var reach = halfWidth + padding + offset;
+        if (UrbanFootballLayout.getVisibleHalfWidth(width, height, top) < reach
+            || UrbanFootballLayout.getVisibleHalfWidth(width, height, bottom) < reach) {
+            return false;
+        }
+
+        var clearance = UrbanFootballLayout.scaleX(OBSTACLE_CLEARANCE, width, height);
+        for (var i = 0; i < obstacles.size(); i += 1) {
+            var o = obstacles[i];
+            if (top < o[3] + clearance && bottom > o[1] - clearance) {
+                var clearOnLeft = centerX + halfWidth + clearance <= o[0];
+                var clearOnRight = centerX - halfWidth - clearance >= o[2];
+                if (!clearOnLeft && !clearOnRight) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    function getAllObstacles(obstacles as Lang.Array<Lang.Array<Lang.Number> >) as Lang.Array<Lang.Array<Lang.Number> > {
+        var subscreen = _frame.getSubscreen();
+        if (subscreen == null) {
+            return obstacles;
+        }
+        var all = [] as Lang.Array<Lang.Array<Lang.Number> >;
+        for (var i = 0; i < obstacles.size(); i += 1) {
+            all.add(obstacles[i]);
+        }
+        all.add([subscreen.x, subscreen.y, subscreen.x + subscreen.width, subscreen.y + subscreen.height] as Lang.Array<Lang.Number>);
+        return all;
+    }
+
+    // ---- Layout ----
+
+    // Tries one combination of fonts. Returns null when it does not fit, otherwise
+    // [titleX, titleY, scoreY, infoY, firstRowY, rowSpacing] (cell tops).
+    function tryLayout(
+        dc, width, height, title, titleFont, scoreFont, smallFont, showRows, rowCount,
+        scoreHalfWidth, infoText, rowHalfWidth, withBars, obstacles as Lang.Array<Lang.Array<Lang.Number> >
+    ) {
+        var titleHeight = getTextBottom(titleFont) - getGlyphTop(titleFont);
+        var scoreHeight = getScoreBottom(scoreFont, height, withBars) - getGlyphTop(scoreFont);
+        var smallHeight = getTextBottom(smallFont) - getGlyphTop(smallFont);
+        var titleGap = UrbanFootballLayout.scaleY(TITLE_GAP, height);
+        var infoGap = UrbanFootballLayout.scaleY(INFO_GAP, height);
+        var rowsGap = UrbanFootballLayout.scaleY(ROWS_GAP, height);
+        var rowGap = UrbanFootballLayout.scaleY(ROW_GAP, height);
+
+        var total = titleHeight + titleGap + scoreHeight + infoGap + smallHeight;
+        if (showRows) {
+            total += rowsGap + (rowCount * smallHeight) + ((rowCount - 1) * rowGap);
+        }
+
+        var centerX = width / 2;
+        var titleWidth = dc.getTextWidthInPixels(title, titleFont);
+        var highest = _frame.getTitlePosition(dc, width, height, title, titleFont);
+        var highestTop = highest[1] + getGlyphTop(titleFont);
+
+        // Centred on the screen first, then as high as the title allows.
+        for (var attempt = 0; attempt < 2; attempt += 1) {
+            var top = (height - total) / 2;
+            var titleX = centerX;
+            if (attempt == 1 || top <= highestTop) {
+                if (attempt == 0) {
+                    continue;
+                }
+                top = highestTop;
+                titleX = highest[0];
+            }
+
+            var titleY = top - getGlyphTop(titleFont);
+            if (!isLineClear(width, height, titleX, titleWidth / 2, top, top + titleHeight, obstacles)) {
+                continue;
+            }
+            var y = top + titleHeight + titleGap;
+
+            var scoreY = y - getGlyphTop(scoreFont);
+            if (!isLineClear(width, height, centerX, scoreHalfWidth, y, y + scoreHeight, obstacles)) {
+                continue;
+            }
+            y += scoreHeight + infoGap;
+
+            var infoY = y - getGlyphTop(smallFont);
+            var infoHalfWidth = dc.getTextWidthInPixels(infoText, smallFont) / 2;
+            if (!isLineClear(width, height, centerX, infoHalfWidth, y, y + smallHeight, obstacles)) {
+                continue;
+            }
+            y += smallHeight;
+
+            var firstRowY = 0;
+            var rowSpacing = smallHeight + rowGap;
+            var rowsFit = true;
+            if (showRows) {
+                y += rowsGap;
+                firstRowY = y - getGlyphTop(smallFont);
+                for (var i = 0; i < rowCount && rowsFit; i += 1) {
+                    var rowTop = y + (i * rowSpacing);
+                    rowsFit = isLineClear(width, height, centerX, rowHalfWidth, rowTop, rowTop + smallHeight, obstacles);
+                }
+            }
+            if (!rowsFit) {
+                continue;
+            }
+
+            return [titleX, titleY, scoreY, infoY, firstRowY, rowSpacing] as Lang.Array<Lang.Number>;
+        }
+        return null;
+    }
+
+    // Font sets, best first: [title, score, small (info line and rows)].
+    function getFontSet(index) as Lang.Array<Lang.Number> {
+        var scoreFonts = [Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE, Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL];
+        var smallFonts = [Graphics.FONT_TINY, Graphics.FONT_TINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY];
+        var titleFont = (index % 2 == 0) ? Graphics.FONT_TINY : Graphics.FONT_XTINY;
+        var pair = index / 2;
+        return [titleFont, scoreFonts[pair], smallFonts[pair]] as Lang.Array<Lang.Number>;
+    }
+
+    const FONT_SET_COUNT = 12;
+
+    // ---- Drawing ----
+
+    // teamColors: [left, right] TEAM_COLOR_* or null. obstacles: the confirmation's action icons.
+    // The title, colors and obstacles of one view never change, so the layout is cached per summary.
+    function drawSummary(dc, width, height, title, summary, teamColors, obstacles as Lang.Array<Lang.Array<Lang.Number> >) as Void {
+        if (_layout == null || _layoutSummary != summary) {
+            _layout = computeLayout(dc, width, height, title, summary, teamColors, obstacles);
+            _layoutSummary = summary;
+        }
+        var layout = _layout as Lang.Array;
+        var lines = layout[0] as Lang.Array<Lang.Number>;
+        var fonts = layout[1] as Lang.Array<Lang.Number>;
+        var showRows = layout[2] as Lang.Boolean;
+        var columns = layout[3] as Lang.Array<Lang.Number>;
+
+        var leftText = summary.getLeftScore().toString();
+        var rightText = summary.getRightScore().toString();
+        var centerX = width / 2;
+        dc.setColor(TITLE_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(lines[0], lines[1], fonts[0], title, Graphics.TEXT_JUSTIFY_CENTER);
+
+        drawScore(dc, width, height, centerX, lines[2], fonts[1], leftText, rightText, teamColors);
+
+        dc.setColor(INFO_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(centerX, lines[3], fonts[2], formatInfoLine(summary), Graphics.TEXT_JUSTIFY_CENTER);
+
+        if (showRows) {
+            var columnGap = UrbanFootballLayout.scaleX(ROW_COLUMN_GAP, width, height);
+            var rowLeft = centerX - ((columns[0] + columnGap + columns[1]) / 2);
+            var scoreCenterX = rowLeft + columns[0] + columnGap + (columns[1] / 2);
+            for (var i = 0; i < summary.getPeriodRowCount(); i += 1) {
+                var rowY = lines[4] + (i * lines[5]);
+                dc.setColor(ROW_LABEL_COLOR, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(rowLeft, rowY, fonts[2], formatPeriodLabel(i), Graphics.TEXT_JUSTIFY_LEFT);
+                dc.setColor(ROW_SCORE_COLOR, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(scoreCenterX, rowY, fonts[2], formatPeriodScore(summary, i), Graphics.TEXT_JUSTIFY_CENTER);
+            }
+        }
+    }
+
+    // Searches the fonts and positions: [line positions, [title, score, small] fonts, rows shown,
+    // [label column width, score column width]].
+    function computeLayout(dc, width, height, title, summary, teamColors, obstacles as Lang.Array<Lang.Array<Lang.Number> >) as Lang.Array {
+        var allObstacles = getAllObstacles(obstacles);
+        var leftText = summary.getLeftScore().toString();
+        var rightText = summary.getRightScore().toString();
+        var infoText = formatInfoLine(summary);
+        var withBars = hasTeamBars(teamColors);
+
+        var rowCount = summary.getPeriodRowCount();
+        var labels = [] as Lang.Array<Lang.String>;
+        var scores = [] as Lang.Array<Lang.String>;
+        for (var i = 0; i < rowCount; i += 1) {
+            labels.add(formatPeriodLabel(i));
+            scores.add(formatPeriodScore(summary, i));
+        }
+
+        var layout = null;
+        var fonts = getFontSet(0);
+        var showRows = rowCount > 0;
+        var columns = [0, 0] as Lang.Array<Lang.Number>;
+        // With rows first; without them only if no font set fits them.
+        for (var pass = 0; pass < 2 && layout == null; pass += 1) {
+            if (pass == 1) {
+                if (!showRows) {
+                    break;
+                }
+                showRows = false;
+            }
+            for (var f = 0; f < FONT_SET_COUNT && layout == null; f += 1) {
+                fonts = getFontSet(f);
+                var rowHalfWidth = 0;
+                if (showRows) {
+                    columns = getRowColumns(dc, fonts[2], labels, scores);
+                    rowHalfWidth = (columns[0] + UrbanFootballLayout.scaleX(ROW_COLUMN_GAP, width, height) + columns[1]) / 2;
+                }
+                layout = tryLayout(
+                    dc, width, height, title, fonts[0], fonts[1], fonts[2], showRows, rowCount,
+                    getScoreHalfWidth(dc, fonts[1], leftText, rightText, width, height),
+                    infoText, rowHalfWidth, withBars, allObstacles
+                );
+            }
+        }
+
+        if (layout == null) {
+            // Nothing fits cleanly (very tall fonts): smallest set, no rows, as high as possible,
+            // rather than an empty screen.
+            fonts = getFontSet(FONT_SET_COUNT - 1);
+            showRows = false;
+            var highest = _frame.getTitlePosition(dc, width, height, title, fonts[0]);
+            var scoreY = highest[1] + getTextBottom(fonts[0]) + UrbanFootballLayout.scaleY(TITLE_GAP, height) - getGlyphTop(fonts[1]);
+            var infoY = scoreY + getScoreBottom(fonts[1], height, withBars) + UrbanFootballLayout.scaleY(INFO_GAP, height) - getGlyphTop(fonts[2]);
+            layout = [highest[0], highest[1], scoreY, infoY, 0, 0] as Lang.Array<Lang.Number>;
+        }
+
+        return [layout, fonts, showRows, columns];
+    }
+
+    function drawScore(dc, width, height, centerX, y, font, leftText, rightText, teamColors) as Void {
+        var dashWidth = UrbanFootballLayout.scaleX(DASH_WIDTH, width, height);
+        var dashHeight = UrbanFootballLayout.scaleY(DASH_HEIGHT, height);
+        var dashGap = UrbanFootballLayout.scaleX(DASH_GAP, width, height);
+        var baseline = y + Graphics.getFontAscent(font);
+        var leftEnd = centerX - (dashWidth / 2) - dashGap;
+        var rightStart = centerX + (dashWidth / 2) + dashGap;
+
+        dc.setColor(SCORE_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(leftEnd, y, font, leftText, Graphics.TEXT_JUSTIFY_RIGHT);
+        dc.drawText(rightStart, y, font, rightText, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.fillRectangle(centerX - (dashWidth / 2), baseline - (getDigitHeight(font, height) / 2) - (dashHeight / 2), dashWidth, dashHeight);
+
+        if (hasTeamBars(teamColors)) {
+            var colors = teamColors as Lang.Array<Lang.Number>;
+            var barY = baseline + UrbanFootballLayout.scaleY(TEAM_BAR_GAP, height);
+            var barHeight = UrbanFootballLayout.scaleY(TEAM_BAR_HEIGHT, height);
+            var leftWidth = dc.getTextWidthInPixels(leftText, font);
+            var rightWidth = dc.getTextWidthInPixels(rightText, font);
+            drawTeamBar(dc, leftEnd - leftWidth, barY, leftWidth, barHeight, colors[0]);
+            drawTeamBar(dc, rightStart, barY, rightWidth, barHeight, colors[1]);
+        }
+    }
+
+    // Team colors show as a bar under each team's score; monochrome builds never draw them.
+    (:colorDisplay)
+    function hasTeamBars(teamColors) {
+        return teamColors != null;
+    }
+
+    (:monochromeDisplay)
+    function hasTeamBars(teamColors) {
+        return false;
+    }
+
+    // A color too close to the black background (black, blue) gets the light gray edge the dark
+    // match theme gives its panels.
+    (:colorDisplay)
+    function drawTeamBar(dc, x, y, barWidth, barHeight, colorId) as Void {
+        if (colorId == TEAM_COLOR_NONE) {
+            return;
+        }
+        if (_teamPalette == null) {
+            _teamPalette = new UrbanFootballMatchPalette(MATCH_THEME_DARK);
+        }
+        var palette = _teamPalette as UrbanFootballMatchPalette;
+        dc.setColor(palette.getTeamFill(colorId), Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(x, y, barWidth, barHeight);
+        if (palette.isTeamPanelOutlined(colorId)) {
+            dc.setColor(palette.getTeamEdge(colorId), Graphics.COLOR_TRANSPARENT);
+            dc.drawRectangle(x, y, barWidth, barHeight);
+        }
+    }
+
+    (:monochromeDisplay)
+    function drawTeamBar(dc, x, y, barWidth, barHeight, colorId) as Void {
+    }
+
+    // ---- Always-on (AMOLED) ----
+
+    // True only while an AMOLED watch shows the app in its low-power (always-on) mode.
+    function isLowPowerDisplay() {
+        if (!(System has :getDisplayMode)) {
+            return false;
+        }
+        var settings = System.getDeviceSettings();
+        if (!(settings has :requiresBurnInProtection) || !settings.requiresBurnInProtection) {
+            return false;
+        }
+        return System.getDisplayMode() == System.DISPLAY_MODE_LOW_POWER;
+    }
+
+    // Reduced screen: score and time played in dim text, shifted every minute, as the match screen's.
+    function drawLowPower(dc, width, height, summary) as Void {
+        if (_lowPowerRenderer == null) {
+            _lowPowerRenderer = new UrbanFootballLowPowerRenderer();
+        }
+        (_lowPowerRenderer as UrbanFootballLowPowerRenderer).drawScreen(
+            dc,
+            width,
+            height,
+            System.getClockTime().min,
+            true,
+            summary.getLeftScore(),
+            summary.getRightScore(),
+            null,
+            null,
+            null,
+            formatInfoLine(summary),
+            false,
+            null,
+            false,
+            null
+        );
+    }
+}

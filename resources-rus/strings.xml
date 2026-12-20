@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">Удаление: START</string>
     <string id="matchListTitle">Матчи</string>
     <string id="newMatchConfirmTitle">Новый матч?</string>
+    <string id="matchSummaryMatchFormat">Матч %1$s</string>
     <string id="settingGoaliePreAlertTitle">Предупреждение вратарю</string>
     <string id="settingGoaliePreAlertOff">Выкл.</string>
     <string id="settingGoaliePreAlert15s">15 сек</string>
