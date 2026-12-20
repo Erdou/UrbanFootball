@@ -597,7 +597,8 @@ class UrbanFootballMatchSummaryRenderer {
             false,
             null,
             false,
-            null
+            null,
+            false
         );
     }
 }
