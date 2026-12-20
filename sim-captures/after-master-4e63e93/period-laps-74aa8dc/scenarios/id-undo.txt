@@ -1,0 +1,30 @@
+load
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot i00-prestart
+key enter 5
+shot i01-match
+key up 0.4
+shot i02-goal-gray
+sleep 3.5
+shot i03-goal-done
+key esc 0.4
+shot i04-reset-gray
+key esc 0.6
+shot i05-reset-undone
+sleep 4
+key esc 0.4
+sleep 3.5
+shot i06-reset-kept
+hold up 0.9
+shot i07-score-adjust
+key esc 1
+key enter 2
+shot i08-pause-menu
+key down 1
+key enter 1
+shot i09-save-confirm
+key enter 3

@@ -506,3 +506,20 @@ pixel-identical, the 11th differs by the pause-menu timer digit), `s7` fr965, `s
 `x1`: 12-10 and 1:02:13 played (forced), nothing closer than 12 px to an icon. `x2`: single period (no rows) and dark theme (the
 confirmation stays black). `x3`: real Always-On on fr965 with Save? shown: head 1.59 % (score and game time in gray, no icons),
 master 2.21 %; the pause menu reads 5.45 % / 5.37 % on both (unchanged by the branch). `owner-sheet`: before / after in French.
+
+## after-master-4e63e93
+
+Master 4e63e93 = PR #20 (docs) and PR #21 (undo of an exclusion or a goalie reset by repeating the press).
+
+`period-laps-74aa8dc/`: PR #22 "one lap per period" at 74aa8dc = 0c74f2b + merge of master 4e63e93. Apart from what master
+brings, the branch's own changes are line for line those of 0c74f2b (README, agent-os, guide, changelog entries, resources,
+source); in UrbanFootballActivityDelegate.mc the difference with master is still only pauseMatchTimer() moved before
+session.stop(), plus comments. Light recheck, SDK 9.3.0, one simulator at a time, no error in any app log. All 71 targets compile,
+same warnings as usual (71 x fitScoreUnitLabel, 54 x launcher icon, same targets); identical target by target on the 14 targets
+of master 4e63e93 available at the time and on the 71 of the cc72bcc tree. The test-only patches apply unchanged.
+`s1` (30 s halves, 20 s break, warm-up): 5 laps 0/0, 2/1, 2/2, 3/2, 3/2, session 3/2. `s8b`: START pressed 1.1 s after the end of
+the break, goalie timer stays at 389 while paused. `id-head` / `id-master`: same walk without the match timer on the unpatched
+head and on master 4e63e93, played one after the other on a loaded machine: goal undo window, goalie reset in gray, second BACK
+within 3 s restoring the countdown (PR #21), later reset kept, Score Adjust, pause menu, "Save?". 4/10 captures pixel-identical;
+5 differ only inside the two running time lines (0 px elsewhere) and the reset capture by the simulator's 5 px shift while it
+vibrates. One lap on both. `owner-check`: the owner build offers 4 min, half-time, a 1 min break, then "Period 1/2: 02:00".
