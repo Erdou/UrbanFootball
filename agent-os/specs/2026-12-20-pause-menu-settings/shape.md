@@ -76,10 +76,13 @@ have `(:monochromeDisplay)` twins. Monochrome builds gain the sixth row, as inte
 
 ## Fixed-layout pause rows
 
-Some translations of "Settings" are long ("Einstellungen", "Configurações"). Fixed-layout screens
-used to keep the row font even when a label ran under the ring; rows now step down a font size only
-when the label would be cut (`fitFontToWidth`, the rule of `drawFittedTitle` from #6), so rows that
-fit keep their pixels.
+Some translations of "Settings" are long ("Einstellungen", "Configurações"), and fixed-layout screens
+keep the row font even when a label runs under the ring. On fixed-layout round screens (fenix 7
+family) the Settings row alone steps down a font size when its label would be cut
+(`fitFontToWidth`); every other row keeps master's drawing. A first version applied the rule to all
+rows: on fenix 7S in German it shrank "Verwerfen", and on the semi-octagon Instinct screens (where
+the ring circle is narrower than the glass) it shrank Discard, Goals and Matches that master draws
+whole, so it was narrowed to the new row. Extending it to the other rows is left to the owner.
 
 ## AMOLED always-on (#12)
 

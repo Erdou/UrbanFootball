@@ -13,6 +13,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const CLOCK_RING_CLEARANCE = 2;
     // Resume, Save, Discard, Goals, Matches, Settings.
     const MENU_ITEM_COUNT = 6;
+    const SETTINGS_ROW_INDEX = 5;
     const TIMER_TITLE_Y = 18;
     const TIMER_Y = 36;
     const ITEM_START_Y = 98;
@@ -142,7 +143,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     }
 
     function isSettingsSelection() {
-        return _selectedIndex == 5;
+        return _selectedIndex == SETTINGS_ROW_INDEX;
     }
 
     function setSelectionIndex(index) as Void {
@@ -380,10 +381,15 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             drawSettingsIcon(dc, iconX, iconCenterY, UrbanFootballLayout.scaleX(SETTINGS_ICON_SIZE, width, height));
         }
 
-        // Long labels step down a font size rather than run under the ring. As with drawFittedTitle,
-        // fixed-layout screens keep the row font whenever the label fits, so those rows keep their pixels.
+        // Long labels step down a font size rather than run under the ring.
         var maxTextWidth = (width / 2) + getRingInnerHalfWidth(width, height, rowY + rowHeight) - textX;
-        var labelFont = UrbanFootballLayout.fitFontToWidth(dc, label, rowFont, maxTextWidth);
+        var labelFont = UrbanFootballLayout.fitFont(dc, label, rowFont, maxTextWidth, height);
+        if (iconType == SETTINGS_ROW_INDEX && !UrbanFootballLayout.isScaled(height) && UrbanFootballLayout.isRoundScreen()) {
+            // Fixed-layout round screens (fenix 7 family) keep the row font, but some translations of
+            // Settings are long ("Einstellungen"): that row alone steps down when it would run under
+            // the ring, so the other rows keep their pixels.
+            labelFont = UrbanFootballLayout.fitFontToWidth(dc, label, rowFont, maxTextWidth);
+        }
         var labelY = rowY + ((rowHeight - dc.getFontHeight(labelFont)) / 2);
         dc.drawText(textX, labelY, labelFont, label, Graphics.TEXT_JUSTIFY_LEFT);
     }
