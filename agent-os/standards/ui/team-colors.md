@@ -63,7 +63,9 @@ like every other match screen color; renderers never hard-code them.
 - **Settings** is the last row of the pause menu (index 5). On color builds it opens
   `UrbanFootballSettingsView` (Colors, with the two swatches under it, Goalie timer, with its
   duration or No, and Goal limit, with its number or No; UP/DOWN and vertical swipes move through the
-  three rows in a loop, a tap picks the nearest row; see game-logic/goal-limit); Colors opens `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
+  three rows in a loop, a tap picks the nearest row; see game-logic/goal-limit). The rows fit the
+  screen through `getMenuLayout(..., rowCount)`: the Colors screen's gap, then a tighter one, then
+  smaller names, until every row's marker lies inside the screen and its round edge. Colors opens `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
   and color name; UP/DOWN or a vertical swipe moves to the other side. START or a tap opens
   `UrbanFootballTeamColorPickerView` for that side: the eleven
   choices in `TEAM_COLOR_*` order, the current one in the middle, neighbors above and below as whole
