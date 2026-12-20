@@ -42,6 +42,7 @@ The match screen delegate (`UrbanFootballActivityDelegate`) also handles `onKeyP
 - `onBack()` right after the release of a press whose `onBack` had not come yet (`BACK_PRESS_ON_BACK_AFTER_RELEASE_MS`) is swallowed.
 - `onKeyReleased(ESC)` without a press seen on this screen is ignored: the press went down on another screen (pause menu, goalie settings) whose BACK brought the match screen back.
 - `onBack()` with no button press in progress is a swipe right on touch watches: it acts as a short press.
+- A press whose hold has already acted as the menu behavior (`onMenu`: on Venu 2 the menu behavior is a BACK button hold, which opens Score Adjust Mode) does nothing on release.
 - When the delegate hands the screen over while BACK may be held (pause menu timer), it forgets the press.
 
 Do not add per-mode consume flags for BACK on the match screen: every BACK use (new modes included) goes through `handleBackCommand`.

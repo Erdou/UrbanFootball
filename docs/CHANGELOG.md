@@ -17,6 +17,7 @@
 
 ### Fixed
 - **BACK no longer resets the goalie timer by mistake** — leaving Score Adjust Mode with BACK, and coming back to the match from the goalie timer settings or the pause menu with BACK, could also restart the goalie countdown. Only a short BACK press on the match screen itself resets it now; a long press still opens the goalie timer settings without resetting it.
+- **Score Adjust Mode stays open on Venu 2-style watches** — on two-button watches where holding the bottom button opens Score Adjust Mode, releasing that same button no longer closes it straight away.
 
 ## [1.0.2] - 2026-04-06
 
