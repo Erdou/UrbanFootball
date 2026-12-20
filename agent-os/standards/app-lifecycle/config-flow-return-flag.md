@@ -12,8 +12,8 @@ A simple boolean flag (`_goalieSettingsReturnToMain`) determines where back navi
 
 ```
 Initial setup:
-  Environment → Goalie Mode → Goalie Duration → Main Activity
-  (back returns to previous config screen)
+  Environment → Goalie Mode → Goalie Duration → Warm-up? → Main Activity
+  (back returns to previous config screen; finishGoalieSettings() leads on to Warm-up?)
 
 In-activity settings (long-press back):
   Main Activity → Goalie Mode → Goalie Duration → Main Activity

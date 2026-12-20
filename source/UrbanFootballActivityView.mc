@@ -46,10 +46,12 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Finished matches of this activity; scoreA / scoreB stay the score of the match being played.
     var matchHistory = null;
     // Session timer value at the current match's kick-off; the game clock counts from here
-    // (0 for the first match).
+    // (0 for the first match when there is no warm-up).
     var _kickOffTimerMs = 0;
     // While set, the lap fields keep the score of the match whose lap was just closed.
     var _lapFieldsHeldUntil = null;
+    // Warm-up: the session records but the match (game clock, goalie timer, scoring) waits for kick-off.
+    var _warmUpActive = false;
 
     var _footIcon = null;
     var _gameTimeLabel = null;
@@ -92,6 +94,10 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _matchPalette = null;
     var _lowPowerRenderer;
     var _burnInProtected = false;
+    var _warmUpHeaderPalette = null;
+    var _warmUpRenderer;
+    var _warmUpTitle = null;
+    var _warmUpKickOffHint = null;
 
     function initialize() {
         View.initialize();
@@ -107,6 +113,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         _exclusionPickerLabel = WatchUi.loadResource(Rez.Strings.exclusionPickerLabel);
         _exclusionScoreAdjustHint = WatchUi.loadResource(Rez.Strings.exclusionScoreAdjustHint);
         _exclusions = new UrbanFootballExclusionModel();
+        _warmUpTitle = WatchUi.loadResource(Rez.Strings.warmUpTitle);
+        _warmUpKickOffHint = WatchUi.loadResource(Rez.Strings.warmUpKickOffHint);
 
         _heartRateRenderer = new UrbanFootballHeartRateRenderer();
         _preStartRenderer = new UrbanFootballPreStartRenderer();
@@ -118,6 +126,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (deviceSettings has :requiresBurnInProtection) {
             _burnInProtected = deviceSettings.requiresBurnInProtection;
         }
+        _warmUpRenderer = new UrbanFootballWarmUpRenderer();
 
         _refreshTimer = new Timer.Timer();
         _refreshTimer.start(method(:onTimerTick), 1000, true);
@@ -403,6 +412,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         goalTimeline.clear();
         _kickOffTimerMs = 0;
         _lapFieldsHeldUntil = null;
+        clearWarmUp();
     }
 
     function syncScoreToFit() as Void {
@@ -480,7 +490,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     // Single entry point for FIT laps: closes the current lap at the session's current time and opens
-    // a new one. Match boundaries use it; warm-up and period boundaries should go through it too.
+    // a new one. Kick-off after the warm-up and match boundaries use it; period boundaries should too.
     function addSessionLap() {
         if (session == null || !isRecording) {
             return false;
@@ -685,7 +695,10 @@ class UrbanFootballActivityView extends WatchUi.View {
             return "--:--";
         }
 
-        var totalSeconds = getCurrentGameTimeMs(activityInfo) / 1000;
+        return formatDuration(getCurrentGameTimeMs(activityInfo) / 1000);
+    }
+
+    function formatDuration(totalSeconds) {
         if (totalSeconds < 0) {
             totalSeconds = 0;
         }
@@ -763,7 +776,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function markActivityStarted() as Void {
-        // Goalie timing starts from real activity start, not from screen entry.
+        // Goalie timing starts at kick-off (first START, or the end of the warm-up), not from screen entry.
         activityStarted = true;
         goalieTimerStart = System.getTimer();
         _goaliePausedRemainingSeconds = null;
@@ -772,6 +785,43 @@ class UrbanFootballActivityView extends WatchUi.View {
         clearScoreUndoWindow();
         clearScoreAdjustMode();
         triggerStartAnimation();
+    }
+
+    function startWarmUp() as Void {
+        // The session records from here; game clock, goalie timer and scoring wait for kickOff().
+        _warmUpActive = true;
+        _kickOffTimerMs = 0;
+        clearScoreUndoWindow();
+        clearScoreAdjustMode();
+        triggerStartAnimation();
+    }
+
+    function isWarmUpActive() {
+        return _warmUpActive;
+    }
+
+    // Ends the warm-up: it keeps its own lap and the match starts from 00:00.
+    function kickOff() as Void {
+        if (!_warmUpActive) {
+            return;
+        }
+
+        // The warm-up lap closes with 0-0 in its lap fields, held like a finished match's (see startNewMatch).
+        releaseLapFields();
+        if (addSessionLap()) {
+            _lapFieldsHeldUntil = System.getTimer() + LAP_FIELDS_HOLD_MS;
+        }
+        _kickOffTimerMs = getSessionTimerMs(Activity.getActivityInfo());
+        _warmUpActive = false;
+        markActivityStarted();
+        // The match starts clean: exclusions and goals cannot be added before kick-off, and none may carry over.
+        clearExclusions();
+        syncExclusionClock();
+        goalTimeline.clear();
+    }
+
+    function clearWarmUp() as Void {
+        _warmUpActive = false;
     }
 
     function onStartAnimationEndTick() as Void {
@@ -818,6 +868,14 @@ class UrbanFootballActivityView extends WatchUi.View {
             return null;
         }
         return [leftColor, rightColor];
+    }
+
+    // The warm-up screen is always dark, whatever the match theme, so its heart-rate header uses the dark colors.
+    function getWarmUpHeaderPalette() {
+        if (_warmUpHeaderPalette == null) {
+            _warmUpHeaderPalette = new UrbanFootballMatchPalette(MATCH_THEME_DARK);
+        }
+        return _warmUpHeaderPalette;
     }
 
     // Rebuilt only when the theme setting changes.
@@ -876,6 +934,16 @@ class UrbanFootballActivityView extends WatchUi.View {
             clockText = _clockRenderer.formatClockTime(clockTime, System.getDeviceSettings().is24Hour);
         }
 
+        // Warm-up: its title and running duration instead of the pre-start title; no goalie line,
+        // since the goalie timer only starts at kick-off (and fewer lit pixels).
+        var titleText = _preStartTitle;
+        var showGoalieLine = goalieTimerEnabled;
+        if (_warmUpActive) {
+            titleText = _warmUpTitle;
+            gameTimeText = formatDuration(getSessionTimerMs(Activity.getActivityInfo()) / 1000);
+            showGoalieLine = false;
+        }
+
         _lowPowerRenderer.drawScreen(
             dc,
             width,
@@ -886,9 +954,9 @@ class UrbanFootballActivityView extends WatchUi.View {
             scoreB,
             leftExclusionText,
             rightExclusionText,
-            _preStartTitle,
+            titleText,
             gameTimeText,
-            goalieTimerEnabled,
+            showGoalieLine,
             formatGoalieLine(formatGoalieTime(remainingSeconds)),
             remainingSeconds < 0,
             clockText
@@ -913,10 +981,25 @@ class UrbanFootballActivityView extends WatchUi.View {
         var goalieTimeText = formatGoalieTime(remainingSeconds);
         var formattedGoalieTimeText = formatGoalieLine(goalieTimeText);
         // Pre-start layout stays visible during the start overlay to mimic Garmin flow.
-        var showPreStartScreen = !activityStarted || isStartAnimationActive();
+        var showPreStartScreen = (!activityStarted && !_warmUpActive) || isStartAnimationActive();
+        var showWarmUpScreen = !showPreStartScreen && _warmUpActive;
 
         if (showPreStartScreen) {
-            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, !activityStarted, clockTop);
+            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, !activityStarted && !_warmUpActive, clockTop);
+        } else if (showWarmUpScreen) {
+            var warmUpInfo = Activity.getActivityInfo();
+            _warmUpRenderer.drawScreen(
+                dc,
+                width,
+                height,
+                _heartRateRenderer,
+                getWarmUpHeaderPalette(),
+                _heartRateRenderer.getHeartRateValue(warmUpInfo),
+                _warmUpTitle,
+                formatDuration(getSessionTimerMs(warmUpInfo) / 1000),
+                _warmUpKickOffHint,
+                clockTop
+            );
         } else {
             var activityInfo = Activity.getActivityInfo();
             var hrValue = _heartRateRenderer.getHeartRateValue(activityInfo);
@@ -968,8 +1051,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
 
         if (showTimeOfDay) {
-            // The pre-start screen is always dark; the match screen follows the theme.
-            var clockColor = showPreStartScreen ? Graphics.COLOR_WHITE : palette.timeOfDay;
+            // The pre-start and warm-up screens are always dark; the match screen follows the theme.
+            var clockColor = (showPreStartScreen || showWarmUpScreen) ? Graphics.COLOR_WHITE : palette.timeOfDay;
             var timeText = _clockRenderer.formatClockTime(System.getClockTime(), System.getDeviceSettings().is24Hour);
             _clockRenderer.drawFooter(dc, width, clockTop, timeText, clockColor);
         }
@@ -978,7 +1061,9 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (isStartAnimationActive()) {
             _preStartRenderer.drawStartAnimationOverlay(dc, width, height);
         } else if (isPauseAnimationActive()) {
-            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height, palette, getSideTeamColors(app) != null);
+            // The outline keeps the red sign apart from team panels; the dark warm-up screen has none,
+            // and a light theme's white outline would stand out on it.
+            _mainScreenRenderer.drawPauseAnimationOverlay(dc, width, height, palette, !showWarmUpScreen && getSideTeamColors(app) != null);
         }
     }
 

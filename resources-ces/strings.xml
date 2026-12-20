@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Modrá</string>
     <string id="settingTeamColorPurple">Fialová</string>
     <string id="settingTeamColorPink">Růžová</string>
+    <string id="warmUpModeTitle">Rozcvička?</string>
+    <string id="warmUpTitle">Rozcvička</string>
+    <string id="warmUpKickOffHint">BACK: výkop</string>
 </strings>

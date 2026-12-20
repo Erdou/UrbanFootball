@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">สีน้ำเงิน</string>
     <string id="settingTeamColorPurple">สีม่วง</string>
     <string id="settingTeamColorPink">สีชมพู</string>
+    <string id="warmUpModeTitle">วอร์มอัพ?</string>
+    <string id="warmUpTitle">วอร์มอัพ</string>
+    <string id="warmUpKickOffHint">BACK: เริ่มเกม</string>
 </strings>

@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">כחול</string>
     <string id="settingTeamColorPurple">סגול</string>
     <string id="settingTeamColorPink">ורוד</string>
+    <string id="warmUpModeTitle">חימום?</string>
+    <string id="warmUpTitle">חימום</string>
+    <string id="warmUpKickOffHint">BACK: בעיטת פתיחה</string>
 </strings>

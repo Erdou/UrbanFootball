@@ -68,4 +68,7 @@
     <string id="settingTeamColorBlue">Sinine</string>
     <string id="settingTeamColorPurple">Lilla</string>
     <string id="settingTeamColorPink">Roosa</string>
+    <string id="warmUpModeTitle">Soojendus?</string>
+    <string id="warmUpTitle">Soojendus</string>
+    <string id="warmUpKickOffHint">BACK: avalöök</string>
 </strings>
