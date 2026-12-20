@@ -21,6 +21,7 @@
 - **Holding BACK no longer opens the goalie timer settings** — on some watches (fēnix 7 Pro) the watch itself uses a BACK hold to show its glances, so Urban Football no longer uses a long BACK press at all: a BACK hold that reaches the app does nothing, during the match and the warm-up. The goalie timer settings are reached from the pause menu (**Settings** → **Goalie**).
 
 ### Fixed
+- **Larger setup titles in long translations** — a setup question title that does not fit in the usual size is now checked at the height where its smaller size is drawn, lower and wider on a round screen, so it keeps the largest size that fits instead of dropping straight to a much smaller one. Titles that already fit, English included, are unchanged.
 - **BACK no longer resets the goalie timer by mistake** — leaving Score Adjust Mode with BACK, and coming back to the match from the goalie timer settings or the pause menu with BACK, could also restart the goalie countdown. Only a short BACK press on the match screen itself resets it now.
 - **Score Adjust Mode stays open on Venu 2-style watches** — on two-button watches where holding the bottom button opens Score Adjust Mode, releasing that same button no longer closes it straight away.
 
