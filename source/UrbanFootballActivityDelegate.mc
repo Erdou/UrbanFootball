@@ -15,6 +15,8 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     const BACK_RESET_DEDUPE_MS = 250;
     // The onBack of a BACK press that follows its key release comes right after it, or not at all.
     const BACK_PRESS_ON_BACK_AFTER_RELEASE_MS = 500;
+    // Longer than any deliberate long press: a BACK press still down after this was taken by the system.
+    const BACK_PRESS_MAX_MS = 5000;
     // A touch hold may be followed by a tap from the same contact; ignore it.
     const HOLD_RELEASE_TAP_GUARD_MS = 400;
 
@@ -97,8 +99,6 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onPauseOverlayFinished() as Void {
-        // A BACK press still held now is released on the pause menu, not here.
-        _backButtonDownAt = null;
         var app = Application.getApp() as UrbanFootballApp;
         if (app != null) {
             app.openPauseMenuView();
@@ -227,6 +227,19 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
 
         _lastBackResetAt = now;
         resetGoalieTimer(true);
+    }
+
+    // A BACK press still down is lost when the match screen was hidden since it went down (another
+    // screen, or a system overlay that took the button, such as the glances a BACK hold opens on some
+    // watches) or when it is older than any deliberate press: its release, if it ever comes, is not
+    // a command here, and onBack no longer waits for it.
+    function isBackPressLost(now) {
+        if (_backButtonDownAt == null) {
+            return false;
+        }
+        var hiddenAt = _view.lastHiddenAt;
+        return ((now - _backButtonDownAt) > BACK_PRESS_MAX_MS)
+            || ((hiddenAt != null) && (hiddenAt >= _backButtonDownAt));
     }
 
     // The single action of one BACK press or swipe right: close the open mode; otherwise open the
@@ -498,9 +511,10 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (key == WatchUi.KEY_ESC) {
-            if (_backButtonDownAt == null) {
+            if (_backButtonDownAt == null || isBackPressLost(now)) {
                 // The press went down on another screen (pause menu, goalie settings) whose BACK
-                // brought the match screen back: it is not a command here.
+                // brought the match screen back, or the system took it: it is not a command here.
+                _backButtonDownAt = null;
                 return true;
             }
 
@@ -530,6 +544,11 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onBack() {
+        var now = System.getTimer();
+        if (isBackPressLost(now)) {
+            _backButtonDownAt = null;
+        }
+
         if (_backButtonDownAt != null) {
             // The release of this press has not been handled yet: it acts for the whole press.
             _backPressOnBackSeen = true;
@@ -537,7 +556,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (_backPressReleasedAt != null) {
-            var sameBackPress = (System.getTimer() - _backPressReleasedAt) < BACK_PRESS_ON_BACK_AFTER_RELEASE_MS;
+            var sameBackPress = (now - _backPressReleasedAt) < BACK_PRESS_ON_BACK_AFTER_RELEASE_MS;
             _backPressReleasedAt = null;
             if (sameBackPress) {
                 // The release of this press has already acted.
