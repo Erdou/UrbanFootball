@@ -1,0 +1,7 @@
+GL LOAD 0
+GL CONFIG 0
+EV ms=28044 type=0 per=1
+MENU LAYOUT 240x240 rows=3 contentTop=45 f=1 g=1 first=45 step=54 rowH=48 nameH=29
+MENU LAYOUT 240x240 rows=3 contentTop=45 f=1 g=1 first=45 step=54 rowH=48 nameH=29
+MENU LAYOUT 240x240 rows=3 contentTop=45 f=1 g=1 first=45 step=54 rowH=48 nameH=29
+MENU LAYOUT 240x240 rows=3 contentTop=45 f=1 g=1 first=45 step=54 rowH=48 nameH=29

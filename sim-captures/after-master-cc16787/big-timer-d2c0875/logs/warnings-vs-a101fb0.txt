@@ -1,0 +1,1 @@
+bt9-head prg 71 compared 71 differ [] errors [] [(" String id 'fitScoreUnitLabel' has an empty string", 71), (" The launcher icon (40x40) isn't compatible with t", 54)]
