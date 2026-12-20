@@ -172,6 +172,7 @@ To review it, pause the activity and choose **Goals** in the pause menu:
 - One row per goal, oldest first. The **centre column** is the score after that goal; the **minute** sits on the side that scored (left team on the left, as on the match screen), and the scorer's number is brighter.
 - Minutes follow the football convention: the minute being played, so a goal at **12:03** on the game clock is shown as **13'**.
 - With the [match timer](#match-timer) on, minutes count the time played in the match, half-time break excluded: a goal 1:30 into the second half of a 2 × 45 match is **47'**. A goal entered during the break or after full time gets the last minute of the half or of the match (**45'**, **90'**).
+- After the [goal limit](#goal-limit) has ended the match, with or without the match timer, a goal entered gets the minute in which the match ended.
 - Scroll with **UP/DOWN** or by **swiping up/down**: each step moves one page and keeps the last row of the previous page on screen. A bar on the right edge shows where you are in a long list.
 - Press **BACK** or **START** (or swipe right) to go back to the pause menu.
 
@@ -222,6 +223,31 @@ Temporary exclusions stop counting during the half-time break and after full tim
 | Full time | 5 pulses |
 
 Match alerts take priority over goalie overtime pulses: the goalie pulses pause while a match alert plays, then carry on.
+
+---
+
+## Goal Limit
+
+A common rule when teams rotate: the match stops as soon as one team has scored a set number of goals, or when the time is up, whichever comes first. Set **Goal limit (0 = off)** in Urban Football's app settings in Connect IQ to that number of goals (1–20). It is **off by default** (0); while off, the app behaves and looks exactly as before. The limit is remembered between sessions and applies to every match, new matches of the same activity included.
+
+- It works with or without the [match timer](#match-timer): with it, the match ends at the limit or at full time, whichever comes first; without it, the match is "first to N goals".
+- Before kick-off, the pre-start screen reminds you of it, for example **Goal limit: 2**, under the match timer line. Nothing shows it on the match screen.
+- Changing it during a match applies to that match at once: if a team already has that many goals, the match ends.
+
+### When a Team Reaches the Limit
+
+- The goal that reaches the limit keeps its [3-second undo window](#score-undo): undo it there and nothing ends. The match ends when the window closes: after 3 seconds, or sooner if you pause or open the exclusion picker.
+- While **Score Adjust Mode** is open the match does not end: it waits until the mode closes, so a goal removed there never ends the match.
+- Then it is exactly like full time on the clock: **5 pulses**, the game line shows **Full time** (with or without the match timer), the goalie timer and the temporary exclusions stop, and the activity keeps recording. Scores can still be changed; goals entered afterwards get the last minute of the match in the [goal timeline](#goal-timeline).
+- If time runs out while that goal is still in its undo window, the match simply ends on time.
+- If the limit is reached during the half-time break (a goal entered late), the match ends there: there is no second half.
+- To play the next match, use **Matches** → **New match** in the pause menu, as after any match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
+
+### Goal Disallowed
+
+If a correction in Score Adjust Mode leaves both teams under the limit again, the match goes on where it stopped, with **one long pulse**: the match timer (period or break), the goalie timer and the exclusions run again from the time they had when the match ended. The time the match spent over is not counted by them, as if the clock had been stopped. Without the match timer, the game time is the time since kick-off and keeps counting throughout.
+
+A match that ended on time never starts again, whatever the score.
 
 ---
 
