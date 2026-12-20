@@ -1,0 +1,143 @@
+[MT 29802] CONFIGURE periods=2 total=4 break=1 alert=0
+[MT 30801] G rem=120 el=999 frozenEl=null snap=null undoEl=null phase=0 score=0-0
+[MT 31020] KICKOFF periods=2
+[MT 31021] EVENT type=0 period=1 phase=1 rec=true
+[MT 31801] G rem=120 el=781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 32802] G rem=119 el=1782 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 33801] G rem=118 el=2781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 34802] G rem=117 el=3782 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 35801] G rem=116 el=4781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 36801] G rem=115 el=5781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 37802] G rem=114 el=6782 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 38801] G rem=113 el=7781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 39801] G rem=112 el=8781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 40802] G rem=111 el=9782 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 41803] G rem=110 el=10783 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 42802] G rem=109 el=11782 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 43801] G rem=108 el=12781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 44802] G rem=107 el=13782 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 45803] G rem=106 el=14783 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 46802] G rem=105 el=15782 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 47801] G rem=104 el=16781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 48801] G rem=103 el=17781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 49801] G rem=102 el=18781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 50801] G rem=101 el=19781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 51803] G rem=100 el=20783 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 52801] G rem=99 el=21781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 53801] G rem=98 el=22781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 54801] G rem=97 el=23781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 55801] G rem=96 el=24781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 56801] G rem=95 el=25781 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 57802] G rem=94 el=26782 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 58802] G rem=93 el=27782 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 59414] CONCEDED-RESET before=28394 rem=120 el=0 frozenEl=null snap=null undoEl=28394 phase=1 score=0-1
+[MT 59801] G rem=120 el=387 frozenEl=null snap=null undoEl=28394 phase=1 score=0-1
+[MT 60801] G rem=119 el=1387 frozenEl=null snap=null undoEl=28394 phase=1 score=0-1
+[MT 61802] EVENT type=2 period=1 phase=2 rec=true
+[MT 61802] FREEZE before: rem=118 el=2388 frozenEl=null snap=null undoEl=28394 phase=2 score=0-1
+[MT 61802] G rem=118 el=2388 frozenEl=2388 snap=118 undoEl=28394 phase=2 score=0-1
+[MT 61802] VIBE match pulse ms=600 left=2
+[MT 61918] UNDO-RESTORE rem=90 el=30782 frozenEl=30782 snap=90 undoEl=null phase=2 score=0-0
+[MT 62802] G rem=90 el=30782 frozenEl=30782 snap=90 undoEl=null phase=2 score=0-0
+[MT 62803] VIBE match pulse ms=600 left=1
+[MT 63801] G rem=90 el=30782 frozenEl=30782 snap=90 undoEl=null phase=2 score=0-0
+[MT 63801] VIBE match pulse ms=600 left=0
+[MT 64802] G rem=90 el=30782 frozenEl=30782 snap=90 undoEl=null phase=2 score=0-0
+[MT 65802] G rem=90 el=30782 frozenEl=30782 snap=90 undoEl=null phase=2 score=0-0
+[MT 66516] CONCEDED-RESET before=30782 rem=120 el=0 frozenEl=null snap=120 undoEl=30782 phase=2 score=0-1
+[MT 66802] G rem=120 el=0 frozenEl=null snap=120 undoEl=30782 phase=2 score=0-1
+[MT 67801] G rem=120 el=0 frozenEl=null snap=120 undoEl=30782 phase=2 score=0-1
+[MT 68716] UNDO-RESTORE rem=90 el=30782 frozenEl=30782 snap=90 undoEl=null phase=2 score=0-0
+[MT 68802] G rem=90 el=30782 frozenEl=30782 snap=90 undoEl=null phase=2 score=0-0
+[MT 69805] G rem=90 el=30782 frozenEl=30782 snap=90 undoEl=null phase=2 score=0-0
+[MT 70801] G rem=90 el=30782 frozenEl=30782 snap=90 undoEl=null phase=2 score=0-0
+[MT 71802] G rem=90 el=30782 frozenEl=30782 snap=90 undoEl=null phase=2 score=0-0
+[MT 72017] CONCEDED-RESET before=30782 rem=120 el=0 frozenEl=null snap=120 undoEl=30782 phase=2 score=0-1
+[MT 72801] G rem=120 el=0 frozenEl=null snap=120 undoEl=30782 phase=2 score=0-1
+[MT 73802] G rem=120 el=0 frozenEl=null snap=120 undoEl=30782 phase=2 score=0-1
+[MT 74801] G rem=120 el=0 frozenEl=null snap=120 undoEl=30782 phase=2 score=0-1
+[MT 75801] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=2 score=0-1
+[MT 76802] EVENT type=0 period=2 phase=1 rec=true
+[MT 76802] RELEASE(s) phaseEl=781 rem=120 el=781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 76802] G rem=120 el=781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 76802] VIBE match pulse ms=800 left=0
+[MT 77803] G rem=119 el=1782 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 78801] G rem=118 el=2780 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 79801] G rem=117 el=3780 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 80802] G rem=116 el=4781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 81802] G rem=115 el=5781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 82802] G rem=114 el=6781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 83802] G rem=113 el=7781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 84801] G rem=112 el=8780 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 85802] G rem=111 el=9781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 86804] G rem=110 el=10783 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 87802] G rem=109 el=11781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 88801] G rem=108 el=12780 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 89802] G rem=107 el=13781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 90801] G rem=106 el=14780 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 91801] G rem=105 el=15780 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 92803] G rem=104 el=16782 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 93802] G rem=103 el=17781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 94803] G rem=102 el=18782 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 95801] G rem=101 el=19780 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 96802] G rem=100 el=20781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 97802] G rem=99 el=21781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 98802] G rem=98 el=22781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 99801] G rem=97 el=23780 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 100802] G rem=96 el=24781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 101801] G rem=95 el=25780 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 102804] G rem=94 el=26783 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 103802] G rem=93 el=27781 frozenEl=null snap=null undoEl=null phase=1 score=0-1
+[MT 104515] CONCEDED-RESET before=28494 rem=120 el=0 frozenEl=null snap=null undoEl=28494 phase=1 score=0-2
+[MT 104801] G rem=120 el=286 frozenEl=null snap=null undoEl=28494 phase=1 score=0-2
+[MT 105804] G rem=119 el=1289 frozenEl=null snap=null undoEl=28494 phase=1 score=0-2
+[MT 106801] EVENT type=2 period=2 phase=3 rec=true
+[MT 106802] FREEZE before: rem=118 el=2287 frozenEl=null snap=null undoEl=28494 phase=3 score=0-2
+[MT 106802] EVENT type=3 period=2 phase=3 rec=true
+[MT 106802] G rem=118 el=2287 frozenEl=2287 snap=118 undoEl=28494 phase=3 score=0-2
+[MT 106802] VIBE match pulse ms=600 left=4
+[MT 107017] UNDO-RESTORE rem=90 el=30781 frozenEl=30781 snap=90 undoEl=null phase=3 score=0-1
+[MT 107802] G rem=90 el=30781 frozenEl=30781 snap=90 undoEl=null phase=3 score=0-1
+[MT 107802] VIBE match pulse ms=600 left=3
+[MT 108801] G rem=90 el=30781 frozenEl=30781 snap=90 undoEl=null phase=3 score=0-1
+[MT 108801] VIBE match pulse ms=600 left=2
+[MT 109801] G rem=90 el=30781 frozenEl=30781 snap=90 undoEl=null phase=3 score=0-1
+[MT 109804] VIBE match pulse ms=600 left=1
+[MT 110801] G rem=90 el=30781 frozenEl=30781 snap=90 undoEl=null phase=3 score=0-1
+[MT 110801] VIBE match pulse ms=600 left=0
+[MT 111016] CONCEDED-RESET before=30781 rem=120 el=0 frozenEl=null snap=120 undoEl=30781 phase=3 score=0-2
+[MT 111807] G rem=120 el=0 frozenEl=null snap=120 undoEl=30781 phase=3 score=0-2
+[MT 112801] G rem=120 el=0 frozenEl=null snap=120 undoEl=30781 phase=3 score=0-2
+[MT 113319] UNDO-RESTORE rem=90 el=30781 frozenEl=30781 snap=90 undoEl=null phase=3 score=0-1
+[MT 113804] G rem=90 el=30781 frozenEl=30781 snap=90 undoEl=null phase=3 score=0-1
+[MT 114802] G rem=90 el=30781 frozenEl=30781 snap=90 undoEl=null phase=3 score=0-1
+[MT 115801] G rem=90 el=30781 frozenEl=30781 snap=90 undoEl=null phase=3 score=0-1
+[MT 116520] CONCEDED-RESET before=30781 rem=120 el=0 frozenEl=null snap=120 undoEl=30781 phase=3 score=0-2
+[MT 116801] G rem=120 el=0 frozenEl=null snap=120 undoEl=30781 phase=3 score=0-2
+[MT 117802] G rem=120 el=0 frozenEl=null snap=120 undoEl=30781 phase=3 score=0-2
+[MT 118801] G rem=120 el=0 frozenEl=null snap=120 undoEl=30781 phase=3 score=0-2
+[MT 119802] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 120802] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 121801] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 122807] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 123801] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 124805] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 125801] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 126135] PAUSE phase=3 period=2 remaining=0
+[MT 126802] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 127803] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 128801] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 129801] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 130801] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 131801] G rem=120 el=0 frozenEl=null snap=120 undoEl=null phase=3 score=0-2
+[MT 132482] RESET
+[MT 132482] EVENT type=0 period=1 phase=1 rec=true
+[MT 132804] G rem=120 el=321 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 133802] G rem=119 el=1319 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 134801] G rem=118 el=2319 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 135803] G rem=117 el=3320 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 136801] G rem=116 el=4318 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 137803] G rem=115 el=5320 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 138802] G rem=114 el=6319 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 139801] G rem=113 el=7318 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 140811] G rem=112 el=8328 frozenEl=null snap=null undoEl=null phase=1 score=0-0

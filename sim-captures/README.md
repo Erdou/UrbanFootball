@@ -247,3 +247,28 @@ pre-start 1.84 %, warm-up 0.92 % (title and duration only), match 2.72 % at 0-0 
 color drawn in low power; back in High Power the red and blue panels are shown.
 Not shown: the "No" path, pixel-identical to master f5123aa on fenix7pro (18/19 screens, only the brief "Activity discarded"
 screen differs) and on fr965 (19/19).
+
+`pr13-match-timer-abace01-*`: PR #13 (match timer) after its merges of master f16ef07, 314d9c6 and f5123aa (PRs #7, #12, #16).
+SDK 9.3.0, one fresh simulator per run. All 71 manifest targets compile with master f5123aa's warnings, target by target.
+`-goalie-freeze-conceded-reset-A-fenix7pro` / `-B-fenix7pro`: the sub-session's test patch applied locally, never committed
+("My team: left score", one "minute" = 15 s so 30 s halves and a 15 s break, goalie 2:00, `[MT …]` traces). A: goal conceded
+1.6 s before half-time and undone 0.9 s into the break (goalie frozen at 1:30); goal during the break (frozen 2:00) then undone
+(1:30); goal during the break kept (2:00 frozen, then 120, 119, 118… from the restart with no skipped or repeated second); the
+same three around full time; new match from the pause menu (one RESET, goalie 2:00 running). B: goal kept at 12.0 s, frozen at
+1:42 in the break, goal 1.2 s before the restart, undone 1.3 s after it: the goalie runs on from the earlier cycle (1:40 at the
+next tick) and is frozen at 1:11 at full time, one second less than without that goal because the freeze is taken at the tick.
+`-goalie-overtime-frozen-C-fenix7pro`: same patch, match "10" (75 s halves, 30 s break), goalie 1 min: goalie overtime pulses
+every second from 62 s to 75 s, none during the break (frozen at -00:15), again from 107 s to 180 s, none after full time
+(frozen at -01:30).
+`-logs/`: the complete traces of runs A, B and C.
+`-real-time-2x2-red-blue-fenix7pro`: no instrumentation; `matchLengthMinutes` 4, `matchPreAlertMinutes` 1 and Red/Blue team
+colors forced locally. 2 x 2 min with a 1 min break, goalie 3 min: goalie frozen at 01:00 during the break and at -01:00 after
+full time; Goals shows 2' 1-0 and 1-1 3'; FIT: 1 lap, 315.5 s, 1/1, soccer. The period, break and full-time lines start 15 px
+below the team panels.
+`-dark-red-blue-fenix7pro`: the same with `matchTheme` 1.
+`-always-on-fr965`: Always-On with the Screen Heat Map read-out, match timer on: pre-start 2.68 %, period 1 2.79 % (0-0) and
+2.52 % (1-0), break 2.48 % and 2.42 %, period 2 2.61 %, full time 2.24 %, burn-in state NO.
+`-always-on-no-vs-master-fr965`: match timer answered No, branch and master f5123aa: same content and the same read-outs
+(pre-start 1.84 %, match 2.72 % at 0-0, 2.15 % at 1-1); the block is shifted by the per-minute anti-burn-in offset.
+Not shown: the "No" path walk, pixel-identical to master f5123aa on fenix7pro (19/19 screens) and on fr965 (17/19; the goalie
+digit after leaving the goalie settings and the brief "Activity saved" screen differ).

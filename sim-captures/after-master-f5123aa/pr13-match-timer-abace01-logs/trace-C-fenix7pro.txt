@@ -1,0 +1,306 @@
+[MT 33514] CONFIGURE periods=2 total=10 break=2 alert=0
+[MT 34515] G rem=60 el=1001 frozenEl=null snap=null undoEl=null phase=0 score=0-0
+[MT 34542] KICKOFF periods=2
+[MT 34542] EVENT type=0 period=1 phase=1 rec=true
+[MT 35513] G rem=60 el=971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 36525] G rem=59 el=1983 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 37513] G rem=58 el=2971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 38513] G rem=57 el=3971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 39513] G rem=56 el=4971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 40511] G rem=55 el=5969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 41510] G rem=54 el=6968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 42510] G rem=53 el=7969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 43513] G rem=52 el=8971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 44510] G rem=51 el=9968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 45511] G rem=50 el=10969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 46516] G rem=49 el=11974 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 47510] G rem=48 el=12968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 48512] G rem=47 el=13970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 49510] G rem=46 el=14968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 50510] G rem=45 el=15968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 51511] G rem=44 el=16969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 52510] G rem=43 el=17969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 53510] G rem=42 el=18968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 54511] G rem=41 el=19969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 55513] G rem=40 el=20971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 56513] G rem=39 el=21971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 57513] G rem=38 el=22971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 58510] G rem=37 el=23968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 59510] G rem=36 el=24968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 60510] G rem=35 el=25969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 61510] G rem=34 el=26968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 62511] G rem=33 el=27969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 63510] G rem=32 el=28968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 64510] G rem=31 el=29968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 65510] G rem=30 el=30968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 66510] G rem=29 el=31969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 67510] G rem=28 el=32968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 68511] G rem=27 el=33969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 69511] G rem=26 el=34969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 70510] G rem=25 el=35968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 71513] G rem=24 el=36971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 72510] G rem=23 el=37968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 73511] G rem=22 el=38969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 74517] G rem=21 el=39975 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 75515] G rem=20 el=40973 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 76510] G rem=19 el=41968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 77511] G rem=18 el=42969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 78510] G rem=17 el=43968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 79510] G rem=16 el=44969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 80514] G rem=15 el=45972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 81511] G rem=14 el=46969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 82510] G rem=13 el=47968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 83510] G rem=12 el=48968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 84511] G rem=11 el=49969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 85510] G rem=10 el=50968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 86511] G rem=9 el=51969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 87513] G rem=8 el=52971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 88512] G rem=7 el=53970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 89515] G rem=6 el=54973 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 90513] G rem=5 el=55971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 91510] G rem=4 el=56968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 92510] G rem=3 el=57968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 93510] G rem=2 el=58968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 94511] G rem=1 el=59969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 95510] G rem=0 el=60968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 96511] G rem=-1 el=61969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 96511] VIBE goalie pulse remaining=-1
+[MT 97512] G rem=-2 el=62970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 97512] VIBE goalie pulse remaining=-2
+[MT 98510] G rem=-3 el=63968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 98510] VIBE goalie pulse remaining=-3
+[MT 99512] G rem=-4 el=64970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 99513] VIBE goalie pulse remaining=-4
+[MT 100510] G rem=-5 el=65968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 100510] VIBE goalie pulse remaining=-5
+[MT 101511] G rem=-6 el=66970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 101512] VIBE goalie pulse remaining=-6
+[MT 102510] G rem=-7 el=67968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 102511] VIBE goalie pulse remaining=-7
+[MT 103510] G rem=-8 el=68968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 103511] VIBE goalie pulse remaining=-8
+[MT 104510] G rem=-9 el=69968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 104510] VIBE goalie pulse remaining=-9
+[MT 105511] G rem=-10 el=70969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 105511] VIBE goalie pulse remaining=-10
+[MT 106510] G rem=-11 el=71968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 106511] VIBE goalie pulse remaining=-11
+[MT 107510] G rem=-12 el=72968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 107511] VIBE goalie pulse remaining=-12
+[MT 108510] G rem=-13 el=73968 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 108511] VIBE goalie pulse remaining=-13
+[MT 109513] G rem=-14 el=74971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 109514] VIBE goalie pulse remaining=-14
+[MT 110511] EVENT type=2 period=1 phase=2 rec=true
+[MT 110512] FREEZE before: rem=-15 el=75970 frozenEl=null snap=null undoEl=null phase=2 score=0-0
+[MT 110512] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 110512] VIBE match pulse ms=600 left=2
+[MT 111511] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 111511] VIBE match pulse ms=600 left=1
+[MT 112512] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 112512] VIBE match pulse ms=600 left=0
+[MT 113510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 114510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 115511] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 116510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 117511] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 118514] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 119510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 120510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 121510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 122510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 123511] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 124511] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 125510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 126510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 127510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 128513] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 129512] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 130510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 131510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 132510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 133510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 134510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 135513] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 136510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 137513] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 138513] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 139510] G rem=-15 el=75970 frozenEl=75970 snap=-15 undoEl=null phase=2 score=0-0
+[MT 140510] EVENT type=0 period=2 phase=1 rec=true
+[MT 140511] RELEASE(ms) rem=-15 el=75970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 140511] G rem=-15 el=75970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 140511] VIBE match pulse ms=800 left=0
+[MT 141513] G rem=-16 el=76972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 141513] VIBE goalie pulse remaining=-16
+[MT 142513] G rem=-17 el=77972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 142513] VIBE goalie pulse remaining=-17
+[MT 143513] G rem=-18 el=78972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 143516] VIBE goalie pulse remaining=-18
+[MT 144511] G rem=-19 el=79970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 144512] VIBE goalie pulse remaining=-19
+[MT 145510] G rem=-20 el=80969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 145511] VIBE goalie pulse remaining=-20
+[MT 146514] G rem=-21 el=81973 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 146521] VIBE goalie pulse remaining=-21
+[MT 147513] G rem=-22 el=82972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 147513] VIBE goalie pulse remaining=-22
+[MT 148510] G rem=-23 el=83969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 148511] VIBE goalie pulse remaining=-23
+[MT 149511] G rem=-24 el=84970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 149511] VIBE goalie pulse remaining=-24
+[MT 150512] G rem=-25 el=85971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 150512] VIBE goalie pulse remaining=-25
+[MT 151510] G rem=-26 el=86969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 151510] VIBE goalie pulse remaining=-26
+[MT 152510] G rem=-27 el=87969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 152513] VIBE goalie pulse remaining=-27
+[MT 153513] G rem=-28 el=88972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 153514] VIBE goalie pulse remaining=-28
+[MT 154511] G rem=-29 el=89970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 154511] VIBE goalie pulse remaining=-29
+[MT 155511] G rem=-30 el=90970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 155511] VIBE goalie pulse remaining=-30
+[MT 156513] G rem=-31 el=91972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 156513] VIBE goalie pulse remaining=-31
+[MT 157513] G rem=-32 el=92972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 157513] VIBE goalie pulse remaining=-32
+[MT 158510] G rem=-33 el=93969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 158510] VIBE goalie pulse remaining=-33
+[MT 159510] G rem=-34 el=94969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 159510] VIBE goalie pulse remaining=-34
+[MT 160512] G rem=-35 el=95971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 160512] VIBE goalie pulse remaining=-35
+[MT 161512] G rem=-36 el=96971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 161513] VIBE goalie pulse remaining=-36
+[MT 162511] G rem=-37 el=97970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 162511] VIBE goalie pulse remaining=-37
+[MT 163511] G rem=-38 el=98970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 163511] VIBE goalie pulse remaining=-38
+[MT 164513] G rem=-39 el=99972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 164513] VIBE goalie pulse remaining=-39
+[MT 165512] G rem=-40 el=100971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 165512] VIBE goalie pulse remaining=-40
+[MT 166511] G rem=-41 el=101970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 166511] VIBE goalie pulse remaining=-41
+[MT 167510] G rem=-42 el=102969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 167511] VIBE goalie pulse remaining=-42
+[MT 168510] G rem=-43 el=103970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 168511] VIBE goalie pulse remaining=-43
+[MT 169510] G rem=-44 el=104969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 169511] VIBE goalie pulse remaining=-44
+[MT 170512] G rem=-45 el=105971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 170512] VIBE goalie pulse remaining=-45
+[MT 171513] G rem=-46 el=106973 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 171514] VIBE goalie pulse remaining=-46
+[MT 172510] G rem=-47 el=107969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 172511] VIBE goalie pulse remaining=-47
+[MT 173510] G rem=-48 el=108969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 173510] VIBE goalie pulse remaining=-48
+[MT 174510] G rem=-49 el=109969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 174511] VIBE goalie pulse remaining=-49
+[MT 175510] G rem=-50 el=110969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 175511] VIBE goalie pulse remaining=-50
+[MT 176510] G rem=-51 el=111969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 176510] VIBE goalie pulse remaining=-51
+[MT 177511] G rem=-52 el=112970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 177511] VIBE goalie pulse remaining=-52
+[MT 178510] G rem=-53 el=113969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 178511] VIBE goalie pulse remaining=-53
+[MT 179510] G rem=-54 el=114969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 179511] VIBE goalie pulse remaining=-54
+[MT 180511] G rem=-55 el=115970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 180511] VIBE goalie pulse remaining=-55
+[MT 181513] G rem=-56 el=116972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 181513] VIBE goalie pulse remaining=-56
+[MT 182510] G rem=-57 el=117969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 182510] VIBE goalie pulse remaining=-57
+[MT 183511] G rem=-58 el=118970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 183511] VIBE goalie pulse remaining=-58
+[MT 184513] G rem=-59 el=119972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 184513] VIBE goalie pulse remaining=-59
+[MT 185510] G rem=-60 el=120969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 185511] VIBE goalie pulse remaining=-60
+[MT 186512] G rem=-61 el=121971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 186512] VIBE goalie pulse remaining=-61
+[MT 187511] G rem=-62 el=122970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 187511] VIBE goalie pulse remaining=-62
+[MT 188510] G rem=-63 el=123969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 188510] VIBE goalie pulse remaining=-63
+[MT 189511] G rem=-64 el=124970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 189511] VIBE goalie pulse remaining=-64
+[MT 190510] G rem=-65 el=125969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 190510] VIBE goalie pulse remaining=-65
+[MT 191514] G rem=-66 el=126973 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 191515] VIBE goalie pulse remaining=-66
+[MT 192511] G rem=-67 el=127970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 192511] VIBE goalie pulse remaining=-67
+[MT 193510] G rem=-68 el=128969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 193511] VIBE goalie pulse remaining=-68
+[MT 194510] G rem=-69 el=129970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 194511] VIBE goalie pulse remaining=-69
+[MT 195511] G rem=-70 el=130970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 195511] VIBE goalie pulse remaining=-70
+[MT 196510] G rem=-71 el=131969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 196511] VIBE goalie pulse remaining=-71
+[MT 197510] G rem=-72 el=132970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 197511] VIBE goalie pulse remaining=-72
+[MT 198512] G rem=-73 el=133971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 198513] VIBE goalie pulse remaining=-73
+[MT 199510] G rem=-74 el=134969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 199510] VIBE goalie pulse remaining=-74
+[MT 200511] G rem=-75 el=135970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 200511] VIBE goalie pulse remaining=-75
+[MT 201513] G rem=-76 el=136972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 201513] VIBE goalie pulse remaining=-76
+[MT 202510] G rem=-77 el=137969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 202511] VIBE goalie pulse remaining=-77
+[MT 203510] G rem=-78 el=138969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 203511] VIBE goalie pulse remaining=-78
+[MT 204511] G rem=-79 el=139971 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 204512] VIBE goalie pulse remaining=-79
+[MT 205511] G rem=-80 el=140970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 205511] VIBE goalie pulse remaining=-80
+[MT 206511] G rem=-81 el=141970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 206511] VIBE goalie pulse remaining=-81
+[MT 207513] G rem=-82 el=142972 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 207513] VIBE goalie pulse remaining=-82
+[MT 208510] G rem=-83 el=143969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 208511] VIBE goalie pulse remaining=-83
+[MT 209510] G rem=-84 el=144969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 209510] VIBE goalie pulse remaining=-84
+[MT 210511] G rem=-85 el=145970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 210511] VIBE goalie pulse remaining=-85
+[MT 211510] G rem=-86 el=146969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 211510] VIBE goalie pulse remaining=-86
+[MT 212510] G rem=-87 el=147969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 212510] VIBE goalie pulse remaining=-87
+[MT 213510] G rem=-88 el=148969 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 213510] VIBE goalie pulse remaining=-88
+[MT 214511] G rem=-89 el=149970 frozenEl=null snap=null undoEl=null phase=1 score=0-0
+[MT 214512] VIBE goalie pulse remaining=-89
+[MT 215511] EVENT type=2 period=2 phase=3 rec=true
+[MT 215511] FREEZE before: rem=-90 el=150970 frozenEl=null snap=null undoEl=null phase=3 score=0-0
+[MT 215511] EVENT type=3 period=2 phase=3 rec=true
+[MT 215511] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 215511] VIBE match pulse ms=600 left=4
+[MT 216511] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 216511] VIBE match pulse ms=600 left=3
+[MT 217511] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 217511] VIBE match pulse ms=600 left=2
+[MT 218513] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 218513] VIBE match pulse ms=600 left=1
+[MT 219517] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 219518] VIBE match pulse ms=600 left=0
+[MT 220511] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 221510] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 222510] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 223513] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 224510] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 225512] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 226512] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 227511] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 228511] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 229510] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 230512] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 231510] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
+[MT 232513] G rem=-90 el=150970 frozenEl=150970 snap=-90 undoEl=null phase=3 score=0-0
