@@ -27,8 +27,9 @@ class UrbanFootballSettingsRenderer {
     const SMALL_SWATCH_SIZE = 18;
     const SWATCH_EDGE = 3;
     const SIDE_ROW_GAP = 14;
-    // Settings menu rows: tighter than the two side rows, so three rows stay clear of the round edge.
-    const MENU_ROW_GAP = 6;
+    // Settings menu rows: the Colors screen's rows, closer together, then with smaller names, until
+    // every row fits inside the screen (same approach as the Layout row of PR #19).
+    const MENU_TIGHT_ROW_GAP = 6;
     const ICON_SIZE = 18;
     const VALUE_SWATCH_SIZE = 12;
     const VALUE_SWATCH_GAP = 4;
@@ -274,7 +275,9 @@ class UrbanFootballSettingsRenderer {
         clearScreen(dc);
         var contentTop = drawTitle(dc, width, height, title, lowPower, shiftX, shiftY);
         var rowCount = labels.size();
-        var layout = getMenuLayout(dc, width, height, contentTop, rowCount);
+        var menuLayout = getMenuLayout(dc, width, height, contentTop, rowCount);
+        var layout = [menuLayout[0], menuLayout[1], menuLayout[2]] as Array<Number>;
+        var nameFont = menuLayout[3];
         var valueHeight = dc.getFontHeight(LABEL_FONT);
         var iconX = UrbanFootballLayout.scaleX(SWATCH_X, width, height) + shiftX;
         var iconSize = UrbanFootballLayout.scaleX(ICON_SIZE, width, height);
@@ -301,7 +304,7 @@ class UrbanFootballSettingsRenderer {
             }
 
             var labelSlotHeight = rowHeight - valueHeight;
-            drawRowText(dc, width, height, labels[i], NAME_FONT, maxWidth, drawTop + (labelSlotHeight / 2), color, shiftX);
+            drawRowText(dc, width, height, labels[i], nameFont, maxWidth, drawTop + (labelSlotHeight / 2), color, shiftX);
             var valueCenterY = drawTop + labelSlotHeight + (valueHeight / 2);
             if (i == 0) {
                 var swatchSize = UrbanFootballLayout.scaleX(VALUE_SWATCH_SIZE, width, height);
@@ -316,21 +319,50 @@ class UrbanFootballSettingsRenderer {
         return layout;
     }
 
-    // [firstRowTop, rowSpacing, rowHeight] of the Settings menu rows, centred on the screen below the
-    // title. Rows are as tall as the side rows of the Colors screen, with a tighter gap.
-    function getMenuLayout(dc, width, height, contentTop, rowCount) as Array<Number> {
-        var rowHeight = dc.getFontHeight(LABEL_FONT) + dc.getFontHeight(NAME_FONT);
+    // [firstRowTop, rowSpacing, rowHeight, nameFont] of the Settings menu's rows, centred on the screen
+    // below the title: the Colors screen's row and gap, then a tighter gap, then smaller names, until
+    // the selection marker of every row lies inside the screen. Falls back to the smallest try.
+    function getMenuLayout(dc, width, height, contentTop, rowCount) as Array {
+        var nameFonts = [NAME_FONT, Graphics.FONT_SMALL, Graphics.FONT_TINY];
+        var gaps = [SIDE_ROW_GAP, MENU_TIGHT_ROW_GAP];
+        var layout = [] as Array;
+        for (var f = 0; f < nameFonts.size(); f += 1) {
+            for (var g = 0; g < gaps.size(); g += 1) {
+                layout = getMenuRows(dc, width, height, contentTop, rowCount, nameFonts[f], UrbanFootballLayout.scaleY(gaps[g], height));
+                if (areMenuRowsInside(width, height, layout, rowCount)) {
+                    return layout;
+                }
+            }
+        }
+        return layout;
+    }
+
+    function getMenuRows(dc, width, height, contentTop, rowCount, nameFont, gap) as Array {
+        var rowHeight = dc.getFontHeight(LABEL_FONT) + dc.getFontHeight(nameFont);
         var swatchSize = UrbanFootballLayout.scaleX(SWATCH_SIZE, width, height);
         if (rowHeight < swatchSize) {
             rowHeight = swatchSize;
         }
-        var gap = UrbanFootballLayout.scaleY(MENU_ROW_GAP, height);
         var total = (rowCount * rowHeight) + ((rowCount - 1) * gap);
         var firstTop = (height / 2) - (total / 2);
         if (firstTop < contentTop) {
             firstTop = contentTop;
         }
-        return [firstTop, rowHeight + gap, rowHeight] as Array<Number>;
+        return [firstTop, rowHeight + gap, rowHeight, nameFont];
+    }
+
+    // True when the marker of the last row ends above the bottom margin and, on round screens, the
+    // markers of the first and last rows stay inside the edge.
+    function areMenuRowsInside(width, height, layout as Array, rowCount) {
+        var overhang = UrbanFootballLayout.scaleY(MARKER_OVERHANG, height);
+        var firstTop = layout[0] - overhang;
+        var lastBottom = layout[0] + ((rowCount - 1) * layout[1]) + layout[2] + overhang;
+        if (lastBottom > height - UrbanFootballLayout.scaleY(EDGE_MARGIN, height)) {
+            return false;
+        }
+        var markerLeft = UrbanFootballLayout.scaleX(MARKER_X, width, height);
+        var halfWidth = getRowHalfWidth(width, height, firstTop, lastBottom);
+        return markerLeft >= (width / 2) - halfWidth;
     }
 
     // [firstRowTop, rowSpacing, rowHeight] of the two side rows (left team first), centred on the screen.
