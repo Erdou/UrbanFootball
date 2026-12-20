@@ -1,0 +1,24 @@
+fts2-s1/s1-enregistrer-recap.png
+   gap to icons 21.1 px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (50, 74, 101, 158), (80, 91, 94, 165), (102, 113, 76, 183), (120, 131, 76, 181)]
+fts2-s2/s2-enregistrer-pendant-pause.png
+   gap to icons 20.4 px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (50, 74, 102, 158), (80, 91, 94, 165), (102, 113, 76, 183)]
+fts2-s3/s3-enregistrer-match2.png
+   gap to icons 26.8 px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (50, 74, 102, 158), (80, 91, 80, 179)]
+fts2-s3/s3-nouveau-match-recap.png
+   gap to icons 8.2 px, to edge 7.2 px; lines (y0,y1,x0,x1): [(38, 56, 51, 194), (66, 89, 102, 155), (96, 107, 94, 165)]
+fts2-e2/e2-enregistrer-une-periode.png
+   gap to icons 38.6 px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (50, 73, 102, 155), (80, 91, 94, 165)]
+fts2-e1/e1-enregistrer-12-10-1h.png
+   gap to icons 21.0 px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (50, 74, 85, 175), (80, 91, 88, 171), (102, 113, 76, 183), (120, 131, 76, 183)]
+fts2-e1/e1-nouveau-match-12-10-1h.png
+   gap to icons 8.2 px, to edge 7.2 px; lines (y0,y1,x0,x1): [(38, 56, 51, 194), (66, 90, 85, 175), (96, 107, 88, 171), (118, 129, 76, 183), (136, 147, 76, 183)]
+fts2-e4/e4-enregistrer-sombre.png
+   gap to icons 20.4 px, to edge 5.5 px; lines (y0,y1,x0,x1): [(23, 44, 71, 189), (50, 74, 102, 158), (80, 91, 94, 165), (102, 113, 76, 183)]
+fts2-s13/s13-save-pendant-annulation.png
+   gap to icons 37.2 px, to edge 11.9 px; lines (y0,y1,x0,x1): [(17, 34, 102, 157), (44, 68, 102, 158), (74, 85, 90, 169)]
+fts2-s4/s4-save-couleurs.png
+   gap to icons 35.4 px, to edge 11.9 px; lines (y0,y1,x0,x1): [(17, 34, 102, 157), (44, 67, 101, 155), (71, 74, 99, 160), (82, 93, 90, 169)]
+fts2-s7/s7-fr965-save-recap.png
+   gap to icons 35.0 px, to edge 18.9 px; lines (y0,y1,x0,x1): [(27, 55, 176, 278), (72, 114, 173, 271), (126, 147, 143, 313), (164, 187, 129, 320), (197, 220, 129, 325)]
+fts2-s9/s9-venusq2-save-recap.png
+   gap to icons 10.0 px, to edge 50 px; lines (y0,y1,x0,x1): [(50, 75, 120, 200), (94, 135, 115, 194), (146, 171, 73, 223)]

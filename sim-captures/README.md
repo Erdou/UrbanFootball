@@ -575,3 +575,22 @@ Goals and Matches screens after two goals, 3/3 in count-up and with 2 periods.
 at 60 s, then the match ends 0.7 s later when the window closes. `x4` (vibration trace added locally, 1 min goalie timer): five
 600 ms pulses once after the end, no goalie overtime pulse during "Full time", one 800 ms pulse and the overtime pulses back
 after reopening. `owner-sheet`: French walk on fenix7pro for the owner build (head + limit 2 by default).
+
+`after-master-4e63e93/full-time-screen-04dec5d/`: "End-of-match summary" branch (not a PR yet) at 04dec5d, its merge of master
+4e63e93, second rendering. SDK 9.3.0, one fresh simulator per run, no error in any app log; the branch's test-only patches
+(2-minute match, self-test, layout trace) and one local patch (`logs/x-two-digit-scores-local-test.patch`), never committed.
+`logs/` holds every SUMMARY line, the scenarios and the measured text positions.
+Not conforming: on instincte45mm and instinct3solar45mm (`s10-s11-s12-instinct`, `instinct-master-vs-head-save`) the summary is
+drawn beside the round sub-screen and its bezel hides the "?" of "Save?" and part of the right score; the simulator hides about
+43 px around the sub-screen centre, 12 px more than the 31 px radius the app reads. On instincte40mm everything is whole, 2-3 px
+from that zone. On venusq2 (`s7-fr965-s9-venusq2-s4-colors`) the two period rows are no longer drawn.
+Conforming: fenix7pro in French (`s1-s3-s13-fenix7pro`, `x-break-single-period-...`): question, score and time line at the same
+place and in the same fonts on every "Enregistrer ?" (y 23-44, 50-74, 80-91), smaller than in the first rendering (time and
+period lines 12 px high instead of 18); a goal still inside its undo window shows in white and is no longer undoable after the
+pause (`s13`); 12-10 and 1:02:13 fit; the dark theme keeps the black confirmation; team color marks (`s4`); fr965 with both
+period rows. `s5`/`s6`: unpatched head against master 4e63e93, 5/5 and 11/11 captures pixel-identical.
+Real Always-On on fr965 with Save? shown: head 1.59 %, master 2.21 %, pause menu 5.45 % on both.
+`owner-*`: before / after sheet and "what to test" sheet in French; the owner build (head with a 4 min match by default) starts
+with "Durée du match 4 min" and "Période 1/2 : 02:00".
+Compilation of the 71 targets was still running when this was published (25 done, all successful, warnings identical to master
+4e63e93 target by target).

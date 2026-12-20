@@ -1,0 +1,40 @@
+load
+sleep 2
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 5
+key down
+sleep 5
+key up
+sleep 52
+key down
+sleep 60
+key up
+sleep 60
+key down
+sleep 4
+shot s1-match-findumatch
+key enter
+sleep 2
+key down 1
+key enter
+sleep 1
+shot s1-enregistrer-recap
+key down
+sleep 1
+shot s1-retour-menu
+key enter
+sleep 1
+key enter
+sleep 1
+shot s1-enregistre

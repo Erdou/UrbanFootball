@@ -1,0 +1,90 @@
+diff --git a/resources/settings/properties.xml b/resources/settings/properties.xml
+index 46afb541..6d9e0030 100644
+--- a/resources/settings/properties.xml
++++ b/resources/settings/properties.xml
+@@ -1,6 +1,6 @@
+ <properties>
+     <property id="disableTouchscreen" type="boolean">false</property>
+-    <property id="showTimeOfDay" type="boolean">false</property>
++    <property id="showTimeOfDay" type="boolean">true</property>
+     <property id="enableExclusions" type="boolean">false</property>
+     <property id="exclusionDurationMinutes" type="number">2</property>
+     <property id="goaliePreAlertSeconds" type="number">0</property>
+diff --git a/source/UrbanFootballActivityView.mc b/source/UrbanFootballActivityView.mc
+index 9434857d..9290b279 100644
+--- a/source/UrbanFootballActivityView.mc
++++ b/source/UrbanFootballActivityView.mc
+@@ -838,7 +838,7 @@ class UrbanFootballActivityView extends WatchUi.View {
+             }
+         }
+ 
+-        return new UrbanFootballMatchSummaryModel(
++        var testSummary = new UrbanFootballMatchSummaryModel(
+             goalTimeline,
+             scoreA,
+             scoreB,
+@@ -849,6 +849,17 @@ class UrbanFootballActivityView extends WatchUi.View {
+             matchHistory.getCurrentMatchNumber(),
+             activityStarted
+         );
++        // TEST ONLY (orchestration): two-digit scores on both sides and more than an hour played.
++        testSummary._leftScore = 12;
++        testSummary._rightScore = 10;
++        testSummary._playedSeconds = testSummary._playedSeconds + 3723;
++        testSummary._consistent = true;
++        if (testSummary._periodCount == 2) {
++            testSummary._periodsReached = 2;
++            testSummary._periodLeftGoals = [7, 5];
++            testSummary._periodRightGoals = [4, 6];
++        }
++        return testSummary;
+     }
+ 
+     // Closes the match being played and kicks off the next one, without stopping the recording.
+diff --git a/source/UrbanFootballApp.mc b/source/UrbanFootballApp.mc
+index 5baf8e68..9f622c90 100644
+--- a/source/UrbanFootballApp.mc
++++ b/source/UrbanFootballApp.mc
+@@ -64,6 +64,7 @@ class UrbanFootballApp extends Application.AppBase {
+ 
+     function onStart(state) {
+         loadSettings();
++        new UrbanFootballSummarySelfTest().run();
+     }
+ 
+     function loadSettings() as Void {
+@@ -140,6 +141,10 @@ class UrbanFootballApp extends Application.AppBase {
+ 
+         _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 120);
+         _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
++        // TEST PATCH: 2-minute matches (2 x 1:00, 1-minute break), no team colors.
++        _matchDefaultMinutes = 2;
++        _team0Color = TEAM_COLOR_NONE;
++        _team1Color = TEAM_COLOR_NONE;
+     }
+ 
+     // Monochrome watches ignore the setting: they cannot show the colors.
+diff --git a/source/UrbanFootballMatchSummaryRenderer.mc b/source/UrbanFootballMatchSummaryRenderer.mc
+index a8c4a48d..5bb28ac9 100644
+--- a/source/UrbanFootballMatchSummaryRenderer.mc
++++ b/source/UrbanFootballMatchSummaryRenderer.mc
+@@ -482,8 +482,19 @@ class UrbanFootballMatchSummaryRenderer {
+ 
+         if (layout == null) {
+             // Nothing fits beside the icons (very tall fonts): the caller shows the plain question.
++            // TEST PATCH: layout trace.
++            System.println("SUMMARY LAYOUT " + width.toString() + "x" + height.toString() + " NONE (plain question) info='" + infoText + "' score=" + leftText + "-" + rightText);
+             return null;
+         }
++        // TEST PATCH: layout trace.
++        var traced = layout as Lang.Array<Lang.Number>;
++        System.println("SUMMARY LAYOUT " + width.toString() + "x" + height.toString()
++            + " titleFont=" + fonts[0].toString() + " scoreFont=" + fonts[1].toString() + " smallFont=" + fonts[2].toString()
++            + " rows=" + showRows.toString() + "/" + rowCount.toString()
++            + " titleXY=" + traced[0].toString() + "," + traced[1].toString()
++            + " scoreY=" + traced[2].toString() + " infoY=" + traced[3].toString()
++            + " rowY=" + traced[4].toString() + " rowStep=" + traced[5].toString()
++            + " info='" + infoText + "' score=" + leftText + "-" + rightText);
+ 
+         // The reserved room stays empty when the summary has fewer rows (none without periods).
+         return [layout, fonts, showRows && summary.getPeriodRowCount() > 0, columns];
