@@ -49,7 +49,8 @@ class UrbanFootballTeamColorPickerView extends WatchUi.View {
         WatchUi.requestUpdate();
     }
 
-    // Color of the drawn row under y (or the nearest one), or null before the first draw.
+    // Color of the drawn row under y (or the nearest one within half a row), or null when the tap is
+    // away from the list (on the title, for example) or before the first draw.
     function getColorAt(y) {
         var closestId = null;
         var closestDistance = 9999;
@@ -62,7 +63,7 @@ class UrbanFootballTeamColorPickerView extends WatchUi.View {
             } else if (y > bottom) {
                 distance = y - bottom;
             }
-            if (distance < closestDistance) {
+            if (distance < closestDistance && distance <= (bottom - top) / 2) {
                 closestDistance = distance;
                 closestId = _drawnRows[i];
             }

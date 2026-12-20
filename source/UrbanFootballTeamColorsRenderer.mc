@@ -181,6 +181,11 @@ class UrbanFootballTeamColorsRenderer {
         if (fitted == null) {
             return false;
         }
+        drawRowTextWithFont(dc, width, height, text, fitted, centerY, color, shiftX);
+        return true;
+    }
+
+    function drawRowTextWithFont(dc, width, height, text, fitted, centerY, color, shiftX) as Void {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
             UrbanFootballLayout.scaleX(TEXT_X, width, height) + shiftX,
@@ -189,7 +194,6 @@ class UrbanFootballTeamColorsRenderer {
             text,
             Graphics.TEXT_JUSTIFY_LEFT
         );
-        return true;
     }
 
     // [firstRowTop, rowSpacing, rowHeight] of the two side rows (left team first), centred on the screen.
@@ -252,16 +256,19 @@ class UrbanFootballTeamColorsRenderer {
     }
 
     // Draws one row of the color list if all of it (swatch and name) fits between top and bottom
-    // inside the screen; returns whether it was drawn.
+    // inside the screen; returns whether it was drawn. The selected row is always drawn.
     function drawListRow(dc, width, height, palette, colorNames as Array<String>, colorId, top, rowHeight, isFocus, lowPower, shiftX, shiftY) {
         var swatchSize = UrbanFootballLayout.scaleX(isFocus ? SWATCH_SIZE : SMALL_SWATCH_SIZE, width, height);
-        if (!isSwatchInside(width, height, top, top + rowHeight, swatchSize)) {
+        if (!isFocus && !isSwatchInside(width, height, top, top + rowHeight, swatchSize)) {
             return false;
         }
         var maxWidth = getTextMaxWidth(width, height, top, top + rowHeight);
-        var font = isFocus ? NAME_FONT : NEIGHBOR_FONT;
-        if (fitFont(dc, colorNames[colorId], font, maxWidth) == null) {
-            return false;
+        var fitted = fitFont(dc, colorNames[colorId], isFocus ? NAME_FONT : NEIGHBOR_FONT, maxWidth);
+        if (fitted == null) {
+            if (!isFocus) {
+                return false;
+            }
+            fitted = Graphics.FONT_XTINY;
         }
 
         var drawTop = top + shiftY;
@@ -271,7 +278,7 @@ class UrbanFootballTeamColorsRenderer {
         }
         drawSwatch(dc, width, height, palette, colorId, UrbanFootballLayout.scaleX(SWATCH_X, width, height) + shiftX, centerY, swatchSize, lowPower);
         var textColor = isFocus ? getPrimaryColor(lowPower) : getSecondaryColor(lowPower);
-        drawRowText(dc, width, height, colorNames[colorId], font, maxWidth, centerY, textColor, shiftX);
+        drawRowTextWithFont(dc, width, height, colorNames[colorId], fitted, centerY, textColor, shiftX);
         return true;
     }
 

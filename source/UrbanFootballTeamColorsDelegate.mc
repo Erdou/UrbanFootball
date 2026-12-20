@@ -42,6 +42,21 @@ class UrbanFootballTeamColorsDelegate extends WatchUi.BehaviorDelegate {
         return false;
     }
 
+    // Vertical swipes move to the other side on watches without UP/DOWN buttons (ignored when the
+    // touchscreen is disabled).
+    function onSwipe(swipeEvent) {
+        var direction = swipeEvent.getDirection();
+        if (direction == WatchUi.SWIPE_UP || direction == WatchUi.SWIPE_DOWN) {
+            if (!_app.isTouchscreenDisabled()) {
+                _view.toggleSelection();
+            }
+            return true;
+        }
+
+        // Swipe right keeps the standard back behaviour.
+        return false;
+    }
+
     function onBack() {
         if (_consumeNextOnBack) {
             _consumeNextOnBack = false;
