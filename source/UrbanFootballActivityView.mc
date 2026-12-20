@@ -923,13 +923,19 @@ class UrbanFootballActivityView extends WatchUi.View {
         return line;
     }
 
-    function drawLowPowerScreen(dc, width, height, showTimeOfDay, exclusionsEnabled) as Void {
+    function drawLowPowerScreen(dc, width, height, showTimeOfDay, exclusionsEnabled, timerLayout) as Void {
         var clockTime = System.getClockTime();
         var remainingSeconds = getGoalieRemainingSeconds();
         var gameTimeText = null;
+        // Timer layout: the clock label in gameTimeText, the time drawn large.
+        var bigTimeText = null;
         if (activityStarted) {
             var clockParts = getMatchClockParts(Activity.getActivityInfo());
             gameTimeText = formatTimeLine(clockParts[0], clockParts[1]);
+            if (timerLayout && clockParts[1] != null) {
+                gameTimeText = clockParts[0];
+                bigTimeText = clockParts[1];
+            }
         }
         // Only running countdowns are kept: the exclusion picker and its highlighted scores
         // last a few seconds while the user is pressing buttons, so the screen is already bright.
@@ -952,6 +958,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (_warmUpActive) {
             titleText = _warmUpTitle;
             gameTimeText = formatDuration(getSessionTimerMs(Activity.getActivityInfo()) / 1000);
+            bigTimeText = null;
             showGoalieLine = false;
         }
 
@@ -970,7 +977,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             showGoalieLine,
             formatGoalieLine(formatGoalieTime(remainingSeconds)),
             remainingSeconds < 0,
-            clockText
+            clockText,
+            bigTimeText
         );
     }
 
@@ -983,7 +991,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         var app = Application.getApp() as UrbanFootballApp;
         var showTimeOfDay = app.isTimeOfDayVisible();
         if (isLowPowerDisplay()) {
-            drawLowPowerScreen(dc, width, height, showTimeOfDay, app.areExclusionsEnabled());
+            drawLowPowerScreen(dc, width, height, showTimeOfDay, app.areExclusionsEnabled(), app.getMatchLayout() == MATCH_LAYOUT_TIMER);
             return;
         }
         var palette = getMatchPalette(app.getMatchTheme());
