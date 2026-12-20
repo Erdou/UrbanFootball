@@ -234,6 +234,36 @@ class UrbanFootballApp extends Application.AppBase {
         return _goalLimit;
     }
 
+    // Goal limit chosen on the watch: applied to the match being played at once and written to the
+    // same setting as Garmin Connect, so it is kept for the next sessions.
+    function setGoalLimit(goals) as Void {
+        if (!(goals instanceof Toybox.Lang.Number) || goals < 0) {
+            goals = 0;
+        } else if (goals > UrbanFootballGoalLimit.MAX_GOALS) {
+            goals = UrbanFootballGoalLimit.MAX_GOALS;
+        }
+        _goalLimit = goals;
+        try {
+            Application.Properties.setValue("goalLimit", goals);
+        } catch (ex) {
+            // The limit still applies to this session if the setting cannot be stored.
+        }
+        applyGoalLimit();
+    }
+
+    // Goal limit screen (No, 1 to 20), opened from the Settings menu of the pause menu.
+    function openGoalLimitView() as Void {
+        var view = new UrbanFootballGoalLimitView(_goalLimit);
+        var delegate = new UrbanFootballGoalLimitDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // After a confirmation or BACK on the goal limit screen. The Settings menu (pause menu, PR #18)
+    // will bring its own row back here; until then the pause menu comes back.
+    function returnFromGoalLimitView() as Void {
+        openPauseMenuView();
+    }
+
     function setMatchTimerEnabled(enabled) as Void {
         _matchTimerEnabled = enabled;
     }
