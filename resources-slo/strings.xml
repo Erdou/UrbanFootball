@@ -82,4 +82,8 @@
     <string id="matchBreakDurationTitle">Dĺžka prestávky</string>
     <string id="settingMatchLengthMinutesTitle">Predvolená dĺžka zápasu (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Upozornenie pred koncom časti (min, 0 = vyp.)</string>
+    <string id="settingsMenuTitle">Nastavenia</string>
+    <string id="teamColorsTitle">Farby</string>
+    <string id="teamColorsLeft">Vľavo</string>
+    <string id="teamColorsRight">Vpravo</string>
 </strings>

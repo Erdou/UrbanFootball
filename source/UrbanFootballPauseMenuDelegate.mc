@@ -38,6 +38,11 @@ class UrbanFootballPauseMenuDelegate extends WatchUi.BehaviorDelegate {
             return;
         }
 
+        if (_view.isSettingsSelection()) {
+            _app.openPauseMenuSettings();
+            return;
+        }
+
         // Other actions are intentionally left unimplemented for now.
     }
 
