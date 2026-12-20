@@ -235,7 +235,7 @@ With **Half-time: Yes**, the activity is split into laps at every whistle, so Ga
 | Second half | second-half kick-off | full time |
 | After the match | full time | **Save**, or a [new match](#several-matches-in-one-activity) |
 
-- Each lap carries the score of the match at the end of the lap (**Left team score**, **Right team score**): the half-time score on the first half and the break, the final score on the second half and after the match. A goal entered during the break counts in the break lap.
+- Each lap carries the score of the match at the end of the lap (**Left team score**, **Right team score**): the half-time score on the first half, the final score on the second half and on the time after the match. A goal entered during the break counts in the break lap.
 - The watch closes each lap within a second of the whistle. Pausing the activity pauses the match timer, so a pause never ends a half, and the lap **Time** in Garmin Connect leaves the paused time out.
 - Starting a new match closes the lap in progress (a half, the break or the time after the match) with the score of the match just finished; the new match gets its own laps.
 - If you undo or remove a goal right after the end of a half, the lap of that half keeps it; the following laps and the activity summary do not.
