@@ -39,8 +39,9 @@ are separate:
 - Left and right are the screen sides for the whole match: goals are counted by the side stamped in the timeline. A future side swap would have to keep the timeline consistent with the scores it moves.
 - Lines are stacked by visible glyphs. Each line forbids the stack tops where it would cross the
   round edge, an icon or the Instinct subscreen (a circle, not its bounding box); the allowed tops are
-  intervals, and the one closest to the centred position wins. Never scan every position: it runs in
-  one onUpdate on slow watches.
+  intervals, and the highest wins. Never scan every position: it runs in one onUpdate on slow watches.
+- Keep the layout stable: always reserve two period rows and anchor the stack at the top, so a watch
+  shows the question, score and time line at the same place and in the same fonts on every summary.
 - Period rows go first when space runs out. If even the smallest fonts do not fit, draw the plain
   question (the master screen): never a line under an icon or the subscreen.
 - Team colors: a bar under each score, colors from `UrbanFootballMatchPalette(MATCH_THEME_DARK)` (black

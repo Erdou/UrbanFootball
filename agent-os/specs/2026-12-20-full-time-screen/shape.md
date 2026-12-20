@@ -46,12 +46,18 @@ already has it), a screen that opens by itself at full time.
   cells. Each line forbids the stack tops where it would cross the round edge (the goal timeline's
   `getRadius` / `isRectangleScreen`), the confirmation's action and back icons, or the Instinct
   subscreen, seen as its round window (its bounding box blocked the free corner below it). The
-  allowed tops are kept as intervals and the one closest to the centred position wins: a few
-  operations per line, no scan of every position (watchdog on slow watches).
-- Font sets are tried best first ([question, score, small] from TINY/NUMBER_MILD/TINY down to
-  XTINY/SMALL/XTINY). Period rows are dropped only when no set fits them. If nothing fits even
-  without rows, the confirmation shows its plain question, never lines under an icon or the
-  subscreen.
+  allowed tops are kept as intervals and the highest wins: a few operations per line, no scan of
+  every position (watchdog on slow watches).
+- Stable layout: room for two period rows is always reserved and the stack is anchored at the top,
+  so on one watch the question, the score and the time line keep the same place and fonts on every
+  summary (count-up match, break, full time, New match?); the reserved rows stay empty when there is
+  nothing to show. The first render centred the stack and sized it for the rows present: the title
+  was tiny with two periods, and without periods the stack sat mid-screen next to the save icon.
+- Font sets are tried best first ([question, score, small]): the question keeps FONT_TINY longest,
+  then the score shrinks (NUMBER_MILD, LARGE, MEDIUM), then the small lines (TINY, XTINY), last the
+  question (XTINY). Gaps scale with the screen below 260 px too. Period rows are dropped only when
+  no set fits them. If nothing fits even without rows, the confirmation shows its plain question,
+  never lines under an icon or the subscreen.
 - First render (3f7ee2e): on Instinct E and Instinct 3 no set fitted with the bounding box and only
   two positions tried (centred, highest), and the old fallback drew the score and the time line under
   the subscreen. Fixed by the round window, the interval search and the plain-question fallback.

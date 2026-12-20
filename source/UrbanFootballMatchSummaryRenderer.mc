@@ -41,6 +41,8 @@ class UrbanFootballMatchSummaryRenderer {
     const ROW_LABEL_COLOR = Graphics.COLOR_LT_GRAY;
     const ROW_SCORE_COLOR = Graphics.COLOR_WHITE;
 
+    const RESERVED_PERIOD_ROWS = 2;
+
     const INFO_MATCH_SEPARATOR = " · ";
     const PLACEHOLDER = "%1$s";
 
@@ -168,8 +170,8 @@ class UrbanFootballMatchSummaryRenderer {
     //
     // Each line (title, score, time, period rows) sits at a fixed offset below the stack top. The
     // screen edge, the action icons and the subscreen each forbid a range of stack tops for that
-    // line; what is left is a list of [first, last] intervals, from which the top closest to the
-    // centred position wins. A handful of operations per line, whatever the screen size.
+    // line; what is left is a list of [first, last] intervals, from which the highest top wins.
+    // A handful of operations per line, whatever the screen size.
 
     // Keeps only the stack tops in [low, high].
     function keepTops(tops as Lang.Array<Lang.Array<Lang.Number> >, low, high) as Lang.Array<Lang.Array<Lang.Number> > {
@@ -299,6 +301,15 @@ class UrbanFootballMatchSummaryRenderer {
 
     // ---- Layout ----
 
+    // Gap between lines from the 260 px reference: scaled on tall screens like every other size,
+    // and also on smaller ones (Instinct), where every pixel counts.
+    function getGap(value, height) {
+        if (height < UrbanFootballLayout.REFERENCE_SIZE) {
+            return (value * height) / UrbanFootballLayout.REFERENCE_SIZE;
+        }
+        return UrbanFootballLayout.scaleY(value, height);
+    }
+
     // Tries one combination of fonts. Returns null when it does not fit, otherwise
     // [titleX, titleY, scoreY, infoY, firstRowY, rowSpacing] (cell tops).
     function tryLayout(
@@ -308,10 +319,10 @@ class UrbanFootballMatchSummaryRenderer {
         var titleHeight = getTextBottom(titleFont) - getGlyphTop(titleFont);
         var scoreHeight = getScoreBottom(scoreFont, height, withBars) - getGlyphTop(scoreFont);
         var smallHeight = getTextBottom(smallFont) - getGlyphTop(smallFont);
-        var titleGap = UrbanFootballLayout.scaleY(TITLE_GAP, height);
-        var infoGap = UrbanFootballLayout.scaleY(INFO_GAP, height);
-        var rowsGap = UrbanFootballLayout.scaleY(ROWS_GAP, height);
-        var rowGap = UrbanFootballLayout.scaleY(ROW_GAP, height);
+        var titleGap = getGap(TITLE_GAP, height);
+        var infoGap = getGap(INFO_GAP, height);
+        var rowsGap = getGap(ROWS_GAP, height);
+        var rowGap = getGap(ROW_GAP, height);
 
         var total = titleHeight + titleGap + scoreHeight + infoGap + smallHeight;
         if (showRows) {
@@ -339,8 +350,9 @@ class UrbanFootballMatchSummaryRenderer {
             }
         }
 
-        // Centred on the screen when possible, otherwise as close to it as the icons allow.
-        var top = getClosestTop(tops, (height - total) / 2);
+        // As high as the edge, the icons and the subscreen allow: the lines keep their place
+        // whatever comes below them.
+        var top = getClosestTop(tops, 0);
         if (top == null) {
             return null;
         }
@@ -356,16 +368,16 @@ class UrbanFootballMatchSummaryRenderer {
         ] as Lang.Array<Lang.Number>;
     }
 
-    // Font sets, best first: [title, score, small (info line and rows)].
+    // Font sets, best first: [title, score, small (time line and rows)]. The question keeps its
+    // font longest, then the score shrinks, then the small lines.
     function getFontSet(index) as Lang.Array<Lang.Number> {
-        var scoreFonts = [Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE, Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL];
-        var smallFonts = [Graphics.FONT_TINY, Graphics.FONT_TINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY];
-        var titleFont = (index % 2 == 0) ? Graphics.FONT_TINY : Graphics.FONT_XTINY;
-        var pair = index / 2;
-        return [titleFont, scoreFonts[pair], smallFonts[pair]] as Lang.Array<Lang.Number>;
+        var titleFonts = [Graphics.FONT_TINY, Graphics.FONT_TINY, Graphics.FONT_TINY, Graphics.FONT_TINY, Graphics.FONT_TINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY];
+        var scoreFonts = [Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL];
+        var smallFonts = [Graphics.FONT_TINY, Graphics.FONT_TINY, Graphics.FONT_TINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY, Graphics.FONT_XTINY];
+        return [titleFonts[index], scoreFonts[index], smallFonts[index]] as Lang.Array<Lang.Number>;
     }
 
-    const FONT_SET_COUNT = 12;
+    const FONT_SET_COUNT = 8;
 
     // ---- Drawing ----
 
@@ -422,24 +434,27 @@ class UrbanFootballMatchSummaryRenderer {
         var infoText = formatInfoLine(summary);
         var withBars = hasTeamBars(teamColors);
 
+        // Room is always kept for two period rows, whatever the match format and the rows shown, so
+        // the question, the score and the time line sit in the same place and the same fonts on
+        // every summary of a watch (count-up match, half-time break, full time, new match).
         var rowCount = summary.getPeriodRowCount();
+        if (rowCount < RESERVED_PERIOD_ROWS) {
+            rowCount = RESERVED_PERIOD_ROWS;
+        }
         var labels = [] as Lang.Array<Lang.String>;
         var scores = [] as Lang.Array<Lang.String>;
         for (var i = 0; i < rowCount; i += 1) {
             labels.add(formatPeriodLabel(i));
-            scores.add(formatPeriodScore(summary, i));
+            scores.add(i < summary.getPeriodRowCount() ? formatPeriodScore(summary, i) : "0 - 0");
         }
 
         var layout = null;
         var fonts = getFontSet(0);
-        var showRows = rowCount > 0;
+        var showRows = true;
         var columns = [0, 0] as Lang.Array<Lang.Number>;
         // With rows first; without them only if no font set fits them.
         for (var pass = 0; pass < 2 && layout == null; pass += 1) {
             if (pass == 1) {
-                if (!showRows) {
-                    break;
-                }
                 showRows = false;
             }
             for (var f = 0; f < FONT_SET_COUNT && layout == null; f += 1) {
@@ -462,7 +477,8 @@ class UrbanFootballMatchSummaryRenderer {
             return null;
         }
 
-        return [layout, fonts, showRows, columns];
+        // The reserved room stays empty when the summary has fewer rows (none without periods).
+        return [layout, fonts, showRows && summary.getPeriodRowCount() > 0, columns];
     }
 
     function drawScore(dc, width, height, centerX, y, font, leftText, rightText, teamColors) as Void {
