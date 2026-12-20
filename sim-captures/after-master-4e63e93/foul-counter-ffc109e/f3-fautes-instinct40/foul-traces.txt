@@ -1,0 +1,24 @@
+FOUL 30576 periodStarted 1 counts=0-0
+FOUL 35998 pickerOpen action=0 actions=[0]
+FOUL 36698 add L period=1 counts=1-0 limitAlert=false match=1-0 lap=1-0 activity=1-0
+FOUL 42916 pickerOpen action=0 actions=[0, 2]
+FOUL 43522 add R period=1 counts=1-1 limitAlert=false match=1-1 lap=1-1 activity=1-1
+FOUL 43929 undo R undone=true counts=1-0
+FOUL 44626 goalRecorded R
+FOUL 51443 pickerOpen action=0 actions=[0, 2]
+FOUL 52048 add L period=1 counts=2-0 limitAlert=false match=2-0 lap=2-0 activity=2-0
+FOUL 55265 pickerOpen action=0 actions=[0, 2]
+FOUL 55871 add L period=1 counts=3-0 limitAlert=false match=3-0 lap=3-0 activity=3-0
+FOUL 59087 pickerOpen action=0 actions=[0, 2]
+FOUL 59694 add L period=1 counts=4-0 limitAlert=false match=4-0 lap=4-0 activity=4-0
+FOUL 62912 pickerOpen action=0 actions=[0, 2]
+FOUL 63518 add L period=1 counts=5-0 limitAlert=true match=5-0 lap=5-0 activity=5-0
+FOUL 63518 limitAlert
+FOUL 69645 pickerOpen action=0 actions=[0, 2]
+FOUL 70251 add L period=1 counts=6-0 limitAlert=true match=6-0 lap=6-0 activity=6-0
+FOUL 70251 limitAlert
+FOUL 76066 pickerOpen action=0 actions=[0, 2]
+FOUL 76672 pickerNext action=2 actions=[0, 2]
+FOUL 77384 remove L counts=5-0
+FOUL 80704 pickerOpen action=0 actions=[0, 2]
+FOUL 84642 pickerOpen action=0 actions=[0, 2]
