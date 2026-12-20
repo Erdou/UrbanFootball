@@ -83,4 +83,8 @@
     <string id="matchBreakDurationTitle">休息时长</string>
     <string id="settingMatchLengthMinutesTitle">默认比赛时长(分钟)</string>
     <string id="settingMatchPreAlertMinutesTitle">时段结束前提醒(分钟,0 = 关闭)</string>
+    <string id="settingsMenuTitle">设置</string>
+    <string id="teamColorsTitle">颜色</string>
+    <string id="teamColorsLeft">左侧</string>
+    <string id="teamColorsRight">右侧</string>
 </strings>

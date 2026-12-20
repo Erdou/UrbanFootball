@@ -83,4 +83,8 @@
     <string id="matchBreakDurationTitle">Duur van de rust</string>
     <string id="settingMatchLengthMinutesTitle">Standaard wedstrijdduur (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Waarschuwing voor einde periode (min, 0 = uit)</string>
+    <string id="settingsMenuTitle">Instellingen</string>
+    <string id="teamColorsTitle">Kleuren</string>
+    <string id="teamColorsLeft">Links</string>
+    <string id="teamColorsRight">Rechts</string>
 </strings>

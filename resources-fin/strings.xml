@@ -83,4 +83,8 @@
     <string id="matchBreakDurationTitle">Tauon kesto</string>
     <string id="settingMatchLengthMinutesTitle">Ottelun oletuskesto (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Varoitus ennen erän loppua (min, 0 = pois)</string>
+    <string id="settingsMenuTitle">Asetukset</string>
+    <string id="teamColorsTitle">Värit</string>
+    <string id="teamColorsLeft">Vasen</string>
+    <string id="teamColorsRight">Oikea</string>
 </strings>

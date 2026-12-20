@@ -83,4 +83,8 @@
     <string id="matchBreakDurationTitle">Тривалість перерви</string>
     <string id="settingMatchLengthMinutesTitle">Тривалість матчу за замовчуванням (хв)</string>
     <string id="settingMatchPreAlertMinutesTitle">Попередження до кінця періоду (хв, 0 = вимк.)</string>
+    <string id="settingsMenuTitle">Налаштування</string>
+    <string id="teamColorsTitle">Кольори</string>
+    <string id="teamColorsLeft">Ліворуч</string>
+    <string id="teamColorsRight">Праворуч</string>
 </strings>

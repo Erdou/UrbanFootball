@@ -83,4 +83,8 @@
     <string id="matchBreakDurationTitle">Pertraukos trukmė</string>
     <string id="settingMatchLengthMinutesTitle">Numatytoji rungtynių trukmė (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Įspėjimas prieš kėlinio pabaigą (min, 0 = išjungta)</string>
+    <string id="settingsMenuTitle">Nustatymai</string>
+    <string id="teamColorsTitle">Spalvos</string>
+    <string id="teamColorsLeft">Kairė</string>
+    <string id="teamColorsRight">Dešinė</string>
 </strings>

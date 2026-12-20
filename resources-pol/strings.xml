@@ -83,4 +83,8 @@
     <string id="matchBreakDurationTitle">Czas przerwy</string>
     <string id="settingMatchLengthMinutesTitle">Domyślny czas meczu (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Ostrzeżenie przed końcem części (min, 0 = wył.)</string>
+    <string id="settingsMenuTitle">Ustawienia</string>
+    <string id="teamColorsTitle">Kolory</string>
+    <string id="teamColorsLeft">Lewa</string>
+    <string id="teamColorsRight">Prawa</string>
 </strings>
