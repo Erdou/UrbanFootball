@@ -307,7 +307,7 @@ When the timer reaches zero it enters **overtime** and a **vibration pulse** rep
 - **No** turns the goalie timer off; **Yes** turns it back on.
 - **BACK** on these screens goes back one screen and changes nothing.
 - During the optional warm-up the same menu is available; the new setting applies from kick-off.
-- With the [match timer](#match-timer), a change made during the half-time break or after full time leaves the goalie timer stopped, showing the new full duration, until the next half kicks off; Resume does not start it earlier.
+- With the [match timer](#match-timer), a change made during the half-time break, a [clock stoppage](#stopping-the-clock) or after full time leaves the goalie timer stopped, showing the new full duration, until play resumes (the next half kicks off, or the clock is restarted); Resume does not start it earlier.
 
 ### Early Warning
 
