@@ -9,10 +9,12 @@ needed, and on Instinct watches the subscreen window covered the right end of ev
 
 ## Measurements (simulator, fēnix 7 Pro, title at y = 20)
 
-- Fonts (Garmin device reference): XTINY 19 px tall, TINY 28, SMALL 31, MEDIUM 37 (Roboto Condensed
-  13, 18, 20 and 24 pt). fēnix 7S: 19/26/29/34; fēnix 7X: 19/30/34/39; Instinct E 45 mm: 21/21/24/27.
+- Font heights read in the simulator (`dc.getFontHeight`, XTINY/TINY/SMALL/MEDIUM): fēnix 7 Pro
+  19/29/32/37 (Roboto Condensed 13, 18, 20 and 24 pt); fēnix 7S 19/26/29/34; fēnix 7X 19/31/34/40;
+  Forerunner 965 37/47/53/61; Instinct E 45 mm 23/23/24/27. Garmin's device reference lists slightly
+  different sizes for some of them (fēnix 7 Pro TINY 28, SMALL 31).
 - Capitals start a quarter of the line height below its top, within one row, in every font:
-  MEDIUM drawn at 20 has its cap line at row 29, SMALL centred at 23 at row 30, TINY at 24 at row 31,
+  MEDIUM drawn at 20 has its cap line at row 29, SMALL centred at 22 at row 30, TINY at 24 at row 31,
   XTINY at 29 at row 34. `getVisibleLineWidth` checks that row, so the MEDIUM limit of 162 px is the
   chord at the cap line less about 1.5 px.
 - The visible width at the x-height (about 177 px) is not usable: every title starts with a capital
@@ -27,7 +29,9 @@ needed, and on Instinct watches the subscreen window covered the right end of ev
   (title that fits = pixel-identical, English included). A smaller font is tried centred in the
   preferred font's slot, then lower in the slot, one row at a time, never below the slot (so never
   closer to the divider than a MEDIUM descender). The first font that fits wins, at the highest row
-  where it fits. A title that keeps its font keeps its position.
+  where it fits. A title that keeps its font keeps its position, with one exception: an XTINY title
+  too wide at the centre (drawn there anyway before, as the last resort) now goes down to the first
+  row where it fits (Forerunner 965: four titles 2 to 10 px lower, with more room to the edge).
 - **Fixed and scaled layouts share the rule**: on scaled screens `drawFittedTitle` used to call
   `drawFittedText`, which has the same over-prudence.
 - **No extra margin**: the row estimate and the whole-pixel rounding leave about 1 px at the cap line
