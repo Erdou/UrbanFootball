@@ -24,9 +24,11 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     var _ignoreTapsUntil = null;
     // One BACK button press reaches this delegate as onKeyPressed(ESC), then onBack and
     // onKeyReleased(ESC) in either order. It acts once, on its release, which knows whether the
-    // press was long; onBack acts on its own only when no button press accounts for it (swipe right).
+    // press was long, unless its hold already acted as the menu behavior; onBack acts on its own
+    // only when no button press accounts for it (swipe right).
     var _backButtonDownAt = null;
     var _backPressOnBackSeen = false;
+    var _backPressActed = false;
     var _backPressReleasedAt = null;
     var _lastLeftLongPressAt = -LONG_PRESS_DEDUPE_MS;
     var _consumeNextUpRelease = false;
@@ -424,6 +426,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         if (key == WatchUi.KEY_ESC) {
             _backButtonDownAt = now;
             _backPressOnBackSeen = false;
+            _backPressActed = false;
             _backPressReleasedAt = null;
             return true;
         }
@@ -479,7 +482,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             _backButtonDownAt = null;
             // If this press's onBack has not come yet, it must not act again.
             _backPressReleasedAt = _backPressOnBackSeen ? null : now;
-            handleBackCommand(backLongPress);
+            if (!_backPressActed) {
+                handleBackCommand(backLongPress);
+            }
             return true;
         }
 
@@ -489,6 +494,10 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     function onMenu() {
         _consumeNextUpRelease = true;
         _leftButtonDownAt = null;
+        // On watches whose menu behavior is a BACK button hold (Venu 2), that press has now acted.
+        if (_backButtonDownAt != null) {
+            _backPressActed = true;
+        }
         handleToggleModeLongPress();
         return true;
     }
@@ -523,10 +532,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         if (key == WatchUi.KEY_MENU) {
-            _consumeNextUpRelease = true;
-            _leftButtonDownAt = null;
-            handleToggleModeLongPress();
-            return true;
+            return onMenu();
         }
 
         if ((key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) && keyType == WatchUi.PRESS_TYPE_ACTION) {
