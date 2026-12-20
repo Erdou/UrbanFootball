@@ -1,0 +1,25 @@
+load
+key enter
+key up
+key enter
+key down
+key enter
+key down
+key enter
+key enter
+key enter
+key enter
+sleep 1
+shot s5-pre
+key enter
+sleep 3
+key up
+sleep 55
+key up
+sleep 5
+shot s5-end
+hold up 1
+sleep 0.5
+key down
+sleep 2
+shot s5-noreopen

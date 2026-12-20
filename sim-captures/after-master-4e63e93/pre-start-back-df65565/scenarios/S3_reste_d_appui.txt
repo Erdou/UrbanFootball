@@ -1,0 +1,18 @@
+load
+sleep 1
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 1
+hold esc 0.1
+sleep 1.5
+shot s3_01_still_warmup_q
+key esc
+sleep 0.5
+shot s3_02_goaliedur_7

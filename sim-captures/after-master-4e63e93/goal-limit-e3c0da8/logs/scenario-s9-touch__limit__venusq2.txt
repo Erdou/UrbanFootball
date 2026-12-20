@@ -1,0 +1,15 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+shot s9v-pre
+key enter
+sleep 3
+tap 80 150
+sleep 4
+tap 80 150
+sleep 5
+shot s9v-fulltime

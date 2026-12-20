@@ -1,0 +1,14 @@
+load
+sleep 1
+shot f0
+key enter
+shot f1
+key enter
+shot f2
+key enter
+shot f3
+key enter
+shot f4
+key enter
+sleep 1
+shot f5

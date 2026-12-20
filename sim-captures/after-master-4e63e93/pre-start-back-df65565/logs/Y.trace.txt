@@ -1,0 +1,44 @@
+UF 24129 env confirmed outdoor=true
+UF 24129 gps CONTINUOUS
+UF 24129 open MatchMode yes=false
+UF 25030 open GoalieMode yes=true returnToMain=false
+UF 25935 open GoalieDuration min=7
+UF 26983 open WarmUp (forward) yes=false
+UF 27819 open Main goalie=true/7min matchTimer=false matchMin=90 halfTime=true breakMin=15 warmUp=false gps=true
+UF 27827 match format periods=0 periodSec=0 breakSec=0
+UF 31446 match ESC pressed
+UF 31447 match onBack pressDown=true releasedAt=none
+UF 31698 match ESC released held=252 lost=false onBackSeen=true
+UF 31698 match BACK command preStart=true warmUp=false started=false
+UF 31698 open WarmUp (BACK from pre-start) yes=false
+UF 35394 open Main goalie=true/7min matchTimer=false matchMin=90 halfTime=true breakMin=15 warmUp=false gps=true
+UF 35394 match format periods=0 periodSec=0 breakSec=0
+UF 36642 match ESC pressed
+UF 36643 match onBack pressDown=true releasedAt=none
+UF 37059 match ESC released held=417 lost=false onBackSeen=true
+UF 37059 match BACK command preStart=true warmUp=false started=false
+UF 37059 open WarmUp (BACK from pre-start) yes=false
+UF 38081 WarmUpQ ESC pressed (guard cleared)
+UF 38081 question onBack consumed=false
+UF 38081 WarmUpQ BACK acts
+UF 38081 open GoalieDuration min=7
+UF 43223 open WarmUp (forward) yes=false
+UF 44197 open Main goalie=true/7min matchTimer=false matchMin=90 halfTime=true breakMin=15 warmUp=false gps=true
+UF 44197 match format periods=0 periodSec=0 breakSec=0
+UF 46685 gps CONTINUOUS
+UF 46686 session created name=Urban Football Ext warmUp=false
+UF 57281 match ESC pressed
+UF 57281 match onBack pressDown=true releasedAt=none
+UF 57415 match ESC released held=134 lost=false onBackSeen=true
+UF 57415 match BACK command preStart=false warmUp=false started=true
+UF 57415 goalie timer RESET (undo recorded=true)
+UF 58803 match ESC pressed
+UF 58803 match onBack pressDown=true releasedAt=none
+UF 58937 match ESC released held=134 lost=false onBackSeen=true
+UF 58937 match BACK command preStart=false warmUp=false started=true
+UF 58937 goalie reset UNDO requested open=true
+UF 64426 match ESC pressed
+UF 64426 match onBack pressDown=true releasedAt=none
+UF 64643 match ESC released held=216 lost=false onBackSeen=true
+UF 64643 match BACK command preStart=false warmUp=false started=true
+UF 64643 goalie timer RESET (undo recorded=true)

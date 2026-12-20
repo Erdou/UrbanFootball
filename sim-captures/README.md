@@ -523,3 +523,74 @@ head and on master 4e63e93, played one after the other on a loaded machine: goal
 within 3 s restoring the countdown (PR #21), later reset kept, Score Adjust, pause menu, "Save?". 4/10 captures pixel-identical;
 5 differ only inside the two running time lines (0 px elsewhere) and the reset capture by the simulator's 5 px shift while it
 vibrates. One lap on both. `owner-check`: the owner build offers 4 min, half-time, a 1 min break, then "Period 1/2: 02:00".
+
+`pr18-settings-d0fe145/`: PR #18 (pause-menu Settings: Colors and Goalie timer) at d0fe145, its merge of master 4e63e93 (PRs
+#13, #20, #21 since the last check). SDK 9.3.0, one fresh simulator per run, no error in any app log. All 71 manifest targets
+compile with master 4e63e93's warnings, target by target. Both merges (cc72bcc, then 4e63e93) leave the branch's source diff
+against master unchanged (11 files, +1234 -6); hand-merged: the 36 strings files (no string lost on either side), one block of
+`UrbanFootballApp.mc`, README, CHANGELOG, usage guide.
+`half-time-and-full-time-french-short-match-fenix7pro`: `matchLengthMinutes` 2 forced locally (1 min halves, 1 min break), French
+overlay. Goalie duration changed from Settings during the half-time break: frozen at 05:00 (Pause 00:52, then 00:42), running from
+05:00 in the second half (04:51 at 00:51); changed again after full time: frozen at 03:00. No sleep had to be shifted.
+`undo-window-french-clock-fenix7pro`: reset (gray 07:00), pause within 3 s, Resume: orange 06:57, not undoable, the next short
+BACK is a new reset; then 9 min set from Settings: 08:58 after Resume, BACK = reset (gray 09:00), BACK within 3 s = undo of that
+reset only (08:54). `logs/undo-window-traced.log`: the same script on a build with trace lines (never committed): one undo applied.
+`match-timer-contact-french-fenix7pro` (trace build, script in `logs/`): new duration during period 1 restarts from 05:00 on
+Resume; at half-time a short BACK out of the pause menu leaves the goalie frozen at 04:12 (no reset line in the trace); at full
+time the pause menu still has its six rows and Settings opens.
+`french-clock-fenix7pro`, `warm-up-fenix7pro`: the earlier Settings scenarios with the fifth start-up question ("Match timer?").
+`pause-menu-walk-vs-master-4e63e93-fenix7pro`: branch above, master below: b01-b10 and b17 pixel-identical, then the "more rows"
+arrow, the sixth row and the scrolling.
+`always-on-fr965`: top, low-power drawing forced by a local patch (lit pixels 5.2-6.0 %, mean luminance 2.2-2.8 %, computed from the
+captures); bottom, real Always-On on the unpatched build with the Screen Heat Map: 1.91 %, 1.55 %, 1.60 %, burn-in NO.
+`french-clock-owner-sheet-fenix7pro`: twelve steps in French, enlarged, the last two from the short timed match.
+`goal-limit-e3c0da8/`: "Goal limit" branch (claude/goal-limit, not a PR yet) at e3c0da8, up to date with master 4e63e93: the match
+ends when a team reaches N goals (No or 1 to 20, off by default). SDK 9.3.0, fresh simulator per run, no error in any app log.
+The four test-only patches (2-goal limit with traces, dark/low-power variant, limit screen at launch, owner default; never
+committed) match their checksums and each applies alone. All 71 targets compile; warnings 71 x fitScoreUnitLabel and 54 x launcher
+icon, identical target by target to the 71-target build of master eff6742's tree and to master 4e63e93 on the 4 targets built at
+the time (fenix7pro, fr965, instincte45mm, venusq2). `logs/` holds the scenarios as played and the condensed traces.
+Not conforming on instincte45mm (176 px) with the time of day shown: `instinct-pre-start-with-and-without-limit` shows the
+pre-start with 2 periods, the limit and the goalie timer (three lines plus the clock): the clock is drawn over the limit and goalie
+lines. With the limit alone (count-up) the goalie line and the clock touch, as they already do with 2 periods and the limit off;
+with the limit off in count-up the clock already overlaps the goalie line. instincte40mm and instinct3solar45mm were not rendered.
+Conforming elsewhere. `s1` (English and French): "Goal limit: 2" on the pre-start, 2nd goal gray for 3 s, then "Full time" with
+the goalie timer frozen, a goal entered after the end stamped at the end time, Score Adjust bringing both teams under 2 reopens
+the match (goalie resumes from its frozen value), next 2nd goal ends it again. `s2`: 2nd goal undone in its window, no end.
+`s3` (replayed as `s3c` with a shorter delay so that the second capture falls inside Score Adjust): no end while Score Adjust is
+open, end right after it closes; `s3b`: goal removed there, no end. `s4` (2 x 1:00, English and French): the reopened period
+resumes at 00:46 (finished time not counted), break, a goal during the break ends the match, no 2nd period afterwards. `s5`: time
+runs out inside the undo window: end by time, never reopened (first run: the goal landed 35 ms after the 60 s mark; replayed as
+`s5b` with the goal at 58.0 s). `s6`: pausing closes the window, the end arrives during the pause. `s7`: "New match" after the
+end restarts at 0-0 and ends again at 2-0. `s8`: the limit screen (same layout as "Goalie duration"; No, 1..20, floor and
+ceiling, START stores, BACK does not, value reloaded) on fenix7pro English/French, fr965, instincte45mm and by touch on venusq2.
+`s9`: fr965, venusq2, fenix7s (four lines plus the clock fit on 240 px). `s10`: dark theme; forced low-power drawing on fr965
+(no limit line on the pre-start, "Full time" in gray). `s11` (replayed as `s11c`: the request's delays put the second BACK 3.4 s
+after the first, outside the 3 s window): goalie reset undone across the end restores 408 s, frozen, then resumes after reopening.
+`id-*`: unpatched head against master 4e63e93, runs started together: fenix7pro and fr965 3/3 pixel-identical, 2 periods 2/2;
+instincte45mm and venusq2 2/3, the match capture differing only in the running seconds (`id-countup-differing-seconds`); `idg`:
+Goals and Matches screens after two goals, 3/3 in count-up and with 2 periods.
+`x1`: "Save?" opened during "Full time" and left: nothing resumes. `x2`: a 3rd goal for the team at the limit, then one removed
+(still 2): no reopening; a second removal reopens. `x3`: limit reached 2.4 s before the end of the 1st period: the break starts
+at 60 s, then the match ends 0.7 s later when the window closes. `x4` (vibration trace added locally, 1 min goalie timer): five
+600 ms pulses once after the end, no goalie overtime pulse during "Full time", one 800 ms pulse and the overtime pulses back
+after reopening. `owner-sheet`: French walk on fenix7pro for the owner build (head + limit 2 by default).
+
+`after-master-4e63e93/full-time-screen-04dec5d/`: "End-of-match summary" branch (not a PR yet) at 04dec5d, its merge of master
+4e63e93, second rendering. SDK 9.3.0, one fresh simulator per run, no error in any app log; the branch's test-only patches
+(2-minute match, self-test, layout trace) and one local patch (`logs/x-two-digit-scores-local-test.patch`), never committed.
+`logs/` holds every SUMMARY line, the scenarios and the measured text positions.
+Not conforming: on instincte45mm and instinct3solar45mm (`s10-s11-s12-instinct`, `instinct-master-vs-head-save`) the summary is
+drawn beside the round sub-screen and its bezel hides the "?" of "Save?" and part of the right score; the simulator hides about
+43 px around the sub-screen centre, 12 px more than the 31 px radius the app reads. On instincte40mm everything is whole, 2-3 px
+from that zone. On venusq2 (`s7-fr965-s9-venusq2-s4-colors`) the two period rows are no longer drawn.
+Conforming: fenix7pro in French (`s1-s3-s13-fenix7pro`, `x-break-single-period-...`): question, score and time line at the same
+place and in the same fonts on every "Enregistrer ?" (y 23-44, 50-74, 80-91), smaller than in the first rendering (time and
+period lines 12 px high instead of 18); a goal still inside its undo window shows in white and is no longer undoable after the
+pause (`s13`); 12-10 and 1:02:13 fit; the dark theme keeps the black confirmation; team color marks (`s4`); fr965 with both
+period rows. `s5`/`s6`: unpatched head against master 4e63e93, 5/5 and 11/11 captures pixel-identical.
+Real Always-On on fr965 with Save? shown: head 1.59 %, master 2.21 %, pause menu 5.45 % on both.
+`owner-*`: before / after sheet and "what to test" sheet in French; the owner build (head with a 4 min match by default) starts
+with "Durée du match 4 min" and "Période 1/2 : 02:00".
+Compilation of the 71 targets was still running when this was published (25 done, all successful, warnings identical to master
+4e63e93 target by target).

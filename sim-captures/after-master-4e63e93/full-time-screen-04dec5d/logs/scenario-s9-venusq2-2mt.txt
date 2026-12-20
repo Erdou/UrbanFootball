@@ -1,0 +1,27 @@
+load
+sleep 2
+key enter 1
+tap 160 140 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+tap 80 140
+sleep 5
+tap 240 140
+sleep 117
+tap 80 140
+sleep 3
+key enter
+sleep 2
+shot s9-venusq2-menu
+tap 160 217 1
+sleep 1
+shot s9-venusq2-save-recap
+key esc
+sleep 1
+shot s9-venusq2-retour

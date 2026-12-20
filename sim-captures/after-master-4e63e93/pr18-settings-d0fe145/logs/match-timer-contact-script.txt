@@ -1,0 +1,61 @@
+load
+sleep 3
+key enter 1
+key up 1
+key enter 1
+shot h00-match-duration
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key down 1
+key down 1
+key down 1
+key down 1
+key enter 1
+key enter 1
+key enter 3
+shot k5-01-first-half
+sleep 8
+key enter 3
+key up 1
+key enter 1
+key down 1
+key enter 1
+key enter 1
+key up 1
+key up 1
+key enter 1
+shot k5-02-settings-5min
+key esc 1.5
+key down 1
+key enter 3
+shot k5-03-period-goalie-from-5min
+sleep 5
+shot k5-04-period-running
+sleep 50
+shot k5-05-break
+key enter 3
+shot k5-06-pause-menu-break
+key esc 3
+shot k5-07-break-after-back
+sleep 5
+shot k5-08-break-still
+sleep 60
+shot k5-09-second-half
+sleep 62
+shot k5-10-full-time
+key enter 3
+shot k5-11-pause-menu-full-time
+key down 1
+key down 1
+key down 1
+shot k5-12-pause-row-4
+key down 1
+key down 1
+shot k5-13-settings-row
+key enter 1
+shot k5-14-settings
+key esc 1.5
+key esc 3
+shot k5-15-full-time-after-back

@@ -1,0 +1,16 @@
+load
+sleep 1
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 0.5
+key enter
+sleep 1
+shot c_01_prestart
+key esc
+sleep 1
+shot c_02_after_back

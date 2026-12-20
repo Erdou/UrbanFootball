@@ -1,0 +1,31 @@
+load
+key enter
+key up
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+shot s4-pre
+key enter
+sleep 5
+key up
+sleep 4
+key up
+sleep 5
+shot s4-fulltime
+hold up 1
+sleep 0.5
+key down
+sleep 1
+shot s4-reopen
+sleep 55
+shot s4-break
+key up
+sleep 5
+shot s4-break-end
+sleep 65
+shot s4-still-over

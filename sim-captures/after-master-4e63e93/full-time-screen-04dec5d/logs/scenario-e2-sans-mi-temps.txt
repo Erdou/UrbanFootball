@@ -1,0 +1,25 @@
+load
+sleep 2
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key down 1
+shot e2-mi-temps-non
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot e2-avant-match
+key enter
+sleep 3
+key up
+sleep 5
+key down
+sleep 4
+key enter
+sleep 2
+key down 1
+key enter
+sleep 1
+shot e2-enregistrer-une-periode

@@ -1,0 +1,26 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+key enter
+sleep 3
+key up
+sleep 4
+key up
+sleep 5
+shot x1-fulltime
+key enter 2.5
+shot x1-pause
+key down 1
+key enter 1.5
+shot x1-save-confirm
+key esc 1.5
+shot x1-back-to-pause
+key up 1
+key enter 3
+shot x1-resumed
+sleep 4
+shot x1-resumed-b

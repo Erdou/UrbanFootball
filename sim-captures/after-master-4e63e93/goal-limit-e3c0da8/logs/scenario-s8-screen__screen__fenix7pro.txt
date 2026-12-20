@@ -1,0 +1,42 @@
+load
+sleep 1
+shot s8-no
+key up
+shot s8-1
+key up
+key up
+shot s8-3
+key enter
+sleep 1
+shot s8-pausemenu
+load
+sleep 1
+shot s8-reload-3
+key down
+key down
+key down
+key down
+shot s8-no-floor
+key esc
+sleep 1
+load
+sleep 1
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+key up
+shot s8-20

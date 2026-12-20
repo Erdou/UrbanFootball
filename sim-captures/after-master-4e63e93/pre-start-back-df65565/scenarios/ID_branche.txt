@@ -1,0 +1,33 @@
+load
+sleep 1
+shot id_01_env
+key enter
+sleep 0.5
+shot id_02_matchmode
+key enter
+sleep 0.5
+shot id_03_goaliemode
+key enter
+sleep 0.5
+shot id_04_goaliedur
+key enter
+sleep 0.5
+shot id_05_warmup
+key enter
+sleep 1
+shot id_06_prestart
+key enter
+sleep 3
+shot id_07_match
+key up
+sleep 0.5
+shot id_08_goal_left
+sleep 4
+key down
+sleep 4
+hold esc 0.1
+sleep 1
+shot id_09_after_goalie_reset
+key enter
+sleep 2
+shot id_10_pause_menu

@@ -1,0 +1,13 @@
+GL LOAD 2
+EV ms=28451 type=0 per=1
+  T ms=29362 ph=1 per=1 rem=null played=912 sc=0-0 undo=null adj=false gk=420 rec=true end=0 N=2
+GOAL ms=32494 left=true change=1 stamp=4043
+  T ms=33363 ph=1 per=1 rem=null played=4912 sc=1-0 undo=true adj=false gk=416 rec=true end=0 N=2
+  T ms=36355 ph=1 per=1 rem=null played=7904 sc=1-0 undo=null adj=false gk=413 rec=true end=0 N=2
+GOAL ms=37601 left=true change=1 stamp=9150
+  T ms=38349 ph=1 per=1 rem=null played=9898 sc=2-0 undo=true adj=false gk=411 rec=true end=0 N=2
+EV ms=39367 type=2 per=1
+EV ms=39368 type=3 per=1
+GL END ms=39368 reason=2 sc=2-0 played=10246 gk=410
+  T ms=39368 ph=3 per=1 rem=null played=10246 sc=2-0 undo=null adj=false gk=410 rec=false end=2 N=2
+  T ms=45350 ph=3 per=1 rem=null played=10246 sc=2-0 undo=null adj=false gk=410 rec=true end=2 N=2

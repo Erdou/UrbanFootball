@@ -1,0 +1,25 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+shot o1-avant-match
+key enter
+sleep 3
+key up
+sleep 4
+shot o2-un-zero
+key up 0.6
+shot o3-deuxieme-but-gris
+sleep 4
+shot o4-fin-du-match
+sleep 2
+hold up 1
+sleep 0.3
+shot o5-correction
+key down 0.8
+shot o6-reprise
+sleep 6
+shot o7-le-match-continue

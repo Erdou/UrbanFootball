@@ -1,0 +1,32 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+shot s1-pre
+key enter
+sleep 3
+key up
+sleep 4
+key up
+sleep 1
+shot s1-window
+sleep 4
+shot s1-fulltime
+sleep 3
+shot s1-fulltime-b
+key down
+sleep 4
+shot s1-after-goal
+hold up 1
+sleep 0.5
+key down
+sleep 1
+shot s1-reopen
+sleep 6
+shot s1-running
+key up
+sleep 5
+shot s1-fulltime-2

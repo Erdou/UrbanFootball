@@ -1,0 +1,21 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 3
+key up
+sleep 4
+key up 1.8
+key esc 2.0
+key esc 1
+shot s11-fulltime-restored
+sleep 3
+shot s11-still-frozen
+hold up 1
+sleep 0.5
+key down
+sleep 2
+shot s11-reopen

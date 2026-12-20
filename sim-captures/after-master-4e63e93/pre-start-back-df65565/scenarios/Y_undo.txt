@@ -1,0 +1,30 @@
+load
+sleep 1
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 1
+shot y_01_prestart
+hold esc 0.1
+sleep 0.5
+shot y_02_warmup_q
+key enter 1
+hold esc 0.1
+key esc 0.9
+shot y_03_two_backs_goaliedur
+key enter 0.6
+key enter 1
+shot y_04_prestart_again
+key enter 2
+sleep 8
+shot y_05_before_reset
+hold esc 0.1
+shot y_06_reset_gray
+hold esc 0.1
+shot y_07_reset_undone
+sleep 4
+hold esc 0.1
+shot y_08_reset_again_gray
+sleep 3.5
+shot y_09_after_window
