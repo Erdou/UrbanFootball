@@ -2,7 +2,9 @@ using Toybox.WatchUi;
 
 // Goal limit ("first to N goals"): the goalie duration screen with its own title, values No and 1 to
 // 20 goals by steps of 1. Opened from the Settings menu of the pause menu; the value is shown alone
-// (no unit), so no plural form is needed in any language.
+// (no unit), so no plural form is needed in any language. Color watches only: monochrome watches have
+// no Settings menu (their Settings row opens the goalie timer) and set the limit in Garmin Connect.
+(:colorDisplay)
 class UrbanFootballGoalLimitView extends UrbanFootballGoalieDurationView {
 
     var _offText = null;

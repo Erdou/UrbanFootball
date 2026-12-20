@@ -3,14 +3,16 @@ using Toybox.Application;
 using Toybox.System;
 using Toybox.WatchUi;
 
-// Settings menu opened from the pause menu's last row: team colors and goalie timer, each with its
-// current value. Values are read from the app on each draw.
+// Settings menu opened from the pause menu's last row: team colors, goalie timer and goal limit, each
+// with its current value. Values are read from the app on each draw.
 (:colorDisplay)
 class UrbanFootballSettingsView extends WatchUi.View {
 
     // Rows, top to bottom.
     const ROW_COLORS = 0;
     const ROW_GOALIE = 1;
+    const ROW_GOAL_LIMIT = 2;
+    const ROW_COUNT = 3;
 
     var _renderer;
     var _palette;
@@ -26,14 +28,18 @@ class UrbanFootballSettingsView extends WatchUi.View {
 
     function initialize(selectedIndex) {
         View.initialize();
-        _selectedIndex = (selectedIndex == ROW_GOALIE) ? ROW_GOALIE : ROW_COLORS;
+        _selectedIndex = ROW_COLORS;
+        if (selectedIndex != null && selectedIndex >= 0 && selectedIndex < ROW_COUNT) {
+            _selectedIndex = selectedIndex;
+        }
         _renderer = new UrbanFootballSettingsRenderer();
         _palette = new UrbanFootballMatchPalette(MATCH_THEME_DARK);
         _lowPowerRenderer = new UrbanFootballLowPowerRenderer();
         _title = WatchUi.loadResource(Rez.Strings.settingsMenuTitle).toUpper();
         _labels = [
             WatchUi.loadResource(Rez.Strings.teamColorsTitle),
-            WatchUi.loadResource(Rez.Strings.goalieModeTitle)
+            WatchUi.loadResource(Rez.Strings.goalieModeTitle),
+            WatchUi.loadResource(Rez.Strings.goalLimitTitle)
         ] as Array<String>;
         _goalieOffText = WatchUi.loadResource(Rez.Strings.goalieModeNo);
         // Same text as the goalie duration screen: the number, then " min".
@@ -49,9 +55,13 @@ class UrbanFootballSettingsView extends WatchUi.View {
         return _selectedIndex == ROW_COLORS;
     }
 
-    // Two rows: UP and DOWN both move to the other one.
-    function toggleSelection() as Void {
-        _selectedIndex = (_selectedIndex == ROW_COLORS) ? ROW_GOALIE : ROW_COLORS;
+    function isGoalieSelected() {
+        return _selectedIndex == ROW_GOALIE;
+    }
+
+    // UP moves up (step -1), DOWN moves down (step 1); the list loops.
+    function moveSelection(step) as Void {
+        _selectedIndex = (_selectedIndex + step + ROW_COUNT) % ROW_COUNT;
         WatchUi.requestUpdate();
     }
 
@@ -61,16 +71,19 @@ class UrbanFootballSettingsView extends WatchUi.View {
             return;
         }
         var layout = _rowLayout as Array<Number>;
-        var firstCenter = layout[0] + (layout[2] / 2);
-        var firstDistance = y - firstCenter;
-        if (firstDistance < 0) {
-            firstDistance = -firstDistance;
+        var bestRow = ROW_COLORS;
+        var bestDistance = null;
+        for (var row = 0; row < ROW_COUNT; row += 1) {
+            var distance = y - (layout[0] + (row * layout[1]) + (layout[2] / 2));
+            if (distance < 0) {
+                distance = -distance;
+            }
+            if (bestDistance == null || distance < bestDistance) {
+                bestDistance = distance;
+                bestRow = row;
+            }
         }
-        var secondDistance = y - (firstCenter + layout[1]);
-        if (secondDistance < 0) {
-            secondDistance = -secondDistance;
-        }
-        _selectedIndex = (firstDistance <= secondDistance) ? ROW_COLORS : ROW_GOALIE;
+        _selectedIndex = bestRow;
         WatchUi.requestUpdate();
     }
 
@@ -92,6 +105,11 @@ class UrbanFootballSettingsView extends WatchUi.View {
         if (app.isGoalieTimerEnabled()) {
             goalieValue = app.getGoalieTimerDurationMinutes().toString() + _goalieMinutesSuffix;
         }
+        // The number alone under "Goal limit", as on its screen: no plural form needed in any language.
+        var goalLimitValue = _goalieOffText;
+        if (app.getGoalLimit() > 0) {
+            goalLimitValue = app.getGoalLimit().toString();
+        }
         var lowPower = isLowPowerDisplay();
         var shiftX = 0;
         var shiftY = 0;
@@ -109,7 +127,7 @@ class UrbanFootballSettingsView extends WatchUi.View {
             _title,
             _labels,
             sideColors,
-            goalieValue,
+            [null, goalieValue, goalLimitValue] as Array<String or Null>,
             _selectedIndex,
             lowPower,
             shiftX,

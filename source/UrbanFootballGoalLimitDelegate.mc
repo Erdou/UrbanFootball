@@ -1,5 +1,6 @@
 // Same buttons and taps as the goalie duration screen: UP/DOWN or + / − change the value, START or a
 // tap on the value or the check mark confirms, BACK leaves the limit unchanged.
+(:colorDisplay)
 class UrbanFootballGoalLimitDelegate extends UrbanFootballGoalieDurationDelegate {
 
     function initialize(app, view) {

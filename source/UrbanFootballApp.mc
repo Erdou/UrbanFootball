@@ -18,6 +18,7 @@ class UrbanFootballApp extends Application.AppBase {
     // Rows of the Settings menu (color watches).
     const SETTINGS_ROW_COLORS = 0;
     const SETTINGS_ROW_GOALIE = 1;
+    const SETTINGS_ROW_GOAL_LIMIT = 2;
     // Values of the goalieResetOnConcede setting: which score is the wearer's team.
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
@@ -261,18 +262,21 @@ class UrbanFootballApp extends Application.AppBase {
         applyGoalLimit();
     }
 
-    // Goal limit screen (No, 1 to 20), opened from the Settings menu of the pause menu.
+    // Goal limit screen (No, 1 to 20), opened from the Settings menu of the pause menu (color watches;
+    // monochrome watches, whose Settings row opens the goalie timer directly, use Garmin Connect).
+    (:colorDisplay)
     function openGoalLimitView() as Void {
         var view = new UrbanFootballGoalLimitView(_goalLimit);
         var delegate = new UrbanFootballGoalLimitDelegate(self, view);
         WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
-    // After a confirmation or BACK on the goal limit screen. The Settings menu (pause menu, PR #18)
-    // will bring its own row back here; until then the pause menu comes back.
+    // After a confirmation or BACK on the goal limit screen: back to its row of the Settings menu.
+    (:colorDisplay)
     function returnFromGoalLimitView() as Void {
-        openPauseMenuView();
+        openSettingsView(SETTINGS_ROW_GOAL_LIMIT);
     }
+
 
     function setMatchTimerEnabled(enabled) as Void {
         _matchTimerEnabled = enabled;
@@ -684,7 +688,7 @@ class UrbanFootballApp extends Application.AppBase {
         openPauseMenuViewWithSelection(4);
     }
 
-    // Pause menu → Settings. Color watches: a menu with Colors and Goalie timer, Colors selected.
+    // Pause menu → Settings. Color watches: a menu with Colors, Goalie timer and Goal limit, Colors selected.
     (:colorDisplay)
     function openPauseMenuSettings() as Void {
         openSettingsView(SETTINGS_ROW_COLORS);
