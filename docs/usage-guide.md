@@ -128,7 +128,7 @@ For correcting scores downward:
 1. **Long-press UP** to enter Score Adjust Mode (left side selected).
 2. **Release UP** to toggle between left and right side.
 3. **Press DOWN** to decrease the selected side by 1.
-4. **Short-press BACK** or wait 5 seconds to exit. Leaving with BACK does not reset the goalie timer.
+4. **Short-press BACK** or wait 5 seconds to exit. Leaving with BACK does not reset the goalie timer. Holding BACK does not close the mode.
 
 ---
 
@@ -194,7 +194,7 @@ The goalie timer counts down from the configured duration while recording.
 
 Only a short BACK press made on the match screen itself resets the goalie timer. It keeps running when BACK closes Score Adjust Mode or the exclusion picker, and when BACK brings you back to the match from the pause menu or from another screen.
 
-Holding BACK does nothing in Urban Football: on some watches, such as the fēnix 7 Pro, the watch itself uses a BACK hold (to show its glances). A BACK press counts as short when it is released within 0.7 s.
+Holding BACK does nothing in Urban Football: on some watches, such as the fēnix 7 Pro, the watch itself uses a BACK hold (to show its glances). A BACK press counts as short when it is released within 0.7 s; a slightly longer press is ignored, without any vibration, so press and release BACK briskly.
 
 When the timer reaches zero it enters **overtime** and a **vibration pulse** repeats every ~1 second until you reset the timer or pause the activity.
 
