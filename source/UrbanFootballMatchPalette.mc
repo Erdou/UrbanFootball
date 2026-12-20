@@ -61,7 +61,8 @@ class UrbanFootballMatchPalette {
     var primaryText;
     // Game time line.
     var secondaryText;
-    // Score that can still be undone (3-second window after a goal).
+    // What can still be undone (3-second window): the score after a goal, the countdown of an
+    // exclusion just started, the goalie line after a reset.
     var scoreUndo;
     // Score selected in Score Adjust Mode.
     var scoreAdjust;
@@ -157,6 +158,20 @@ class UrbanFootballMatchPalette {
 
     (:monochromeDisplay)
     static function supportsTeamColors() {
+        return false;
+    }
+
+    // Gray marks on what can still be undone (goalie line after a reset, countdown of a new
+    // exclusion). Monochrome screens have no gray: it comes out black like the red countdowns, and
+    // on Instinct the goalie line would then cover the game line. Those watches keep the screen as
+    // it was and rely on the vibration.
+    (:colorDisplay)
+    static function showsUndoMarks() {
+        return true;
+    }
+
+    (:monochromeDisplay)
+    static function showsUndoMarks() {
         return false;
     }
 
