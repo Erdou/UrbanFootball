@@ -6,13 +6,19 @@ Request from a Forerunner 965 user who referees (Connect IQ feedback): "the time
 larger". A match screen layout option: the match time dominant and the score reduced, or the current
 layout (score dominant, the default). It must work from 240 px (fenix 7S) to 466 px, on the rectangular
 Venu Sq 2 and on the monochrome Instinct watches. Off, the screen stays pixel-identical.
-Out of scope: pre-start, warm-up, pause and setup screens; the on-watch settings menu (separate card).
+Out of scope: pre-start, warm-up, pause and setup screens. The on-watch setting came after the pause
+menu's Settings entry (#18) was merged: a third row, Layout.
 
 ## Decisions
 
 - **Setting `matchLayout`** (list: Large score = 0, default; Large timer = 1), next to the theme in
-  Garmin Connect. The owner prefers on-watch settings: the pause menu's Settings entry (other card) adds
-  a "Layout" line that writes the same property, so no on-watch menu is built here.
+  Garmin Connect. The owner prefers on-watch settings: pause menu → Settings → **Layout**, a third row
+  modelled on Colors and Goalie timer (current value under the name), opens the goalie question's
+  screen with Large score / Large timer and writes the same property, so the phone shows the choice
+  and the next session keeps it. Three rows do not fit the Colors screen's row spacing on round
+  260 px screens: the menu tightens the gap, then uses smaller names. Monochrome Instinct watches
+  keep their Settings row opening the goalie timer directly (#18): a menu for one more row would cost
+  memory on the 128 KB watches, and the layout stays available in Garmin Connect there.
 - **Large timer = "timer in the centre"** (variant A): from the top, heart rate header, reduced score
   (ball icon, team panels), exclusion countdowns, small clock label, large time, goalie line, clock.
   The time takes the middle of the screen, where a round screen is widest; the score keeps its band

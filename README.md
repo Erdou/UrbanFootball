@@ -29,7 +29,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Optional temporary exclusions (off by default): timed sin-bin countdowns per team, up to 2 per team, with an end-of-exclusion vibration
 - Several matches in one activity: **Matches** in the pause menu lists the scores of the session's matches and starts a new match (score back to 0 – 0, game time and goalie timer restarted, recording kept); each match is its own lap with its score in Garmin Connect
 - Light or dark theme for the live match screen (light by default)
-- Optional large-timer layout: the game time large in the middle of the match screen and the score smaller (**Match screen layout** setting; large score by default, unchanged)
+- Optional large-timer layout: the game time large in the middle of the match screen and the score smaller, on the watch from **Settings** → **Layout** in the pause menu or with the **Match screen layout** setting (large score by default, unchanged)
 - Goal timeline: every goal is stamped with the game time (undo and score corrections included) and listed by minute, with the running score, from the pause menu (**Goals**)
 - AMOLED always-on support: when an AMOLED watch dims the screen into its low-power mode, the match screen switches to a reduced black layout that stays within Garmin's burn-in limits (MIP watches are unaffected)
 - Optional team colors: each team's half of the score area takes the color chosen for it, on the watch from **Settings** → **Colors** in the pause menu or in the settings (none by default, remembered between sessions; color watches only)
@@ -75,6 +75,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - Pause menu → **Goals**: goal timeline (`UP`/`DOWN` or swipe to scroll, `BACK` to return)
 - Pause menu → **Settings** → **Colors**: `UP`/`DOWN` choose the left or right team, `START` opens its colors, `UP`/`DOWN` then `START` (or a tap) picks one, `BACK` returns without change
 - Pause menu → **Settings** → **Goalie timer**: turn the goalie timer on or off and change its duration during the match or the warm-up (monochrome Instinct: **Settings** opens it directly)
+- Pause menu → **Settings** → **Layout**: `UP`/`DOWN` choose **Large score** or **Large timer**, `START` keeps it (applies when you resume), `BACK` returns without change (color watches; monochrome Instinct: **Match screen layout** setting only)
 
 ## Project Structure
 - `source/`: app logic (`UrbanFootballApp`, views, delegates, renderers)

@@ -81,5 +81,13 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
 ## On-watch setting
 
 - `matchLayout` is a plain property read in `UrbanFootballApp.loadSettings()` (`getMatchLayout()`).
-  An on-watch settings menu writes it with `Application.Properties.setValue("matchLayout", value)` and
-  reloads the settings (`onSettingsChanged()`); the match screen follows on its next update.
+  Pause menu → Settings → Layout (color builds) opens `UrbanFootballMatchLayoutView`, the goalie
+  timer question's screen (`UrbanFootballGoalieModeView`) with its own title and options, on the
+  current layout; its names step down a font until they fit between the markers. START goes through
+  `UrbanFootballApp.setMatchLayout()`, which updates the session value and writes **the same
+  property** as Garmin Connect with `Application.Properties.setValue("matchLayout", value)` in a
+  try/catch; START and BACK return to the Settings menu on its Layout row
+  (`returnToSettingsFromMatchLayout`). The match screen reads `getMatchLayout()` on every update.
+- Monochrome builds have no Settings menu (their Settings row opens the goalie timer directly), so
+  the layout is chosen in Garmin Connect only there; `setMatchLayout`, `openMatchLayoutView` and the
+  Layout view and delegate are `(:colorDisplay)`.

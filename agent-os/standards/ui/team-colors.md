@@ -64,8 +64,8 @@ like every other match screen color; renderers never hard-code them.
 ## Choosing colors on the watch
 
 - **Settings** is the last row of the pause menu (index 5). On color builds it opens
-  `UrbanFootballSettingsView` (Colors, with the two swatches under it, and Goalie timer, with its
-  duration or No); Colors opens `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
+  `UrbanFootballSettingsView` (Colors, with the two swatches under it, Goalie timer, with its
+  duration or No, and Layout, with Large score or Large timer, see match-screen-layouts); Colors opens `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
   and color name; UP/DOWN or a vertical swipe moves to the other side. START or a tap opens
   `UrbanFootballTeamColorPickerView` for that side: the eleven
   choices in `TEAM_COLOR_*` order, the current one in the middle, neighbors above and below as whole
@@ -86,6 +86,11 @@ like every other match screen color; renderers never hard-code them.
   palette (`getTeamFill`, `isTeamPanelOutlined`, `getTeamEdge`: Black and Blue get a light gray ring).
   None is a slashed gray ring. Color names are the `settingTeamColor*` strings, shared with the
   Garmin Connect list, so a new color adds one string used in both places.
+- The Settings menu's three rows reuse the Colors screen's row (name over an XTINY value) with the
+  middle row centred on the screen; `getMenuLayout()` tightens the gap, then steps the names down
+  (MEDIUM, SMALL, TINY) until the selection markers of the first and last rows lie inside the edge.
+  The Colors screen keeps `getSidesLayout()` (two rows). Values are always drawn in XTINY, even when
+  a long one runs into the edge.
 - Titles (`SETTINGS`, `COLORS`, `LEFT`, `RIGHT`) start at the 260 px reference height and move down
   until they fit `getVisibleLineWidth()` (they are XTINY already, so `drawFittedTitle` could not shrink
   them); row texts step down a font size on every screen size, never past the edge.
@@ -105,9 +110,10 @@ like every other match screen color; renderers never hard-code them.
   Every call into excluded code must itself sit in `(:colorDisplay)` code, with a `(:monochromeDisplay)`
   twin when the caller is shared (`drawTeamPanels`, `initTeamStyles`, `openPauseMenuSettings`,
   `returnFromPauseGoalieSettings`): the compiler rejects a method symbol that no longer exists in the
-  build, even on a branch that never runs. The Settings, Colors and color list views, their delegates
+  build, even on a branch that never runs. The Settings, Colors, color list and Layout views, their delegates
   and `UrbanFootballSettingsRenderer` are `(:colorDisplay)` classes. Monochrome builds keep the
-  Settings row, which opens the goalie timer settings directly (their only setting).
+  Settings row, which opens the goalie timer settings directly (their only on-watch setting; the
+  match screen layout is set in Garmin Connect there).
 - Monochrome = `bitsPerPixel` 1 in the SDK's `compiler.json`. Today: instincte40mm, instincte45mm and
   instinct3solar45mm (complete for the 55 and 71-product manifests). Other 1 bpp devices to list if they
   join the manifest: descentg1, edge130, edge130plus, instinct2, instinct2s, instinct2x, instinctcrossover.

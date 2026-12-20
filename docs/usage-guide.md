@@ -32,7 +32,7 @@ Only the live match screen changes: the setup, pre-start, and pause screens are 
 
 ### Match Screen Layout
 
-Set **Match screen layout** in Urban Football's app settings in Connect IQ to choose what the live match screen shows large:
+Choose what the live match screen shows large: on the watch, from **Settings** → **Layout** in the pause menu (see [Choosing the Layout on the Watch](#choosing-the-layout-on-the-watch)), or with **Match screen layout** in Urban Football's app settings in Connect IQ. Both places share the same setting: a layout chosen on the watch shows in the phone settings, and the other way round. It is remembered from one session to the next.
 
 - **Large score** (default) — the score is large in the middle and the game time sits on a small line under it, exactly as before.
 - **Large timer** — the game time is large in the middle of the screen, under a small **Game** label, and the score is smaller, right under the heart rate gauge. Handy when you referee and mostly need the time.
@@ -47,7 +47,17 @@ With **Large timer**:
 - On AMOLED watches, the reduced always-on screen also shows the game time large and the score smaller (see below).
 - Tap zones and buttons do not change.
 
-The watch applies the new layout as soon as it receives the updated settings, even mid-match. Only the live match screen changes.
+The watch applies a layout chosen in Connect IQ as soon as it receives the updated settings, even mid-match. Only the live match screen changes.
+
+#### Choosing the Layout on the Watch
+
+1. Pause the activity (**START**), select **Settings**, the last row of the pause menu (one **UP** press from **Resume**), and press **START**, or tap it.
+2. Select **Layout**, the last row of the **Settings** menu (one **UP** press from **Colors**), which shows the current layout under it, and press **START**, or tap it.
+3. Choose **Large score** or **Large timer** with **UP**/**DOWN** and press **START**, or tap it. The **Settings** menu shows the new layout under **Layout**.
+4. Press **BACK** for the pause menu and resume: the match screen shows the new layout at once, mid-match too.
+
+- **BACK** on the layout screen keeps the layout as it was.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no **Layout** entry: their **Settings** row opens the goalie timer directly. Set the layout there with **Match screen layout** in Connect IQ.
 
 ### Team Colors
 
@@ -95,7 +105,7 @@ This reduced screen is the same whatever the **Match screen theme**: even with *
 | Start recording | Press **START** (center button) |
 | Pause recording | Press **START** again while recording |
 
-On pause, a menu appears with six options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)), **Matches** and **Settings** ([team colors](#choosing-colors-on-the-watch) and [goalie timer](#changing-the-goalie-timer-from-the-pause-menu)). Use UP/DOWN to navigate and START to confirm, or tap an option. **Settings** is the last row: one **UP** press from **Resume** reaches it, a second one reaches **Matches**, and a third one **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
+On pause, a menu appears with six options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)), **Matches** and **Settings** ([team colors](#choosing-colors-on-the-watch), [goalie timer](#changing-the-goalie-timer-from-the-pause-menu) and [match screen layout](#choosing-the-layout-on-the-watch)). Use UP/DOWN to navigate and START to confirm, or tap an option. **Settings** is the last row: one **UP** press from **Resume** reaches it, a second one reaches **Matches**, and a third one **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
 
 ### Warm-up Phase (optional)
 
@@ -114,6 +124,7 @@ With the [match timer](#match-timer) on, its countdown starts at this kick-off, 
 | Pause / Save / Discard | Press **START**, as during the match |
 | Change goalie timer settings | Pause menu → **Settings** → **Goalie timer** (the new duration applies from kick-off) |
 | Team colors | Pause menu → **Settings** → **Colors** (they show from kick-off) |
+| Large score or large timer | Pause menu → **Settings** → **Layout** (applies as soon as you resume) |
 | Matches (pause menu) | Shows match 1 at 0 – 0; a new match can only be started after kick-off |
 
 Only a short BACK press made on the **Warm-up** screen itself kicks off. Holding BACK does not, and neither does coming back to the warm-up with BACK from the pause menu or its settings.
@@ -354,7 +365,7 @@ All five physical buttons on the watch:
 | **UP / DOWN** in exclusion picker | Exclude left / right team | — |
 | **UP/DOWN** in goal timeline | Scroll one page | — |
 | **BACK/START** in goal timeline | Back to pause menu | — |
-| **UP/DOWN** in Settings | Choose Colors or Goalie timer | — |
+| **UP/DOWN** in Settings | Move between Colors, Goalie timer and Layout | — |
 | **START** in Settings | Open the selected entry | — |
 | **BACK** in Settings | Back to the pause menu | — |
 | **UP/DOWN** in Colors | Choose the left or right side | — |
@@ -362,6 +373,9 @@ All five physical buttons on the watch:
 | **UP/DOWN** in the list of colors | Previous / next color | — |
 | **START** in the list of colors | Pick the color in the middle | — |
 | **BACK** in Colors / list of colors | Back to Settings / to Colors (no change) | — |
+| **UP/DOWN** in Layout | Choose Large score or Large timer | — |
+| **START** in Layout | Keep the selected layout, back to Settings | — |
+| **BACK** in Layout | Back to Settings (no change) | — |
 
 ---
 
@@ -374,7 +388,7 @@ After pausing, the pause menu offers:
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
 - **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 - **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
-- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches) and change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)).
+- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches), change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)) and choose the match screen layout (see [Choosing the Layout on the Watch](#choosing-the-layout-on-the-watch); not on monochrome Instinct watches).
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
 
