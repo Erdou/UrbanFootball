@@ -1,0 +1,8 @@
+load
+key enter
+key enter
+key enter
+key enter
+key enter
+sleep 1
+shot inst-countup-pre

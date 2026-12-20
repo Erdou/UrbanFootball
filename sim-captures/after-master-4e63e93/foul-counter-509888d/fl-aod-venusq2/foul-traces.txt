@@ -1,0 +1,3 @@
+FOUL 30725 periodStarted 1 counts=0-0
+FOUL 35407 pickerOpen action=0 actions=[0, 1, 2]
+FOUL 36861 pickerNext action=1 actions=[0, 1, 2]

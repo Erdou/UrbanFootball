@@ -1,0 +1,10 @@
+FOUL 30619 periodStarted 1 counts=0-0
+FOUL 35858 pickerOpen action=0 actions=[0, 1]
+FOUL 36486 add L period=1 counts=1-0 limitAlert=false match=1-0 lap=1-0 activity=1-0
+FOUL 36910 goalRecorded R
+FOUL 44697 pickerOpen action=0 actions=[0, 1, 2]
+FOUL 45347 pickerNext action=1 actions=[0, 1, 2]
+FOUL 48505 pickerOpen action=0 actions=[0, 1, 2]
+FOUL 49128 add L period=1 counts=2-0 limitAlert=false match=2-0 lap=2-0 activity=2-0
+FOUL 50278 undo L undone=true counts=1-0
+FOUL 51262 goalRecorded L

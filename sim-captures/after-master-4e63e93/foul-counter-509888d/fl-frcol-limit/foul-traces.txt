@@ -1,0 +1,9 @@
+FOUL 30707 periodStarted 1 counts=0-0
+FOUL 35920 pickerOpen action=0 actions=[0, 1, 2]
+FOUL 36528 add L period=1 counts=4-5 limitAlert=false match=4-5 lap=4-5 activity=4-5
+FOUL 42904 pickerOpen action=0 actions=[0, 1, 2]
+FOUL 43530 add L period=1 counts=5-5 limitAlert=true match=5-5 lap=5-5 activity=5-5
+FOUL 43530 limitAlert
+FOUL 50423 pickerOpen action=0 actions=[0, 1, 2]
+FOUL 51045 add L period=1 counts=6-5 limitAlert=true match=6-5 lap=6-5 activity=6-5
+FOUL 51045 limitAlert

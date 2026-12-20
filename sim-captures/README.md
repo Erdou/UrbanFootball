@@ -544,12 +544,13 @@ arrow, the sixth row and the scrolling.
 `always-on-fr965`: top, low-power drawing forced by a local patch (lit pixels 5.2-6.0 %, mean luminance 2.2-2.8 %, computed from the
 captures); bottom, real Always-On on the unpatched build with the Screen Heat Map: 1.91 %, 1.55 %, 1.60 %, burn-in NO.
 `french-clock-owner-sheet-fenix7pro`: twelve steps in French, enlarged, the last two from the short timed match.
+
 `goal-limit-e3c0da8/`: "Goal limit" branch (claude/goal-limit, not a PR yet) at e3c0da8, up to date with master 4e63e93: the match
 ends when a team reaches N goals (No or 1 to 20, off by default). SDK 9.3.0, fresh simulator per run, no error in any app log.
 The four test-only patches (2-goal limit with traces, dark/low-power variant, limit screen at launch, owner default; never
 committed) match their checksums and each applies alone. All 71 targets compile; warnings 71 x fitScoreUnitLabel and 54 x launcher
-icon, identical target by target to the 71-target build of master eff6742's tree and to master 4e63e93 on the 4 targets built at
-the time (fenix7pro, fr965, instincte45mm, venusq2). `logs/` holds the scenarios as played and the condensed traces.
+icon, identical target by target to the 71-target build of master 4e63e93 (checked after publication; at the time only against
+master eff6742's tree and 4 targets of 4e63e93). `logs/` holds the scenarios as played and the condensed traces.
 Not conforming on instincte45mm (176 px) with the time of day shown: `instinct-pre-start-with-and-without-limit` shows the
 pre-start with 2 periods, the limit and the goalie timer (three lines plus the clock): the clock is drawn over the limit and goalie
 lines. With the limit alone (count-up) the goalie line and the clock touch, as they already do with 2 periods and the limit off;
@@ -594,3 +595,16 @@ Real Always-On on fr965 with Save? shown: head 1.59 %, master 2.21 %, pause menu
 with "Durée du match 4 min" and "Période 1/2 : 02:00".
 Compilation of the 71 targets was still running when this was published (25 done, all successful, warnings identical to master
 4e63e93 target by target).
+
+`goal-limit-4eb2066/`: same branch at 4eb2066 (only UrbanFootballPreStartRenderer changed since e3c0da8: when the limit line
+is shown and the lines still reach the clock with the icon already at the top, the title is dropped and the lines move up).
+Short recheck, SDK 9.3.0, no error in any app log; the three test-only patches apply unchanged (same checksums). All 71 targets
+compile, warnings identical target by target to the 71-target build of master 4e63e93.
+`instinct-pre-start-limit-2-three-watches`: instincte45mm, instincte40mm (166 px) and instinct3solar45mm with the clock shown:
+limit + goalie, and period + limit + goalie, nothing overlaps. Measured between glyphs: last line to clock 13-14 px, and 8 px
+on instincte40mm with three lines (lines are 8-9 px apart); top line 5 / 16 / 3 px below the round sub-screen.
+`instinct-limit-off-master-vs-4eb2066`: with the limit off the pre-start is pixel-identical to master 4e63e93 on the three
+Instinct watches (2 periods), and to e3c0da8 on instincte45mm with the clock shown (2 periods and count-up; the clock over the
+goalie line in count-up is master's own drawing). `identity-pre-start-*`: with the limit at 2, pre-start pixel-identical to e3c0da8
+on fenix7pro (English, French, 2 periods), fr965, venusq2 and fenix7s (runs started together, 6/6).
+`owner-sheet`: French walk replayed on 4eb2066 (trace in `logs/`), with the limit screen captured on e3c0da8.

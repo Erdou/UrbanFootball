@@ -1,0 +1,4 @@
+FOUL 30496 periodStarted 1 counts=0-0
+FOUL 36375 pickerOpen action=0 actions=[0, 2]
+FOUL 36992 add R period=1 counts=4-8 limitAlert=true match=4-8 lap=4-8 activity=4-8
+FOUL 36998 limitAlert

@@ -1,0 +1,3 @@
+FOUL 42031 periodStarted 1 counts=0-0
+FOUL 51576 pickerOpen action=1 actions=[1]
+FOUL 60002 pickerOpen action=1 actions=[1]
