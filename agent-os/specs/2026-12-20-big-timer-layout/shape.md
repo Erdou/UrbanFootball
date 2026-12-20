@@ -36,9 +36,9 @@ Out of scope: pre-start, warm-up, pause and setup screens; the on-watch settings
   label `FONT_XTINY`), since a referee glancing at a dimmed Forerunner 965 sees that screen most. With
   the score one number font down (`FONT_NUMBER_MILD`), the simulator's real Always-On mode read 4.5–4.9 %
   "Luminance Usage" on Forerunner 965 with clock and exclusions, against 3.6–3.7 % for the score layout:
-  under 5 %, but with no margin (more lit digits, a game time over one hour). The score therefore uses
-  `FONT_LARGE` there: the time stays clearly dominant and the lit area comes back towards the score
-  layout's. The stack is taller than in the score layout: the time tucks under its label, and the line
+  under 5 %, but with no margin. The score therefore uses `FONT_LARGE` there: 4.2–4.4 %, the time
+  staying clearly dominant. A game time over one hour ("1:00:26", six digits) still read 4.6–4.8 %, so a
+  time wider than "00:00" steps down to `FONT_NUMBER_MILD`. The stack is taller than in the score layout: the time tucks under its label, and the line
   gaps go when the score row (top) or the clock (bottom) would come within the burn-in shift (4 px) plus
   2 px of the screen edge (the score was 2.5 px from the round edge on the first render, the clock 5 px
   from the bottom of Venu Sq 2 on the second).

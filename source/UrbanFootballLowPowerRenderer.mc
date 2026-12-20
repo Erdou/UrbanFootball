@@ -15,6 +15,10 @@ class UrbanFootballLowPowerRenderer {
     // Timer layout: the match time takes the score font and the score steps down to a text font, which
     // keeps the lit area (and the luminance) close to the score layout's.
     const TIMER_SCORE_FONT = Graphics.FONT_LARGE;
+    // A time with more digits than "00:00" (game time over one hour, a 100-minute period) steps down a
+    // number font, so the lit area stays about the same.
+    const TIMER_LONG_TIME_FONT = Graphics.FONT_NUMBER_MILD;
+    const TIMER_TIME_SAMPLE = "00:00";
     const TIMER_LABEL_FONT = Graphics.FONT_XTINY;
     const TITLE_FONT = Graphics.FONT_SMALL;
     const GAME_TIME_FONT = Graphics.FONT_TINY;
@@ -114,7 +118,11 @@ class UrbanFootballLowPowerRenderer {
         var topHeight = dc.getFontHeight(topFont);
         // Timer layout: the empty band above the time's digits (about a fifth of the font ascent) tucks
         // under its label, so the stack is shorter.
-        var timeTuck = timerLayout ? (Graphics.getFontAscent(SCORE_FONT) / 5) : 0;
+        var timeFont = SCORE_FONT;
+        if (timerLayout && dc.getTextWidthInPixels(bigTimeText, SCORE_FONT) > dc.getTextWidthInPixels(TIMER_TIME_SAMPLE, SCORE_FONT)) {
+            timeFont = TIMER_LONG_TIME_FONT;
+        }
+        var timeTuck = timerLayout ? (Graphics.getFontAscent(timeFont) / 5) : 0;
         var linesHeight = topHeight;
         var gapCount = 0;
         var showExclusions = showScore && (leftExclusionText != null || rightExclusionText != null);
@@ -127,7 +135,7 @@ class UrbanFootballLowPowerRenderer {
             gapCount += 1;
         }
         if (timerLayout) {
-            linesHeight += dc.getFontHeight(SCORE_FONT) - timeTuck;
+            linesHeight += dc.getFontHeight(timeFont) - timeTuck;
         }
         if (goalieTimerEnabled) {
             linesHeight += dc.getFontHeight(GOALIE_FONT);
@@ -207,8 +215,8 @@ class UrbanFootballLowPowerRenderer {
         }
 
         if (timerLayout) {
-            dc.drawText(centerX, y - timeTuck, SCORE_FONT, bigTimeText, Graphics.TEXT_JUSTIFY_CENTER);
-            y += dc.getFontHeight(SCORE_FONT) - timeTuck;
+            dc.drawText(centerX, y - timeTuck, timeFont, bigTimeText, Graphics.TEXT_JUSTIFY_CENTER);
+            y += dc.getFontHeight(timeFont) - timeTuck;
         }
 
         if (goalieTimerEnabled) {
