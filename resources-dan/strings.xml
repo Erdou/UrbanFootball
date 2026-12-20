@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">Opvarmning?</string>
     <string id="warmUpTitle">Opvarmning</string>
     <string id="warmUpKickOffHint">BACK: afspark</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Periode</string>
+    <string id="matchBreakLabel">Pause</string>
+    <string id="matchFullTimeLabel">Slutfløjt</string>
+    <string id="matchModeTitle">Kamptimer</string>
+    <string id="matchDurationTitle">Kampens længde</string>
+    <string id="matchHalfTimeTitle">Halvleg</string>
+    <string id="matchBreakDurationTitle">Pausens længde</string>
+    <string id="settingMatchLengthMinutesTitle">Standard kamplængde (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Advarsel før periodens slutning (min, 0 = fra)</string>
     <string id="settingsMenuTitle">Indstillinger</string>
     <string id="teamColorsTitle">Farver</string>
     <string id="teamColorsLeft">Venstre</string>

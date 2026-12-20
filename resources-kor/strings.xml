@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">워밍업할까요?</string>
     <string id="warmUpTitle">워밍업</string>
     <string id="warmUpKickOffHint">BACK: 킥오프</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">피리어드</string>
+    <string id="matchBreakLabel">휴식</string>
+    <string id="matchFullTimeLabel">경기 종료</string>
+    <string id="matchModeTitle">경기 타이머</string>
+    <string id="matchDurationTitle">경기 시간</string>
+    <string id="matchHalfTimeTitle">하프타임</string>
+    <string id="matchBreakDurationTitle">휴식 시간</string>
+    <string id="settingMatchLengthMinutesTitle">기본 경기 시간(분)</string>
+    <string id="settingMatchPreAlertMinutesTitle">피리어드 종료 전 알림(분, 0 = 끄기)</string>
     <string id="settingsMenuTitle">설정</string>
     <string id="teamColorsTitle">색상</string>
     <string id="teamColorsLeft">왼쪽</string>

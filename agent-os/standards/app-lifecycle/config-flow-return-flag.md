@@ -12,8 +12,9 @@ Two boolean flags (`_goalieSettingsReturnToMain`, `_goalieSettingsFromPause`) de
 
 ```
 Initial setup:
-  Environment → Goalie Mode → Goalie Duration → Warm-up? → Main Activity
-  (back returns to previous config screen; finishGoalieSettings() leads on to Warm-up?)
+  Environment → Match Timer → [Match Duration → Half-time → [Break Duration] →] Goalie Mode → Goalie Duration → Warm-up? → Main Activity
+  (back returns to previous config screen; the match screens only appear when Match Timer is Yes,
+   Break Duration only when Half-time is Yes; finishGoalieSettings() leads on to Warm-up?)
 
 In-activity settings, openGoalieModeView(true) — no caller since the long BACK press was removed (#17);
 the pause menu entry below replaces it:
@@ -24,7 +25,8 @@ Pause menu settings (match or warm-up), openGoalieSettingsFromPause():
   Pause Menu → Settings → Goalie Mode → Goalie Duration → Settings
   (monochrome watches: Pause Menu → Goalie Mode → … → Pause Menu)
   (confirm applies configureGoalieTimer(..., reset) like the in-activity flow, then returns;
-   back changes nothing and goes up one screen)
+   back changes nothing and goes up one screen; with the match timer in its break or after full
+   time, the reset leaves the goalie timer frozen at the new duration until the next period)
 ```
 
 ## Implementation
@@ -32,7 +34,7 @@ Pause menu settings (match or warm-up), openGoalieSettingsFromPause():
 ```monkeyc
 var _goalieSettingsReturnToMain = false;
 
-// From initial setup: back goes to environment
+// From initial setup: back goes to the previous setup question
 function openGoalieModeView(showCancelOption) {
     _goalieSettingsReturnToMain = showCancelOption == true;
     // ...
@@ -42,8 +44,12 @@ function openGoalieModeView(showCancelOption) {
 function handleBackFromGoalieMode() {
     if (_goalieSettingsReturnToMain) {
         openMainViewPreservingGoalieTimer();  // Return to game
+    } else if (!_matchTimerEnabled) {
+        openMatchModeView();  // Previous setup question
+    } else if (_matchHalfTimeEnabled) {
+        openBreakDurationView();
     } else {
-        openEnvironmentView();  // Restart config flow
+        openHalfTimeView();
     }
 }
 ```

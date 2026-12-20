@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">Загрявка?</string>
     <string id="warmUpTitle">Загрявка</string>
     <string id="warmUpKickOffHint">BACK: начален удар</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Период</string>
+    <string id="matchBreakLabel">Почивка</string>
+    <string id="matchFullTimeLabel">Край на мача</string>
+    <string id="matchModeTitle">Таймер за мача</string>
+    <string id="matchDurationTitle">Продължителност на мача</string>
+    <string id="matchHalfTimeTitle">Полувреме</string>
+    <string id="matchBreakDurationTitle">Продължителност на почивката</string>
+    <string id="settingMatchLengthMinutesTitle">Стандартна продължителност на мача (мин)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Предупреждение преди края на периода (мин, 0 = изкл.)</string>
     <string id="settingsMenuTitle">Настройки</string>
     <string id="teamColorsTitle">Цветове</string>
     <string id="teamColorsLeft">Вляво</string>

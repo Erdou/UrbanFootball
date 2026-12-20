@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">熱身？</string>
     <string id="warmUpTitle">熱身</string>
     <string id="warmUpKickOffHint">BACK: 開球</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">時段</string>
+    <string id="matchBreakLabel">休息</string>
+    <string id="matchFullTimeLabel">比賽結束</string>
+    <string id="matchModeTitle">比賽計時器</string>
+    <string id="matchDurationTitle">比賽時長</string>
+    <string id="matchHalfTimeTitle">分上下半場</string>
+    <string id="matchBreakDurationTitle">休息時長</string>
+    <string id="settingMatchLengthMinutesTitle">預設比賽時長(分鐘)</string>
+    <string id="settingMatchPreAlertMinutesTitle">時段結束前提醒(分鐘,0 = 關閉)</string>
     <string id="settingsMenuTitle">設定</string>
     <string id="teamColorsTitle">顏色</string>
     <string id="teamColorsLeft">左側</string>

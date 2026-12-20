@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">Soojendus?</string>
     <string id="warmUpTitle">Soojendus</string>
     <string id="warmUpKickOffHint">BACK: avalöök</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Periood</string>
+    <string id="matchBreakLabel">Vaheaeg</string>
+    <string id="matchFullTimeLabel">Mängu lõpp</string>
+    <string id="matchModeTitle">Mängu taimer</string>
+    <string id="matchDurationTitle">Mängu kestus</string>
+    <string id="matchHalfTimeTitle">Poolaeg</string>
+    <string id="matchBreakDurationTitle">Vaheaja kestus</string>
+    <string id="settingMatchLengthMinutesTitle">Vaikimisi mängu kestus (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Hoiatus enne perioodi lõppu (min, 0 = väljas)</string>
     <string id="settingsMenuTitle">Seaded</string>
     <string id="teamColorsTitle">Värvid</string>
     <string id="teamColorsLeft">Vasak</string>

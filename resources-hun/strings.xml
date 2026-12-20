@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">Bemelegítés?</string>
     <string id="warmUpTitle">Bemelegítés</string>
     <string id="warmUpKickOffHint">BACK: kezdőrúgás</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Játékrész</string>
+    <string id="matchBreakLabel">Szünet</string>
+    <string id="matchFullTimeLabel">Mérkőzés vége</string>
+    <string id="matchModeTitle">Mérkőzés időzítő</string>
+    <string id="matchDurationTitle">Mérkőzés hossza</string>
+    <string id="matchHalfTimeTitle">Félidő</string>
+    <string id="matchBreakDurationTitle">Szünet hossza</string>
+    <string id="settingMatchLengthMinutesTitle">Alapértelmezett mérkőzéshossz (perc)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Figyelmeztetés a játékrész vége előtt (perc, 0 = ki)</string>
     <string id="settingsMenuTitle">Beállítások</string>
     <string id="teamColorsTitle">Színek</string>
     <string id="teamColorsLeft">Bal</string>

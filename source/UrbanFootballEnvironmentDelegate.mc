@@ -13,7 +13,7 @@ class UrbanFootballEnvironmentDelegate extends WatchUi.BehaviorDelegate {
 
     function confirmSelection() as Void {
         _app.selectEnvironment(_selectorView.getSelectedIsOutdoor());
-        _app.openGoalieModeView(false);
+        _app.openMatchModeView();
     }
 
     function onKey(keyEvent) {

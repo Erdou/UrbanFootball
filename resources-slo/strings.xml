@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">Rozcvička?</string>
     <string id="warmUpTitle">Rozcvička</string>
     <string id="warmUpKickOffHint">BACK: výkop</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Časť</string>
+    <string id="matchBreakLabel">Prestávka</string>
+    <string id="matchFullTimeLabel">Koniec zápasu</string>
+    <string id="matchModeTitle">Časovač zápasu</string>
+    <string id="matchDurationTitle">Dĺžka zápasu</string>
+    <string id="matchHalfTimeTitle">Dva polčasy</string>
+    <string id="matchBreakDurationTitle">Dĺžka prestávky</string>
+    <string id="settingMatchLengthMinutesTitle">Predvolená dĺžka zápasu (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Upozornenie pred koncom časti (min, 0 = vyp.)</string>
     <string id="settingsMenuTitle">Nastavenia</string>
     <string id="teamColorsTitle">Farby</string>
     <string id="teamColorsLeft">Vľavo</string>

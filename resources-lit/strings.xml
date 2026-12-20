@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">Apšilimas?</string>
     <string id="warmUpTitle">Apšilimas</string>
     <string id="warmUpKickOffHint">BACK: pradžios smūgis</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Kėlinys</string>
+    <string id="matchBreakLabel">Pertrauka</string>
+    <string id="matchFullTimeLabel">Rungtynių pabaiga</string>
+    <string id="matchModeTitle">Rungtynių laikmatis</string>
+    <string id="matchDurationTitle">Rungtynių trukmė</string>
+    <string id="matchHalfTimeTitle">Du kėliniai</string>
+    <string id="matchBreakDurationTitle">Pertraukos trukmė</string>
+    <string id="settingMatchLengthMinutesTitle">Numatytoji rungtynių trukmė (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Įspėjimas prieš kėlinio pabaigą (min, 0 = išjungta)</string>
     <string id="settingsMenuTitle">Nustatymai</string>
     <string id="teamColorsTitle">Spalvos</string>
     <string id="teamColorsLeft">Kairė</string>

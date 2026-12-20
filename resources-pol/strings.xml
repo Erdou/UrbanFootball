@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">Rozgrzewka?</string>
     <string id="warmUpTitle">Rozgrzewka</string>
     <string id="warmUpKickOffHint">BACK: start meczu</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Część</string>
+    <string id="matchBreakLabel">Przerwa</string>
+    <string id="matchFullTimeLabel">Koniec meczu</string>
+    <string id="matchModeTitle">Stoper meczu</string>
+    <string id="matchDurationTitle">Czas meczu</string>
+    <string id="matchHalfTimeTitle">Dwie połowy</string>
+    <string id="matchBreakDurationTitle">Czas przerwy</string>
+    <string id="settingMatchLengthMinutesTitle">Domyślny czas meczu (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Ostrzeżenie przed końcem części (min, 0 = wył.)</string>
     <string id="settingsMenuTitle">Ustawienia</string>
     <string id="teamColorsTitle">Kolory</string>
     <string id="teamColorsLeft">Lewa</string>

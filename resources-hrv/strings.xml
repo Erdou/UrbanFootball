@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">Zagrijavanje?</string>
     <string id="warmUpTitle">Zagrijavanje</string>
     <string id="warmUpKickOffHint">BACK: početni udarac</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Dio</string>
+    <string id="matchBreakLabel">Odmor</string>
+    <string id="matchFullTimeLabel">Kraj utakmice</string>
+    <string id="matchModeTitle">Mjerač utakmice</string>
+    <string id="matchDurationTitle">Trajanje utakmice</string>
+    <string id="matchHalfTimeTitle">Poluvrijeme</string>
+    <string id="matchBreakDurationTitle">Trajanje odmora</string>
+    <string id="settingMatchLengthMinutesTitle">Zadano trajanje utakmice (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Upozorenje prije kraja dijela (min, 0 = isključeno)</string>
     <string id="settingsMenuTitle">Postavke</string>
     <string id="teamColorsTitle">Boje</string>
     <string id="teamColorsLeft">Lijevo</string>

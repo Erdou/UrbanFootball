@@ -71,6 +71,17 @@
     <string id="warmUpModeTitle">חימום?</string>
     <string id="warmUpTitle">חימום</string>
     <string id="warmUpKickOffHint">BACK: בעיטת פתיחה</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">פרק</string>
+    <string id="matchBreakLabel">הפסקה</string>
+    <string id="matchFullTimeLabel">סיום המשחק</string>
+    <string id="matchModeTitle">טיימר משחק</string>
+    <string id="matchDurationTitle">משך המשחק</string>
+    <string id="matchHalfTimeTitle">מחצית</string>
+    <string id="matchBreakDurationTitle">משך ההפסקה</string>
+    <string id="settingMatchLengthMinutesTitle">משך משחק ברירת מחדל (דק)</string>
+    <string id="settingMatchPreAlertMinutesTitle">התראה לפני סוף הפרק (דק, 0 = כבוי)</string>
     <string id="settingsMenuTitle">הגדרות</string>
     <string id="teamColorsTitle">צבעים</string>
     <string id="teamColorsLeft">שמאל</string>
