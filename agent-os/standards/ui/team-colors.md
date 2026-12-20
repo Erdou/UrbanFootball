@@ -57,6 +57,9 @@ like every other match screen color; renderers never hard-code them.
 - Signals drawn over the match screen (the red pause ring and square) get a background-colored
   border while team colors are on, so they never merge with a panel of the same hue.
 - Low-power (AMOLED always-on) layouts never draw team panels.
+- The panels follow the score in both match screen layouts (see match-screen-layouts): with the timer
+  layout the score is smaller and sits under the header, and the line under it is the clock label
+  (`FONT_XTINY`), passed to `drawTeamPanels` as `lineFont`.
 
 ## Devices
 

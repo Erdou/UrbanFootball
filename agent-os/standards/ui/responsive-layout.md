@@ -37,6 +37,9 @@ if (dividerY < minDividerY) { dividerY = minDividerY; }
 - Draw setup screen titles with `UrbanFootballLayout.drawFittedTitle`: same as `drawFittedText` on scaled screens, and on fixed screens a title that fits keeps its font (pixel-identical) while one that would be cut steps down a font size. If even `FONT_XTINY` does not fit, shorten that translation.
 - Tap handlers must use the same layout functions as `onUpdate` (or the layout cached by the last `onUpdate`).
 - Create named positioning methods (`getTitleY`, `getLayout`, etc.) instead of inline conditionals.
+- A layout that is new on every screen size may compute fixed screens from the font metrics too (the
+  timer layout of the match screen, see match-screen-layouts): only existing fixed layouts must stay
+  pixel-identical.
 
 ## Note
 

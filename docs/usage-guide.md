@@ -31,6 +31,23 @@ Set **Match screen theme** in Urban Football's app settings in Connect IQ to cho
 
 Only the live match screen changes: the setup, pre-start, and pause screens are always dark. Scores, game time, goalie timer, heart rate gauge, and the time-of-day clock all follow the chosen theme. The watch applies a new theme as soon as it receives the updated settings, even mid-match.
 
+### Match Screen Layout
+
+Set **Match screen layout** in Urban Football's app settings in Connect IQ to choose what the live match screen shows large:
+
+- **Large score** (default) — the score is large in the middle and the game time sits on a small line under it, exactly as before.
+- **Large timer** — the game time is large in the middle of the screen, under a small **Game** label, and the score is smaller, right under the heart rate gauge. Handy when you referee and mostly need the time.
+
+With **Large timer**:
+
+- The goalie timer, the time of day, the exclusion countdowns (under each score), the team colors (behind each score) and the light or dark theme work as with **Large score**.
+- The undo window, Score Adjust Mode and the exclusion picker still color the score. Their reminders (`Exclusion: START`, `Exclusion 2:00`) replace the small label only, so the game time stays on screen.
+- The sizes adapt to the watch: on small screens (fēnix 7S, Instinct), or with the clock and exclusions on, the time and the score step down a size; the time is never smaller than the score.
+- On AMOLED watches, the reduced always-on screen also shows the game time large and the score smaller (see below).
+- Tap zones and buttons do not change.
+
+The watch applies the new layout as soon as it receives the updated settings, even mid-match. Only the live match screen changes.
+
 ### Team Colors
 
 Set **Left team color** and **Right team color** in Urban Football's app settings in Connect IQ to see at a glance which team plays on which side. Each list offers **None** (default), **White**, **Black**, **Red**, **Orange**, **Yellow**, **Green**, **Sky blue**, **Blue**, **Purple**, and **Pink**.
@@ -48,7 +65,7 @@ Set **Left team color** and **Right team color** in Urban Football's app setting
 
 On watches with an AMOLED screen (for example Forerunner 965, 265 and 165, epix, Venu, fēnix 8 AMOLED), the watch can dim the screen into a low-power always-on mode. In that mode Garmin turns the screen off if an app lights up too much of it, so Urban Football switches the pre-start and match screens to a reduced black layout instead:
 
-- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey;
+- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey; with the **Large timer** layout, the game time is drawn large under a small label and the score is smaller;
 - the goalie timer turns red in overtime;
 - running temporary exclusions, as small red countdowns under each team's score (the exclusion picker is not shown);
 - the time of day, if **Show time of day** is enabled.
