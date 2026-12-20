@@ -21,8 +21,11 @@ invisible by default. Internal idea, no user request.
   only on touch watches (not Instinct, often disabled during activities).
 - **Cycle is a list** (`getRefereeActions()`, `REFEREE_ACTION_*`): another action (for instance a
   clock stoppage, if holding START fails) only needs a value and a place in it.
-- **Undo:** within 3 s, the same team's control takes the foul back (same gesture as the
-  exclusion undo of `claude/undo-last-action`); later, `Foul -1` in the picker. No manual reset.
+- **Undo:** within 3 s, the same team's control takes the foul back, as for a goal or an
+  exclusion: an `UNDO_TEAM_FOUL` record in `UrbanFootballUndoModel`, which replaces the goal or
+  exclusion that could still be undone (and a goal or exclusion replaces it). The latest pip is gray
+  meanwhile (`showsUndoMarks()`: nothing on monochrome watches). Later, `Foul -1` in the picker. No
+  manual reset.
 - **Display:** foul lamps between each score and the ball (the band under the scores stays for
   exclusion countdowns): an outlined pip per foul still allowed, a filled pip per foul, filling
   from the bottom; two columns above a limit of 5 (or when the digits are short); every pip red at
