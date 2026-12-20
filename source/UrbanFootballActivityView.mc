@@ -714,10 +714,14 @@ class UrbanFootballActivityView extends WatchUi.View {
         return minutes.format("%02d") + ":" + seconds.format("%02d");
     }
 
-    function formatGameLine(gameTimeText) {
-        var label = "Game";
-        if (_gameTimeLabel != null) {
-            label = _gameTimeLabel;
+    // One line "label: time" (the label alone when there is no time), with the locale's separator.
+    function formatTimeLine(label, timeText) {
+        var lineLabel = "Game";
+        if (label != null) {
+            lineLabel = label;
+        }
+        if (timeText == null) {
+            return lineLabel;
         }
 
         var separator = ": ";
@@ -725,7 +729,13 @@ class UrbanFootballActivityView extends WatchUi.View {
             separator = _gameTimeSeparator;
         }
 
-        return label + separator + gameTimeText;
+        return lineLabel + separator + timeText;
+    }
+
+    // The match clock as [label, time or null]: the single source of the clock text. The score layout
+    // joins both into the game line ("Game: 12:34"); the timer layout draws the time large under the label.
+    function getMatchClockParts(activityInfo) as Array<String or Null> {
+        return [_gameTimeLabel, formatGameTime(activityInfo)] as Array<String or Null>;
     }
 
     function formatGoalieLine(goalieTimeText) {
@@ -918,7 +928,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         var remainingSeconds = getGoalieRemainingSeconds();
         var gameTimeText = null;
         if (activityStarted) {
-            gameTimeText = formatGameLine(formatGameTime(Activity.getActivityInfo()));
+            var clockParts = getMatchClockParts(Activity.getActivityInfo());
+            gameTimeText = formatTimeLine(clockParts[0], clockParts[1]);
         }
         // Only running countdowns are kept: the exclusion picker and its highlighted scores
         // last a few seconds while the user is pressing buttons, so the screen is already bright.
@@ -1003,8 +1014,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         } else {
             var activityInfo = Activity.getActivityInfo();
             var hrValue = _heartRateRenderer.getHeartRateValue(activityInfo);
-            var gameTime = formatGameTime(activityInfo);
-            var gameTimeText = formatGameLine(gameTime);
+            var clockParts = getMatchClockParts(activityInfo);
+            var gameTimeText = formatTimeLine(clockParts[0], clockParts[1]);
             var toggleLeftScore = isScoreAdjustModeLeftSide();
             var toggleRightScore = isScoreAdjustModeRightSide();
             var exclusionRows = null;
