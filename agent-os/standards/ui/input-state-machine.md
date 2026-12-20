@@ -1,6 +1,6 @@
 ---
 name: Input State Machine
-description: Long-press detection, ESC/onBack consume flags, and dedupe patterns for Garmin key input
+description: Long-press detection, ESC/onBack consume flags, one action per BACK press, and dedupe patterns for Garmin key input
 type: standard
 ---
 
@@ -32,6 +32,19 @@ function onBack() {
 ```
 
 Apply this pattern in every delegate that overrides both `onKey` and `onBack`.
+
+## One BACK Press on the Match Screen
+
+The match screen delegate (`UrbanFootballActivityDelegate`) also handles `onKeyPressed`/`onKeyReleased(KEY_ESC)` to tell a short BACK press (goalie reset) from a long one (goalie settings). One physical press then reaches it as `onKeyPressed(ESC)`, followed by `onBack()` **and** `onKeyReleased(ESC)` in either order. Both must never act: the second one would no longer see the mode the first one closed and would reset the goalie timer.
+
+- The press acts once, on `onKeyReleased`, which knows its duration. `handleBackCommand(isLongPress)` is the single action: close Score Adjust Mode or the exclusion picker; otherwise open the goalie settings (long) or reset the goalie timer (short).
+- `onBack()` while the press is still down (`_backButtonDownAt != null`) only records that it came; the release acts for the whole press.
+- `onBack()` right after the release of a press whose `onBack` had not come yet (`BACK_PRESS_ON_BACK_AFTER_RELEASE_MS`) is swallowed.
+- `onKeyReleased(ESC)` without a press seen on this screen is ignored: the press went down on another screen (pause menu, goalie settings) whose BACK brought the match screen back.
+- `onBack()` with no button press in progress is a swipe right on touch watches: it acts as a short press.
+- When the delegate hands the screen over while BACK may be held (pause menu timer), it forgets the press.
+
+Do not add per-mode consume flags for BACK on the match screen: every BACK use (new modes included) goes through `handleBackCommand`.
 
 ## Long-Press Detection
 
