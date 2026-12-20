@@ -71,6 +71,7 @@
     <string id="warmUpModeTitle">Isınma yapılsın mı?</string>
     <string id="warmUpTitle">Isınma</string>
     <string id="warmUpKickOffHint">BACK: başlama vuruşu</string>
+    <string id="settingsMenuTitle">Ayarlar</string>
     <string id="teamColorsTitle">Renkler</string>
     <string id="teamColorsLeft">Sol</string>
     <string id="teamColorsRight">Sağ</string>

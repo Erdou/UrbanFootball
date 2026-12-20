@@ -71,6 +71,7 @@
     <string id="warmUpModeTitle">Lämmitelläänkö?</string>
     <string id="warmUpTitle">Lämmittely</string>
     <string id="warmUpKickOffHint">BACK: aloituspotku</string>
+    <string id="settingsMenuTitle">Asetukset</string>
     <string id="teamColorsTitle">Värit</string>
     <string id="teamColorsLeft">Vasen</string>
     <string id="teamColorsRight">Oikea</string>

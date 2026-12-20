@@ -71,6 +71,7 @@
     <string id="warmUpModeTitle">Разминка?</string>
     <string id="warmUpTitle">Разминка</string>
     <string id="warmUpKickOffHint">BACK: начало матча</string>
+    <string id="settingsMenuTitle">Настройки</string>
     <string id="teamColorsTitle">Цвета</string>
     <string id="teamColorsLeft">Слева</string>
     <string id="teamColorsRight">Справа</string>

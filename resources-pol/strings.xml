@@ -71,6 +71,7 @@
     <string id="warmUpModeTitle">Rozgrzewka?</string>
     <string id="warmUpTitle">Rozgrzewka</string>
     <string id="warmUpKickOffHint">BACK: start meczu</string>
+    <string id="settingsMenuTitle">Ustawienia</string>
     <string id="teamColorsTitle">Kolory</string>
     <string id="teamColorsLeft">Lewa</string>
     <string id="teamColorsRight">Prawa</string>

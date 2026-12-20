@@ -71,6 +71,7 @@
     <string id="warmUpModeTitle">¿Calentamiento?</string>
     <string id="warmUpTitle">Calentamiento</string>
     <string id="warmUpKickOffHint">BACK: saque inicial</string>
+    <string id="settingsMenuTitle">Ajustes</string>
     <string id="teamColorsTitle">Colores</string>
     <string id="teamColorsLeft">Izquierda</string>
     <string id="teamColorsRight">Derecha</string>

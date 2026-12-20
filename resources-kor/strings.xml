@@ -71,6 +71,7 @@
     <string id="warmUpModeTitle">워밍업할까요?</string>
     <string id="warmUpTitle">워밍업</string>
     <string id="warmUpKickOffHint">BACK: 킥오프</string>
+    <string id="settingsMenuTitle">설정</string>
     <string id="teamColorsTitle">색상</string>
     <string id="teamColorsLeft">왼쪽</string>
     <string id="teamColorsRight">오른쪽</string>
