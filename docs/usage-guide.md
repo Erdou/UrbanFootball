@@ -259,6 +259,7 @@ A common rule when teams rotate: the match stops as soon as one team has scored 
 - While **Score Adjust Mode** is open the match does not end: it waits until the mode closes, so a goal removed there never ends the match.
 - Then it is exactly like full time on the clock: **5 pulses**, the game line shows **Full time** (with or without the match timer), the goalie timer and the temporary exclusions stop, and the activity keeps recording. Scores can still be changed; goals entered afterwards get the last minute of the match in the [goal timeline](#goal-timeline).
 - If time runs out while that goal is still in its undo window, the match simply ends on time.
+- A goalie timer reset or an exclusion made just before the end can still be [undone](#undo) after it, as after full time on the clock: the goalie timer then shows the time it would have had at the end, and stays stopped.
 - If the limit is reached during the half-time break (a goal entered late), the match ends there: there is no second half.
 - To play the next match, use **Matches** → **New match** in the pause menu, as after any match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 
