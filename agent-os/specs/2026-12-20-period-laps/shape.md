@@ -44,18 +44,23 @@ the watch screen.
 - **One helper.** `closeScoredLap()` (write the score, `addSessionLap()`, hold the lap fields 2 s) is
   shared by the warm-up kick-off, New match and the period laps.
 
-## Alternatives left to the owner
+## Owner's decision (20/12/2026)
 
+After testing on his fēnix 7 Pro, the owner kept the three defaults: a lap after full time, the
+running score in each lap, and nothing extra without half-time.
+
+Alternatives set aside:
 - No lap at full time: the last period would run until Save.
 - A lap at full time even without half-time (separates the post-match time of a one-period match).
-- Goals of the period in each lap instead of the running score (to check first: whether the Garmin
-  Connect laps table sums lap developer fields in its summary row, which would make the running
-  score add up to nonsense there).
+- Goals of the period in each lap instead of the running score.
 
 ## Verification
 
-- Not checkable here: how the Garmin Connect app shows the laps (owner, on the real watch).
 - Simulator: FIT decoding of saved activities with short test periods (see the PR).
+- Owner, fēnix 7 Pro with a 4-minute match: warm-up, first half, break and second half laps as
+  expected. In the Garmin Connect mobile app, the laps ("Circuits") tab lists time, distance and
+  average speed by default: the lap score fields are in the FIT file but not among those columns.
+  Not checked: the web laps table, and what a total row would do with the lap score fields.
 
 ## Standards Applied
 
