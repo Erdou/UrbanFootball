@@ -56,8 +56,9 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
   first when space is short, so the team panels keep their padding under the digits.
 - Prompts that replace the game line in the score layout (exclusion picker, Score Adjust reminder)
   replace only the clock label: the time stays on screen.
-- Team panels, exclusion countdowns and score states (undo, Score Adjust, picker) are drawn by the
-  score layout's code with the timer layout's positions and fonts; the status dot and the pause overlay
+- Team panels, exclusion countdowns, score states (undo, Score Adjust, picker) and the gray undo marks
+  of the goalie line and of a new exclusion's countdown (#21) are drawn by the score layout's code with
+  the timer layout's positions and fonts; the status dot and the pause overlay
   do not move. The ball icon is centred on the score digits.
 
 ## Always-on (`UrbanFootballLowPowerRenderer`)
