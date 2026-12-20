@@ -33,6 +33,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - End-of-match summary on the **Save?** confirmation (and on **New match?** for the match it closes): score, time played and, with a two-half match timer, the goals of each half; same buttons, no extra press
 - AMOLED always-on support: when an AMOLED watch dims the screen into its low-power mode, the match screen switches to a reduced black layout that stays within Garmin's burn-in limits (MIP watches are unaffected)
 - Optional team colors: each team's half of the score area takes the color chosen for it in the settings (none by default; color watches only)
+- Undo for 3 seconds, by repeating the same press: a goal, an exclusion started by mistake, or a goalie timer reset (shown in gray meanwhile)
 - Optional warm-up phase before kick-off, chosen on the watch with the **Warm-up?** setup question (No by default): recording starts with START, `BACK` kicks off the match, and the warm-up gets its own lap in Garmin Connect
 
 ## Quick Start
@@ -58,9 +59,10 @@ See [docs/CHANGELOG.md](docs/CHANGELOG.md) for a summary of changes across relea
 
 ## Controls
 
-See the full [Usage Guide](docs/usage-guide.md) for detailed instructions including touchscreen tap zones, score undo, and score adjust mode. A [Store Listing](docs/store-listing/en.md) is also available in [36 languages](docs/store-listing/).
+See the full [Usage Guide](docs/usage-guide.md) for detailed instructions including touchscreen tap zones, undo, and score adjust mode. A [Store Listing](docs/store-listing/en.md) is also available in [36 languages](docs/store-listing/).
 
 - Tap left/right half: increment left/right score (after activity start)
+- Same press again within 3 s of a goal, an exclusion or a goalie timer reset: undo it
 - `UP` short press: +1 left score
 - `UP` long press: enter Score Adjust Mode
 - `DOWN` short press: +1 right score

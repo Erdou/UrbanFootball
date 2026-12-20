@@ -30,7 +30,7 @@ game-logic:
   score-adjust-mode:
     description: Long-press decrement mode for score correction without touchscreen
   score-undo-window:
-    description: 3-second temporal undo after increment, side-locked
+    description: 3-second undo of the last goal, exclusion or goalie reset by repeating the same press; UrbanFootballUndoModel records
 
 resources:
   localization-scope:
