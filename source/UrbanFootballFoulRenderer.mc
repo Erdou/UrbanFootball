@@ -52,6 +52,13 @@ class UrbanFootballFoulRenderer {
         return UrbanFootballLayout.scaleX(SIDE_MARGIN, width, height);
     }
 
+    // Narrowest room an indicator should get: a count digit, or one full-size pip.
+    function getIndicatorMinWidth(dc, width, height) {
+        var digitWidth = dc.getTextWidthInPixels("8", COUNT_FONT);
+        var pipWidth = UrbanFootballLayout.scaleX(PIP_DIAMETER, width, height);
+        return (digitWidth > pipWidth) ? digitWidth : pipWidth;
+    }
+
     // Width wanted for a two-column indicator: used where the space is free to choose (always-on screen).
     function getPreferredWidth(width, height) {
         return (MAX_COLUMNS * UrbanFootballLayout.scaleX(PIP_DIAMETER, width, height))

@@ -31,8 +31,13 @@ class UrbanFootballMainScreenRenderer {
     // Space a team color panel leaves before the centre icon (ICON_CLEARANCE of the team panel
     // renderer, which monochrome builds leave out): foul pips of a colored team go in that space.
     const TEAM_PANEL_ICON_CLEARANCE = 4;
-    // Margin kept from the panel and from the ball when the pips sit between them (little room there).
+    // Margin kept from the panel and from the ball when the pips sit between them (little room there;
+    // scaled screens keep the 260 px reference's 2 px).
     const FOUL_PANEL_SIDE_MARGIN = 1;
+    const FOUL_PANEL_SIDE_MARGIN_SCALED = 2;
+    // Least space between the score digits and a team panel moved out for the foul indicator
+    // (the panel edge is 3 px wide).
+    const FOUL_DIGIT_PANEL_GAP = 5;
 
     var _exclusionRenderer;
     var _teamPanelRenderer;
@@ -294,6 +299,13 @@ class UrbanFootballMainScreenRenderer {
             iconWidth = footIcon.getWidth();
             iconHeight = footIcon.getHeight();
         }
+        var iconPadding = (footIcon != null) ? FOOT_ICON_SIDE_PADDING : 0;
+        // Distance from the centre to the inner edge of the team panels: past the icon, and further out
+        // when the foul indicator needs the room between a panel and the ball.
+        var panelInner = (iconWidth / 2) + UrbanFootballLayout.scaleX(TEAM_PANEL_ICON_CLEARANCE, width, height);
+        if (foulMarks != null && teamColors != null) {
+            panelInner += getFoulPanelShift(dc, width, height, scoreFont, panelInner, iconWidth, iconPadding);
+        }
 
         // Team colors: [left, right] TEAM_COLOR_* values, or null when neither team has one.
         var leftTeamColor = TEAM_COLOR_NONE;
@@ -319,7 +331,8 @@ class UrbanFootballMainScreenRenderer {
                 scoreY,
                 gameTimeY,
                 exclusionRows != null,
-                iconWidth,
+                // The panel renderer keeps TEAM_PANEL_ICON_CLEARANCE from this width.
+                (2 * panelInner) - (2 * UrbanFootballLayout.scaleX(TEAM_PANEL_ICON_CLEARANCE, width, height)),
                 leftTeamColor,
                 rightTeamColor,
                 !(highlightLeftScore || toggleLeftScore),
@@ -376,7 +389,8 @@ class UrbanFootballMainScreenRenderer {
                 scoreA,
                 scoreB,
                 iconWidth,
-                (footIcon != null) ? FOOT_ICON_SIDE_PADDING : 0,
+                iconPadding,
+                panelInner,
                 foulMarks,
                 leftTeamColor != TEAM_COLOR_NONE,
                 rightTeamColor != TEAM_COLOR_NONE
@@ -469,6 +483,7 @@ class UrbanFootballMainScreenRenderer {
         scoreB,
         iconWidth,
         iconPadding,
+        panelInner,
         foulMarks as Array,
         leftPanel,
         rightPanel
@@ -484,15 +499,17 @@ class UrbanFootballMainScreenRenderer {
         var bandTop = baseline - (ascent * digitPercent / 100);
         var ballLeft = centerX - (iconWidth / 2) + iconPadding;
         var ballRight = centerX - (iconWidth / 2) + iconWidth - iconPadding;
-        var panelInner = (iconWidth / 2) + UrbanFootballLayout.scaleX(TEAM_PANEL_ICON_CLEARANCE, width, height);
         var colors = [palette.primaryText, palette.secondaryText, palette.foulLimit, palette.scoreUndo, null];
         var margin = _foulRenderer.getSideMargin(width, height);
+        var panelMargin = UrbanFootballLayout.isScaled(height)
+            ? UrbanFootballLayout.scaleX(FOUL_PANEL_SIDE_MARGIN_SCALED, width, height)
+            : FOUL_PANEL_SIDE_MARGIN;
 
         var leftStart = centerX - scoreXOffset + (dc.getTextWidthInPixels(scoreA.toString(), scoreFont) / 2);
         var leftMargin = margin;
         if (leftPanel) {
             leftStart = centerX - panelInner;
-            leftMargin = FOUL_PANEL_SIDE_MARGIN;
+            leftMargin = panelMargin;
         }
         _foulRenderer.drawIndicator(
             dc, width, height, leftStart, ballLeft, leftMargin, true, bandTop, baseline,
@@ -503,12 +520,42 @@ class UrbanFootballMainScreenRenderer {
         var rightMargin = margin;
         if (rightPanel) {
             rightEnd = centerX + panelInner;
-            rightMargin = FOUL_PANEL_SIDE_MARGIN;
+            rightMargin = panelMargin;
         }
         _foulRenderer.drawIndicator(
             dc, width, height, ballRight, rightEnd, rightMargin, false, bandTop, baseline,
             foulMarks[1], foulMarks[2], foulMarks[4], colors, hiddenBox
         );
+    }
+
+    // How much further from the centre the team panels end so the foul indicator (a count digit or a
+    // full-size pip, plus margins) fits between a panel and the ball. Never closer than
+    // FOUL_DIGIT_PANEL_GAP to the score digits, for either score offset and the widest digits.
+    // 0 where the room is already there (fenix 7 family).
+    function getFoulPanelShift(dc, width, height, scoreFont, panelInner, iconWidth, iconPadding) {
+        if (_foulRenderer == null) {
+            _foulRenderer = new UrbanFootballFoulRenderer();
+        }
+        var margin = UrbanFootballLayout.isScaled(height)
+            ? UrbanFootballLayout.scaleX(FOUL_PANEL_SIDE_MARGIN_SCALED, width, height)
+            : FOUL_PANEL_SIDE_MARGIN;
+        var needed = _foulRenderer.getIndicatorMinWidth(dc, width, height) + (2 * margin);
+        var room = panelInner - ((iconWidth / 2) - iconPadding);
+        var shift = needed - room;
+        if (shift <= 0) {
+            return 0;
+        }
+
+        var singleInner = UrbanFootballLayout.scaleX(SCORE_SINGLE_DIGIT_X_OFFSET, width, height)
+            - (dc.getTextWidthInPixels("8", scoreFont) / 2);
+        var doubleInner = UrbanFootballLayout.scaleX(SCORE_DOUBLE_DIGIT_X_OFFSET, width, height)
+            - (dc.getTextWidthInPixels("88", scoreFont) / 2);
+        var digitsInner = (singleInner < doubleInner) ? singleInner : doubleInner;
+        var maxShift = digitsInner - UrbanFootballLayout.scaleX(FOUL_DIGIT_PANEL_GAP, width, height) - panelInner;
+        if (shift > maxShift) {
+            shift = maxShift;
+        }
+        return (shift > 0) ? shift : 0;
     }
 
     // The watch's subscreen (round window of Instinct watches), which hides what is drawn under it.

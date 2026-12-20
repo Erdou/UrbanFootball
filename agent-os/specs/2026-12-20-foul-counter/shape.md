@@ -32,7 +32,9 @@ invisible by default. Internal idea, no user request.
   the limit; past it, the count in red. The latest foul is gray during its undo window. With a team
   color, the column goes between the panel and the ball, on the theme background (render of 509888d:
   straddling the panel edge, half the pips sat on the color and a score state's panel frame cut the
-  count). Monochrome: filled squares at the limit, no undo mark. Pips shrink to 4 px (odd diameters,
+  count). Where that space is narrower than a count digit or a full pip plus margins (the ball
+  bitmap does not scale: Forerunner 965, Venu Sq 2), the panels end further out, never closer than
+  5 px (260 px reference) to the score digits; the fenix 7 family has the room already. Monochrome: filled squares at the limit, no undo mark. Pips shrink to 4 px (odd diameters,
   so discs and rings match) before giving way to the number. A column under the subscreen
   (`WatchUi.getSubscreen()`, Instinct E / Instinct 3 Solar) moves down below it.
   Always-on: gray pips outside each score (the space between the scores is the dash's).
