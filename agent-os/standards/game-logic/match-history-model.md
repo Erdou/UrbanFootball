@@ -30,7 +30,7 @@ Storage: one packed Number per listed match (`left * 256 + right`), grown in ste
 ## New match
 
 ```
-Pause menu → Matches (list) → START → New match? → START
+Pause menu → Matches (list) → START → New match? (summary of the match it closes) → START
   → session.start() (App)
   → startNewMatch() (view):
       closeScoredLap()              // lap fields = score of the match being closed, then

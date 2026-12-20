@@ -8,6 +8,12 @@ type: standard
 
 Session operations (stop, save/discard) complete synchronously before showing the result screen. This ensures reliability — the confirmation screen is only shown if the operation succeeded. A 2-second delay gives visual feedback before auto-exit.
 
+## Confirmation
+
+The **Save?** confirmation shows the end-of-match summary of the match being saved (see
+match-summary): the App builds the snapshot in `openSaveConfirmView()` and the view draws it under
+its question, with the same buttons. Before kick-off (warm-up only) it is the plain question.
+
 ## Flow
 
 ```

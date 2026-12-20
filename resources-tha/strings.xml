@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">พักการเล่น: START</string>
     <string id="matchListTitle">รายการแมตช์</string>
     <string id="newMatchConfirmTitle">แมตช์ใหม่?</string>
+    <string id="matchSummaryMatchFormat">แมตช์ที่ %1$s</string>
     <string id="settingGoaliePreAlertTitle">แจ้งเตือนล่วงหน้าผู้รักษาประตู</string>
     <string id="settingGoaliePreAlertOff">ปิด</string>
     <string id="settingGoaliePreAlert15s">15 วินาที</string>

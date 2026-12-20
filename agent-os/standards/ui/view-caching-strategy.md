@@ -14,7 +14,7 @@ Caching is about state preservation, not performance. Cache views that hold impo
 |-----------|----------|-----|
 | Main activity | Cache in App | Preserves scores, session, timers across screen transitions |
 | Pause menu | Cache + reset selection | Preserves menu structure but resets cursor position |
-| Config screens | Create fresh | Avoids showing stale selections from previous visits |
+| Config screens | Create fresh, from the App's current answer | Shows the answer already given (back navigation, BACK from the pre-start screen), never a selection left on an abandoned screen |
 | Confirmation dialogs | Cache (stateless) | No meaningful state to preserve or reset |
 | Result screens | Cache (stateless) | Just display a message, no state concerns |
 
@@ -35,7 +35,7 @@ function ensureMainActivityComponents() {
 
 // Config views: always fresh
 function openEnvironmentView() {
-    var view = new UrbanFootballEnvironmentView();
+    var view = new UrbanFootballEnvironmentView(_gpsEnabled);
     var delegate = new UrbanFootballEnvironmentDelegate(self, view);
     WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
 }
