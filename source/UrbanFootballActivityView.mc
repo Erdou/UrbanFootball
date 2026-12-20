@@ -82,6 +82,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _matchPeriodLabel = null;
     var _matchBreakLabel = null;
     var _matchFullTimeLabel = null;
+    var _goalLimitLabel = null;
     var _startAnimationUntil = null;
     var _pauseAnimationUntil = null;
     var _lastGoalieAlertAt = null;
@@ -157,6 +158,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         _matchPeriodLabel = WatchUi.loadResource(Rez.Strings.matchPeriodLabel);
         _matchBreakLabel = WatchUi.loadResource(Rez.Strings.matchBreakLabel);
         _matchFullTimeLabel = WatchUi.loadResource(Rez.Strings.matchFullTimeLabel);
+        _goalLimitLabel = WatchUi.loadResource(Rez.Strings.goalLimitTitle);
         _matchTimer = new UrbanFootballMatchTimer();
         _goalLimit = new UrbanFootballGoalLimitModel();
 
@@ -237,6 +239,15 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function getGoalLimit() {
         return _goalLimit.getGoals();
+    }
+
+    // Pre-start reminder ("Goal limit: 2"): a limit kept from an earlier session must not end a
+    // match by surprise. Null while the limit is off.
+    function formatGoalLimitLine() {
+        if (!_goalLimit.isEnabled()) {
+            return null;
+        }
+        return formatTimeLine(_goalLimitLabel, _goalLimit.getGoals().toString());
     }
 
     // Side of the goal that can still be undone (true = left), or null. The goal limit does not
@@ -1438,7 +1449,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         var showWarmUpScreen = !showPreStartScreen && _warmUpActive;
 
         if (showPreStartScreen) {
-            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, matchLineText, !activityStarted && !_warmUpActive, clockTop);
+            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, matchLineText, formatGoalLimitLine(), !activityStarted && !_warmUpActive, clockTop);
         } else if (showWarmUpScreen) {
             var warmUpInfo = Activity.getActivityInfo();
             _warmUpRenderer.drawScreen(
