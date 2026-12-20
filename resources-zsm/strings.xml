@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Tempoh penyingkiran (min)</string>
     <string id="exclusionPickerLabel">Penyingkiran</string>
     <string id="exclusionScoreAdjustHint">Penyingkiran: START</string>
+    <string id="settingEnableFoulsTitle">Pembilang kekasaran</string>
+    <string id="settingFoulLimitTitle">Had kekasaran setiap babak</string>
+    <string id="foulAddPickerLabel">Kekasaran +1</string>
+    <string id="foulRemovePickerLabel">Kekasaran -1</string>
+    <string id="foulScoreAdjustHint">Kekasaran: START</string>
+    <string id="fitFoulsLeftLabel">Kekasaran pasukan kiri</string>
+    <string id="fitFoulsRightLabel">Kekasaran pasukan kanan</string>
     <string id="matchListTitle">Perlawanan</string>
     <string id="newMatchConfirmTitle">Perlawanan baharu?</string>
     <string id="settingGoaliePreAlertTitle">Amaran awal penjaga gol</string>

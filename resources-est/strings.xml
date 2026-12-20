@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Eemaldamise kestus (min)</string>
     <string id="exclusionPickerLabel">Eemaldamine</string>
     <string id="exclusionScoreAdjustHint">Eemaldamine: START</string>
+    <string id="settingEnableFoulsTitle">Vigade loendur</string>
+    <string id="settingFoulLimitTitle">Vigade piir perioodi kohta</string>
+    <string id="foulAddPickerLabel">Viga +1</string>
+    <string id="foulRemovePickerLabel">Viga -1</string>
+    <string id="foulScoreAdjustHint">Viga: START</string>
+    <string id="fitFoulsLeftLabel">Vasaku meeskonna vead</string>
+    <string id="fitFoulsRightLabel">Parema meeskonna vead</string>
     <string id="matchListTitle">Mängud</string>
     <string id="newMatchConfirmTitle">Uus mäng?</string>
     <string id="settingGoaliePreAlertTitle">Väravavahi eelhoiatus</string>

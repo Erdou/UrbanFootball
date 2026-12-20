@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Тривалість вилучення (хв)</string>
     <string id="exclusionPickerLabel">Вилучення</string>
     <string id="exclusionScoreAdjustHint">Вилучення: START</string>
+    <string id="settingEnableFoulsTitle">Лічильник фолів</string>
+    <string id="settingFoulLimitTitle">Ліміт фолів за період</string>
+    <string id="foulAddPickerLabel">Фол +1</string>
+    <string id="foulRemovePickerLabel">Фол -1</string>
+    <string id="foulScoreAdjustHint">Фол: START</string>
+    <string id="fitFoulsLeftLabel">Фоли лівої команди</string>
+    <string id="fitFoulsRightLabel">Фоли правої команди</string>
     <string id="matchListTitle">Матчі</string>
     <string id="newMatchConfirmTitle">Новий матч?</string>
     <string id="settingGoaliePreAlertTitle">Попередження воротарю</string>

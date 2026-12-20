@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Διάρκεια αποβολής (λ)</string>
     <string id="exclusionPickerLabel">Αποβολή</string>
     <string id="exclusionScoreAdjustHint">Αποβολή: START</string>
+    <string id="settingEnableFoulsTitle">Μετρητής φάουλ</string>
+    <string id="settingFoulLimitTitle">Όριο φάουλ ανά περίοδο</string>
+    <string id="foulAddPickerLabel">Φάουλ +1</string>
+    <string id="foulRemovePickerLabel">Φάουλ -1</string>
+    <string id="foulScoreAdjustHint">Φάουλ: START</string>
+    <string id="fitFoulsLeftLabel">Φάουλ αριστερής ομάδας</string>
+    <string id="fitFoulsRightLabel">Φάουλ δεξιάς ομάδας</string>
     <string id="matchListTitle">Αγώνες</string>
     <string id="newMatchConfirmTitle">Νέος αγώνας;</string>
     <string id="settingGoaliePreAlertTitle">Προειδοποίηση τερματοφύλακα</string>

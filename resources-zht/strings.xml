@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">罰下時長（分鐘）</string>
     <string id="exclusionPickerLabel">罰下</string>
     <string id="exclusionScoreAdjustHint">罰下: START</string>
+    <string id="settingEnableFoulsTitle">犯規計數</string>
+    <string id="settingFoulLimitTitle">每時段犯規上限</string>
+    <string id="foulAddPickerLabel">犯規 +1</string>
+    <string id="foulRemovePickerLabel">犯規 -1</string>
+    <string id="foulScoreAdjustHint">犯規: START</string>
+    <string id="fitFoulsLeftLabel">左側球隊犯規</string>
+    <string id="fitFoulsRightLabel">右側球隊犯規</string>
     <string id="matchListTitle">比賽列表</string>
     <string id="newMatchConfirmTitle">新比賽？</string>
     <string id="settingGoaliePreAlertTitle">守門員提前提醒</string>

@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Utvisningstid (min)</string>
     <string id="exclusionPickerLabel">Utvisning</string>
     <string id="exclusionScoreAdjustHint">Utvisning: START</string>
+    <string id="settingEnableFoulsTitle">Räknare för regelbrott</string>
+    <string id="settingFoulLimitTitle">Gräns för regelbrott per period</string>
+    <string id="foulAddPickerLabel">Regelbrott +1</string>
+    <string id="foulRemovePickerLabel">Regelbrott -1</string>
+    <string id="foulScoreAdjustHint">Regelbrott: START</string>
+    <string id="fitFoulsLeftLabel">Vänster lags regelbrott</string>
+    <string id="fitFoulsRightLabel">Höger lags regelbrott</string>
     <string id="matchListTitle">Matcher</string>
     <string id="newMatchConfirmTitle">Ny match?</string>
     <string id="settingGoaliePreAlertTitle">Förvarning till målvakt</string>

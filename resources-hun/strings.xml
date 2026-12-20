@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Kiállítás hossza (perc)</string>
     <string id="exclusionPickerLabel">Kiállítás</string>
     <string id="exclusionScoreAdjustHint">Kiállítás: START</string>
+    <string id="settingEnableFoulsTitle">Szabálytalanság-számláló</string>
+    <string id="settingFoulLimitTitle">Szabálytalanság-határ játékrészenként</string>
+    <string id="foulAddPickerLabel">Szabálytalanság +1</string>
+    <string id="foulRemovePickerLabel">Szabálytalanság -1</string>
+    <string id="foulScoreAdjustHint">Szabálytalanság: START</string>
+    <string id="fitFoulsLeftLabel">Bal csapat szabálytalanságai</string>
+    <string id="fitFoulsRightLabel">Jobb csapat szabálytalanságai</string>
     <string id="matchListTitle">Meccsek</string>
     <string id="newMatchConfirmTitle">Új meccs?</string>
     <string id="settingGoaliePreAlertTitle">Kapus előzetes figyelmeztetés</string>

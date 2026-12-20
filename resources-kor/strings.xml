@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">일시 퇴장 시간(분)</string>
     <string id="exclusionPickerLabel">퇴장</string>
     <string id="exclusionScoreAdjustHint">퇴장: START</string>
+    <string id="settingEnableFoulsTitle">파울 카운터</string>
+    <string id="settingFoulLimitTitle">피리어드당 파울 한도</string>
+    <string id="foulAddPickerLabel">파울 +1</string>
+    <string id="foulRemovePickerLabel">파울 -1</string>
+    <string id="foulScoreAdjustHint">파울: START</string>
+    <string id="fitFoulsLeftLabel">왼쪽 팀 파울</string>
+    <string id="fitFoulsRightLabel">오른쪽 팀 파울</string>
     <string id="matchListTitle">경기 목록</string>
     <string id="newMatchConfirmTitle">새 경기?</string>
     <string id="settingGoaliePreAlertTitle">골키퍼 사전 알림</string>

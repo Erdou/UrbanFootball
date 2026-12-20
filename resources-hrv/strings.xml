@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Trajanje isključenja (min)</string>
     <string id="exclusionPickerLabel">Isključenje</string>
     <string id="exclusionScoreAdjustHint">Isključenje: START</string>
+    <string id="settingEnableFoulsTitle">Brojač prekršaja</string>
+    <string id="settingFoulLimitTitle">Granica prekršaja po dijelu</string>
+    <string id="foulAddPickerLabel">Prekršaj +1</string>
+    <string id="foulRemovePickerLabel">Prekršaj -1</string>
+    <string id="foulScoreAdjustHint">Prekršaj: START</string>
+    <string id="fitFoulsLeftLabel">Prekršaji lijeve ekipe</string>
+    <string id="fitFoulsRightLabel">Prekršaji desne ekipe</string>
     <string id="matchListTitle">Utakmice</string>
     <string id="newMatchConfirmTitle">Nova utakmica?</string>
     <string id="settingGoaliePreAlertTitle">Rano upozorenje za golmana</string>

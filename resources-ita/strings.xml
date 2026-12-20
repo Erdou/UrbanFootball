@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Durata esclusione (min)</string>
     <string id="exclusionPickerLabel">Esclusione</string>
     <string id="exclusionScoreAdjustHint">Esclusione: START</string>
+    <string id="settingEnableFoulsTitle">Contafalli</string>
+    <string id="settingFoulLimitTitle">Limite falli per tempo</string>
+    <string id="foulAddPickerLabel">Fallo +1</string>
+    <string id="foulRemovePickerLabel">Fallo -1</string>
+    <string id="foulScoreAdjustHint">Fallo: START</string>
+    <string id="fitFoulsLeftLabel">Falli squadra di sinistra</string>
+    <string id="fitFoulsRightLabel">Falli squadra di destra</string>
     <string id="matchListTitle">Partite</string>
     <string id="newMatchConfirmTitle">Nuova partita?</string>
     <string id="settingGoaliePreAlertTitle">Preavviso portiere</string>

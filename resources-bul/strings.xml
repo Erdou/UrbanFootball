@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Продължителност на изгонването (мин)</string>
     <string id="exclusionPickerLabel">Изгонване</string>
     <string id="exclusionScoreAdjustHint">Изгонване: START</string>
+    <string id="settingEnableFoulsTitle">Брояч на фаулове</string>
+    <string id="settingFoulLimitTitle">Лимит фаулове за период</string>
+    <string id="foulAddPickerLabel">Фаул +1</string>
+    <string id="foulRemovePickerLabel">Фаул -1</string>
+    <string id="foulScoreAdjustHint">Фаул: START</string>
+    <string id="fitFoulsLeftLabel">Фаулове на левия отбор</string>
+    <string id="fitFoulsRightLabel">Фаулове на десния отбор</string>
     <string id="matchListTitle">Мачове</string>
     <string id="newMatchConfirmTitle">Нов мач?</string>
     <string id="settingGoaliePreAlertTitle">Ранно предупреждение за вратаря</string>

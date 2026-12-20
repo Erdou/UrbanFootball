@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Délka vyloučení (min)</string>
     <string id="exclusionPickerLabel">Vyloučení</string>
     <string id="exclusionScoreAdjustHint">Vyloučení: START</string>
+    <string id="settingEnableFoulsTitle">Počítadlo faulů</string>
+    <string id="settingFoulLimitTitle">Limit faulů na periodu</string>
+    <string id="foulAddPickerLabel">Faul +1</string>
+    <string id="foulRemovePickerLabel">Faul -1</string>
+    <string id="foulScoreAdjustHint">Faul: START</string>
+    <string id="fitFoulsLeftLabel">Fauly levého týmu</string>
+    <string id="fitFoulsRightLabel">Fauly pravého týmu</string>
     <string id="matchListTitle">Zápasy</string>
     <string id="newMatchConfirmTitle">Nový zápas?</string>
     <string id="settingGoaliePreAlertTitle">Předběžné upozornění brankáře</string>

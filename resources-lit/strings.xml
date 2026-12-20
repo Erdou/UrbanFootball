@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Pašalinimo trukmė (min)</string>
     <string id="exclusionPickerLabel">Pašalinimas</string>
     <string id="exclusionScoreAdjustHint">Pašalinimas: START</string>
+    <string id="settingEnableFoulsTitle">Pražangų skaitiklis</string>
+    <string id="settingFoulLimitTitle">Pražangų riba per kėlinį</string>
+    <string id="foulAddPickerLabel">Pražanga +1</string>
+    <string id="foulRemovePickerLabel">Pražanga -1</string>
+    <string id="foulScoreAdjustHint">Pražanga: START</string>
+    <string id="fitFoulsLeftLabel">Kairės komandos pražangos</string>
+    <string id="fitFoulsRightLabel">Dešinės komandos pražangos</string>
     <string id="matchListTitle">Rungtynės</string>
     <string id="newMatchConfirmTitle">Naujos rungtynės?</string>
     <string id="settingGoaliePreAlertTitle">Išankstinis vartininko įspėjimas</string>

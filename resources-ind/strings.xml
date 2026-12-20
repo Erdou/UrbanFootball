@@ -40,6 +40,13 @@
     <string id="settingExclusionDurationTitle">Durasi pengusiran (mnt)</string>
     <string id="exclusionPickerLabel">Pengusiran</string>
     <string id="exclusionScoreAdjustHint">Pengusiran: START</string>
+    <string id="settingEnableFoulsTitle">Penghitung pelanggaran</string>
+    <string id="settingFoulLimitTitle">Batas pelanggaran per babak</string>
+    <string id="foulAddPickerLabel">Pelanggaran +1</string>
+    <string id="foulRemovePickerLabel">Pelanggaran -1</string>
+    <string id="foulScoreAdjustHint">Pelanggaran: START</string>
+    <string id="fitFoulsLeftLabel">Pelanggaran tim kiri</string>
+    <string id="fitFoulsRightLabel">Pelanggaran tim kanan</string>
     <string id="matchListTitle">Pertandingan</string>
     <string id="newMatchConfirmTitle">Pertandingan baru?</string>
     <string id="settingGoaliePreAlertTitle">Peringatan awal kiper</string>
