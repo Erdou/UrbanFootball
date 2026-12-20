@@ -37,12 +37,21 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
   (this layout has no hand-tuned 260 px version to preserve). Each line's ink is estimated: digits and
   capitals cover 80 % of the ascent (`UrbanFootballExclusionRenderer.getDigitHeight`), text lines keep
   their descent. Gaps are 260 px reference values through `UrbanFootballLayout.scaleY`.
-- Fonts step down through `TIMER_LAYOUT_FONTS`, `[time, score]` pairs from largest to smallest, until
-  the stack fits between the header and the bottom margin (or the clock) and the time fits across the
-  screen at its own rows. The time font is never a step below the score font. The stack is then
-  centred.
-- When even the last pair does not fit (Instinct with clock, exclusions and goalie timer), the empty
-  gaps shrink, the stack starts right under the header and the rest runs into the bottom margin.
+- The score row stays clear of the header: the score digits stay inside the heart rate gauge's inner
+  circle while they are level with it (the gauge ends hang below the heart rate value on the sides),
+  and the ball icon, centred on the digits, stays under the header bottom. Then the scores keep the
+  score layout's offsets (62 / 80, scaled) unless a score would reach the gauge or come within 8 px
+  of the screen edge: they move towards the centre, never onto the icon.
+- Fit order, as the responsive-layout standard asks: for each `[time, score]` pair of
+  `TIMER_LAYOUT_FONTS` (largest first), first with the ball icon, then with a short dash in its place,
+  the gaps shrink to their minimums when the stack is too tall; the first combination that fits, with
+  a time that fits across the screen at its own rows, is used and the stack is centred. The icon is
+  skipped outright when it is more than 2.5 times as tall as the score digits (Instinct). The time font
+  is never a step below the score font.
+- When even the last pair does not fit (Instinct with clock, exclusions and goalie timer), the stack
+  starts at its highest allowed row with the minimum gaps and the rest runs into the bottom margin.
+- With exclusions on, the countdown band gets 3 px (scaled) of extra room above and below, given up
+  first when space is short, so the team panels keep their padding under the digits.
 - Prompts that replace the game line in the score layout (exclusion picker, Score Adjust reminder)
   replace only the clock label: the time stays on screen.
 - Team panels, exclusion countdowns and score states (undo, Score Adjust, picker) are drawn by the

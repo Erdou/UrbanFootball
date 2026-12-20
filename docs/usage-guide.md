@@ -42,7 +42,7 @@ With **Large timer**:
 
 - The goalie timer, the time of day, the exclusion countdowns (under each score), the team colors (behind each score) and the light or dark theme work as with **Large score**.
 - The undo window, Score Adjust Mode and the exclusion picker still color the score. Their reminders (`Exclusion: START`, `Exclusion 2:00`) replace the small label only, so the game time stays on screen.
-- The sizes adapt to the watch: on small screens (fēnix 7S, Instinct), or with the clock and exclusions on, the time and the score step down a size; the time is never smaller than the score.
+- The sizes adapt to the watch: on small screens (fēnix 7S, Instinct), or with the clock and exclusions on, the ball icon between the scores may become a short dash, then the time and the score step down a size; the time is never smaller than the score.
 - On AMOLED watches, the reduced always-on screen also shows the game time large and the score smaller (see below).
 - Tap zones and buttons do not change.
 

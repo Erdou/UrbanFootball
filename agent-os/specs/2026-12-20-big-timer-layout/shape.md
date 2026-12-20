@@ -39,10 +39,19 @@ Out of scope: pre-start, warm-up, pause and setup screens; the on-watch settings
 - All positions from the font metrics, on fixed and scaled screens; reference gaps (260 px, scaled):
   score baseline → label capitals 8 (or one exclusion row band: XTINY digits + 2 × 5), label descent →
   time digits 2, time baseline → goalie capitals 8; edge margin 4 for the time width check.
-- Font pairs `[time, score]`: (HOT, MEDIUM), (HOT, MILD), (MEDIUM, MILD), (MILD, text MEDIUM). The first
-  pair whose stack fits between `header bottom + 2 % of the height` and the bottom margin (24, scaled) or
-  the clock, and whose time fits across the screen at its rows, is used; the stack is centred.
-- Score x offsets as in the score layout (62 / 80, scaled); ball icon centred on the score digits.
+- Font pairs `[time, score]`: (HOT, MEDIUM), (HOT, MILD), (MEDIUM, MILD), (MILD, text MEDIUM), each
+  tried with the ball icon then with a 9 × 3 px dash (reference size) in its place. Gaps shrink to 3 px
+  before the next combination is tried; the first combination whose stack fits between
+  `header bottom + 2 % of the height` and the bottom margin (24, scaled) or the clock, and whose time
+  fits across the screen at its rows, is used; the stack is centred.
+- Score row (mock-up feedback, 0d791fd): with the stack centred under the header, the "1" of a left "12"
+  touched the gauge end on fenix 7 Pro / 7S and overlapped it on Forerunner 965, and on Instinct E the
+  fixed 62 / 80 px offsets put the scores off screen. Now the digits stay inside the gauge's inner circle
+  (2 px clearance) while level with it, the 56 px ball icon (centred on the digits) stays under the
+  header bottom, and the offsets shrink towards the centre when a score would reach the gauge or come
+  within 8 px of the screen edge. Instinct gets the dash (icon > 2.5 × the digits).
+- Exclusion band: one countdown line plus 3 px (scaled) above and below, given up first when space is
+  short (the countdowns were 1 px from the panels on Venu Sq 2).
 - Team panels: same renderer; their bottom limit is the clock label (or the exclusion row).
 
 ## Standards Applied
