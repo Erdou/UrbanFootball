@@ -74,4 +74,15 @@
     <string id="warmUpModeTitle">Isınma yapılsın mı?</string>
     <string id="warmUpTitle">Isınma</string>
     <string id="warmUpKickOffHint">BACK: başlama vuruşu</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Devre</string>
+    <string id="matchBreakLabel">Ara</string>
+    <string id="matchFullTimeLabel">Maç sonu</string>
+    <string id="matchModeTitle">Maç zamanlayıcısı</string>
+    <string id="matchDurationTitle">Maç süresi</string>
+    <string id="matchHalfTimeTitle">İki devre</string>
+    <string id="matchBreakDurationTitle">Ara süresi</string>
+    <string id="settingMatchLengthMinutesTitle">Varsayılan maç süresi (dk)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Devre bitmeden uyarı (dk, 0 = kapalı)</string>
 </strings>

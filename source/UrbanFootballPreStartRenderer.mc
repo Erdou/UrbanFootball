@@ -13,17 +13,20 @@ class UrbanFootballPreStartRenderer {
     const TITLE_OFFSET = 8;
     const GOALIE_OFFSET = 44;
     const CLOCK_CLEARANCE = 4;
+    const MATCH_LINE_BOTTOM_MARGIN = 20;
 
     function initialize() {
     }
 
-    // clockTop is null when the time of day is hidden.
-    function drawScreen(dc, width, height, footIcon, title, goalieTimerEnabled, goalieTimeText, showReadyIndicator, clockTop) as Void {
+    // clockTop is null when the time of day is hidden. matchTimeText is null in count-up mode;
+    // otherwise the match line takes the goalie line's slot and the goalie line moves below it.
+    function drawScreen(dc, width, height, footIcon, title, goalieTimerEnabled, goalieTimeText, matchTimeText, showReadyIndicator, clockTop) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
         var titleY = centerY + TITLE_OFFSET;
         var goalieY = centerY + GOALIE_OFFSET;
         var iconY = centerY - ICON_TOP_OFFSET;
+        var lineHeight = dc.getFontHeight(Graphics.FONT_SMALL);
 
         if (UrbanFootballLayout.isScaled(height)) {
             titleY = centerY + UrbanFootballLayout.scaleY(TITLE_OFFSET, height);
@@ -39,21 +42,37 @@ class UrbanFootballPreStartRenderer {
                 iconHeight = footIcon.getHeight();
             }
             iconY = titleY - UrbanFootballLayout.scaleY(ICON_TITLE_GAP, height) - iconHeight;
+        }
 
-            if (clockTop != null) {
-                var lowest = titleY + dc.getFontHeight(Graphics.FONT_MEDIUM);
-                if (goalieTimerEnabled) {
-                    lowest = goalieY + dc.getFontHeight(Graphics.FONT_SMALL);
-                }
-                var lift = lowest + CLOCK_CLEARANCE - clockTop;
-                if (lift > iconY) {
-                    lift = iconY;
-                }
-                if (lift > 0) {
-                    iconY -= lift;
-                    titleY -= lift;
-                    goalieY -= lift;
-                }
+        var matchY = null;
+        if (matchTimeText != null) {
+            matchY = goalieY;
+            goalieY = matchY + lineHeight;
+        }
+
+        var lowest = titleY + dc.getFontHeight(Graphics.FONT_MEDIUM);
+        if (goalieTimerEnabled) {
+            lowest = goalieY + lineHeight;
+        } else if (matchY != null) {
+            lowest = matchY + lineHeight;
+        }
+
+        // Count-up mode keeps the fixed layout on small screens; the extra match line may need room everywhere.
+        var lift = 0;
+        if (clockTop != null && (matchY != null || UrbanFootballLayout.isScaled(height))) {
+            lift = lowest + CLOCK_CLEARANCE - clockTop;
+        } else if (matchY != null) {
+            lift = lowest - (height - UrbanFootballLayout.scaleY(MATCH_LINE_BOTTOM_MARGIN, height));
+        }
+        if (lift > iconY) {
+            lift = iconY;
+        }
+        if (lift > 0) {
+            iconY -= lift;
+            titleY -= lift;
+            goalieY -= lift;
+            if (matchY != null) {
+                matchY -= lift;
             }
         }
 
@@ -67,6 +86,10 @@ class UrbanFootballPreStartRenderer {
         }
 
         UrbanFootballLayout.drawFittedText(dc, centerX, titleY, Graphics.FONT_MEDIUM, title, width, height);
+
+        if (matchY != null) {
+            UrbanFootballLayout.drawFittedText(dc, centerX, matchY, Graphics.FONT_SMALL, matchTimeText, width, height);
+        }
 
         if (goalieTimerEnabled) {
             dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);

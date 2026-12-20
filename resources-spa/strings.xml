@@ -74,4 +74,15 @@
     <string id="warmUpModeTitle">¿Calentamiento?</string>
     <string id="warmUpTitle">Calentamiento</string>
     <string id="warmUpKickOffHint">BACK: saque inicial</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Parte</string>
+    <string id="matchBreakLabel">Descanso</string>
+    <string id="matchFullTimeLabel">Final del partido</string>
+    <string id="matchModeTitle">Temporizador de partido</string>
+    <string id="matchDurationTitle">Duración del partido</string>
+    <string id="matchHalfTimeTitle">Dos partes</string>
+    <string id="matchBreakDurationTitle">Duración del descanso</string>
+    <string id="settingMatchLengthMinutesTitle">Duración predeterminada del partido (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Aviso antes del final de la parte (min, 0 = desactivado)</string>
 </strings>

@@ -74,4 +74,15 @@
     <string id="warmUpModeTitle">Oppvarming?</string>
     <string id="warmUpTitle">Oppvarming</string>
     <string id="warmUpKickOffHint">BACK: avspark</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Periode</string>
+    <string id="matchBreakLabel">Pause</string>
+    <string id="matchFullTimeLabel">Kampslutt</string>
+    <string id="matchModeTitle">Kamp-timer</string>
+    <string id="matchDurationTitle">Kamplengde</string>
+    <string id="matchHalfTimeTitle">To omganger</string>
+    <string id="matchBreakDurationTitle">Pauselengde</string>
+    <string id="settingMatchLengthMinutesTitle">Standard kamplengde (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Varsel før periodeslutt (min, 0 = av)</string>
 </strings>

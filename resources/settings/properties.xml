@@ -9,4 +9,7 @@
     <property id="goalieResetOnConcede" type="number">0</property>
     <property id="leftTeamColor" type="number">0</property>
     <property id="rightTeamColor" type="number">0</property>
+    <!-- Match timer: chosen on the watch; these are the defaults it starts from. -->
+    <property id="matchLengthMinutes" type="number">90</property>
+    <property id="matchPreAlertMinutes" type="number">2</property>
 </properties>

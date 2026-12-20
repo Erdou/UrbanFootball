@@ -74,4 +74,15 @@
     <string id="warmUpModeTitle">วอร์มอัพ?</string>
     <string id="warmUpTitle">วอร์มอัพ</string>
     <string id="warmUpKickOffHint">BACK: เริ่มเกม</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">ช่วง</string>
+    <string id="matchBreakLabel">พัก</string>
+    <string id="matchFullTimeLabel">จบการแข่งขัน</string>
+    <string id="matchModeTitle">ตัวจับเวลาการแข่งขัน</string>
+    <string id="matchDurationTitle">ระยะเวลาการแข่งขัน</string>
+    <string id="matchHalfTimeTitle">แบ่งสองครึ่ง</string>
+    <string id="matchBreakDurationTitle">ระยะเวลาพัก</string>
+    <string id="settingMatchLengthMinutesTitle">ระยะเวลาแข่งขันเริ่มต้น (นาที)</string>
+    <string id="settingMatchPreAlertMinutesTitle">เตือนก่อนจบช่วง (นาที, 0 = ปิด)</string>
 </strings>

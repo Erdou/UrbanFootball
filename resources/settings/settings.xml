@@ -79,4 +79,13 @@
             <listEntry value="10">@Strings.settingTeamColorPink</listEntry>
         </settingConfig>
     </setting>
+    <!-- Match timer -->
+    <setting propertyKey="@Properties.matchLengthMinutes"
+             title="@Strings.settingMatchLengthMinutesTitle">
+        <settingConfig type="numeric" min="1" max="120" />
+    </setting>
+    <setting propertyKey="@Properties.matchPreAlertMinutes"
+             title="@Strings.settingMatchPreAlertMinutesTitle">
+        <settingConfig type="numeric" min="0" max="10" />
+    </setting>
 </settings>

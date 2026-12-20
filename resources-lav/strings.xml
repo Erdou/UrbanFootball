@@ -74,4 +74,15 @@
     <string id="warmUpModeTitle">Iesildīšanās?</string>
     <string id="warmUpTitle">Iesildīšanās</string>
     <string id="warmUpKickOffHint">BACK: sākuma sitiens</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Periods</string>
+    <string id="matchBreakLabel">Pārtraukums</string>
+    <string id="matchFullTimeLabel">Spēles beigas</string>
+    <string id="matchModeTitle">Spēles taimeris</string>
+    <string id="matchDurationTitle">Spēles ilgums</string>
+    <string id="matchHalfTimeTitle">Puslaiks</string>
+    <string id="matchBreakDurationTitle">Pārtraukuma ilgums</string>
+    <string id="settingMatchLengthMinutesTitle">Noklusējuma spēles ilgums (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Brīdinājums pirms perioda beigām (min, 0 = izslēgts)</string>
 </strings>

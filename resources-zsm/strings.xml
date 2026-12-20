@@ -74,4 +74,15 @@
     <string id="warmUpModeTitle">Pemanasan?</string>
     <string id="warmUpTitle">Pemanasan</string>
     <string id="warmUpKickOffHint">BACK: sepak mula</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Babak</string>
+    <string id="matchBreakLabel">Rehat</string>
+    <string id="matchFullTimeLabel">Perlawanan tamat</string>
+    <string id="matchModeTitle">Pemasa perlawanan</string>
+    <string id="matchDurationTitle">Tempoh perlawanan</string>
+    <string id="matchHalfTimeTitle">Dua separuh masa</string>
+    <string id="matchBreakDurationTitle">Tempoh rehat</string>
+    <string id="settingMatchLengthMinutesTitle">Tempoh perlawanan lalai (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Amaran sebelum babak tamat (min, 0 = mati)</string>
 </strings>

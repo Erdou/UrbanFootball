@@ -74,4 +74,15 @@
     <string id="warmUpModeTitle">Riscaldamento?</string>
     <string id="warmUpTitle">Riscaldamento</string>
     <string id="warmUpKickOffHint">BACK: calcio d’inizio</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">Tempo</string>
+    <string id="matchBreakLabel">Intervallo</string>
+    <string id="matchFullTimeLabel">Fine partita</string>
+    <string id="matchModeTitle">Timer partita</string>
+    <string id="matchDurationTitle">Durata partita</string>
+    <string id="matchHalfTimeTitle">Due tempi</string>
+    <string id="matchBreakDurationTitle">Durata intervallo</string>
+    <string id="settingMatchLengthMinutesTitle">Durata partita predefinita (min)</string>
+    <string id="settingMatchPreAlertMinutesTitle">Avviso prima della fine del tempo (min, 0 = disattivato)</string>
 </strings>

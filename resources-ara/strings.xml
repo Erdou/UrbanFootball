@@ -74,4 +74,15 @@
     <string id="warmUpModeTitle">الإحماء؟</string>
     <string id="warmUpTitle">الإحماء</string>
     <string id="warmUpKickOffHint">BACK: ضربة البداية</string>
+
+    <!-- Match timer -->
+    <string id="matchPeriodLabel">الفترة</string>
+    <string id="matchBreakLabel">استراحة</string>
+    <string id="matchFullTimeLabel">نهاية المباراة</string>
+    <string id="matchModeTitle">مؤقت المباراة</string>
+    <string id="matchDurationTitle">مدة المباراة</string>
+    <string id="matchHalfTimeTitle">شوطان</string>
+    <string id="matchBreakDurationTitle">مدة الاستراحة</string>
+    <string id="settingMatchLengthMinutesTitle">مدة المباراة الافتراضية (د)</string>
+    <string id="settingMatchPreAlertMinutesTitle">تنبيه قبل نهاية الفترة (د، 0 = إيقاف)</string>
 </strings>
