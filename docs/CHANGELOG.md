@@ -14,6 +14,9 @@
 - **Goalie timer reset on conceded goal** — set **Reset goalie timer when my team concedes** in app settings to say which score is your team's; the goalie countdown then restarts by itself each time the other side scores. Undoing that goal within the 3-second window brings the previous countdown back. Off by default.
 - **Always-on screen on AMOLED watches** — when an AMOLED watch (Forerunner 965/265/165, epix, Venu, fēnix 8 AMOLED, …) dims the screen into its low-power always-on mode, the pre-start and match screens switch to a reduced black layout (score, running exclusion countdowns, game time, goalie timer, optional clock) whatever the match screen theme, that stays under Garmin's 10% luminance limit and shifts a few pixels every minute against burn-in. Watches with a MIP screen are unchanged.
 
+### Fixed
+- **BACK no longer resets the goalie timer by mistake** — leaving Score Adjust Mode with BACK, and coming back to the match from the goalie timer settings or the pause menu with BACK, could also restart the goalie countdown. Only a short BACK press on the match screen itself resets it now; a long press still opens the goalie timer settings without resetting it.
+
 ## [1.0.2] - 2026-04-06
 
 ### Added

@@ -90,7 +90,7 @@ For correcting scores downward:
 1. **Long-press UP** to enter Score Adjust Mode (left side selected).
 2. **Release UP** to toggle between left and right side.
 3. **Press DOWN** to decrease the selected side by 1.
-4. **Short-press BACK** or wait 5 seconds to exit.
+4. **Short-press BACK** or wait 5 seconds to exit. Leaving with BACK does not reset the goalie timer.
 
 ---
 
@@ -153,6 +153,8 @@ The goalie timer counts down from the configured duration while recording.
 |---|---|
 | Reset timer | **Short-press BACK** or tap the **bottom of the screen** |
 | Change timer settings | **Long-press BACK** (opens configuration) |
+
+Only a short BACK press made on the match screen itself resets the goalie timer. It keeps running when BACK closes Score Adjust Mode or the exclusion picker, when BACK brings you back to the match from the goalie timer settings or the pause menu, and when a long BACK press opens the goalie timer settings.
 
 When the timer reaches zero it enters **overtime** and a **vibration pulse** repeats every ~1 second until you reset the timer or pause the activity.
 
