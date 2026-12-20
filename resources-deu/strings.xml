@@ -42,6 +42,7 @@
     <string id="exclusionScoreAdjustHint">Zeitstrafe: START</string>
     <string id="matchListTitle">Spiele</string>
     <string id="newMatchConfirmTitle">Neues Spiel?</string>
+    <string id="matchSummaryMatchFormat">Spiel %1$s</string>
     <string id="settingGoaliePreAlertTitle">Torwart-Vorwarnung</string>
     <string id="settingGoaliePreAlertOff">Aus</string>
     <string id="settingGoaliePreAlert15s">15 s</string>

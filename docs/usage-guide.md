@@ -363,13 +363,36 @@ All five physical buttons on the watch:
 After pausing, the pause menu offers:
 
 - **Resume** — Continue recording.
-- **Save** — Save the activity session to Garmin. A confirmation screen appears; press START to confirm.
+- **Save** — Save the activity session to Garmin. A confirmation screen appears with the [summary of the match](#end-of-match-summary); press START to confirm.
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
 - **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 - **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 - **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches) and change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)).
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
+
+### End-of-Match Summary
+
+The **Save?** confirmation shows, under its question, the summary of the match you are about to save:
+
+```
+     Save?
+    3  -  2
+  Game: 90:00
+ Period 1  2 - 1
+ Period 2  1 - 1
+```
+
+- **Score** — the score on the match screen, left team on the left. With [team colors](#team-colors), a bar of each team's color sits under its score (black and blue get a light gray edge so they show on the black background; no bars on monochrome Instinct watches).
+- **Time played** — the game time of the match, pauses excluded. With the [match timer](#match-timer), the half-time break is not counted: a full 2 × 45 match reads **90:00**; saved during the second half, it shows the time played so far.
+- **Goals per half** — with a two-half match timer, one row per half played: the goals each team scored in it. A goal entered during the break counts in the first half, one entered after full time in the second, as on the [goal timeline](#goal-timeline). During the break only the first half is listed. Without the match timer, or with a single period, there are no rows.
+- **Several matches** — when the activity holds more than one match, the time line names the match, for example **Match 3 · 52:13**: the summary covers the match being played, which is the last lap. The other matches are in **Matches**. On some watches (fēnix 7 Pro) the time line and the period rows then use a smaller font, so the match name fits next to the save icon; the question and the score stay where they are.
+
+The buttons do not change: **START** (or the download icon) saves, **DOWN** or **BACK** (or the arrow) goes back to the pause menu. Nothing opens by itself at full time, and no extra press is needed.
+
+The summary follows the score: undone goals and corrections made in Score Adjust Mode are already taken into account. If you save before kicking off (warm-up only), the confirmation shows the plain **Save?** question.
+
+On small screens the rows are left out when they do not fit next to the icons and the Instinct's round subscreen (Instinct watches, very long translations): the score and the time played stay, the time alone if its label does not fit. If even they cannot fit, the confirmation shows the plain **Save?** question. On AMOLED watches in always-on mode, the summary is reduced to the score and the time played, in dim text that moves a few pixels every minute.
 
 ### Final Score in Garmin Connect
 
@@ -390,7 +413,7 @@ Play several matches in a row without stopping the recording: each match keeps i
 1. At the end of a match, press **START** to pause.
 2. Select **Matches** (two **UP** presses from **Resume**) and press **START**, or tap it.
 3. The match list opens. Press **START**, or tap the green **+** next to it.
-4. The **New match?** screen asks for confirmation. Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
+4. The **New match?** screen asks for confirmation, with the [summary](#end-of-match-summary) of the match it closes (score, time played, goals per half). Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
 
 The new match starts right away: the recording resumes, the score goes back to **0 – 0**, and the game time and the goalie timer restart. With the match timer on, it starts again from the first half with the same duration, half-time and break. Running temporary exclusions are cleared, without their end-of-exclusion buzz, and the [goal timeline](#goal-timeline) starts empty. The match you just finished is closed with its score.
 

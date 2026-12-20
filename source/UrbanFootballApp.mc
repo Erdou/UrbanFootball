@@ -612,7 +612,25 @@ class UrbanFootballApp extends Application.AppBase {
             _saveConfirmDelegate = new UrbanFootballSaveConfirmDelegate(self, _saveConfirmView);
         }
 
+        // The confirmation shows the summary of the match being saved (taken now: the activity is paused).
+        _saveConfirmView.setSummary(buildMatchSummary(), getSummaryTeamColors());
         WatchUi.switchToView(_saveConfirmView, _saveConfirmDelegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // Summary of the match being played, for the Save? and New match? confirmations; null without a match view.
+    function buildMatchSummary() {
+        if (_mainView == null) {
+            return null;
+        }
+        return _mainView.buildMatchSummary();
+    }
+
+    // [left, right] team colors for the summary, or null when neither team has one or the screen is monochrome.
+    function getSummaryTeamColors() {
+        if (_mainView == null || !UrbanFootballMatchPalette.supportsTeamColors()) {
+            return null;
+        }
+        return _mainView.getSideTeamColors(self);
     }
 
     function returnToPauseMenuFromSaveConfirm() as Void {
@@ -737,6 +755,8 @@ class UrbanFootballApp extends Application.AppBase {
             _newMatchConfirmDelegate = new UrbanFootballNewMatchConfirmDelegate(self, _newMatchConfirmView);
         }
 
+        // Summary of the match this confirmation closes.
+        _newMatchConfirmView.setSummary(buildMatchSummary(), getSummaryTeamColors());
         WatchUi.switchToView(_newMatchConfirmView, _newMatchConfirmDelegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
