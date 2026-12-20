@@ -72,18 +72,35 @@ class UrbanFootballExclusionRenderer {
         rightTexts as Array<String>,
         color,
         leftHalo,
-        rightHalo
+        rightHalo,
+        undoMark as Array<Number> or Null,
+        undoColor
     ) as Void {
         var bandBottom = getDigitTop(gameTimeFont, gameTimeY);
-        drawTeam(dc, width, height, true, leftAnchorX, scoreBaseline, bandBottom, leftTexts, color, leftHalo);
-        drawTeam(dc, width, height, false, rightAnchorX, scoreBaseline, bandBottom, rightTexts, color, rightHalo);
+        // undoMark: [0 for the left team or 1 for the right team, index in its texts] of the countdown
+        // that can still be undone, drawn in undoColor; null when there is none.
+        var leftUndoIndex = null;
+        var rightUndoIndex = null;
+        if (undoMark != null) {
+            if (undoMark[0] == 0) {
+                leftUndoIndex = undoMark[1];
+            } else {
+                rightUndoIndex = undoMark[1];
+            }
+        }
+        drawTeam(dc, width, height, true, leftAnchorX, scoreBaseline, bandBottom, leftTexts, color, leftHalo, leftUndoIndex, undoColor);
+        drawTeam(dc, width, height, false, rightAnchorX, scoreBaseline, bandBottom, rightTexts, color, rightHalo, rightUndoIndex, undoColor);
     }
 
     // halo: null, or a color drawn 1 px around the text (where the countdowns cross a team color panel).
-    function drawTeam(dc, width, height, isLeft, anchorX, scoreBaseline, bandBottom, texts as Array<String>, color, halo) as Void {
+    // undoIndex: null, or the index in texts of the countdown drawn in undoColor instead of color.
+    function drawTeam(dc, width, height, isLeft, anchorX, scoreBaseline, bandBottom, texts as Array<String>, color, halo, undoIndex, undoColor) as Void {
         var count = texts.size();
         if (count == 0) {
             return;
+        }
+        if (undoIndex != null && (undoIndex < 0 || undoIndex >= count)) {
+            undoIndex = null;
         }
 
         var ascent = Graphics.getFontAscent(ROW_FONT);
@@ -98,7 +115,7 @@ class UrbanFootballExclusionRenderer {
         var span = getSideSpan(width, height, isLeft, baseline - digitHeight, baseline);
         var textWidth = dc.getTextWidthInPixels(text, ROW_FONT);
         if (count == 1 || textWidth <= (span[1] - span[0])) {
-            drawClamped(dc, text, textWidth, anchorX, span, baseline - ascent, color, halo);
+            drawLine(dc, texts, text, textWidth, undoIndex, anchorX, span, baseline - ascent, color, undoColor, halo);
             return;
         }
 
@@ -109,7 +126,8 @@ class UrbanFootballExclusionRenderer {
             for (var i = 0; i < count; i += 1) {
                 var lineSpan = getSideSpan(width, height, isLeft, lineBaseline - digitHeight, lineBaseline);
                 var lineWidth = dc.getTextWidthInPixels(texts[i], ROW_FONT);
-                drawClamped(dc, texts[i], lineWidth, anchorX, lineSpan, lineBaseline - ascent, color, halo);
+                var lineColor = (undoIndex != null && i == undoIndex) ? undoColor : color;
+                drawClamped(dc, texts[i], lineWidth, anchorX, lineSpan, lineBaseline - ascent, lineColor, halo);
                 lineBaseline += digitHeight + STACK_LINE_SPACING;
             }
             return;
@@ -119,11 +137,45 @@ class UrbanFootballExclusionRenderer {
         var shortText = texts[0] + " +" + (count - 1).toString();
         var shortWidth = dc.getTextWidthInPixels(shortText, ROW_FONT);
         if (shortWidth <= (span[1] - span[0])) {
-            drawClamped(dc, shortText, shortWidth, anchorX, span, baseline - ascent, color, halo);
+            // The countdown that can be undone is either the one shown or one of the "+N".
+            var shortUndoIndex = null;
+            if (undoIndex != null) {
+                shortUndoIndex = (undoIndex == 0) ? 0 : 1;
+            }
+            var pieces = [texts[0], "+" + (count - 1).toString()] as Array<String>;
+            drawLine(dc, pieces, shortText, shortWidth, shortUndoIndex, anchorX, span, baseline - ascent, color, undoColor, halo);
             return;
         }
 
-        drawClamped(dc, text, textWidth, anchorX, span, baseline - ascent, color, halo);
+        drawLine(dc, texts, text, textWidth, undoIndex, anchorX, span, baseline - ascent, color, undoColor, halo);
+    }
+
+    // One line made of pieces joined by spaces (text, textWidth wide). Without undoIndex it is drawn
+    // in one go; otherwise piece by piece from the same left edge, that piece in undoColor.
+    function drawLine(dc, pieces as Array<String>, text, textWidth, undoIndex, anchorX, span as Array<Number>, y, color, undoColor, halo) as Void {
+        if (undoIndex == null) {
+            drawClamped(dc, text, textWidth, anchorX, span, y, color, halo);
+            return;
+        }
+        if (pieces.size() == 1) {
+            drawClamped(dc, text, textWidth, anchorX, span, y, undoColor, halo);
+            return;
+        }
+
+        var x = getClampedCenter(textWidth, anchorX, span) - (textWidth / 2);
+        for (var i = 0; i < pieces.size(); i += 1) {
+            var pieceColor = (i == undoIndex) ? undoColor : color;
+            if (halo != null) {
+                dc.setColor(halo, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(x - 1, y, ROW_FONT, pieces[i], Graphics.TEXT_JUSTIFY_LEFT);
+                dc.drawText(x + 1, y, ROW_FONT, pieces[i], Graphics.TEXT_JUSTIFY_LEFT);
+                dc.drawText(x, y - 1, ROW_FONT, pieces[i], Graphics.TEXT_JUSTIFY_LEFT);
+                dc.drawText(x, y + 1, ROW_FONT, pieces[i], Graphics.TEXT_JUSTIFY_LEFT);
+            }
+            dc.setColor(pieceColor, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x, y, ROW_FONT, pieces[i], Graphics.TEXT_JUSTIFY_LEFT);
+            x += dc.getTextWidthInPixels(pieces[i] + " ", ROW_FONT);
+        }
     }
 
     // One centred line in a slot sized for font; drops to the row font when the text would be cut by the
@@ -140,8 +192,8 @@ class UrbanFootballExclusionRenderer {
         dc.drawText(centerX, drawY, drawFont, text, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
-    // Centres the text on anchorX, moved as little as needed to stay within span (inner edge wins).
-    function drawClamped(dc, text, textWidth, anchorX, span as Array<Number>, y, color, halo) as Void {
+    // anchorX, moved as little as needed for a text textWidth wide to stay within span (inner edge wins).
+    function getClampedCenter(textWidth, anchorX, span as Array<Number>) {
         var centerX = anchorX;
         if (centerX - (textWidth / 2) < span[0]) {
             centerX = span[0] + (textWidth / 2);
@@ -149,6 +201,12 @@ class UrbanFootballExclusionRenderer {
         if (centerX + (textWidth / 2) > span[1]) {
             centerX = span[1] - (textWidth / 2);
         }
+        return centerX;
+    }
+
+    // Centres the text on anchorX, moved as little as needed to stay within span (inner edge wins).
+    function drawClamped(dc, text, textWidth, anchorX, span as Array<Number>, y, color, halo) as Void {
+        var centerX = getClampedCenter(textWidth, anchorX, span);
         if (halo != null) {
             dc.setColor(halo, Graphics.COLOR_TRANSPARENT);
             dc.drawText(centerX - 1, y, ROW_FONT, text, Graphics.TEXT_JUSTIFY_CENTER);
