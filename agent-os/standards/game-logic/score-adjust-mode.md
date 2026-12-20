@@ -14,7 +14,7 @@ A modal decrement mode activated by long-press, designed so score corrections wo
 - UP release in adjust mode switches sides (left ↔ right)
 - DOWN release in adjust mode decrements the selected side
 - Each adjustment refreshes the 5-second timeout
-- Entering adjust mode clears any active undo window (mutually exclusive)
+- Entering adjust mode clears every undo record: goal, exclusion and goalie reset (mutually exclusive)
 - Back button or timeout exits adjust mode; a BACK press that exits it never also resets the goalie timer (see ui/input-state-machine)
 - With temporary exclusions or the foul counter enabled, START opens the referee picker instead of decrementing (DOWN still decrements); the game line shows `Foul: START` when the foul counter is on, otherwise `Exclusion: START`
 
@@ -37,7 +37,7 @@ var _scoreAdjustModeSide = null;  // true=left, false=right, null=inactive
 var _scoreAdjustModeExpiresAt = null;
 
 function enterScoreAdjustMode(isLeft) {
-    clearScoreUndoWindow();  // Mutually exclusive
+    clearUndoRecords();  // Mutually exclusive
     _scoreAdjustModeSide = isLeft;
     _scoreAdjustModeExpiresAt = System.getTimer() + SCORE_ADJUST_MODE_TIMEOUT_MS;
     _scoreAdjustModeTimer.start(method(:onScoreAdjustModeEndTick),

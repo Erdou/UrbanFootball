@@ -44,7 +44,9 @@ several at once, distinct vibration when each one ends. Optional and invisible b
 |---|---|
 | `add(isLeft, durationMs, nowMs)` | Start one exclusion; `false` when the team is full |
 | `canAdd(isLeft)`, `count(isLeft)`, `size()` | Capacity checks |
-| `removeLast()` | Undo: drop the most recently started running exclusion, returns its side or `null` |
+| `getLastAddedId()`, `remove(id)` | Undo: identifier of the exclusion just started; drop that one if still running, returns its side or `null` |
+| `getListIndex(id, nowMs)` | Position of that exclusion in its team's `list()`, or -1 (gray countdown while it can be undone) |
+| `removeLast()` | Drop the most recently started running exclusion, returns its side or `null` |
 | `pauseAll(nowMs)`, `resumeAll(nowMs)`, `isPaused()` | Freeze/restart every countdown (idempotent) |
 | `list(isLeft, nowMs)` | Remaining ms for one team, soonest first |
 | `collectEnded(nowMs)` | Remove finished exclusions, returns how many ended |
