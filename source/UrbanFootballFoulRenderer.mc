@@ -11,7 +11,8 @@ using Toybox.Graphics;
 //   cannot show red).
 // - Past the limit: the number of fouls in the alert color instead of the pips.
 // - Undo window: the latest foul (pip or number) in the undo color. Monochrome screens show no mark.
-// When the space cannot hold pips of MIN_PIP_DIAMETER, the number is written instead.
+// When the space cannot hold pips of MIN_PIP_DIAMETER, the number is written instead. An indicator
+// that would fall under a hidden area (the round subscreen of Instinct watches) moves down below it.
 class UrbanFootballFoulRenderer {
 
     // Sizes in the 260 px reference layout, scaled through UrbanFootballLayout.
@@ -81,7 +82,8 @@ class UrbanFootballFoulRenderer {
 
     // areaStart / areaEnd: horizontal space for the indicator, kept margin away from both ends;
     // scoreBeforeArea: the score is left of that space. bandTop / bandBottom: the rows of the score
-    // digits, which the indicator is centred on.
+    // digits, which the indicator is centred on. hiddenBox: null, or [x, y, width, height] of a screen
+    // area the indicator must not cover (subscreen).
     function drawIndicator(
         dc,
         width,
@@ -95,7 +97,8 @@ class UrbanFootballFoulRenderer {
         count,
         limit,
         undoLatest,
-        colors as Array
+        colors as Array,
+        hiddenBox as Array<Number> or Null
     ) as Void {
         if (limit <= 0) {
             return;
@@ -131,7 +134,11 @@ class UrbanFootballFoulRenderer {
                 textColor = colors[COLOR_UNDO];
             }
             var halo = (count >= limit || showUndo) ? colors[COLOR_HALO] : null;
-            drawCount(dc, centerX, centerY - (dc.getFontHeight(COUNT_FONT) / 2), count.toString(), textColor, halo);
+            var text = count.toString();
+            var textHeight = dc.getFontHeight(COUNT_FONT);
+            var textWidth = dc.getTextWidthInPixels(text, COUNT_FONT);
+            var textTop = getVisibleTop(centerX - (textWidth / 2), centerY - (textHeight / 2), textWidth, textHeight, spacing, hiddenBox);
+            drawCount(dc, centerX, textTop, text, textColor, halo);
             return;
         }
 
@@ -146,7 +153,7 @@ class UrbanFootballFoulRenderer {
         var blockWidth = (columns * diameter) + ((columns - 1) * spacing);
         var blockHeight = (rows * diameter) + ((rows - 1) * spacing);
         var blockLeft = centerX - (blockWidth / 2);
-        var blockTop = centerY - (blockHeight / 2);
+        var blockTop = getVisibleTop(blockLeft, centerY - (blockHeight / 2), blockWidth, blockHeight, spacing, hiddenBox);
         var atLimit = (count >= limit);
 
         for (var i = 0; i < limit; i += 1) {
@@ -173,6 +180,17 @@ class UrbanFootballFoulRenderer {
                 drawPip(dc, x, y, diameter, colors[COLOR_FREE], null, false, false);
             }
         }
+    }
+
+    // Top of a left x top, width x height block moved just below hiddenBox when it would overlap it.
+    function getVisibleTop(left, top, width, height, spacing, hiddenBox as Array<Number> or Null) {
+        if (hiddenBox == null) {
+            return top;
+        }
+        var boxBottom = hiddenBox[1] + hiddenBox[3];
+        var overlaps = (left < hiddenBox[0] + hiddenBox[2]) && (left + width > hiddenBox[0])
+            && (top < boxBottom) && (top + height > hiddenBox[1]);
+        return overlaps ? (boxBottom + spacing) : top;
     }
 
     // One pip in the diameter x diameter square at (x, y): a disc, a ring, or a square.

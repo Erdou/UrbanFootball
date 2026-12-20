@@ -188,11 +188,11 @@ class UrbanFootballLowPowerRenderer {
         var margin = _foulRenderer.getSideMargin(width, height);
         _foulRenderer.drawIndicator(
             dc, width, height, leftScoreStart - areaWidth, leftScoreStart, margin, false, bandTop, baseline,
-            foulMarks[0], foulMarks[2], false, colors
+            foulMarks[0], foulMarks[2], false, colors, null
         );
         _foulRenderer.drawIndicator(
             dc, width, height, rightScoreEnd, rightScoreEnd + areaWidth, margin, true, bandTop, baseline,
-            foulMarks[1], foulMarks[2], false, colors
+            foulMarks[1], foulMarks[2], false, colors, null
         );
     }
 }

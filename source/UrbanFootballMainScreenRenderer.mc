@@ -1,5 +1,6 @@
 import Toybox.Lang;
 using Toybox.Graphics;
+using Toybox.WatchUi;
 
 class UrbanFootballMainScreenRenderer {
 
@@ -36,6 +37,8 @@ class UrbanFootballMainScreenRenderer {
     var _exclusionRenderer;
     var _teamPanelRenderer;
     var _foulRenderer;
+    // Subscreen of the watch as [x, y, width, height] (Instinct), [] when there is none; read once.
+    var _hiddenBox = null;
 
     function initialize() {
         _exclusionRenderer = new UrbanFootballExclusionRenderer();
@@ -473,6 +476,7 @@ class UrbanFootballMainScreenRenderer {
         if (_foulRenderer == null) {
             _foulRenderer = new UrbanFootballFoulRenderer();
         }
+        var hiddenBox = getHiddenBox();
         var centerX = width / 2;
         var ascent = Graphics.getFontAscent(scoreFont);
         var baseline = scoreY + ascent;
@@ -492,7 +496,7 @@ class UrbanFootballMainScreenRenderer {
         }
         _foulRenderer.drawIndicator(
             dc, width, height, leftStart, ballLeft, leftMargin, true, bandTop, baseline,
-            foulMarks[0], foulMarks[2], foulMarks[3], colors
+            foulMarks[0], foulMarks[2], foulMarks[3], colors, hiddenBox
         );
 
         var rightEnd = centerX + scoreXOffset - (dc.getTextWidthInPixels(scoreB.toString(), scoreFont) / 2);
@@ -503,10 +507,24 @@ class UrbanFootballMainScreenRenderer {
         }
         _foulRenderer.drawIndicator(
             dc, width, height, ballRight, rightEnd, rightMargin, false, bandTop, baseline,
-            foulMarks[1], foulMarks[2], foulMarks[4], colors
+            foulMarks[1], foulMarks[2], foulMarks[4], colors, hiddenBox
         );
     }
 
+    // The watch's subscreen (round window of Instinct watches), which hides what is drawn under it.
+    function getHiddenBox() as Array<Number> or Null {
+        if (_hiddenBox == null) {
+            _hiddenBox = [] as Array<Number>;
+            if (WatchUi has :getSubscreen) {
+                var box = WatchUi.getSubscreen();
+                if (box != null) {
+                    _hiddenBox = [box.x, box.y, box.width, box.height] as Array<Number>;
+                }
+            }
+        }
+        var hiddenBox = _hiddenBox as Array<Number>;
+        return (hiddenBox.size() == 4) ? hiddenBox : null;
+    }
 
     // outlined: team color panels are on screen; a background-colored border keeps the red stop signal
     // apart from a Red (or Orange, Pink) panel. Without team colors the overlay is drawn as before.

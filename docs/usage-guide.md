@@ -211,7 +211,7 @@ Each team's fouls show as small lamps between its score and the ball, one lamp p
 - past the limit, the number of fouls is shown in red instead of the lamps (`6`, `7`…);
 - for 3 seconds after a foul, its lamp is gray: pressing the same team's button again takes it back.
 
-With [team colors](#team-colors), a colored team's lamps sit between its colored area and the ball, on the screen background, so the red and gray lamps always stand out.
+With [team colors](#team-colors), a colored team's lamps sit between its colored area and the ball, on the screen background, so the red and gray lamps always stand out. On Instinct watches, the right team's lamps move down below the round window in the top right corner when it would hide them.
 
 ### Vibrations
 

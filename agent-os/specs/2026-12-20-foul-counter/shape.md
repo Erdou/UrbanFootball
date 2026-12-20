@@ -33,7 +33,8 @@ invisible by default. Internal idea, no user request.
   color, the column goes between the panel and the ball, on the theme background (render of 509888d:
   straddling the panel edge, half the pips sat on the color and a score state's panel frame cut the
   count). Monochrome: filled squares at the limit, no undo mark. Pips shrink to 4 px (odd diameters,
-  so discs and rings match) before giving way to the number.
+  so discs and rings match) before giving way to the number. A column under the subscreen
+  (`WatchUi.getSubscreen()`, Instinct E / Instinct 3 Solar) moves down below it.
   Always-on: gray pips outside each score (the space between the scores is the dash's).
 - **Alert:** every foul gives one 150 ms buzz; the foul that reaches the limit and every foul after
   it (each one a 10 m free kick in futsal) give 600 ms + 2 × 120 ms. Goalie pulses, match alert
