@@ -1,0 +1,20 @@
+load
+sleep 1
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 0.6
+key enter 1
+shot y_04_prestart_again
+key enter 2
+sleep 8
+shot y_05_before_reset
+hold esc 0.1
+shot y_06_reset_gray
+hold esc 0.1
+shot y_07_reset_undone
+sleep 4
+hold esc 0.1
+shot y_08_reset_again_gray
+sleep 3.5
+shot y_09_after_window

@@ -1,0 +1,23 @@
+UF 23959 env confirmed outdoor=true
+UF 23961 gps CONTINUOUS
+UF 23961 open MatchMode yes=false
+UF 25549 open GoalieMode yes=true returnToMain=false
+UF 27082 open GoalieDuration min=7
+UF 28626 open WarmUp (forward) yes=false
+UF 30135 open Main goalie=true/7min matchTimer=false matchMin=90 halfTime=true breakMin=15 warmUp=false gps=true
+UF 30135 match format periods=0 periodSec=0 breakSec=0
+UF 32295 match ESC pressed
+UF 32295 match onBack pressDown=true releasedAt=none
+UF 32440 match ESC released held=145 lost=false onBackSeen=true
+UF 32441 match BACK command preStart=true warmUp=false started=false
+UF 32441 open WarmUp (BACK from pre-start) yes=false
+UF 32543 INJECT onBack (+100 ms)
+UF 32543 question onBack consumed=false
+UF 32543 WarmUpQ BACK ignored (leftover of the pre-start press)
+UF 32658 INJECT BACK key action + onBack (+200 ms)
+UF 32658 WarmUpQ BACK ignored (leftover of the pre-start press)
+UF 32658 question onBack consumed=true
+UF 36018 WarmUpQ ESC pressed (guard cleared)
+UF 36018 question onBack consumed=false
+UF 36018 WarmUpQ BACK acts
+UF 36018 open GoalieDuration min=7
