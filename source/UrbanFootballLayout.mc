@@ -144,6 +144,16 @@ module UrbanFootballLayout {
         return fitted;
     }
 
+    // Largest font, from the preferred one down, that draws text within maxWidth, on every layout:
+    // a text that already fits keeps the preferred font (XTINY at the smallest).
+    function fitFontToWidth(dc, text, font, maxWidth) {
+        var fitted = font;
+        while (fitted != Graphics.FONT_XTINY && dc.getTextWidthInPixels(text, fitted) > maxWidth) {
+            fitted = getSmallerFont(fitted);
+        }
+        return fitted;
+    }
+
     // Draws one centred line in a slot sized for the preferred font. On scaled screens the font steps
     // down when the text would be cut by the screen edge, and the smaller text stays centred in the slot.
     function drawFittedText(dc, centerX, y, font, text, width, height) as Void {

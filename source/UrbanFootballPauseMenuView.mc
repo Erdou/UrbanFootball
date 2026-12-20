@@ -11,7 +11,9 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const RING_PEN_WIDTH = 6;
     const RING_EDGE_BLEED = 2;
     const CLOCK_RING_CLEARANCE = 2;
-    const MENU_ITEM_COUNT = 5;
+    // Resume, Save, Discard, Goals, Matches, Settings.
+    const MENU_ITEM_COUNT = 6;
+    const SETTINGS_ROW_INDEX = 5;
     const TIMER_TITLE_Y = 18;
     const TIMER_Y = 36;
     const ITEM_START_Y = 98;
@@ -27,6 +29,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const ITEM_ICON_SIZE = 18;
     const DISCARD_ICON_SIZE = 16;
     const MATCHES_ICON_SIZE = 18;
+    const SETTINGS_ICON_SIZE = 18;
     const CLOCK_CLEARANCE = 4;
 
     var _selectedIndex = 0;
@@ -44,6 +47,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     var _discardLabel = null;
     var _goalsLabel = null;
     var _matchesLabel = null;
+    var _settingsLabel = null;
     var _timerTitle = null;
     var _nextItemShownAsArrow = false;
     var _clockRenderer;
@@ -56,6 +60,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         _discardLabel = WatchUi.loadResource(Rez.Strings.pauseMenuDiscard);
         _goalsLabel = WatchUi.loadResource(Rez.Strings.goalTimelineTitle);
         _matchesLabel = WatchUi.loadResource(Rez.Strings.matchListTitle);
+        _settingsLabel = WatchUi.loadResource(Rez.Strings.settingsMenuTitle);
         _timerTitle = WatchUi.loadResource(Rez.Strings.pauseMenuTimerTitle);
         _clockRenderer = new UrbanFootballClockRenderer();
     }
@@ -137,6 +142,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         return _selectedIndex == 4;
     }
 
+    function isSettingsSelection() {
+        return _selectedIndex == SETTINGS_ROW_INDEX;
+    }
+
     function setSelectionIndex(index) as Void {
         if (index == null || index < 0) {
             _selectedIndex = 0;
@@ -156,8 +165,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             return _discardLabel;
         } else if (index == 3) {
             return _goalsLabel;
+        } else if (index == 4) {
+            return _matchesLabel;
         }
-        return _matchesLabel;
+        return _settingsLabel;
     }
 
     function getScrollOffset() {
@@ -307,6 +318,38 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         }
     }
 
+    // Gear glyph (18 px reference): a ring with eight square teeth.
+    function drawSettingsIcon(dc, x, y, size) as Void {
+        var u = size / 18.0;
+        var stroke = (3 * u).toNumber();
+        if (stroke < 2) {
+            stroke = 2;
+        }
+        dc.setPenWidth(stroke);
+        dc.drawCircle(x, y, (5 * u).toNumber());
+        dc.setPenWidth(1);
+        for (var k = 0; k < 8; k += 1) {
+            var angle = k * Math.PI / 4;
+            var cosA = Math.cos(angle);
+            var sinA = Math.sin(angle);
+            // Tooth from 6 to 9 units out, 3.4 units wide.
+            dc.fillPolygon([
+                toothPoint(x, y, u, cosA, sinA, 6.0, -1.7),
+                toothPoint(x, y, u, cosA, sinA, 9.0, -1.7),
+                toothPoint(x, y, u, cosA, sinA, 9.0, 1.7),
+                toothPoint(x, y, u, cosA, sinA, 6.0, 1.7)
+            ]);
+        }
+    }
+
+    // Point `radial` units out along (cosA, sinA) and `side` units across it, from (x, y).
+    function toothPoint(x, y, unit, cosA, sinA, radial, side) {
+        return [
+            x + Math.round(((radial * cosA) - (side * sinA)) * unit).toNumber(),
+            y + Math.round(((radial * sinA) + (side * cosA)) * unit).toNumber()
+        ];
+    }
+
     function drawMenuRow(dc, width, height, rowY, rowFont, rowHeight, label, isSelected, iconType) as Void {
         var iconX = UrbanFootballLayout.scaleX(ITEM_ICON_X, width, height);
         var textX = UrbanFootballLayout.scaleX(ITEM_TEXT_X, width, height);
@@ -332,13 +375,21 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             drawDiscardIcon(dc, iconX, iconCenterY, UrbanFootballLayout.scaleX(DISCARD_ICON_SIZE, width, height));
         } else if (iconType == 3) {
             drawGoalsIcon(dc, iconX, iconCenterY, iconSize);
-        } else {
+        } else if (iconType == 4) {
             drawMatchesIcon(dc, iconX, iconCenterY, UrbanFootballLayout.scaleX(MATCHES_ICON_SIZE, width, height));
+        } else {
+            drawSettingsIcon(dc, iconX, iconCenterY, UrbanFootballLayout.scaleX(SETTINGS_ICON_SIZE, width, height));
         }
 
         // Long labels step down a font size rather than run under the ring.
         var maxTextWidth = (width / 2) + getRingInnerHalfWidth(width, height, rowY + rowHeight) - textX;
         var labelFont = UrbanFootballLayout.fitFont(dc, label, rowFont, maxTextWidth, height);
+        if (iconType == SETTINGS_ROW_INDEX && !UrbanFootballLayout.isScaled(height) && UrbanFootballLayout.isRoundScreen()) {
+            // Fixed-layout round screens (fenix 7 family) keep the row font, but some translations of
+            // Settings are long ("Einstellungen"): that row alone steps down when it would run under
+            // the ring, so the other rows keep their pixels.
+            labelFont = UrbanFootballLayout.fitFontToWidth(dc, label, rowFont, maxTextWidth);
+        }
         var labelY = rowY + ((rowHeight - dc.getFontHeight(labelFont)) / 2);
         dc.drawText(textX, labelY, labelFont, label, Graphics.TEXT_JUSTIFY_LEFT);
     }
