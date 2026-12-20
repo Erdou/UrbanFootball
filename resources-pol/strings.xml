@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Motyw ekranu meczu</string>
     <string id="settingMatchThemeLight">Jasny</string>
     <string id="settingMatchThemeDark">Ciemny</string>
+    <string id="settingGoalieResetOnConcedeTitle">Resetuj stoper bramkarza, gdy moja drużyna straci gola</string>
+    <string id="settingGoalieResetOnConcedeOff">Wyłączone</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Moja drużyna: wynik po lewej</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Moja drużyna: wynik po prawej</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Część</string>

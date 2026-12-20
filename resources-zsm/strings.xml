@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Tema skrin perlawanan</string>
     <string id="settingMatchThemeLight">Cerah</string>
     <string id="settingMatchThemeDark">Gelap</string>
+    <string id="settingGoalieResetOnConcedeTitle">Set semula pemasa penjaga gol apabila pasukan saya dibolosi</string>
+    <string id="settingGoalieResetOnConcedeOff">Mati</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Pasukan saya: skor kiri</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Pasukan saya: skor kanan</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Babak</string>

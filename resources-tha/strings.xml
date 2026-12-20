@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">ธีมหน้าจอการแข่งขัน</string>
     <string id="settingMatchThemeLight">สว่าง</string>
     <string id="settingMatchThemeDark">มืด</string>
+    <string id="settingGoalieResetOnConcedeTitle">รีเซ็ตตัวจับเวลาผู้รักษาประตูเมื่อทีมของฉันเสียประตู</string>
+    <string id="settingGoalieResetOnConcedeOff">ปิด</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">ทีมของฉัน: คะแนนฝั่งซ้าย</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">ทีมของฉัน: คะแนนฝั่งขวา</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">ช่วง</string>

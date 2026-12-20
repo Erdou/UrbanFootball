@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Tema för matchskärm</string>
     <string id="settingMatchThemeLight">Ljust</string>
     <string id="settingMatchThemeDark">Mörkt</string>
+    <string id="settingGoalieResetOnConcedeTitle">Nollställ målvaktstimer när mitt lag släpper in ett mål</string>
+    <string id="settingGoalieResetOnConcedeOff">Av</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: resultat till vänster</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mitt lag: resultat till höger</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Period</string>

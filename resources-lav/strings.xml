@@ -51,6 +51,10 @@
     <string id="settingMatchThemeTitle">Spēles ekrāna motīvs</string>
     <string id="settingMatchThemeLight">Gaišs</string>
     <string id="settingMatchThemeDark">Tumšs</string>
+    <string id="settingGoalieResetOnConcedeTitle">Atiestatīt vārtsarga taimeri, kad mana komanda ielaiž vārtus</string>
+    <string id="settingGoalieResetOnConcedeOff">Izslēgts</string>
+    <string id="settingGoalieResetOnConcedeMyTeamLeft">Mana komanda: kreisais rezultāts</string>
+    <string id="settingGoalieResetOnConcedeMyTeamRight">Mana komanda: labais rezultāts</string>
 
     <!-- Match timer -->
     <string id="matchPeriodLabel">Periods</string>

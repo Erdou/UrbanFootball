@@ -46,4 +46,31 @@ function resetGoalieTimer() {
 - `_goaliePausedRemainingSeconds` is only a snapshot used during pause
 - On resume, reconstruct `goalieTimerStart` from the snapshot, don't use the snapshot as a new countdown base
 - Clear alert state (`_lastGoalieAlertAt`) on pause, resume, and reset
-- Re-arm the pre-alert (`rearmGoaliePreAlert()`) wherever the goalie countdown restarts (activity start, reset, new match), not on pause or resume (see goalie-pre-alert)
+- Re-arm the pre-alert (`rearmGoaliePreAlert()`) wherever the goalie countdown restarts (activity start, reset, conceded-goal reset, new match), not on pause or resume (see goalie-pre-alert)
+
+## Reset on conceded goal (optional)
+
+The `goalieResetOnConcede` app setting says which score is the wearer's team (off by default). The App decides (`doesGoalResetGoalieTimer(scorerIsLeft)`): only a goal for the other side counts.
+
+```monkeyc
+// Delegate, after a successful increment that opened the undo window
+_view.startScoreUndoWindow(isLeft);
+maybeResetGoalieTimerOnGoal(isLeft);  // -> _view.resetGoalieTimerForConcededGoal()
+
+// View: same restart as the manual reset (pre-alert re-armed), plus a snapshot of the goalie cycle
+function resetGoalieTimerForConcededGoal() {
+    var startBeforeGoal = goalieTimerStart;
+    var preAlertArmedBeforeGoal = _goaliePreAlertArmed;
+    var preAlertFiredBeforeGoal = _goaliePreAlertFired;
+    resetGoalieTimer();
+    _scoreUndoGoalieTimerStart = startBeforeGoal;
+    _scoreUndoGoaliePreAlertArmed = preAlertArmedBeforeGoal;
+    _scoreUndoGoaliePreAlertFired = preAlertFiredBeforeGoal;
+}
+```
+
+- The automatic restart goes through `resetGoalieTimer()` so it is a new goalie cycle like a manual reset (overtime pulse stops)
+- The snapshot lives exactly as long as the score undo window; undoing that goal restores `goalieTimerStart` and both pre-alert flags, so a warning already played is not repeated and a warning still due is not lost
+- A manual reset, a goalie reconfiguration or a new match drops the snapshot: the undo then keeps the new countdown
+- Score Adjust Mode decrements never touch the goalie timer
+- No effect when the goalie timer is disabled

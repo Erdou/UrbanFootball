@@ -89,6 +89,10 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _goalieFrozenElapsedMs = null;
     var _scoreUndoSide = null;
     var _scoreUndoExpiresAt = null;
+    // Goalie clock reference before the goal under undo restarted it; null if that goal did not.
+    var _scoreUndoGoalieTimerStart = null;
+    var _scoreUndoGoaliePreAlertArmed = false;
+    var _scoreUndoGoaliePreAlertFired = false;
     var _scoreAdjustModeSide = null;
     var _scoreAdjustModeExpiresAt = null;
     var _exclusionPickerExpiresAt = null;
@@ -345,6 +349,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             }
             _lastGoalieAlertAt = null;
             rearmGoaliePreAlert();
+            _scoreUndoGoalieTimerStart = null;
         }
     }
 
@@ -436,6 +441,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
         _lastGoalieAlertAt = null;
         rearmGoaliePreAlert();
+        // Once the countdown is restarted by hand, undoing the last goal keeps the new countdown.
+        _scoreUndoGoalieTimerStart = null;
     }
 
     function rearmGoaliePreAlert() as Void {
@@ -444,15 +451,43 @@ class UrbanFootballActivityView extends WatchUi.View {
         _goaliePreAlertFired = false;
     }
 
+    function resetGoalieTimerForConcededGoal() as Void {
+        // Same restart as a manual reset, but remember the previous goalie cycle for the score undo.
+        // Goals only count while recording and pausing closes the undo window, so the running
+        // clock reference and the pre-alert state are all the undo needs to put back.
+        var startBeforeGoal = goalieTimerStart;
+        var preAlertArmedBeforeGoal = _goaliePreAlertArmed;
+        var preAlertFiredBeforeGoal = _goaliePreAlertFired;
+        resetGoalieTimer();
+        _scoreUndoGoalieTimerStart = startBeforeGoal;
+        _scoreUndoGoaliePreAlertArmed = preAlertArmedBeforeGoal;
+        _scoreUndoGoaliePreAlertFired = preAlertFiredBeforeGoal;
+    }
+
+    function restoreGoalieTimerBeforeUndoneGoal() as Void {
+        if (_scoreUndoGoalieTimerStart == null) {
+            return;
+        }
+
+        goalieTimerStart = _scoreUndoGoalieTimerStart;
+        // Keep the pre-alert where that cycle left it: no second warning, none skipped.
+        _goaliePreAlertArmed = _scoreUndoGoaliePreAlertArmed;
+        _goaliePreAlertFired = _scoreUndoGoaliePreAlertFired;
+        _scoreUndoGoalieTimerStart = null;
+        _lastGoalieAlertAt = null;
+    }
+
     function startScoreUndoWindow(isLeft) as Void {
         _scoreUndoSide = isLeft;
         _scoreUndoExpiresAt = System.getTimer() + SCORE_UNDO_WINDOW_MS;
+        _scoreUndoGoalieTimerStart = null;
         _scoreUndoTimer.start(method(:onScoreUndoEndTick), SCORE_UNDO_WINDOW_MS + 30, false);
     }
 
     function clearScoreUndoWindow() as Void {
         _scoreUndoSide = null;
         _scoreUndoExpiresAt = null;
+        _scoreUndoGoalieTimerStart = null;
         _scoreUndoTimer.stop();
     }
 
@@ -562,6 +597,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
 
         syncScoreToFit();
+        restoreGoalieTimerBeforeUndoneGoal();
         clearScoreUndoWindow();
         return true;
     }

@@ -28,6 +28,7 @@ The overtime pulse is a light single tick repeated every second; the pre-alert i
 - Fire once per cycle, when `0 < remaining <= threshold` while armed
 - Re-arm (`armed = false`, `fired = false`) on every new cycle: activity start, reset, duration/mode change, new match (`startNewMatch()`)
 - Keep both flags across pause and resume, so pausing never triggers or repeats the warning
+- A conceded-goal reset re-arms like any reset; undoing that goal restores both flags with the countdown (see goalie-timer-state-machine)
 - A threshold changed mid-cycle re-evaluates `armed` against the new value; it never fires instantly
 - Zero and below belong to the overtime pulse; the pre-alert never fires there
 - Exclusion end alerts keep priority: while one is playing or queued, defer the pre-alert (stay armed, not fired) and fire it on a later tick
