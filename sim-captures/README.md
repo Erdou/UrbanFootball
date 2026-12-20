@@ -373,3 +373,31 @@ pixel-identical.
 warm-up 0.90 % and 0.92 % (title and duration only), period 1 after kick-off 2.85 % at 0-0 and 2.59 % at 1-0, burn-in state NO.
 Not shown: the walk with match timer No and warm-up No, pixel-identical to master 379dc40 with warm-up No on fenix7pro and on
 fr965 (21/21 screens each).
+
+`team-colors-settings-9e4ec93-*`: branch `claude/team-colors-pause-menu` at 9e4ec93 (pause-menu row "Settings" grouping Colors and
+Goalie timer; master 379dc40 merged in). SDK 9.3.0, one fresh simulator per run. All 71 manifest targets compile with master
+379dc40's warnings, target by target.
+`-head-crash-french-clock-fenix7pro`: the head as is. The SETTINGS screen crashes the app as soon as the goalie timer is on
+("Invalid Value", `UrbanFootballSettingsView.mc:92`, `Lang.format` on the string "%1$s min"): first two captures with the goalie on
+at set-up, then the goalie off at set-up (the screen draws, "Non"), then enabled from the screen (crash on return). Logs in `-logs`.
+Sheets named `-diagfix-*` were made with one local, never committed change that replaces that `Lang.format` call by a plain
+substitution, to look at everything behind the crash.
+`-diagfix-french-clock-fenix7pro`: French, clock shown. Settings row and RÉGLAGES title whole; Couleurs and Chrono gardien with
+their values; Oui / Non without Cancel; "Non" removes the goalie line; "Oui" then 5 min restarts the goalie from 5:00; BACK out of
+the goalie screens changes nothing (04:53 then 04:50); Couleurs opens and BACK returns to RÉGLAGES.
+`-diagfix-warm-up-fenix7pro`: colours and goalie duration set from the pause menu during the warm-up; Resume returns to the warm-up;
+after kick-off the panels are red and blue and the goalie starts from 03:00.
+`-diagfix-goalie-extras-french-fenix7pro`: `goaliePreAlertSeconds` 30 and `goalieResetOnConcede` 1 forced locally, with trace
+lines (logs in `-logs`). New duration while in overtime: pulses stop, goalie restarts from the new duration. Disabled before the
+pre-alert then re-enabled: no alert while off, one at 0:30 of the new countdown. A conceded goal resets to the new duration.
+`-diagfix-dark-theme-french-fenix7pro`: the same flow with `matchTheme` 1.
+`-diagfix-touch-venu2`, `-diagfix-touch-french-venusq2`: taps on the rows and right swipes, at the coordinates of the request.
+`-diagfix-always-on-fr965`: top, low-power drawing forced by a local patch (lit pixels 5.2-6.0 %, mean luminance 2.2-2.8 %,
+computed from the captures); bottom, real Always-On with the Screen Heat Map: 1.91 %, 1.55 %, 1.60 %, burn-in state NO.
+`-pause-menu-walk-vs-master-*`: branch above, master below, unpatched builds. fenix7pro and fr965: rows 1-4 pixel-identical, then
+only the sixth row and the scrolling differ. German fenix7s: "Verwerfen" in the third row is one font size smaller than on master,
+"Einstellungen" fits inside the ring in a smaller font than its neighbours. instincte45mm (wider crop of the raw screenshots): the
+second visible row is one font size smaller than on master for "Discard", "Goals" and "Matches"; on master as on the branch only
+two rows are visible in the simulator, so a selected third row, "Settings" included, is drawn off screen.
+`-settings-row-instincte45mm`: on the monochrome watch the Settings row opens the Yes / No question directly.
+`-pause-menu-walk-french-clock-fenix7pro`: the walk in French with the clock, unpatched build.

@@ -1,0 +1,6 @@
+
+Error: Invalid Value
+Details: Failed invoking <symbol>
+Stack: 
+  - onUpdate() at <worktree>/source/UrbanFootballSettingsView.mc:92 0x10006c16 
+Encountered an app crash.

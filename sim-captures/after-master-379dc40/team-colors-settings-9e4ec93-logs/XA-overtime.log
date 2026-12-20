@@ -1,0 +1,11 @@
+[X 32596] CONFIG enabled=true min=1 reset=true remBefore=420
+[X 64595] PREALERT rem=30
+[X 95595] OVERTIME-PULSE rem=-1
+[X 96594] OVERTIME-PULSE rem=-2
+[X 97595] OVERTIME-PULSE rem=-3
+[X 98594] OVERTIME-PULSE rem=-4
+[X 99595] OVERTIME-PULSE rem=-5
+[X 100595] OVERTIME-PULSE rem=-6
+[X 101595] OVERTIME-PULSE rem=-7
+[X 102594] OVERTIME-PULSE rem=-8
+[X 113464] CONFIG enabled=true min=3 reset=true remBefore=-9
