@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">Trajanje odmora</string>
     <string id="settingMatchLengthMinutesTitle">Privzeto trajanje tekme (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Opozorilo pred koncem dela (min, 0 = izklopljeno)</string>
+    <string id="goalLimitTitle">Omejitev golov</string>
+    <string id="settingGoalLimitTitle">Omejitev golov (0 = izklopljena)</string>
 </strings>

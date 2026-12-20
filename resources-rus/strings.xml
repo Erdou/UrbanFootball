@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">Длительность перерыва</string>
     <string id="settingMatchLengthMinutesTitle">Длительность матча по умолчанию (мин)</string>
     <string id="settingMatchPreAlertMinutesTitle">Предупреждение до конца периода (мин, 0 = выкл.)</string>
+    <string id="goalLimitTitle">Лимит голов</string>
+    <string id="settingGoalLimitTitle">Лимит голов (0 = выкл.)</string>
 </strings>

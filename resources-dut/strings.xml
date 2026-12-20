@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">Duur van de rust</string>
     <string id="settingMatchLengthMinutesTitle">Standaard wedstrijdduur (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Waarschuwing voor einde periode (min, 0 = uit)</string>
+    <string id="goalLimitTitle">Doelpuntenlimiet</string>
+    <string id="settingGoalLimitTitle">Doelpuntenlimiet (0 = uit)</string>
 </strings>

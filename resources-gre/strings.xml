@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">Διάρκεια διαλείμματος</string>
     <string id="settingMatchLengthMinutesTitle">Προεπιλεγμένη διάρκεια αγώνα (λ)</string>
     <string id="settingMatchPreAlertMinutesTitle">Ειδοποίηση πριν το τέλος της περιόδου (λ, 0 = ανενεργή)</string>
+    <string id="goalLimitTitle">Όριο γκολ</string>
+    <string id="settingGoalLimitTitle">Όριο γκολ (0 = ανενεργό)</string>
 </strings>

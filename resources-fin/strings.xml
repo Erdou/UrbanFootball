@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">Tauon kesto</string>
     <string id="settingMatchLengthMinutesTitle">Ottelun oletuskesto (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Varoitus ennen erän loppua (min, 0 = pois)</string>
+    <string id="goalLimitTitle">Maaliraja</string>
+    <string id="settingGoalLimitTitle">Maaliraja (0 = pois)</string>
 </strings>

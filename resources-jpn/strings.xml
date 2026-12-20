@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">休憩時間</string>
     <string id="settingMatchLengthMinutesTitle">既定の試合時間(分)</string>
     <string id="settingMatchPreAlertMinutesTitle">ピリオド終了前の通知(分、0 = オフ)</string>
+    <string id="goalLimitTitle">得点上限</string>
+    <string id="settingGoalLimitTitle">得点上限(0 = オフ)</string>
 </strings>

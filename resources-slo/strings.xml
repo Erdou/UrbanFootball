@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">Dĺžka prestávky</string>
     <string id="settingMatchLengthMinutesTitle">Predvolená dĺžka zápasu (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Upozornenie pred koncom časti (min, 0 = vyp.)</string>
+    <string id="goalLimitTitle">Limit gólov</string>
+    <string id="settingGoalLimitTitle">Limit gólov (0 = vyp.)</string>
 </strings>

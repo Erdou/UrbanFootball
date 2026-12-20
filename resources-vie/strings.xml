@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">Thời gian nghỉ</string>
     <string id="settingMatchLengthMinutesTitle">Thời lượng trận mặc định (phút)</string>
     <string id="settingMatchPreAlertMinutesTitle">Cảnh báo trước khi hết hiệp (phút, 0 = tắt)</string>
+    <string id="goalLimitTitle">Giới hạn bàn thắng</string>
+    <string id="settingGoalLimitTitle">Giới hạn bàn thắng (0 = tắt)</string>
 </strings>

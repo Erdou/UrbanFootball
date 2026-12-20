@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">休息时长</string>
     <string id="settingMatchLengthMinutesTitle">默认比赛时长(分钟)</string>
     <string id="settingMatchPreAlertMinutesTitle">时段结束前提醒(分钟,0 = 关闭)</string>
+    <string id="goalLimitTitle">进球上限</string>
+    <string id="settingGoalLimitTitle">进球上限(0 = 关闭)</string>
 </strings>

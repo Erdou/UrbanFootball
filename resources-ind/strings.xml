@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">Durasi jeda</string>
     <string id="settingMatchLengthMinutesTitle">Durasi pertandingan bawaan (mnt)</string>
     <string id="settingMatchPreAlertMinutesTitle">Peringatan sebelum babak berakhir (mnt, 0 = mati)</string>
+    <string id="goalLimitTitle">Batas gol</string>
+    <string id="settingGoalLimitTitle">Batas gol (0 = mati)</string>
 </strings>

@@ -82,4 +82,6 @@
     <string id="matchBreakDurationTitle">Pausens längd</string>
     <string id="settingMatchLengthMinutesTitle">Standardmatchlängd (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Varning före periodens slut (min, 0 = av)</string>
+    <string id="goalLimitTitle">Målgräns</string>
+    <string id="settingGoalLimitTitle">Målgräns (0 = av)</string>
 </strings>
