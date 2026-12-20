@@ -85,4 +85,8 @@
     <string id="matchBreakDurationTitle">Durasi jeda</string>
     <string id="settingMatchLengthMinutesTitle">Durasi pertandingan bawaan (mnt)</string>
     <string id="settingMatchPreAlertMinutesTitle">Peringatan sebelum babak berakhir (mnt, 0 = mati)</string>
+    <string id="settingsMenuTitle">Pengaturan</string>
+    <string id="teamColorsTitle">Warna</string>
+    <string id="teamColorsLeft">Kiri</string>
+    <string id="teamColorsRight">Kanan</string>
 </strings>

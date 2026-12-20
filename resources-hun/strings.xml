@@ -85,4 +85,8 @@
     <string id="matchBreakDurationTitle">Szünet hossza</string>
     <string id="settingMatchLengthMinutesTitle">Alapértelmezett mérkőzéshossz (perc)</string>
     <string id="settingMatchPreAlertMinutesTitle">Figyelmeztetés a játékrész vége előtt (perc, 0 = ki)</string>
+    <string id="settingsMenuTitle">Beállítások</string>
+    <string id="teamColorsTitle">Színek</string>
+    <string id="teamColorsLeft">Bal</string>
+    <string id="teamColorsRight">Jobb</string>
 </strings>

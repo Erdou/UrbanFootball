@@ -51,7 +51,7 @@ The watch applies the new layout as soon as it receives the updated settings, ev
 
 ### Team Colors
 
-Set **Left team color** and **Right team color** in Urban Football's app settings in Connect IQ to see at a glance which team plays on which side. Each list offers **None** (default), **White**, **Black**, **Red**, **Orange**, **Yellow**, **Green**, **Sky blue**, **Blue**, **Purple**, and **Pink**.
+Give each team a color to see at a glance which team plays on which side: on the watch, from **Settings** → **Colors** in the pause menu (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch)), or with **Left team color** and **Right team color** in Urban Football's app settings in Connect IQ. Both places offer **None** (default), **White**, **Black**, **Red**, **Orange**, **Yellow**, **Green**, **Sky blue**, **Blue**, **Purple**, and **Pink**, and they share the same setting: a color chosen on the watch shows in the phone settings, and the other way round.
 
 - On the live match screen, each team's half of the score area, from the edge of the screen to the ball icon, takes the team's color. The score is drawn in black or white, whichever reads best on that color.
 - On the light theme, white, yellow, and sky blue get a gray edge; on the dark theme, black and blue get a light gray edge, so every color stands out from the background.
@@ -59,8 +59,23 @@ Set **Left team color** and **Right team color** in Urban Football's app setting
 - The heart rate gauge, ball icon, game time, goalie timer, exclusion countdowns, and clock keep the theme's colors.
 - With **None** on both sides, the screen looks exactly as before. You can also color one team only.
 - The watch applies new colors as soon as it receives the updated settings, even mid-match. Colors appear on the live match screen only.
-- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) cannot show colors: the settings have no effect there.
+- Colors are remembered from one session to the next.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) cannot show colors: their **Settings** row has no **Colors** entry, and the Connect IQ settings have no effect there.
 - The reduced always-on screen of AMOLED watches (see below) never shows team colors.
+
+#### Choosing Colors on the Watch
+
+1. Pause the activity (**START**), select **Settings**, the last row of the pause menu (one **UP** press from **Resume**), and press **START**, or tap it. The **Settings** menu opens on **Colors**, which shows the two current colors: press **START**, or tap it.
+2. The **Colors** screen shows two rows: **Left** and **Right**, each with the team's color and its name. Press **UP**/**DOWN** (or swipe up/down) to choose a side and **START** to change it, or tap the side.
+3. The list of colors opens on the team's current color, in the middle of the screen, with the colors before and after it above and below. Press **UP**/**DOWN**, or swipe up/down, to move through the list (it loops: after **Pink** comes **None**). Press **START** to pick the color in the middle, or tap any color shown.
+4. Back on the **Colors** screen, the right side is selected, so setting both teams reads left then right. Press **BACK** (or swipe right) to return to the **Settings** menu, and **BACK** again for the pause menu.
+
+- **BACK** in the list of colors keeps the team's color as it was.
+- The new colors show on the match screen as soon as you resume, in the light or dark theme.
+- **Left** and **Right** are the sides of the match screen: the color belongs to the team playing on that side.
+- On watches without UP/DOWN buttons (Venu, vívoactive, Approach S70/S72…), tap the side, then tap the color, or swipe to it and press the top button.
+- During the optional [warm-up](#warm-up-phase-optional), **START** opens the same pause menu: colors chosen there show on the match screen from kick-off.
+- On AMOLED watches, if the screen dims into its always-on mode while the **Settings**, **Colors** or color list screen is open, the screen turns dim gray with thin color rings, like the reduced match screen.
 
 ### Always-On Screen (AMOLED Watches)
 
@@ -80,7 +95,7 @@ This reduced screen is the same whatever the **Match screen theme**: even with *
 | Start recording | Press **START** (center button) |
 | Pause recording | Press **START** again while recording |
 
-On pause, a menu appears with five options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)) and **Matches**. Use UP/DOWN to navigate and START to confirm, or tap an option. **Matches** is the last row: one **UP** press from **Resume** reaches it, and a second one reaches **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
+On pause, a menu appears with six options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)), **Matches** and **Settings** ([team colors](#choosing-colors-on-the-watch) and [goalie timer](#changing-the-goalie-timer-from-the-pause-menu)). Use UP/DOWN to navigate and START to confirm, or tap an option. **Settings** is the last row: one **UP** press from **Resume** reaches it, a second one reaches **Matches**, and a third one **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
 
 ### Warm-up Phase (optional)
 
@@ -97,7 +112,8 @@ With the [match timer](#match-timer) on, its countdown starts at this kick-off, 
 |---|---|
 | Kick off the match | Short-press **BACK** (physical button only; swipes and taps do nothing) |
 | Pause / Save / Discard | Press **START**, as during the match |
-| Change goalie timer settings | Pause menu → **Settings** → **Goalie** |
+| Change goalie timer settings | Pause menu → **Settings** → **Goalie timer** (the new duration applies from kick-off) |
+| Team colors | Pause menu → **Settings** → **Colors** (they show from kick-off) |
 | Matches (pause menu) | Shows match 1 at 0 – 0; a new match can only be started after kick-off |
 
 Only a short BACK press made on the **Warm-up** screen itself kicks off. Holding BACK does not, and neither does coming back to the warm-up with BACK from the pause menu or its settings.
@@ -272,13 +288,25 @@ The goalie timer counts down from the configured duration while recording.
 |---|---|
 | Reset timer | **Short-press BACK** or tap the **bottom of the screen** |
 | Undo the reset | Within 3 seconds, the same again: **short-press BACK**, tap the **bottom of the screen**, or swipe right (see [Undo](#undo)) |
-| Change timer settings | Pause menu → **Settings** → **Goalie** |
+| Change timer settings | Pause menu → **Settings** → **Goalie timer** (see [below](#changing-the-goalie-timer-from-the-pause-menu)) |
 
 Only a short BACK press made on the match screen itself resets the goalie timer. It keeps running when BACK closes Score Adjust Mode or the exclusion picker, and when BACK brings you back to the match from the pause menu or from another screen.
 
 Holding BACK does nothing in Urban Football: on some watches, such as the fēnix 7 Pro, the watch itself uses a BACK hold (to show its glances). A BACK press counts as short when it is released within 0.7 s; a slightly longer press is ignored, without any vibration, so press and release BACK briskly.
 
 When the timer reaches zero it enters **overtime** and a **vibration pulse** repeats every ~1 second until you reset the timer or pause the activity.
+
+### Changing the Goalie Timer from the Pause Menu
+
+1. Pause the activity (**START**), select **Settings** (the last row) and press **START**.
+2. Select **Goalie timer**, which shows the current duration (or **No**), and press **START**. On monochrome Instinct watches, **Settings** opens it directly.
+3. Answer **Yes** or **No**, as in the setup. After **Yes**, set the duration with **UP**/**DOWN** and press **START**.
+
+- Confirming works like a reset: when you resume, the countdown restarts from the full duration, any overtime vibration stops and the early warning is re-armed. Pausing has already ended the [undo](#undo) windows, so no earlier goal or goalie reset can bring the previous countdown back, and nothing stays gray.
+- **No** turns the goalie timer off; **Yes** turns it back on.
+- **BACK** on these screens goes back one screen and changes nothing.
+- During the optional warm-up the same menu is available; the new setting applies from kick-off.
+- With the [match timer](#match-timer), a change made during the half-time break or after full time leaves the goalie timer stopped, showing the new full duration, until the next half kicks off; Resume does not start it earlier.
 
 ### Early Warning
 
@@ -326,6 +354,14 @@ All five physical buttons on the watch:
 | **UP / DOWN** in exclusion picker | Exclude left / right team | — |
 | **UP/DOWN** in goal timeline | Scroll one page | — |
 | **BACK/START** in goal timeline | Back to pause menu | — |
+| **UP/DOWN** in Settings | Choose Colors or Goalie timer | — |
+| **START** in Settings | Open the selected entry | — |
+| **BACK** in Settings | Back to the pause menu | — |
+| **UP/DOWN** in Colors | Choose the left or right side | — |
+| **START** in Colors | Open the list of colors of that side | — |
+| **UP/DOWN** in the list of colors | Previous / next color | — |
+| **START** in the list of colors | Pick the color in the middle | — |
+| **BACK** in Colors / list of colors | Back to Settings / to Colors (no change) | — |
 
 ---
 
@@ -338,6 +374,7 @@ After pausing, the pause menu offers:
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
 - **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 - **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
+- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches) and change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)).
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
 
@@ -358,7 +395,7 @@ Play several matches in a row without stopping the recording: each match keeps i
 ### Starting a New Match
 
 1. At the end of a match, press **START** to pause.
-2. Select **Matches** (one **UP** press from **Resume**) and press **START**, or tap it.
+2. Select **Matches** (two **UP** presses from **Resume**) and press **START**, or tap it.
 3. The match list opens. Press **START**, or tap the green **+** next to it.
 4. The **New match?** screen asks for confirmation. Press **START**, or tap **+**, to confirm. Press **DOWN** or **BACK**, or tap the arrow, to go back to the list.
 

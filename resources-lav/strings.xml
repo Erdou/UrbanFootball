@@ -85,4 +85,8 @@
     <string id="matchBreakDurationTitle">Pārtraukuma ilgums</string>
     <string id="settingMatchLengthMinutesTitle">Noklusējuma spēles ilgums (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Brīdinājums pirms perioda beigām (min, 0 = izslēgts)</string>
+    <string id="settingsMenuTitle">Iestatījumi</string>
+    <string id="teamColorsTitle">Krāsas</string>
+    <string id="teamColorsLeft">Pa kreisi</string>
+    <string id="teamColorsRight">Pa labi</string>
 </strings>

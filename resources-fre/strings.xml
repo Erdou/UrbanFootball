@@ -85,4 +85,8 @@
     <string id="matchBreakDurationTitle">Durée de la pause</string>
     <string id="settingMatchLengthMinutesTitle">Durée de match par défaut (min)</string>
     <string id="settingMatchPreAlertMinutesTitle">Alerte avant la fin de période (min, 0 = désactivée)</string>
+    <string id="settingsMenuTitle">Réglages</string>
+    <string id="teamColorsTitle">Couleurs</string>
+    <string id="teamColorsLeft">Gauche</string>
+    <string id="teamColorsRight">Droite</string>
 </strings>
