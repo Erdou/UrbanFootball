@@ -10,6 +10,11 @@ class UrbanFootballApp extends Application.AppBase {
     const DISCARD_EXIT_DELAY_MS = 2000;
     const EXCLUSION_DEFAULT_MINUTES = 2;
     const EXCLUSION_MAX_MINUTES = 20;
+    // Settings that store the color of team 0 (left at kick-off) and team 1 (right at kick-off).
+    const TEAM0_COLOR_PROPERTY = "leftTeamColor";
+    const TEAM1_COLOR_PROPERTY = "rightTeamColor";
+    // Pause menu row of the Colors screen (last row, color watches only).
+    const PAUSE_MENU_COLORS_INDEX = 5;
     // Values of the goalieResetOnConcede setting: which score is the wearer's team.
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
@@ -123,8 +128,8 @@ class UrbanFootballApp extends Application.AppBase {
             _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
         }
 
-        _team0Color = loadTeamColor("leftTeamColor");
-        _team1Color = loadTeamColor("rightTeamColor");
+        _team0Color = loadTeamColor(TEAM0_COLOR_PROPERTY);
+        _team1Color = loadTeamColor(TEAM1_COLOR_PROPERTY);
     }
 
     // Monochrome watches ignore the setting: they cannot show the colors.
@@ -197,6 +202,32 @@ class UrbanFootballApp extends Application.AppBase {
     // TEAM_COLOR_* chosen for a team (0 = left at kick-off, 1 = right at kick-off).
     function getTeamColor(team) {
         return (team == 0) ? _team0Color : _team1Color;
+    }
+
+    // Color chosen on the watch: applied at once and written to the same setting as Garmin Connect,
+    // so it is kept for the next sessions and shown in the phone's settings.
+    (:colorDisplay)
+    function setTeamColor(team, colorId) as Void {
+        if (!(colorId instanceof Toybox.Lang.Number) || colorId < TEAM_COLOR_NONE || colorId >= TEAM_COLOR_COUNT) {
+            return;
+        }
+        if (team == 0) {
+            _team0Color = colorId;
+        } else {
+            _team1Color = colorId;
+        }
+        try {
+            Application.Properties.setValue((team == 0) ? TEAM0_COLOR_PROPERTY : TEAM1_COLOR_PROPERTY, colorId);
+        } catch (ex) {
+            // The color still applies to this session if the setting cannot be stored.
+        }
+    }
+
+    // Team playing on a side of the match screen (see UrbanFootballActivityView.getTeamOnSide).
+    (:colorDisplay)
+    function getTeamOnSide(isLeft) {
+        ensureMainActivityComponents();
+        return _mainView.getTeamOnSide(isLeft);
     }
 
     function onStop(state) {
@@ -390,6 +421,51 @@ class UrbanFootballApp extends Application.AppBase {
 
     function returnToPauseMenuFromMatchList() as Void {
         openPauseMenuViewWithSelection(4);
+    }
+
+    // Pause menu → Colors: the team on each side with its color, left side selected.
+    (:colorDisplay)
+    function openTeamColorsView() as Void {
+        openTeamColorsViewWithSelection(true);
+    }
+
+    // Monochrome watches have no Colors row.
+    (:monochromeDisplay)
+    function openTeamColorsView() as Void {
+    }
+
+    // Fresh view each time, like the other screens of the pause menu.
+    (:colorDisplay)
+    function openTeamColorsViewWithSelection(leftSelected) as Void {
+        var view = new UrbanFootballTeamColorsView(leftSelected);
+        var delegate = new UrbanFootballTeamColorsDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    (:colorDisplay)
+    function returnToPauseMenuFromTeamColors() as Void {
+        openPauseMenuViewWithSelection(PAUSE_MENU_COLORS_INDEX);
+    }
+
+    // Color list of the team on one side, opening on its current color.
+    (:colorDisplay)
+    function openTeamColorPickerView(isLeftSide) as Void {
+        var view = new UrbanFootballTeamColorPickerView(isLeftSide, getTeamColor(getTeamOnSide(isLeftSide)));
+        var delegate = new UrbanFootballTeamColorPickerDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // Confirmed color: stored at once, then back to the Colors screen on the right side, so setting
+    // both teams reads left then right (after the right side, the selection simply stays there).
+    (:colorDisplay)
+    function chooseTeamColor(isLeftSide, colorId) as Void {
+        setTeamColor(getTeamOnSide(isLeftSide), colorId);
+        openTeamColorsViewWithSelection(false);
+    }
+
+    (:colorDisplay)
+    function returnToTeamColorsFromPicker(isLeftSide) as Void {
+        openTeamColorsViewWithSelection(isLeftSide);
     }
 
     function openNewMatchConfirmView() as Void {

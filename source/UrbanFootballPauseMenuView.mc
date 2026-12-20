@@ -11,7 +11,8 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const RING_PEN_WIDTH = 6;
     const RING_EDGE_BLEED = 2;
     const CLOCK_RING_CLEARANCE = 2;
-    const MENU_ITEM_COUNT = 5;
+    // Resume, Save, Discard, Goals, Matches; Colors comes last on watches that show team colors.
+    const BASE_ITEM_COUNT = 5;
     const TIMER_TITLE_Y = 18;
     const TIMER_Y = 36;
     const ITEM_START_Y = 98;
@@ -27,9 +28,11 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     const ITEM_ICON_SIZE = 18;
     const DISCARD_ICON_SIZE = 16;
     const MATCHES_ICON_SIZE = 18;
+    const COLORS_ICON_SIZE = 18;
     const CLOCK_CLEARANCE = 4;
 
     var _selectedIndex = 0;
+    var _itemCount = BASE_ITEM_COUNT;
     // Last drawn layout, also used to map taps to rows.
     var _timerTitleY = TIMER_TITLE_Y;
     var _timerY = TIMER_Y;
@@ -44,6 +47,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     var _discardLabel = null;
     var _goalsLabel = null;
     var _matchesLabel = null;
+    var _colorsLabel = null;
     var _timerTitle = null;
     var _nextItemShownAsArrow = false;
     var _clockRenderer;
@@ -56,6 +60,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         _discardLabel = WatchUi.loadResource(Rez.Strings.pauseMenuDiscard);
         _goalsLabel = WatchUi.loadResource(Rez.Strings.goalTimelineTitle);
         _matchesLabel = WatchUi.loadResource(Rez.Strings.matchListTitle);
+        if (UrbanFootballMatchPalette.supportsTeamColors()) {
+            _itemCount = BASE_ITEM_COUNT + 1;
+            _colorsLabel = WatchUi.loadResource(Rez.Strings.teamColorsTitle);
+        }
         _timerTitle = WatchUi.loadResource(Rez.Strings.pauseMenuTimerTitle);
         _clockRenderer = new UrbanFootballClockRenderer();
     }
@@ -63,8 +71,8 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     function moveSelection(step) as Void {
         _selectedIndex += step;
         if (_selectedIndex < 0) {
-            _selectedIndex = MENU_ITEM_COUNT - 1;
-        } else if (_selectedIndex >= MENU_ITEM_COUNT) {
+            _selectedIndex = _itemCount - 1;
+        } else if (_selectedIndex >= _itemCount) {
             _selectedIndex = 0;
         }
 
@@ -79,7 +87,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     // the next item is then only selected (the list scrolls), not opened unseen.
     function selectFromTap(y) {
         var scrollOffset = getScrollOffset();
-        var maxOffset = MENU_ITEM_COUNT - _visibleItemCount;
+        var maxOffset = _itemCount - _visibleItemCount;
         var closestIndex = 0;
         var closestDistance = 9999;
         // Compare with row centres so a tap lands on the row drawn under the finger.
@@ -108,8 +116,8 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             }
         }
 
-        if (closestIndex >= MENU_ITEM_COUNT) {
-            closestIndex = MENU_ITEM_COUNT - 1;
+        if (closestIndex >= _itemCount) {
+            closestIndex = _itemCount - 1;
         }
         var tappedArrow = _nextItemShownAsArrow && closestIndex == scrollOffset + _visibleItemCount;
         _selectedIndex = closestIndex;
@@ -137,11 +145,15 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         return _selectedIndex == 4;
     }
 
+    function isColorsSelection() {
+        return _selectedIndex == 5;
+    }
+
     function setSelectionIndex(index) as Void {
         if (index == null || index < 0) {
             _selectedIndex = 0;
-        } else if (index >= MENU_ITEM_COUNT) {
-            _selectedIndex = MENU_ITEM_COUNT - 1;
+        } else if (index >= _itemCount) {
+            _selectedIndex = _itemCount - 1;
         } else {
             _selectedIndex = index;
         }
@@ -156,8 +168,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             return _discardLabel;
         } else if (index == 3) {
             return _goalsLabel;
+        } else if (index == 4) {
+            return _matchesLabel;
         }
-        return _matchesLabel;
+        return _colorsLabel;
     }
 
     function getScrollOffset() {
@@ -166,7 +180,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             return 0;
         }
 
-        var maxOffset = MENU_ITEM_COUNT - _visibleItemCount;
+        var maxOffset = _itemCount - _visibleItemCount;
         if (offset > maxOffset) {
             return maxOffset;
         }
@@ -307,6 +321,21 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         }
     }
 
+    // Jersey glyph (18 px reference): two sleeves and two body halves, each a convex polygon,
+    // with a V neck between them.
+    function drawColorsIcon(dc, x, y, size) as Void {
+        var u = size / 18.0;
+        dc.fillPolygon([iconPoint(x, y, u, -3, -9), iconPoint(x, y, u, -9, -6), iconPoint(x, y, u, -9, -1), iconPoint(x, y, u, -5, -1)]);
+        dc.fillPolygon([iconPoint(x, y, u, 3, -9), iconPoint(x, y, u, 9, -6), iconPoint(x, y, u, 9, -1), iconPoint(x, y, u, 5, -1)]);
+        dc.fillPolygon([iconPoint(x, y, u, -3, -9), iconPoint(x, y, u, 0, -6), iconPoint(x, y, u, 0, 9), iconPoint(x, y, u, -5, 9), iconPoint(x, y, u, -5, -1)]);
+        dc.fillPolygon([iconPoint(x, y, u, 3, -9), iconPoint(x, y, u, 0, -6), iconPoint(x, y, u, 0, 9), iconPoint(x, y, u, 5, 9), iconPoint(x, y, u, 5, -1)]);
+    }
+
+    // Point (px, py) of an 18-unit icon grid centred on (x, y).
+    function iconPoint(x, y, unit, px, py) {
+        return [x + (px * unit).toNumber(), y + (py * unit).toNumber()];
+    }
+
     function drawMenuRow(dc, width, height, rowY, rowFont, rowHeight, label, isSelected, iconType) as Void {
         var iconX = UrbanFootballLayout.scaleX(ITEM_ICON_X, width, height);
         var textX = UrbanFootballLayout.scaleX(ITEM_TEXT_X, width, height);
@@ -332,8 +361,10 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             drawDiscardIcon(dc, iconX, iconCenterY, UrbanFootballLayout.scaleX(DISCARD_ICON_SIZE, width, height));
         } else if (iconType == 3) {
             drawGoalsIcon(dc, iconX, iconCenterY, iconSize);
-        } else {
+        } else if (iconType == 4) {
             drawMatchesIcon(dc, iconX, iconCenterY, UrbanFootballLayout.scaleX(MATCHES_ICON_SIZE, width, height));
+        } else {
+            drawColorsIcon(dc, iconX, iconCenterY, UrbanFootballLayout.scaleX(COLORS_ICON_SIZE, width, height));
         }
 
         // Long labels step down a font size rather than run under the ring.
@@ -373,7 +404,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
     }
 
     function hasHiddenItems() {
-        return _visibleItemCount < MENU_ITEM_COUNT;
+        return _visibleItemCount < _itemCount;
     }
 
     // Tries a timer font, row font and gap set; keeps it when all rows stay above the limit.
@@ -392,14 +423,14 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
             }
         }
 
-        if ((itemStartY + (itemSpacing * (MENU_ITEM_COUNT - 1)) + rowHeight) > _itemBottomLimit) {
+        if ((itemStartY + (itemSpacing * (_itemCount - 1)) + rowHeight) > _itemBottomLimit) {
             return false;
         }
         _timerFont = timerFont;
         _rowFont = rowFont;
         _itemStartY = itemStartY;
         _itemSpacing = itemSpacing;
-        _visibleItemCount = MENU_ITEM_COUNT;
+        _visibleItemCount = _itemCount;
         return true;
     }
 
@@ -448,7 +479,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         _rowFont = Graphics.FONT_TINY;
         _itemStartY = _timerY + Graphics.getFontHeight(Graphics.FONT_MEDIUM) + UrbanFootballLayout.scaleY(TIGHT_TIMER_TO_FIRST_ITEM_GAP, height);
         _itemSpacing = rowHeight + UrbanFootballLayout.scaleY(ITEM_GAP, height);
-        _visibleItemCount = MENU_ITEM_COUNT;
+        _visibleItemCount = _itemCount;
         while (_visibleItemCount > 1 && (_itemStartY + (_itemSpacing * (_visibleItemCount - 1)) + rowHeight) > _itemBottomLimit) {
             _visibleItemCount -= 1;
         }
@@ -482,7 +513,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
         var rowFont = _rowFont;
         var rowHeight = dc.getFontHeight(rowFont);
         var scrollOffset = getScrollOffset();
-        var maxOffset = MENU_ITEM_COUNT - _visibleItemCount;
+        var maxOffset = _itemCount - _visibleItemCount;
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
@@ -494,7 +525,7 @@ class UrbanFootballPauseMenuView extends WatchUi.View {
 
         for (var i = 0; i < _visibleItemCount; i += 1) {
             var itemIndex = scrollOffset + i;
-            if (itemIndex >= MENU_ITEM_COUNT) {
+            if (itemIndex >= _itemCount) {
                 break;
             }
             var rowY = _itemStartY + (i * _itemSpacing);
