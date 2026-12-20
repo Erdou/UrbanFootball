@@ -314,7 +314,7 @@ class UrbanFootballMatchSummaryRenderer {
     // [titleX, titleY, scoreY, infoY, firstRowY, rowSpacing] (cell tops).
     function tryLayout(
         dc, width, height, title, titleFont, scoreFont, smallFont, showRows, rowCount,
-        scoreHalfWidth, infoText, rowHalfWidth, withBars, obstacles as Lang.Array<Lang.Array<Lang.Number> >
+        scoreHalfWidth, infoText, infoTemplate, rowHalfWidth, withBars, obstacles as Lang.Array<Lang.Array<Lang.Number> >
     ) {
         var titleHeight = getTextBottom(titleFont) - getGlyphTop(titleFont);
         var scoreHeight = getScoreBottom(scoreFont, height, withBars) - getGlyphTop(scoreFont);
@@ -343,7 +343,12 @@ class UrbanFootballMatchSummaryRenderer {
 
         tops = constrainLine(tops, width, height, titleOffset, titleHeight, dc.getTextWidthInPixels(title, titleFont) / 2, obstacles);
         tops = constrainLine(tops, width, height, scoreOffset, scoreHeight, scoreHalfWidth, obstacles);
-        tops = constrainLine(tops, width, height, infoOffset, smallHeight, dc.getTextWidthInPixels(infoText, smallFont) / 2, obstacles);
+        var infoWidth = dc.getTextWidthInPixels(infoText, smallFont);
+        var templateWidth = dc.getTextWidthInPixels(infoTemplate, smallFont);
+        if (templateWidth > infoWidth) {
+            infoWidth = templateWidth;
+        }
+        tops = constrainLine(tops, width, height, infoOffset, smallHeight, infoWidth / 2, obstacles);
         if (showRows) {
             for (var i = 0; i < rowCount; i += 1) {
                 tops = constrainLine(tops, width, height, rowsOffset + (i * rowSpacing), smallHeight, rowHalfWidth, obstacles);
@@ -432,6 +437,9 @@ class UrbanFootballMatchSummaryRenderer {
         var leftText = summary.getLeftScore().toString();
         var rightText = summary.getRightScore().toString();
         var infoText = formatInfoLine(summary);
+        // The time line is sized for the wider of itself and a match-numbered line, so a first
+        // match and a later one ("Match 2 · 00:09") get the same fonts and places.
+        var infoTemplate = formatMatchName(9) + INFO_MATCH_SEPARATOR + formatDuration(0);
         var withBars = hasTeamBars(teamColors);
 
         // Room is always kept for two period rows, whatever the match format and the rows shown, so
@@ -467,7 +475,7 @@ class UrbanFootballMatchSummaryRenderer {
                 layout = tryLayout(
                     dc, width, height, title, fonts[0], fonts[1], fonts[2], showRows, rowCount,
                     getScoreHalfWidth(dc, fonts[1], leftText, rightText, width, height),
-                    infoText, rowHalfWidth, withBars, allObstacles
+                    infoText, infoTemplate, rowHalfWidth, withBars, allObstacles
                 );
             }
         }
