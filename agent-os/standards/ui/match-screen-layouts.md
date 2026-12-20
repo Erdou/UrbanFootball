@@ -61,14 +61,16 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
 ## Always-on (`UrbanFootballLowPowerRenderer`)
 
 - Timer layout: clock label in `FONT_XTINY`, time in the score layout's score font
-  (`FONT_NUMBER_MEDIUM`), score one step down (`FONT_NUMBER_MILD`). Same gray text, same burn-in
-  shift, no team colors. The pre-start and warm-up always-on screens ignore the layout.
+  (`FONT_NUMBER_MEDIUM`), score in `FONT_LARGE`. Same gray text, same burn-in shift, no team colors.
+  The pre-start and warm-up always-on screens ignore the layout.
 - The stack is taller than in the score layout: the time's empty band above its digits (a fifth of
-  the ascent) tucks under the label, and when the score row, at the top, would come within the burn-in
-  shift (4 px) plus 2 px of the round edge, the line gaps are dropped.
-- More lit pixels than the score layout (four digits large instead of two): stay under 5 % of the
-  screen's luminance (Garmin blanks the app above 10 %). Measured on Forerunner 965 with exclusions
-  and clock: about 3.6 % (linear), against 2.7 % for the score layout.
+  the ascent) tucks under the label, and when the score row at the top or the clock at the bottom
+  would come within the burn-in shift (4 px) plus 2 px of the screen edge, the line gaps are dropped.
+- Luminance: stay under 5 % of the screen's luminance as read by the simulator's Always-On mode
+  ("Luminance Usage"; Garmin blanks the app above 10 %). On Forerunner 965 with clock and exclusions
+  the score layout reads 3.6–3.7 %; the timer layout read 4.5–4.9 % with the score in
+  `FONT_NUMBER_MILD`, hence `FONT_LARGE`. Measure with the simulator, not by counting pixels: pixel
+  averages of captures came out about 1.2 points lower.
 
 ## On-watch setting
 

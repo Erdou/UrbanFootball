@@ -29,13 +29,16 @@ Out of scope: pre-start, warm-up, pause and setup screens; the on-watch settings
   never loses the time while pressing buttons.
 - **Colors**: the time uses the primary text color (black / white), the label the secondary one, like
   the game line; no new palette entry.
-- **Always-on (AMOLED)**: the low-power renderer swaps its fonts the same way (time in
-  `FONT_NUMBER_MEDIUM`, score in `FONT_NUMBER_MILD`, label `FONT_XTINY`), since a referee glancing at a
-  dimmed Forerunner 965 sees that screen most. Four gray digits instead of two: 3.5–3.7 % of the
-  luminance at 454 px with exclusions and clock (simulator capture, linear light), against 2.6–2.8 % for
-  the score layout, under the 5 % target. That stack is taller: the time tucks under its label, and the
-  line gaps go when the score row would come within the burn-in shift of the round edge (it was 2.5 px
-  from it on the first render).
+- **Always-on (AMOLED)**: the low-power renderer swaps its fonts too (time in `FONT_NUMBER_MEDIUM`,
+  label `FONT_XTINY`), since a referee glancing at a dimmed Forerunner 965 sees that screen most. With
+  the score one number font down (`FONT_NUMBER_MILD`), the simulator's real Always-On mode read 4.5–4.9 %
+  "Luminance Usage" on Forerunner 965 with clock and exclusions, against 3.6–3.7 % for the score layout:
+  under 5 %, but with no margin (more lit digits, a game time over one hour). The score therefore uses
+  `FONT_LARGE` there: the time stays clearly dominant and the lit area comes back towards the score
+  layout's. The stack is taller than in the score layout: the time tucks under its label, and the line
+  gaps go when the score row (top) or the clock (bottom) would come within the burn-in shift (4 px) plus
+  2 px of the screen edge (the score was 2.5 px from the round edge on the first render, the clock 5 px
+  from the bottom of Venu Sq 2 on the second).
 
 ## Geometry
 

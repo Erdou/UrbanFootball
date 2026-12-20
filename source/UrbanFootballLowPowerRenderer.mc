@@ -12,8 +12,9 @@ class UrbanFootballLowPowerRenderer {
     const TEXT_COLOR = Graphics.COLOR_LT_GRAY;
     const ALERT_COLOR = Graphics.COLOR_RED;
     const SCORE_FONT = Graphics.FONT_NUMBER_MEDIUM;
-    // Timer layout: the match time takes the score font and the score steps down.
-    const TIMER_SCORE_FONT = Graphics.FONT_NUMBER_MILD;
+    // Timer layout: the match time takes the score font and the score steps down to a text font, which
+    // keeps the lit area (and the luminance) close to the score layout's.
+    const TIMER_SCORE_FONT = Graphics.FONT_LARGE;
     const TIMER_LABEL_FONT = Graphics.FONT_XTINY;
     const TITLE_FONT = Graphics.FONT_SMALL;
     const GAME_TIME_FONT = Graphics.FONT_TINY;
@@ -56,18 +57,21 @@ class UrbanFootballLowPowerRenderer {
         return getShiftX(minute + SHIFT_STEPS - 2);
     }
 
-    // True when a row of text whose ink starts at inkTop and spans halfWidth on each side of the centre
-    // stays on screen whatever the burn-in shift, with TIMER_EDGE_MARGIN to spare.
-    function isRowInside(width, height, inkTop, halfWidth) {
+    // True when a row of text whose ink edge farthest from the centre is at rowY, and which spans halfWidth
+    // on each side of the centre, stays on screen whatever the burn-in shift, with TIMER_EDGE_MARGIN to spare.
+    function isRowInside(width, height, rowY, halfWidth) {
         var margin = SHIFT_MAX + TIMER_EDGE_MARGIN;
-        if (inkTop < margin) {
+        if (rowY < margin || rowY > (height - margin)) {
             return false;
         }
         if (!UrbanFootballLayout.isRoundScreen()) {
             return true;
         }
         var radius = (((width < height) ? width : height) / 2) - margin;
-        var dy = (height / 2) - inkTop;
+        var dy = (height / 2) - rowY;
+        if (dy < 0) {
+            dy = -dy;
+        }
         if (dy >= radius) {
             return false;
         }
@@ -138,11 +142,16 @@ class UrbanFootballLowPowerRenderer {
         var scoreOffset = (dc.getTextWidthInPixels("00", scoreFont) / 2) + (separatorWidth / 2) + separatorGap;
 
         if (timerLayout) {
-            // The timer layout's stack is taller: drop the line gaps when the score row, at the top,
-            // would come too close to the screen edge for the burn-in shift.
-            var scoreInkTop = ((height - linesHeight - (gapCount * gap)) / 2) + (Graphics.getFontAscent(scoreFont) / 5);
+            // The timer layout's stack is taller: drop the line gaps when the score row at the top, or the
+            // clock line at the bottom, would come too close to the screen edge for the burn-in shift.
+            var stackTop = (height - linesHeight - (gapCount * gap)) / 2;
+            var scoreInkTop = stackTop + (Graphics.getFontAscent(scoreFont) / 5);
             var scoreRowHalfWidth = scoreOffset + (dc.getTextWidthInPixels("00", scoreFont) / 2);
-            if (!isRowInside(width, height, scoreInkTop, scoreRowHalfWidth)) {
+            var fits = isRowInside(width, height, scoreInkTop, scoreRowHalfWidth);
+            if (fits && clockText != null) {
+                fits = isRowInside(width, height, height - stackTop, dc.getTextWidthInPixels(clockText, CLOCK_FONT) / 2);
+            }
+            if (!fits) {
                 gap = 0;
             }
         }
