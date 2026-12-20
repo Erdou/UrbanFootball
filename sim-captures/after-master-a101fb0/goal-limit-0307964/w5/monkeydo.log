@@ -1,0 +1,14 @@
+GL LOAD 0
+GL CONFIG 0
+EV ms=28169 type=0 per=1
+T ms=29089 ph=1 per=1 rem=null played=921 sc=0-0 undo=null adj=false gk=420 rec=true end=0 N=0
+T ms=30094 ph=1 per=1 rem=null played=1926 sc=0-0 undo=null adj=false gk=419 rec=true end=0 N=0
+T ms=31087 ph=1 per=1 rem=null played=2919 sc=0-0 undo=null adj=false gk=418 rec=true end=0 N=0
+T ms=32087 ph=1 per=1 rem=null played=3919 sc=0-0 undo=null adj=false gk=417 rec=true end=0 N=0
+T ms=33119 ph=1 per=1 rem=null played=3975 sc=0-0 undo=null adj=false gk=417 rec=false end=0 N=0
+T ms=34088 ph=1 per=1 rem=null played=3975 sc=0-0 undo=null adj=false gk=417 rec=false end=0 N=0
+T ms=35087 ph=1 per=1 rem=null played=3975 sc=0-0 undo=null adj=false gk=417 rec=false end=0 N=0
+T ms=36087 ph=1 per=1 rem=null played=3975 sc=0-0 undo=null adj=false gk=417 rec=false end=0 N=0
+T ms=37090 ph=1 per=1 rem=null played=3975 sc=0-0 undo=null adj=false gk=417 rec=false end=0 N=0
+T ms=38087 ph=1 per=1 rem=null played=3975 sc=0-0 undo=null adj=false gk=417 rec=false end=0 N=0
+T ms=39090 ph=1 per=1 rem=null played=3975 sc=0-0 undo=null adj=false gk=417 rec=false end=0 N=0

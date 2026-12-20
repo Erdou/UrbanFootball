@@ -1,0 +1,18 @@
+GL LOAD 0
+GL CONFIG 0
+EV ms=28143 type=0 per=1
+T ms=29121 ph=1 per=1 rem=null played=979 sc=0-0 undo=null adj=false gk=420 rec=true end=0 N=0
+T ms=30129 ph=1 per=1 rem=null played=1988 sc=0-0 undo=null adj=false gk=419 rec=true end=0 N=0
+T ms=31121 ph=1 per=1 rem=null played=2980 sc=0-0 undo=null adj=false gk=418 rec=true end=0 N=0
+T ms=32121 ph=1 per=1 rem=null played=3980 sc=0-0 undo=null adj=false gk=417 rec=true end=0 N=0
+T ms=33121 ph=1 per=1 rem=null played=4008 sc=0-0 undo=null adj=false gk=416 rec=false end=0 N=0
+T ms=34122 ph=1 per=1 rem=null played=4008 sc=0-0 undo=null adj=false gk=416 rec=false end=0 N=0
+T ms=35121 ph=1 per=1 rem=null played=4008 sc=0-0 undo=null adj=false gk=416 rec=false end=0 N=0
+T ms=36121 ph=1 per=1 rem=null played=4008 sc=0-0 undo=null adj=false gk=416 rec=false end=0 N=0
+T ms=37122 ph=1 per=1 rem=null played=4008 sc=0-0 undo=null adj=false gk=416 rec=false end=0 N=0
+MENU LAYOUT 320x360 contentTop=74 first=74 step=106 rowH=98 gap=8 nameH=59
+MENU LAYOUT 320x360 contentTop=74 first=74 step=106 rowH=98 gap=8 nameH=59
+T ms=38121 ph=1 per=1 rem=null played=4008 sc=0-0 undo=null adj=false gk=416 rec=false end=0 N=0
+MENU LAYOUT 320x360 contentTop=74 first=74 step=106 rowH=98 gap=8 nameH=59
+T ms=39121 ph=1 per=1 rem=null played=4008 sc=0-0 undo=null adj=false gk=416 rec=false end=0 N=0
+MENU LAYOUT 320x360 contentTop=74 first=74 step=106 rowH=98 gap=8 nameH=59
