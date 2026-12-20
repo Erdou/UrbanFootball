@@ -21,6 +21,10 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     const BACK_PRESS_MAX_MS = 5000;
     // A touch hold may be followed by a tap from the same contact; ignore it.
     const HOLD_RELEASE_TAP_GUARD_MS = 400;
+    // A START press held this long or more is a hold; a shorter one is the usual START.
+    const START_SHORT_PRESS_MAX_MS = 700;
+    // The onKey action of a START press that follows its key release comes right after it, or not at all.
+    const START_ACTION_AFTER_RELEASE_MS = 500;
 
     var _view;
     var _leftButtonDownAt = null;
@@ -38,6 +42,13 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     var _consumeNextUpRelease = false;
     var _lastBackResetAt = -BACK_RESET_DEDUPE_MS;
     var _pauseMenuTimer = null;
+    // While a period of the match timer is played, one START press acts once, on its release, which
+    // knows how long it was held (as BACK does). Everywhere else START acts on its onKey action, as it
+    // always has.
+    var _startButtonDownAt = null;
+    var _startActionSeen = false;
+    var _startReleasedAt = null;
+    var _replayingStartAction = false;
     var _sessionNameGeneric = null;
     var _sessionNameIndoor = null;
     var _sessionNameOutdoor = null;
@@ -259,6 +270,38 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
     }
 
+    // True when a START press now waits for its release: a period of the match timer is being played.
+    function shouldStartActOnRelease() {
+        return _view.canStopMatchClock()
+            && !_view.isScoreAdjustModeActive()
+            && !_view.isExclusionPickerActive()
+            && !_view.isPauseAnimationActive()
+            && !_view.isStartAnimationActive();
+    }
+
+    // Same rule as a BACK press: a START press is lost when the match screen was hidden since it went
+    // down, or when it is older than any deliberate press.
+    function isStartPressLost(now) {
+        if (_startButtonDownAt == null) {
+            return false;
+        }
+        var hiddenAt = _view.lastHiddenAt;
+        return ((now - _startButtonDownAt) > BACK_PRESS_MAX_MS)
+            || ((hiddenAt != null) && (hiddenAt >= _startButtonDownAt));
+    }
+
+    // The usual START command, run on the release of a short press.
+    function runStartAction() as Void {
+        _replayingStartAction = true;
+        onKey(new WatchUi.KeyEvent(WatchUi.KEY_ENTER, WatchUi.PRESS_TYPE_ACTION));
+        _replayingStartAction = false;
+    }
+
+    // A START hold during a period. Until the clock stoppage uses it, it acts as a short press.
+    function handleStartHold() as Void {
+        runStartAction();
+    }
+
     function areExclusionsEnabled() {
         var baseApp = Application.getApp();
         return (baseApp instanceof UrbanFootballApp) && (baseApp as UrbanFootballApp).areExclusionsEnabled();
@@ -457,6 +500,21 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
 
+        if (key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) {
+            if (_startButtonDownAt != null && !isStartPressLost(now)) {
+                // Key repeat of a press already held: it keeps its start time.
+                return true;
+            }
+            _startButtonDownAt = null;
+            if (!shouldStartActOnRelease()) {
+                return false;
+            }
+            _startButtonDownAt = now;
+            _startActionSeen = false;
+            _startReleasedAt = null;
+            return true;
+        }
+
         if (key == WatchUi.KEY_ESC) {
             _backButtonDownAt = now;
             _backPressOnBackSeen = false;
@@ -501,6 +559,27 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
                 startExclusionFromPicker(false);
             } else {
                 adjustScore(false, 1, false);
+            }
+            return true;
+        }
+
+        if (key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) {
+            if (_startButtonDownAt == null) {
+                // START acted on its onKey action (no period being played when it went down).
+                return false;
+            }
+            if (isStartPressLost(now)) {
+                _startButtonDownAt = null;
+                return true;
+            }
+            var startShortPress = (now - _startButtonDownAt) < START_SHORT_PRESS_MAX_MS;
+            _startButtonDownAt = null;
+            // If this press's onKey action has not come yet, it must not act again.
+            _startReleasedAt = _startActionSeen ? null : now;
+            if (startShortPress) {
+                runStartAction();
+            } else {
+                handleStartHold();
             }
             return true;
         }
@@ -577,6 +656,27 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
 
         if (key == WatchUi.KEY_MENU) {
             return onMenu();
+        }
+
+        if ((key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) && keyType == WatchUi.PRESS_TYPE_ACTION
+            && !_replayingStartAction) {
+            var now = System.getTimer();
+            if (isStartPressLost(now)) {
+                _startButtonDownAt = null;
+            }
+            if (_startButtonDownAt != null) {
+                // The release of this press decides for the whole press.
+                _startActionSeen = true;
+                return true;
+            }
+            if (_startReleasedAt != null) {
+                var sameStartPress = (now - _startReleasedAt) < START_ACTION_AFTER_RELEASE_MS;
+                _startReleasedAt = null;
+                if (sameStartPress) {
+                    // The release of this press has already acted.
+                    return true;
+                }
+            }
         }
 
         if ((key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) && keyType == WatchUi.PRESS_TYPE_ACTION) {
