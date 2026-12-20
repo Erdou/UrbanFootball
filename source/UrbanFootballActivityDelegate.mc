@@ -55,7 +55,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     var _replayingStartAction = false;
     // A hold acts as soon as it reaches START_SHORT_PRESS_MAX_MS, while START is still down: no key event
     // comes during a hold, so a one-shot timer marks the threshold (the release still acts if it does not
-    // fire). Timer budget: with the refresh tick and the 3 s goal undo timer, at most 3 run at once
+    // fire). Timer budget: with the refresh tick and the view's undo timer, at most 3 run at once
     // (Score Adjust Mode and the start and pause overlays keep START on its usual path).
     var _startHoldTimer = null;
     var _startHoldActed = false;
