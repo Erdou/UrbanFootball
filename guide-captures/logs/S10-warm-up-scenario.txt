@@ -1,0 +1,11 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key up 1
+key enter 1
+key enter
+sleep 20
+shot warm-up

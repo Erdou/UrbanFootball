@@ -1,0 +1,48 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 4
+key down
+sleep 4
+hold up 1.2
+sleep 0.3
+shot referee-score-adjust
+key enter 1
+shot referee-picker-foul
+key enter 1
+shot referee-picker-exclusion
+key up 4
+hold up 1.2
+key enter 1
+key up 1
+hold up 1.2
+key enter 1
+key up 1
+hold up 1.2
+key enter 1
+key up 1
+hold up 1.2
+key enter 1
+key up 1
+hold up 1.2
+key enter 1
+key up 1
+hold up 1.2
+key enter 1
+key down 1
+hold up 1.2
+key enter 1
+key down 1
+hold up 1.2
+key enter 1
+key enter 1
+key down 1
+sleep 4
+shot referee-fouls-exclusions

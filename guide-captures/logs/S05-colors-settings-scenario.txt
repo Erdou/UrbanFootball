@@ -1,0 +1,43 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 4
+key down
+sleep 4
+key up
+sleep 15
+shot match-team-colors
+key enter
+sleep 2
+key up 1
+key enter 1
+shot settings-menu
+key up 1
+shot settings-menu-end
+key down 1
+key enter 1
+shot settings-colors
+key enter 1
+shot settings-color-list
+key esc 1
+key esc 1
+key down 1
+key down 1
+key enter 1
+shot settings-layout
+key esc 1
+key down 1
+key enter 1
+key up 1
+key up 1
+key up 1
+key up 1
+key up 1
+shot settings-goal-limit

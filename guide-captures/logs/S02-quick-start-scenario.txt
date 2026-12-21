@@ -1,0 +1,26 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+shot pre-start
+key enter
+sleep 3
+key up
+sleep 4
+key up
+sleep 4
+key down
+sleep 0.8
+shot match-undo
+sleep 30
+shot match
+hold up 1.2
+sleep 0.3
+shot match-score-adjust
+key esc 1
+key enter
+sleep 2
+shot pause-menu

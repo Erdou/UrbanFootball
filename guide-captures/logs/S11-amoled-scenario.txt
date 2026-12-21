@@ -1,0 +1,23 @@
+load
+sleep 2
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 4
+key up
+sleep 4
+key down
+sleep 20
+shot fr965-match
+raw export DISPLAY=${DISPLAY:-:1}; xdotool mousemove 73 12 click 1; sleep 1; xdotool mousemove 112 959; sleep 0.6; xdotool mousemove 200 959; sleep 0.6; xdotool mousemove 370 984 click 1; sleep 1.5
+sleep 3
+shot fr965-always-on

@@ -1,0 +1,18 @@
+load
+sleep 2
+key enter 1
+key up 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 4
+key down
+sleep 30
+shot match-large-timer

@@ -1,0 +1,33 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+key up
+sleep 4
+key up
+sleep 4
+key down
+sleep 10
+shot winner-stays-match
+key enter
+sleep 2
+key up 1
+key up 1
+key enter 1
+key enter 1
+shot winner-stays-new-match
+key enter 1
+sleep 3
+key down
+sleep 4
+key enter
+sleep 2
+key up 1
+key up 1
+key enter 1
+shot winner-stays-matches

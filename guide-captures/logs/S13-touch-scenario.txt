@@ -1,0 +1,16 @@
+load
+sleep 2
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter 1
+key enter
+sleep 3
+tap 80 150
+sleep 4
+tap 240 150
+sleep 4
+tap 80 150
+sleep 20
+shot venusq2-match

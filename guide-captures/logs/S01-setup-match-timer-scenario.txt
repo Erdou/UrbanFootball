@@ -1,0 +1,28 @@
+load
+sleep 2
+shot setup-type
+key enter 1
+shot setup-match-timer
+key up 1
+key enter 1
+shot setup-match-duration
+key enter 1
+key enter 1
+key enter 1
+shot setup-goalie-timer
+key enter 1
+shot setup-goalie-duration
+key enter 1
+shot setup-warm-up
+key enter 1
+shot pre-start-match-timer
+key enter
+sleep 3
+key up
+sleep 4
+key down
+sleep 40
+shot match-timer-period
+hold enter 1.2
+sleep 2
+shot match-clock-stopped
