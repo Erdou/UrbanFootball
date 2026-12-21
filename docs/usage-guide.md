@@ -277,7 +277,7 @@ For an injury, a lost ball or a discussion, stop the match clock without pausing
 - What follows play stops too: the [temporary exclusion](#temporary-exclusions) countdowns and the [goalie timer](#goalie-timer) (no early warning or overtime pulse meanwhile), to the millisecond, and they restart with the clock. The warning before the end of the half and the end-of-half alerts come later by as long as the stoppage lasted.
 - Goals still count during a stoppage, with the minute at which the clock stopped, and do not restart it. Score Adjust Mode, the exclusion picker and a goalie reset (**BACK**) work as usual; a goalie timer reset during the stoppage shows the full duration and starts when the clock restarts. An exclusion started during the stoppage keeps its full length until the clock restarts.
 - Stopping or restarting the clock keeps the 3-second [undo](#undo) of the last goal, exclusion or goalie reset: undoing a reset made just before the stop puts back the countdown where it would have stopped, and undoing one made during the stoppage puts back the stopped value.
-- Pausing during a stoppage keeps it: after **Resume** the clock is still stopped until you hold START again. Starting a new match, saving or discarding ends it.
+- Pausing during a stoppage keeps it: after **Resume** the clock is still stopped until you hold START again. Starting a new match, saving or discarding ends it, and so does the [goal limit](#goal-limit) when it ends the match during the stoppage.
 - The clock can only be stopped during a half: not during the half-time break, after full time, before kick-off, or without the match timer (the count-up game time is the activity's own time). If the half ends while you are holding START, nothing happens (double short vibration).
 - Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10) use a hold of the top button themselves (controls menu): the clock stoppage is not available there for now, and START works exactly as before.
 
@@ -309,6 +309,7 @@ With **Half-time: Yes**, the activity is split into laps at every whistle, so Ga
 - A [clock stoppage](#stopping-the-clock) starts no lap: the activity keeps recording, so the half's lap also covers the stoppage, and its **Time** in Garmin Connect is the half's length plus the stoppages.
 - Starting a new match closes the lap in progress (a half, the break or the time after the match) with the score of the match just finished; the new match gets its own laps.
 - If you undo or remove a goal right after the end of a half, the lap of that half keeps it; the following laps and the activity summary do not.
+- A [goal limit](#goal-limit) end closes the lap of the half (or of the break) like full time; if a correction then puts the match back on, no lap is added and the half goes on in the lap that started at the end.
 - If you save straight after full time, the last lap only lasts a few seconds.
 
 With **Half-time: No**, or without the match timer, there is no extra lap: the match is a single lap, as before.
@@ -342,6 +343,8 @@ A common rule when teams rotate: the match stops as soon as one team has scored 
 - If time runs out while that goal is still in its undo window, the match simply ends on time.
 - A goalie timer reset or an exclusion made just before the end can still be [undone](#undo) after it, as after full time on the clock: the goalie timer then shows the time it would have had at the end, and stays stopped.
 - If the limit is reached during the half-time break (a goal entered late), the match ends there: there is no second half.
+- If the limit is reached while the [clock is stopped](#stopping-the-clock) (a goal during the stoppage, or the limit lowered in **Settings**), the match ends and the stoppage with it: the line shows **Full time**, not **Stopped**. The time played stops where the clock stopped.
+- With **Half-time: Yes**, the end closes the lap of the half, or of the break, as full time does, and the time after the match gets its own lap (see [Laps per Half](#laps-per-half)). If the activity is paused at that moment, the lap closes when you resume.
 - The [end-of-match summary](#end-of-match-summary) (**Save?**, **New match?**) shows the time played up to the end, and only the halves actually played: a match ended in the first half has a single half row.
 - To play the next match, use **Matches** → **New match** in the pause menu, as after any match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
 
@@ -350,6 +353,9 @@ A common rule when teams rotate: the match stops as soon as one team has scored 
 If a correction in Score Adjust Mode leaves both teams under the limit again, the match goes on where it stopped, with **one long pulse**: the match timer (period or break), the goalie timer and the exclusions run again from the time they had when the match ended. The time the match spent over is not counted by them, as if the clock had been stopped. Without the match timer, the game time is the time since kick-off and keeps counting throughout.
 
 A match that ended on time never starts again, whatever the score.
+
+- If the match had ended during a clock stoppage, it goes on with the clock running: the stoppage does not come back (hold START to stop it again).
+- With **Half-time: Yes**, a disallowed goal adds no lap: the half goes on in the lap that started at the end, so that half is split in two laps at the moment of the end.
 
 ---
 

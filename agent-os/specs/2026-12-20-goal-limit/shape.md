@@ -47,6 +47,12 @@ mode (3 teams or more, queue), which is not coded here: the end of a match is ma
 - Two goals reaching N in a row within 3 s cannot happen: while a goal's undo window is open, a goal for
   the other side is ignored (existing behaviour).
 
+- **With the clock stoppage (#24) and period laps (#22)** (orchestration plan, accepted 21/12/2026):
+  a goal-limit end during a stoppage ends the stoppage; a reopen never brings it back. The end
+  closes the period (or break) lap like full time and the after-match lap follows; an end while
+  paused closes its lap at the resume; a reopen adds no lap (set aside: a lap at the reopen, which
+  could last 2–3 s) and drops a lap still pending from the same pause.
+
 ## Model
 
 - `UrbanFootballGoalLimitModel` (pure): N, `shouldEnd(phase, scores, undoable goal side, Score Adjust
