@@ -59,6 +59,8 @@ function onMatchFinished() {}
 
 Features that act per period (laps, foul counters, side switch, end-of-match summary) add their code to these hooks rather than polling the phase.
 
+Period laps: `onMatchPeriodEnded` (every period, the last one included) and `onMatchPeriodStarted` for periods after the first call `requestPeriodLap()`, which only flags a lap when the match has more than one period. `dispatchMatchEvents()` closes at most one lap per batch, after the hooks (`closeScoredLap()`), so a period end and the next kick-off on the same tick (0-minute break) never leave an empty break lap. The lap closes on the tick that sees the transition, up to one refresh (1 s) after the exact end; the overflow carried into the next phase keeps that delay from adding up.
+
 A half-time side switch changes `getTeamOnSide()` in the view, the only side ↔ team mapping (team colors follow it), from `onMatchPeriodStarted(periodIndex)` for the period that starts, and moves the scores with it.
 
 ## Integration points
@@ -66,7 +68,7 @@ A half-time side switch changes `getTeamOnSide()` in the view, the only side ↔
 | Activity event | Call |
 |---|---|
 | First START (`markActivityStarted`) | `kickOffMatch()` |
-| Pause (START while recording) | `pauseMatchTimer()`: flushes due transitions, then stops the clock |
+| Pause (START while recording) | `pauseMatchTimer()`: flushes due transitions, then stops the clock; called before `session.stop()` so a lap due at that moment closes on the running session, and before `pauseGoalieTimer()` |
 | Resume (pause menu or START) | `resumeMatchTimer()` |
 | Save / discard | `resetMatchTimer()` |
 | New match (pause menu, same activity) | `restartMatchTimer()`: reset, latest format, kick-off |

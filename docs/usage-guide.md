@@ -113,7 +113,7 @@ Only a short BACK press made on the **Warm-up** screen itself kicks off. Holding
 
 On AMOLED watches, when the screen dims into its always-on mode during the warm-up, it shows only **Warm-up**, the warm-up time and, if enabled, the time of day.
 
-In Garmin Connect the warm-up is saved as its own lap, and the match starts a new lap at kick-off, so the match lap's time, distance and heart rate only cover the match. The activity totals still include the warm-up. The warm-up lap carries a 0 – 0 match score and is not counted as a match. If you save without kicking off, the activity contains only the warm-up lap.
+In Garmin Connect the warm-up is saved as its own lap, and the match starts a new lap at kick-off, so the match lap's time, distance and heart rate only cover the match (with the match timer's half-time, the match laps are split as in [Laps per Half](#laps-per-half)). The activity totals still include the warm-up. The warm-up lap carries a 0 – 0 match score and is not counted as a match. If you save without kicking off, the activity contains only the warm-up lap.
 
 ### Scoring
 
@@ -270,6 +270,26 @@ Temporary exclusions stop counting during the half-time break and after full tim
 
 Match alerts take priority over goalie overtime pulses: the goalie pulses pause while a match alert plays, then carry on.
 
+### Laps per Half
+
+With **Half-time: Yes**, the activity is split into laps at every whistle, so Garmin Connect shows the time, distance and heart rate of each half on its own. Nothing changes on the watch screen.
+
+| Lap | Starts | Ends |
+|---|---|---|
+| Warm-up (if any) | START | kick-off |
+| First half | kick-off | end of the first half |
+| Break | end of the first half | second-half kick-off |
+| Second half | second-half kick-off | full time |
+| After the match | full time | **Save**, or a [new match](#several-matches-in-one-activity) |
+
+- Each lap carries the score of the match at the end of the lap (**Left team score**, **Right team score**): the half-time score on the first half, the final score on the second half and on the time after the match. A goal entered during the break counts in the break lap. These lap scores are in the activity file; the Garmin Connect mobile app does not show these lap score columns by default (its laps tab lists time, distance and average speed).
+- The watch closes each lap within a second of the whistle. Pausing the activity pauses the match timer, so a pause never ends a half, and the lap **Time** in Garmin Connect leaves the paused time out.
+- Starting a new match closes the lap in progress (a half, the break or the time after the match) with the score of the match just finished; the new match gets its own laps.
+- If you undo or remove a goal right after the end of a half, the lap of that half keeps it; the following laps and the activity summary do not.
+- If you save straight after full time, the last lap only lasts a few seconds.
+
+With **Half-time: No**, or without the match timer, there is no extra lap: the match is a single lap, as before.
+
 ---
 
 ## Goalie Timer
@@ -400,7 +420,7 @@ When you save, the score shown on the watch is stored with the activity: **Left 
 
 After the watch syncs, open the activity in Garmin Connect: both values appear in the activity summary, with the data recorded by Urban Football. A discarded activity records nothing.
 
-If you played several matches (see below), each match is a lap of the activity: the **Laps** tab shows the left and right team score of every match, and the activity summary shows the goals of all matches added up for each side.
+If you played several matches (see below), each match is a lap of the activity, with the left and right team score of that match recorded in the lap, and the activity summary shows the goals of all matches added up for each side. The lap scores are in the activity file, but the Garmin Connect mobile app does not show these lap score columns by default (its laps tab lists time, distance and average speed). With the match timer's half-time, each half, the break and the time after the match are laps too (see [Laps per Half](#laps-per-half)).
 
 ---
 
@@ -432,12 +452,12 @@ The list shows the latest 99 finished matches; every match, however many, keeps 
 
 ### What Garmin Connect Shows
 
-- **Laps** — one lap per match, with its **Left team score** and **Right team score**. The last lap is the match on screen when you save.
+- **Laps** — one lap per match, with its **Left team score** and **Right team score** recorded in the lap (the Garmin Connect mobile app does not show these lap score columns by default (its laps tab lists time, distance and average speed)). The last lap is the match on screen when you save. With the match timer's half-time, a match is split into its halves, the break and the time after the match, each lap with the match score at its end (see [Laps per Half](#laps-per-half)).
 - **Activity summary** — **Left team score** and **Right team score** are the goals of all matches added up for each side.
 
 If you save right after starting a new match, the last lap is that new match, at 0 – 0.
 
-If you never start a new match, the activity has a single lap, with the match score in the summary as before (and in that lap).
+If you never start a new match, the activity has a single lap (or one per half, break and after-match time with half-time), with the match score in the summary as before (and in its last lap).
 
 ---
 

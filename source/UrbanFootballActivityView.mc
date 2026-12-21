@@ -32,7 +32,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     const EXCLUSION_END_ALERT_MS = 1350;
     // Silence kept between two queued end alerts so each ended exclusion is felt separately.
     const EXCLUSION_END_ALERT_SPACING_MS = 400;
-    // How long the lap fields keep a closed match's score after its lap is closed (see startNewMatch).
+    // How long the lap fields keep a closed lap's score after the lap is closed (see closeScoredLap).
     const LAP_FIELDS_HOLD_MS = 2000;
     // Match alerts are a run of pulses, one per refresh tick, so they read the same on every device
     // (some Forerunners ignore vibration patterns) and pre-empt goalie overtime pulses while they run.
@@ -69,7 +69,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Session timer value at the current match's kick-off; the game clock counts from here
     // (0 for the first match when there is no warm-up).
     var _kickOffTimerMs = 0;
-    // While set, the lap fields keep the score of the match whose lap was just closed.
+    // While set, the lap fields keep the score of the lap just closed (see closeScoredLap).
     var _lapFieldsHeldUntil = null;
     // Warm-up: the session records but the match (game clock, goalie timer, scoring) waits for kick-off.
     var _warmUpActive = false;
@@ -110,6 +110,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _matchAlertPulsesLeft = 0;
     var _matchAlertPulseMs = 0;
     var _requestedMatchAlert = MATCH_ALERT_NONE;
+    // Set by the match hooks when the current batch of transitions closes a period lap.
+    var _periodLapRequested = false;
     // Latest format requested by the App, kept for the next match of the activity.
     var _matchFormat = null;
 
@@ -245,6 +247,7 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function dispatchMatchEvents(events as Lang.Array<Lang.Array<Lang.Number> >) as Void {
         _requestedMatchAlert = MATCH_ALERT_NONE;
+        _periodLapRequested = false;
         for (var i = 0; i < events.size(); i += 1) {
             var event = events[i];
             var eventType = event[0];
@@ -260,6 +263,12 @@ class UrbanFootballActivityView extends WatchUi.View {
             }
         }
 
+        // One lap per batch: when a period end and the next kick-off land on the same tick (0-minute
+        // break, or a whole break between two refreshes), no empty lap is recorded for the break.
+        if (_periodLapRequested) {
+            closeScoredLap();
+        }
+
         // One alert per batch: the most important transition wins (a 0-minute break ends one period
         // and starts the next on the same tick).
         if (_requestedMatchAlert != MATCH_ALERT_NONE) {
@@ -273,6 +282,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (periodIndex > 1) {
             releaseGoalieTimerForMatch();
             requestMatchAlert(MATCH_ALERT_PERIOD_START);
+            // The break keeps its own lap.
+            requestPeriodLap();
         }
     }
 
@@ -282,6 +293,8 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function onMatchPeriodEnded(periodIndex, isFinalPeriod) as Void {
         freezeGoalieTimerForMatch();
+        // Every period keeps its own lap; after the last one, the time until Save or New match does too.
+        requestPeriodLap();
         if (!isFinalPeriod) {
             requestMatchAlert(MATCH_ALERT_PERIOD_END);
         }
@@ -289,6 +302,16 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function onMatchFinished() as Void {
         requestMatchAlert(MATCH_ALERT_FULL_TIME);
+    }
+
+    // A match played in halves gets one FIT lap per period and one per break, so heart rate and
+    // distance read per period in Garmin Connect; the lap fields keep the match score at the end of
+    // each lap. A match in one period, or without the match timer, records no extra lap.
+    // The lap closes on the refresh tick that sees the transition, up to a second after it.
+    function requestPeriodLap() as Void {
+        if (_matchTimer.getPeriodCount() > 1) {
+            _periodLapRequested = true;
+        }
     }
 
     function requestMatchAlert(level) as Void {
@@ -861,13 +884,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             return false;
         }
 
-        // The closed lap must carry this match's score. The SDK writes field data "at the next
-        // opportunity" and a later setData() replaces a value not yet written, so the lap fields
-        // keep this score for a moment after addLap() before following the new match.
-        releaseLapFields();
-        if (addSessionLap()) {
-            _lapFieldsHeldUntil = System.getTimer() + LAP_FIELDS_HOLD_MS;
-        }
+        // The closed lap carries this match's score.
+        closeScoredLap();
         matchHistory.finishMatch(scoreA, scoreB);
 
         scoreA = 0;
@@ -894,6 +912,19 @@ class UrbanFootballActivityView extends WatchUi.View {
         return true;
     }
 
+    // Closes the FIT lap with the score on screen in its lap fields. The SDK writes field data "at the
+    // next opportunity" and a later setData() replaces a value not yet written, so the lap fields keep
+    // that score for a moment after addLap() before following the score again (a new match starts at
+    // 0-0 right away). Returns true when a lap was closed.
+    function closeScoredLap() {
+        releaseLapFields();
+        if (addSessionLap()) {
+            _lapFieldsHeldUntil = System.getTimer() + LAP_FIELDS_HOLD_MS;
+            return true;
+        }
+        return false;
+    }
+
     // Lets the lap fields follow the match being played again, and writes its score into them.
     // Saving calls it too, so the last lap always gets the score on screen.
     function releaseLapFields() as Void {
@@ -908,7 +939,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     // Single entry point for FIT laps: closes the current lap at the session's current time and opens
-    // a new one. Kick-off after the warm-up and match boundaries use it; period boundaries should too.
+    // a new one. Kick-off after the warm-up, period and break boundaries and match boundaries use it.
     function addSessionLap() {
         if (session == null || !isRecording) {
             return false;
@@ -1292,11 +1323,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
 
-        // The warm-up lap closes with 0-0 in its lap fields, held like a finished match's (see startNewMatch).
-        releaseLapFields();
-        if (addSessionLap()) {
-            _lapFieldsHeldUntil = System.getTimer() + LAP_FIELDS_HOLD_MS;
-        }
+        // The warm-up lap closes with 0-0 in its lap fields.
+        closeScoredLap();
         _kickOffTimerMs = getSessionTimerMs(Activity.getActivityInfo());
         _warmUpActive = false;
         markActivityStarted();
