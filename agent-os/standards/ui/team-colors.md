@@ -92,7 +92,9 @@ like every other match screen color; renderers never hard-code them.
   screen. `getMenuLayout(..., rowCount)` tries all rows with the Colors screen's gap, then a tighter
   one, then smaller names (MEDIUM, SMALL, TINY), until the selection markers of the first and last
   rows lie inside the screen and its round edge; when no font fits them all, it tries one row fewer
-  with room for the pause menu's "the list continues" arrow under them. The rows shown follow the
+  with room for the pause menu's "the list continues" arrow under them (sized from the name font, as
+  the pause menu sizes it from its row font), then the same rows touching (no gap), which Venu Sq 2
+  needs for three rows. The rows shown follow the
   selection as in the pause menu (`getMenuScrollOffset`: the selected row is the last one shown unless
   near the top), the arrow is drawn while rows follow, and a tap on it only selects the next row
   (the list scrolls), as in the pause menu. The draw returns the rows shown for taps. The Colors

@@ -248,9 +248,10 @@ class UrbanFootballSettingsRenderer {
         dc.fillRectangle(x - (3 * u).toNumber(), y + (3 * u).toNumber(), (6 * u).toNumber(), stroke);
     }
 
-    // Height of the "the list continues" arrow for a row of this height (the pause menu's arrow).
-    function getMoreArrowHeight(rowHeight) {
-        var arrowHeight = rowHeight / 4;
+    // Height of the "the list continues" arrow under names in this font (the pause menu's arrow, sized
+    // from its row font).
+    function getMoreArrowHeight(nameFont) {
+        var arrowHeight = Graphics.getFontHeight(nameFont) / 4;
         if (arrowHeight < 4) {
             arrowHeight = 4;
         }
@@ -258,8 +259,8 @@ class UrbanFootballSettingsRenderer {
     }
 
     // The pause menu's "the list continues" arrow, pointing down, its top at `top`.
-    function drawMoreArrow(dc, centerX, top, rowHeight, color) as Void {
-        var arrowHeight = getMoreArrowHeight(rowHeight);
+    function drawMoreArrow(dc, centerX, top, nameFont, color) as Void {
+        var arrowHeight = getMoreArrowHeight(nameFont);
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon([
             [centerX - arrowHeight, top],
@@ -369,7 +370,7 @@ class UrbanFootballSettingsRenderer {
             arrow = 1;
             var lastBottom = menuLayout[0] + ((shownCount - 1) * menuLayout[1]) + rowHeight;
             var arrowTop = lastBottom + UrbanFootballLayout.scaleY(MARKER_OVERHANG, height) + UrbanFootballLayout.scaleY(MORE_ARROW_GAP, height) + shiftY;
-            drawMoreArrow(dc, (width / 2) + shiftX, arrowTop, rowHeight, getSecondaryColor(lowPower));
+            drawMoreArrow(dc, (width / 2) + shiftX, arrowTop, nameFont, getSecondaryColor(lowPower));
         }
         return [menuLayout[0], menuLayout[1], rowHeight, firstRow, shownCount, arrow] as Array<Number>;
     }
@@ -390,18 +391,23 @@ class UrbanFootballSettingsRenderer {
     // [firstRowTop, rowSpacing, rowHeight, nameFont, shownRowCount] of the Settings menu, centred on the
     // screen below the title: every row with the Colors screen's row and gap, then a tighter gap, then
     // smaller names, until the selection marker of every row lies inside the screen. When no font fits
-    // them all, one row fewer with room for the arrow under them, and so on. Falls back to the smallest try.
+    // them all, one row fewer with room for the arrow under them, touching rows last (tall rectangular
+    // screens need them for three rows), and so on. Falls back to the smallest try.
     function getMenuLayout(dc, width, height, contentTop, rowCount) as Array {
         var nameFonts = [NAME_FONT, Graphics.FONT_SMALL, Graphics.FONT_TINY];
-        var gaps = [SIDE_ROW_GAP, MENU_TIGHT_ROW_GAP];
         var layout = [] as Array;
         var minShown = (rowCount < MENU_MIN_VISIBLE_ROWS) ? rowCount : MENU_MIN_VISIBLE_ROWS;
         for (var shown = rowCount; shown >= minShown; shown -= 1) {
-            for (var f = 0; f < nameFonts.size(); f += 1) {
-                for (var g = 0; g < gaps.size(); g += 1) {
-                    layout = getMenuRows(dc, width, height, contentTop, shown, nameFonts[f], UrbanFootballLayout.scaleY(gaps[g], height));
-                    if (areMenuRowsInside(width, height, layout, shown, shown < rowCount)) {
-                        return layout;
+            // Touching rows come last, after every font with a gap.
+            var passes = (shown < rowCount) ? 2 : 1;
+            for (var pass = 0; pass < passes; pass += 1) {
+                var gaps = (pass == 0) ? [SIDE_ROW_GAP, MENU_TIGHT_ROW_GAP] : [0];
+                for (var f = 0; f < nameFonts.size(); f += 1) {
+                    for (var g = 0; g < gaps.size(); g += 1) {
+                        layout = getMenuRows(dc, width, height, contentTop, shown, nameFonts[f], UrbanFootballLayout.scaleY(gaps[g], height));
+                        if (areMenuRowsInside(width, height, layout, shown, shown < rowCount)) {
+                            return layout;
+                        }
                     }
                 }
             }
@@ -431,7 +437,7 @@ class UrbanFootballSettingsRenderer {
         var lastBottom = layout[0] + ((rowCount - 1) * layout[1]) + layout[2] + overhang;
         var bottom = lastBottom;
         if (withArrow) {
-            bottom += UrbanFootballLayout.scaleY(MORE_ARROW_GAP, height) + getMoreArrowHeight(layout[2]);
+            bottom += UrbanFootballLayout.scaleY(MORE_ARROW_GAP, height) + getMoreArrowHeight(layout[3]);
         }
         if (bottom > height - UrbanFootballLayout.scaleY(EDGE_MARGIN, height)) {
             return false;
