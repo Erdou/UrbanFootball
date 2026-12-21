@@ -598,7 +598,9 @@ class UrbanFootballMatchSummaryRenderer {
             null,
             false,
             null,
-            false
+            false,
+            // No large time: the summary keeps the score layout whatever the match screen layout.
+            null
         );
     }
 }

@@ -18,7 +18,8 @@ class UrbanFootballApp extends Application.AppBase {
     // Rows of the Settings menu (color watches).
     const SETTINGS_ROW_COLORS = 0;
     const SETTINGS_ROW_GOALIE = 1;
-    const SETTINGS_ROW_GOAL_LIMIT = 2;
+    const SETTINGS_ROW_LAYOUT = 2;
+    const SETTINGS_ROW_GOAL_LIMIT = 3;
     // Values of the goalieResetOnConcede setting: which score is the wearer's team.
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
@@ -52,6 +53,7 @@ class UrbanFootballApp extends Application.AppBase {
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     var _goaliePreAlertSeconds = 0;
     var _matchTheme = MATCH_THEME_LIGHT;
+    var _matchLayout = MATCH_LAYOUT_SCORE;
     var _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
     // TEAM_COLOR_* of team 0 (left at kick-off) and team 1 (right at kick-off).
     var _team0Color = TEAM_COLOR_NONE;
@@ -133,6 +135,13 @@ class UrbanFootballApp extends Application.AppBase {
             _matchTheme = (theme == MATCH_THEME_DARK) ? MATCH_THEME_DARK : MATCH_THEME_LIGHT;
         } catch (ex) {
             _matchTheme = MATCH_THEME_LIGHT;
+        }
+
+        try {
+            var layout = Application.Properties.getValue("matchLayout");
+            _matchLayout = (layout == MATCH_LAYOUT_TIMER) ? MATCH_LAYOUT_TIMER : MATCH_LAYOUT_SCORE;
+        } catch (ex) {
+            _matchLayout = MATCH_LAYOUT_SCORE;
         }
 
         try {
@@ -371,6 +380,23 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getMatchTheme() {
         return _matchTheme;
+    }
+
+    // MATCH_LAYOUT_SCORE (default) or MATCH_LAYOUT_TIMER: what the live match screen shows large.
+    function getMatchLayout() {
+        return _matchLayout;
+    }
+
+    // Layout chosen on the watch (Settings → Layout): applied at once and written to the same setting
+    // as Garmin Connect, so it is kept for the next sessions and shown in the phone's settings.
+    (:colorDisplay)
+    function setMatchLayout(layout) as Void {
+        _matchLayout = (layout == MATCH_LAYOUT_TIMER) ? MATCH_LAYOUT_TIMER : MATCH_LAYOUT_SCORE;
+        try {
+            Application.Properties.setValue("matchLayout", _matchLayout);
+        } catch (ex) {
+            // The layout still applies to this session if the setting cannot be stored.
+        }
     }
 
     // Goalie rotation rule: the wearer's team changes goalie after each goal it concedes,
@@ -772,6 +798,19 @@ class UrbanFootballApp extends Application.AppBase {
     (:colorDisplay)
     function returnToSettingsFromTeamColors() as Void {
         openSettingsView(SETTINGS_ROW_COLORS);
+    }
+
+    // Settings → Layout: Large score / Large timer, opening on the current one.
+    (:colorDisplay)
+    function openMatchLayoutView() as Void {
+        var view = new UrbanFootballMatchLayoutView(_matchLayout == MATCH_LAYOUT_TIMER);
+        var delegate = new UrbanFootballMatchLayoutDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    (:colorDisplay)
+    function returnToSettingsFromMatchLayout() as Void {
+        openSettingsView(SETTINGS_ROW_LAYOUT);
     }
 
     // Color list of the team on one side, opening on its current color.

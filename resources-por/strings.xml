@@ -52,6 +52,10 @@
     <string id="settingMatchThemeTitle">Tema do ecrã de jogo</string>
     <string id="settingMatchThemeLight">Claro</string>
     <string id="settingMatchThemeDark">Escuro</string>
+    <string id="settingMatchLayoutTitle">Disposição do ecrã de jogo</string>
+    <string id="settingMatchLayoutScore">Resultado grande</string>
+    <string id="settingMatchLayoutTimer">Tempo grande</string>
+    <string id="matchLayoutTitle">Disposição</string>
     <string id="settingGoalieResetOnConcedeTitle">Reiniciar o cronômetro do goleiro quando meu time sofrer gol</string>
     <string id="settingGoalieResetOnConcedeOff">Desativado</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Meu time: placar da esquerda</string>

@@ -42,6 +42,37 @@ Set **Match screen theme** in Urban Football's app settings in Connect IQ to cho
 
 Only the live match screen changes: the setup, pre-start, and pause screens are always dark. Scores, game time, goalie timer, heart rate gauge, and the time-of-day clock all follow the chosen theme. The watch applies a new theme as soon as it receives the updated settings, even mid-match.
 
+### Match Screen Layout
+
+Choose what the live match screen shows large: on the watch, from **Settings** → **Layout** in the pause menu (see [Choosing the Layout on the Watch](#choosing-the-layout-on-the-watch)), or with **Match screen layout** in Urban Football's app settings in Connect IQ. Both places share the same setting: a layout chosen on the watch shows in the phone settings, and the other way round. It is remembered from one session to the next.
+
+- **Large score** (default) — the score is large in the middle and the game time sits on a small line under it, exactly as before.
+- **Large timer** — the game time is large in the middle of the screen, under a small **Game** label, and the score is smaller, right under the heart rate gauge. Handy when you referee and mostly need the time.
+
+With **Large timer**:
+
+- The goalie timer, the time of day, the exclusion countdowns (under each score), the team colors (behind each score) and the light or dark theme work as with **Large score**.
+- The undo window, Score Adjust Mode and the exclusion picker still color the score. Their reminders (`Exclusion: START`, `Exclusion 2:00`) replace the small label only, so the game time stays on screen.
+- What can still be [undone](#undo) turns gray as with **Large score**: the score after a goal, the countdown of an exclusion just started, the **Goalie** line after a reset. The large time itself never turns gray.
+- The sizes adapt to the watch: on small screens (fēnix 7S, Instinct), or with the clock and exclusions on, the ball icon between the scores may become a short dash, then the time and the score step down a size; the time is never smaller than the score.
+- With the [match timer](#match-timer) on, the large time is its countdown: the small label shows the period (for example **Period 1/2**, just **Game** without half-time) or **Break**, and at the end **Full time** takes the place of the time.
+- While the [clock is stopped](#stopping-the-clock), the small label reads **Stopped** on the orange band; the large time keeps its color.
+- When the [goal limit](#goal-limit) ends the match, **Full time** takes the place of the time, with or without the match timer; if a correction puts the match back on, the time comes back.
+- On AMOLED watches, the reduced always-on screen also shows the game time large and the score smaller (see below).
+- Tap zones and buttons do not change.
+
+The watch applies a layout chosen in Connect IQ as soon as it receives the updated settings, even mid-match. Only the live match screen changes.
+
+#### Choosing the Layout on the Watch
+
+1. Pause the activity (**START**), select **Settings**, the last row of the pause menu (one **UP** press from **Resume**), and press **START**, or tap it.
+2. Select **Layout**, the third row of the **Settings** menu (two **DOWN** presses from **Colors**), which shows the current layout under it, and press **START**, or tap it.
+3. Choose **Large score** or **Large timer** with **UP**/**DOWN** and press **START**, or tap it. The **Settings** menu shows the new layout under **Layout**.
+4. Press **BACK** for the pause menu and resume: the match screen shows the new layout at once, mid-match too.
+
+- **BACK** on the layout screen keeps the layout as it was.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no **Layout** entry: their **Settings** row opens the goalie timer directly. Set the layout there with **Match screen layout** in Connect IQ.
+
 ### Team Colors
 
 Give each team a color to see at a glance which team plays on which side: on the watch, from **Settings** → **Colors** in the pause menu (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch)), or with **Left team color** and **Right team color** in Urban Football's app settings in Connect IQ. Both places offer **None** (default), **White**, **Black**, **Red**, **Orange**, **Yellow**, **Green**, **Sky blue**, **Blue**, **Purple**, and **Pink**, and they share the same setting: a color chosen on the watch shows in the phone settings, and the other way round.
@@ -64,6 +95,7 @@ Give each team a color to see at a glance which team plays on which side: on the
 4. Back on the **Colors** screen, the right side is selected, so setting both teams reads left then right. Press **BACK** (or swipe right) to return to the **Settings** menu, and **BACK** again for the pause menu.
 
 - **BACK** in the list of colors keeps the team's color as it was.
+- The **Settings** menu has four rows: **Colors**, **Goalie timer**, **Layout** and **Goal limit**. When they do not all fit (smaller round screens), it shows three at a time and scrolls as you move, with a small arrow under the last row while more rows follow, as in the pause menu; tapping the arrow scrolls without opening anything.
 - The new colors show on the match screen as soon as you resume, in the light or dark theme.
 - **Left** and **Right** are the sides of the match screen: the color belongs to the team playing on that side.
 - On watches without UP/DOWN buttons (Venu, vívoactive, Approach S70/S72…), tap the side, then tap the color, or swipe to it and press the top button.
@@ -74,7 +106,7 @@ Give each team a color to see at a glance which team plays on which side: on the
 
 On watches with an AMOLED screen (for example Forerunner 965, 265 and 165, epix, Venu, fēnix 8 AMOLED), the watch can dim the screen into a low-power always-on mode. In that mode Garmin turns the screen off if an app lights up too much of it, so Urban Football switches the pre-start and match screens to a reduced black layout instead:
 
-- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey; with the [match timer](#match-timer) on, its line (period, break or full time, with the time left) replaces the game time, before kickoff too, and turns red while the [clock is stopped](#stopping-the-clock);
+- the score (or the app name before kickoff), the game time and the goalie timer, in dim grey; with the [match timer](#match-timer) on, its line (period, break or full time, with the time left) replaces the game time, before kickoff too, and turns red while the [clock is stopped](#stopping-the-clock); with the **Large timer** layout, that time is drawn large under a small label and the score is smaller (while the clock is stopped, only the small label turns red);
 - the goalie timer turns red in overtime;
 - running temporary exclusions, as small red countdowns under each team's score (the exclusion picker is not shown);
 - the time of day, if **Show time of day** is enabled.
@@ -89,7 +121,7 @@ This reduced screen is the same whatever the **Match screen theme**: even with *
 | Pause recording | Press **START** again while recording |
 | Stop the match clock, keep recording | Hold **START** until it vibrates during a half (match timer on, see [Stopping the Clock](#stopping-the-clock)) |
 
-On pause, a menu appears with six options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)), **Matches** and **Settings** ([team colors](#choosing-colors-on-the-watch) and [goalie timer](#changing-the-goalie-timer-from-the-pause-menu)). Use UP/DOWN to navigate and START to confirm, or tap an option. **Settings** is the last row: one **UP** press from **Resume** reaches it, a second one reaches **Matches**, and a third one **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
+On pause, a menu appears with six options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)), **Matches** and **Settings** ([team colors](#choosing-colors-on-the-watch), [goalie timer](#changing-the-goalie-timer-from-the-pause-menu), [match screen layout](#choosing-the-layout-on-the-watch) and [goal limit](#setting-the-goal-limit-on-the-watch)). Use UP/DOWN to navigate and START to confirm, or tap an option. **Settings** is the last row: one **UP** press from **Resume** reaches it, a second one reaches **Matches**, and a third one **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
 
 ### Warm-up Phase (optional)
 
@@ -108,6 +140,7 @@ With the [match timer](#match-timer) on, its countdown starts at this kick-off, 
 | Pause / Save / Discard | Press **START**, as during the match |
 | Change goalie timer settings | Pause menu → **Settings** → **Goalie timer** (the new duration applies from kick-off) |
 | Team colors | Pause menu → **Settings** → **Colors** (they show from kick-off) |
+| Large score or large timer | Pause menu → **Settings** → **Layout** (applies as soon as you resume) |
 | Matches (pause menu) | Shows match 1 at 0 – 0; a new match can only be started after kick-off |
 
 Only a short BACK press made on the **Warm-up** screen itself kicks off. Holding BACK does not, and neither does coming back to the warm-up with BACK from the pause menu or its settings.
@@ -254,6 +287,7 @@ With the match timer on, the game time line counts down instead:
 - **START** kicks off the first half.
 - During the break the line shows **Break** and the time left; the second half starts on its own when the break ends.
 - When the last period reaches zero the line shows **Full time**. The activity keeps recording and scores can still be changed until you pause and save.
+- With the **Large timer** [match screen layout](#match-screen-layout), the countdown is drawn large under a small **Period 1/2** (or **Break**) label, and **Full time** is shown large in its place.
 
 The match timer does not depend on the goalie timer: resetting or reconfiguring the goalie timer never touches it. The goalie timer, however, stops with the ball: it is frozen during the half-time break, while the [clock is stopped](#stopping-the-clock) and after full time (no early warning or overtime pulse then), and runs again when play does. Pausing the activity pauses the match timer (half or break), and resuming continues it where it stopped. Settings changed during a match apply to the next match.
 
@@ -273,6 +307,7 @@ For an injury, a lost ball or a discussion, stop the match clock without pausing
 
 - A press counts as a hold from 0.7 s: the clock stops (or restarts) at that moment, while you still hold START, and letting go afterwards does nothing more. During a half, a short press pauses as soon as you let go, so the watch can tell a press from a hold. Everywhere else (no match timer, before kick-off, warm-up, half-time break, full time, Score Adjust Mode, exclusion picker) START acts as soon as you press it, as before.
 - While the clock is stopped, the match line reads **Stopped** with the time where it stopped, on an orange band (black band on monochrome Instinct watches); on the always-on screen of AMOLED watches it is red. The period number comes back when the clock restarts.
+- With the **Large timer** [layout](#match-screen-layout), only the small label above the time reads **Stopped** on the band (red on the always-on screen); the large time keeps its color.
 - The activity keeps recording: time, distance and heart rate go on in Garmin Connect. A stoppage starts no lap: with half-time, the half's lap covers it (see [Laps per Half](#laps-per-half)).
 - What follows play stops too: the [temporary exclusion](#temporary-exclusions) countdowns and the [goalie timer](#goalie-timer) (no early warning or overtime pulse meanwhile), to the millisecond, and they restart with the clock. The warning before the end of the half and the end-of-half alerts come later by as long as the stoppage lasted.
 - Goals still count during a stoppage, with the minute at which the clock stopped, and do not restart it. Score Adjust Mode, the exclusion picker and a goalie reset (**BACK**) work as usual; a goalie timer reset during the stoppage shows the full duration and starts when the clock restarts. An exclusion started during the stoppage keeps its full length until the clock restarts.
@@ -327,7 +362,7 @@ A common rule when teams rotate: the match stops as soon as one team has scored 
 ### Setting the Goal Limit on the Watch
 
 1. Pause the activity (**START**), select **Settings** (the last row of the pause menu) and press **START**.
-2. Select **Goal limit**, the third row (two **DOWN** presses, or one **UP** press from **Colors**): it shows the current limit, or **No**. Press **START**, or tap it.
+2. Select **Goal limit**, the last row (three **DOWN** presses, or one **UP** press from **Colors**): it shows the current limit, or **No**. Press **START**, or tap it.
 3. Set the number of goals with **UP**/**DOWN** (or tap **+** / **−**): **No**, then 1 to 20. Press **START**, or tap the value or the check mark, to confirm.
 
 - **BACK** leaves the limit unchanged; in both cases the **Settings** menu comes back on **Goal limit**.
@@ -434,7 +469,7 @@ All five physical buttons on the watch:
 | **UP / DOWN** in exclusion picker | Exclude left / right team | — |
 | **UP/DOWN** in goal timeline | Scroll one page | — |
 | **BACK/START** in goal timeline | Back to pause menu | — |
-| **UP/DOWN** in Settings | Choose Colors, Goalie timer or Goal limit | — |
+| **UP/DOWN** in Settings | Move between Colors, Goalie timer, Layout and Goal limit | — |
 | **START** in Settings | Open the selected entry | — |
 | **BACK** in Settings | Back to the pause menu | — |
 | **UP/DOWN** in Colors | Choose the left or right side | — |
@@ -442,6 +477,9 @@ All five physical buttons on the watch:
 | **UP/DOWN** in the list of colors | Previous / next color | — |
 | **START** in the list of colors | Pick the color in the middle | — |
 | **BACK** in Colors / list of colors | Back to Settings / to Colors (no change) | — |
+| **UP/DOWN** in Layout | Choose Large score or Large timer | — |
+| **START** in Layout | Keep the selected layout, back to Settings | — |
+| **BACK** in Layout | Back to Settings (no change) | — |
 | **UP/DOWN** in Goal limit | One goal more / less (No below 1) | — |
 | **START** / **BACK** in Goal limit | Confirm / leave unchanged, back to Settings | — |
 
@@ -456,7 +494,7 @@ After pausing, the pause menu offers:
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
 - **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 - **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
-- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches), change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)) and set the goal limit (see [Setting the Goal Limit on the Watch](#setting-the-goal-limit-on-the-watch); not on monochrome Instinct watches).
+- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches), change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)), choose the match screen layout (see [Choosing the Layout on the Watch](#choosing-the-layout-on-the-watch); not on monochrome Instinct watches) and set the goal limit (see [Setting the Goal Limit on the Watch](#setting-the-goal-limit-on-the-watch); not on monochrome Instinct watches).
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
 

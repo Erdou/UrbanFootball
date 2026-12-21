@@ -47,6 +47,8 @@ ui:
     description: Draw icons with primitives for scalability across devices
   input-state-machine:
     description: Long-press detection, ESC/onBack consume flags, one action per short BACK press (no BACK hold), START on release during a timed period (hold = clock stoppage), dedupe patterns
+  match-screen-layouts:
+    description: Score or timer layout of the match screen, one clock formatter, timer layout stacked from font metrics
   renderer-pattern:
     description: Stateless renderer classes for non-trivial drawing logic
   responsive-layout:

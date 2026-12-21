@@ -52,6 +52,10 @@
     <string id="settingMatchThemeTitle">Tema della schermata partita</string>
     <string id="settingMatchThemeLight">Chiaro</string>
     <string id="settingMatchThemeDark">Scuro</string>
+    <string id="settingMatchLayoutTitle">Layout della schermata partita</string>
+    <string id="settingMatchLayoutScore">Punteggio grande</string>
+    <string id="settingMatchLayoutTimer">Tempo grande</string>
+    <string id="matchLayoutTitle">Layout</string>
     <string id="settingGoalieResetOnConcedeTitle">Azzera il timer portiere quando la mia squadra subisce gol</string>
     <string id="settingGoalieResetOnConcedeOff">Disattivato</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">La mia squadra: punteggio a sinistra</string>

@@ -3,16 +3,18 @@ using Toybox.Application;
 using Toybox.System;
 using Toybox.WatchUi;
 
-// Settings menu opened from the pause menu's last row: team colors, goalie timer and goal limit, each
-// with its current value. Values are read from the app on each draw.
+// Settings menu opened from the pause menu's last row: team colors, goalie timer, match screen layout
+// and goal limit, each with its current value. Values are read from the app on each draw. When the
+// four rows do not fit, the list scrolls like the pause menu's.
 (:colorDisplay)
 class UrbanFootballSettingsView extends WatchUi.View {
 
     // Rows, top to bottom.
     const ROW_COLORS = 0;
     const ROW_GOALIE = 1;
-    const ROW_GOAL_LIMIT = 2;
-    const ROW_COUNT = 3;
+    const ROW_LAYOUT = 2;
+    const ROW_GOAL_LIMIT = 3;
+    const ROW_COUNT = 4;
 
     var _renderer;
     var _palette;
@@ -21,9 +23,12 @@ class UrbanFootballSettingsView extends WatchUi.View {
     var _labels as Array<String> = [] as Array<String>;
     var _goalieOffText = null;
     var _goalieMinutesSuffix = null;
+    // Values of the Layout row: [Large score, Large timer].
+    var _layoutNames as Array<String> = [] as Array<String>;
     var _selectedIndex = ROW_COLORS;
     var _burnInProtected = false;
-    // Rows of the last draw, for taps: [firstRowTop, rowSpacing, rowHeight].
+    // Rows of the last draw, for taps: [firstRowTop, rowSpacing, rowHeight, firstShownRow,
+    // shownRowCount, arrow (1 when more rows follow)].
     var _rowLayout = null;
 
     function initialize(selectedIndex) {
@@ -39,7 +44,12 @@ class UrbanFootballSettingsView extends WatchUi.View {
         _labels = [
             WatchUi.loadResource(Rez.Strings.teamColorsTitle),
             WatchUi.loadResource(Rez.Strings.goalieModeTitle),
+            WatchUi.loadResource(Rez.Strings.matchLayoutTitle),
             WatchUi.loadResource(Rez.Strings.goalLimitTitle)
+        ] as Array<String>;
+        _layoutNames = [
+            WatchUi.loadResource(Rez.Strings.settingMatchLayoutScore),
+            WatchUi.loadResource(Rez.Strings.settingMatchLayoutTimer)
         ] as Array<String>;
         _goalieOffText = WatchUi.loadResource(Rez.Strings.goalieModeNo);
         // Same text as the goalie duration screen: the number, then " min".
@@ -59,32 +69,42 @@ class UrbanFootballSettingsView extends WatchUi.View {
         return _selectedIndex == ROW_GOALIE;
     }
 
+    function isLayoutSelected() {
+        return _selectedIndex == ROW_LAYOUT;
+    }
+
     // UP moves up (step -1), DOWN moves down (step 1); the list loops.
     function moveSelection(step) as Void {
         _selectedIndex = (_selectedIndex + step + ROW_COUNT) % ROW_COUNT;
         WatchUi.requestUpdate();
     }
 
-    // Selects the row nearest to y (row centres of the last draw).
-    function selectFromTap(y) as Void {
+    // Selects the row shown nearest to y (row centres of the last draw). Returns false when the tap
+    // landed on the "the list continues" arrow: as in the pause menu, the next row is then only
+    // selected (the list scrolls), not opened unseen; and when nothing has been drawn yet.
+    function selectFromTap(y) {
         if (_rowLayout == null) {
-            return;
+            return false;
         }
         var layout = _rowLayout as Array<Number>;
-        var bestRow = ROW_COLORS;
+        var firstRow = layout[3];
+        var slots = layout[4] + layout[5];
+        var bestSlot = 0;
         var bestDistance = null;
-        for (var row = 0; row < ROW_COUNT; row += 1) {
-            var distance = y - (layout[0] + (row * layout[1]) + (layout[2] / 2));
+        // With the arrow, the slot under the last row shown stands for the next row.
+        for (var slot = 0; slot < slots; slot += 1) {
+            var distance = y - (layout[0] + (slot * layout[1]) + (layout[2] / 2));
             if (distance < 0) {
                 distance = -distance;
             }
             if (bestDistance == null || distance < bestDistance) {
                 bestDistance = distance;
-                bestRow = row;
+                bestSlot = slot;
             }
         }
-        _selectedIndex = bestRow;
+        _selectedIndex = firstRow + bestSlot;
         WatchUi.requestUpdate();
+        return bestSlot < layout[4];
     }
 
     // True only while an AMOLED watch shows the app in its low-power (always-on) mode.
@@ -110,6 +130,7 @@ class UrbanFootballSettingsView extends WatchUi.View {
         if (app.getGoalLimit() > 0) {
             goalLimitValue = app.getGoalLimit().toString();
         }
+        var layoutValue = _layoutNames[(app.getMatchLayout() == MATCH_LAYOUT_TIMER) ? 1 : 0];
         var lowPower = isLowPowerDisplay();
         var shiftX = 0;
         var shiftY = 0;
@@ -127,7 +148,7 @@ class UrbanFootballSettingsView extends WatchUi.View {
             _title,
             _labels,
             sideColors,
-            [null, goalieValue, goalLimitValue] as Array<String or Null>,
+            [null, goalieValue, layoutValue, goalLimitValue] as Array<String or Null>,
             _selectedIndex,
             lowPower,
             shiftX,

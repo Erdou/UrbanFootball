@@ -52,6 +52,10 @@
     <string id="settingMatchThemeTitle">Mänguekraani teema</string>
     <string id="settingMatchThemeLight">Hele</string>
     <string id="settingMatchThemeDark">Tume</string>
+    <string id="settingMatchLayoutTitle">Mänguekraani paigutus</string>
+    <string id="settingMatchLayoutScore">Suur skoor</string>
+    <string id="settingMatchLayoutTimer">Suur aeg</string>
+    <string id="matchLayoutTitle">Paigutus</string>
     <string id="settingGoalieResetOnConcedeTitle">Lähtesta väravavahi taimer, kui mu meeskond laseb värava sisse</string>
     <string id="settingGoalieResetOnConcedeOff">Väljas</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Minu meeskond: vasak skoor</string>

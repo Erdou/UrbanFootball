@@ -52,6 +52,10 @@
     <string id="settingMatchThemeTitle">Tema layar pertandingan</string>
     <string id="settingMatchThemeLight">Terang</string>
     <string id="settingMatchThemeDark">Gelap</string>
+    <string id="settingMatchLayoutTitle">Tata letak layar pertandingan</string>
+    <string id="settingMatchLayoutScore">Skor besar</string>
+    <string id="settingMatchLayoutTimer">Waktu besar</string>
+    <string id="matchLayoutTitle">Tata letak</string>
     <string id="settingGoalieResetOnConcedeTitle">Atur ulang timer kiper saat tim saya kebobolan</string>
     <string id="settingGoalieResetOnConcedeOff">Nonaktif</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Tim saya: skor kiri</string>

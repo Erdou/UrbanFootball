@@ -525,10 +525,18 @@ class UrbanFootballActivityView extends WatchUi.View {
         return true;
     }
 
+    // The match timer's line, as on the pre-start screen ("Period 1/2: 22:30").
     function formatMatchLine(nowMs) {
+        var parts = getMatchLineParts(nowMs);
+        return formatTimeLine(parts[0], parts[1]);
+    }
+
+    // The match timer's clock as [label, time or null]: "Period 1/2" or "Game" with the period countdown,
+    // "Break" with the break countdown, or "Full time" with no time.
+    function getMatchLineParts(nowMs) as Array<String or Null> {
         var phase = _matchTimer.getPhase();
         if (phase == UrbanFootballMatch.PHASE_FINISHED) {
-            return _matchFullTimeLabel;
+            return [_matchFullTimeLabel, null] as Array<String or Null>;
         }
 
         var label = _gameTimeLabel;
@@ -545,7 +553,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             label = _matchPeriodLabel + " " + periodIndex.toString() + "/" + _matchTimer.getPeriodCount().toString();
         }
 
-        return formatTimeLine(label, formatGoalieTime(_matchTimer.getRemainingSeconds(nowMs)));
+        return [label, formatGoalieTime(_matchTimer.getRemainingSeconds(nowMs))] as Array<String or Null>;
     }
 
     function configureGoalieTimer(enabled, durationMinutes, resetTimer) as Void {
@@ -1465,14 +1473,14 @@ class UrbanFootballActivityView extends WatchUi.View {
         return minutes.format("%02d") + ":" + seconds.format("%02d");
     }
 
-    function formatGameLine(gameTimeText) {
-        return formatTimeLine(_gameTimeLabel, gameTimeText);
-    }
-
+    // One line "label: time" (the label alone when there is no time), with the locale's separator.
     function formatTimeLine(label, timeText) {
         var lineLabel = "Game";
         if (label != null) {
             lineLabel = label;
+        }
+        if (timeText == null) {
+            return lineLabel;
         }
 
         var separator = ": ";
@@ -1481,6 +1489,16 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
 
         return lineLabel + separator + timeText;
+    }
+
+    // The match clock as [label, time or null]: the single source of the clock text. The match timer's
+    // period, break or full time when it is on, the count-up game time otherwise. The score layout joins
+    // both into the game line ("Game: 12:34"); the timer layout draws the time large under the label.
+    function getMatchClockParts(activityInfo) as Array<String or Null> {
+        if (showsMatchLine()) {
+            return getMatchLineParts(System.getTimer());
+        }
+        return [_gameTimeLabel, formatGameTime(activityInfo)] as Array<String or Null>;
     }
 
     function formatGoalieLine(goalieTimeText) {
@@ -1679,15 +1697,20 @@ class UrbanFootballActivityView extends WatchUi.View {
         return line;
     }
 
-    function drawLowPowerScreen(dc, width, height, showTimeOfDay, exclusionsEnabled) as Void {
+    function drawLowPowerScreen(dc, width, height, showTimeOfDay, exclusionsEnabled, timerLayout) as Void {
         var clockTime = System.getClockTime();
         var remainingSeconds = getGoalieRemainingSeconds();
         var gameTimeText = null;
-        if (showsMatchLine()) {
-            // The match countdown takes the game time's place, before kick-off too, as on the bright screens.
-            gameTimeText = formatMatchLine(System.getTimer());
-        } else if (activityStarted) {
-            gameTimeText = formatGameLine(formatGameTime(Activity.getActivityInfo()));
+        // Timer layout, once the match is on: the clock label in gameTimeText, the time drawn large.
+        var bigTimeText = null;
+        // The match countdown takes the game time's place, before kick-off too, as on the bright screens.
+        if (showsMatchLine() || activityStarted) {
+            var clockParts = getMatchClockParts(Activity.getActivityInfo());
+            gameTimeText = formatTimeLine(clockParts[0], clockParts[1]);
+            if (timerLayout && activityStarted && clockParts[1] != null) {
+                gameTimeText = clockParts[0];
+                bigTimeText = clockParts[1];
+            }
         }
         // Only running countdowns are kept: the exclusion picker and its highlighted scores
         // last a few seconds while the user is pressing buttons, so the screen is already bright.
@@ -1710,6 +1733,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (_warmUpActive) {
             titleText = _warmUpTitle;
             gameTimeText = formatDuration(getSessionTimerMs(Activity.getActivityInfo()) / 1000);
+            bigTimeText = null;
             showGoalieLine = false;
         }
 
@@ -1729,7 +1753,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             formatGoalieLine(formatGoalieTime(remainingSeconds)),
             remainingSeconds < 0,
             clockText,
-            gameTimeText != null && !_warmUpActive && isMatchClockStopped()
+            gameTimeText != null && !_warmUpActive && isMatchClockStopped(),
+            bigTimeText
         );
     }
 
@@ -1742,7 +1767,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         var app = Application.getApp() as UrbanFootballApp;
         var showTimeOfDay = app.isTimeOfDayVisible();
         if (isLowPowerDisplay()) {
-            drawLowPowerScreen(dc, width, height, showTimeOfDay, app.areExclusionsEnabled());
+            drawLowPowerScreen(dc, width, height, showTimeOfDay, app.areExclusionsEnabled(), app.getMatchLayout() == MATCH_LAYOUT_TIMER);
             return;
         }
         var palette = getMatchPalette(app.getMatchTheme());
@@ -1775,11 +1800,12 @@ class UrbanFootballActivityView extends WatchUi.View {
             var activityInfo = Activity.getActivityInfo();
             var hrValue = _heartRateRenderer.getHeartRateValue(activityInfo);
             // Period mode replaces the count-up game time with the match countdown, in the same slot.
-            var gameTimeText = matchLineText;
-            if (gameTimeText == null) {
-                gameTimeText = formatGameLine(formatGameTime(activityInfo));
-            }
-            // A stopped match clock is drawn on a band; a prompt in its place (exclusions) is not.
+            var clockParts = getMatchClockParts(activityInfo);
+            var gameTimeText = formatTimeLine(clockParts[0], clockParts[1]);
+            // Prompt shown instead of the clock label in the timer layout (exclusion picker, Score Adjust).
+            var clockPrompt = null;
+            // A stopped match clock is drawn on a band (the game line, or the timer layout's label); a
+            // prompt in its place (exclusions) is not.
             var gameLineStopped = isMatchClockStopped();
             var toggleLeftScore = isScoreAdjustModeLeftSide();
             var toggleRightScore = isScoreAdjustModeRightSide();
@@ -1797,14 +1823,21 @@ class UrbanFootballActivityView extends WatchUi.View {
                 if (isExclusionPickerActive()) {
                     // Teams that can still take an exclusion are highlighted; the prompt replaces the game line.
                     gameTimeText = formatExclusionPickerLine(app.getExclusionDurationMs());
+                    clockPrompt = gameTimeText;
                     gameLineStopped = false;
                     toggleLeftScore = _exclusions.canAdd(true);
                     toggleRightScore = _exclusions.canAdd(false);
                 } else if (isScoreAdjustModeActive() && _exclusionScoreAdjustHint != null) {
                     // Reminder: in Score Adjust Mode, START opens the exclusion picker.
                     gameTimeText = _exclusionScoreAdjustHint;
+                    clockPrompt = gameTimeText;
                     gameLineStopped = false;
                 }
+            }
+            // Timer layout: the clock stays on screen, large; a prompt only replaces its label.
+            var timerClock = null;
+            if (app.getMatchLayout() == MATCH_LAYOUT_TIMER) {
+                timerClock = [(clockPrompt != null) ? clockPrompt : clockParts[0], clockParts[1]] as Array<String or Null>;
             }
             _mainScreenRenderer.drawScreen(
                 dc,
@@ -1831,7 +1864,8 @@ class UrbanFootballActivityView extends WatchUi.View {
                 getSideTeamColors(app),
                 goalieTimerEnabled && isGoalieResetUndoActive() && UrbanFootballMatchPalette.showsUndoMarks(),
                 exclusionUndoMark,
-                gameLineStopped
+                gameLineStopped,
+                timerClock
             );
         }
 

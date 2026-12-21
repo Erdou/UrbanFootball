@@ -1,4 +1,5 @@
 using Toybox.Graphics;
+using Toybox.Math;
 
 // Reduced match screen for the AMOLED low-power (always-on) display mode.
 // In that mode the system blanks the screen when the app lights up more than
@@ -11,6 +12,14 @@ class UrbanFootballLowPowerRenderer {
     const TEXT_COLOR = Graphics.COLOR_LT_GRAY;
     const ALERT_COLOR = Graphics.COLOR_RED;
     const SCORE_FONT = Graphics.FONT_NUMBER_MEDIUM;
+    // Timer layout: the match time takes the score font and the score steps down to a text font, which
+    // keeps the lit area (and the luminance) close to the score layout's.
+    const TIMER_SCORE_FONT = Graphics.FONT_LARGE;
+    // A time with more digits than "00:00" (game time over one hour, a 100-minute period) steps down a
+    // number font, so the lit area stays about the same.
+    const TIMER_LONG_TIME_FONT = Graphics.FONT_NUMBER_MILD;
+    const TIMER_TIME_SAMPLE = "00:00";
+    const TIMER_LABEL_FONT = Graphics.FONT_XTINY;
     const TITLE_FONT = Graphics.FONT_SMALL;
     const GAME_TIME_FONT = Graphics.FONT_TINY;
     const GOALIE_FONT = Graphics.FONT_SMALL;
@@ -25,6 +34,9 @@ class UrbanFootballLowPowerRenderer {
 
     // Burn-in shift stays in real pixels whatever the screen size (Garmin suggests up to four).
     const SHIFT_STEPS = 8;
+    const SHIFT_MAX = 4;
+    // Timer layout: room kept between the score row and the screen edge, on top of the shift.
+    const TIMER_EDGE_MARGIN = 2;
 
     function initialize() {
     }
@@ -49,9 +61,33 @@ class UrbanFootballLowPowerRenderer {
         return getShiftX(minute + SHIFT_STEPS - 2);
     }
 
+    // True when a row of text whose ink edge farthest from the centre is at rowY, and which spans halfWidth
+    // on each side of the centre, stays on screen whatever the burn-in shift, with TIMER_EDGE_MARGIN to spare.
+    function isRowInside(width, height, rowY, halfWidth) {
+        var margin = SHIFT_MAX + TIMER_EDGE_MARGIN;
+        if (rowY < margin || rowY > (height - margin)) {
+            return false;
+        }
+        if (!UrbanFootballLayout.isRoundScreen()) {
+            return true;
+        }
+        var radius = (((width < height) ? width : height) / 2) - margin;
+        var dy = (height / 2) - rowY;
+        if (dy < 0) {
+            dy = -dy;
+        }
+        if (dy >= radius) {
+            return false;
+        }
+        return Math.sqrt((radius * radius) - (dy * dy)) >= halfWidth;
+    }
+
     // titleText replaces the score before kickoff. Exclusion texts (one line of running
     // countdowns per team, drawn under its score), gameTimeText and clockText may be null.
     // gameTimeStopped draws the game time line in red (match clock stoppage).
+    // bigTimeText selects the timer layout: gameTimeText is then the clock label, drawn small
+    // above the time, and the time takes the score font; null keeps the score layout. During a
+    // stoppage only the label turns red there; the time stays gray.
     function drawScreen(
         dc,
         width,
@@ -68,7 +104,8 @@ class UrbanFootballLowPowerRenderer {
         goalieTimeText,
         goalieTimerOvertime,
         clockText,
-        gameTimeStopped
+        gameTimeStopped,
+        bigTimeText
     ) as Void {
         dc.setColor(BG_COLOR, BG_COLOR);
         dc.clear();
@@ -77,33 +114,67 @@ class UrbanFootballLowPowerRenderer {
         var separatorWidth = UrbanFootballLayout.scaleX(SCORE_SEPARATOR_WIDTH, width, height);
         var separatorGap = UrbanFootballLayout.scaleX(SCORE_SEPARATOR_GAP, width, height);
 
-        var topFont = showScore ? SCORE_FONT : TITLE_FONT;
+        var timerLayout = showScore && gameTimeText != null && bigTimeText != null;
+        var scoreFont = timerLayout ? TIMER_SCORE_FONT : SCORE_FONT;
+        var gameTimeFont = timerLayout ? TIMER_LABEL_FONT : GAME_TIME_FONT;
+        var topFont = showScore ? scoreFont : TITLE_FONT;
         var topHeight = dc.getFontHeight(topFont);
-        var totalHeight = topHeight;
+        // Timer layout: the empty band above the time's digits (about a fifth of the font ascent) tucks
+        // under its label, so the stack is shorter.
+        var timeFont = SCORE_FONT;
+        if (timerLayout && dc.getTextWidthInPixels(bigTimeText, SCORE_FONT) > dc.getTextWidthInPixels(TIMER_TIME_SAMPLE, SCORE_FONT)) {
+            timeFont = TIMER_LONG_TIME_FONT;
+        }
+        var timeTuck = timerLayout ? (Graphics.getFontAscent(timeFont) / 5) : 0;
+        var linesHeight = topHeight;
+        var gapCount = 0;
         var showExclusions = showScore && (leftExclusionText != null || rightExclusionText != null);
         if (showExclusions) {
-            totalHeight += gap + dc.getFontHeight(EXCLUSION_FONT);
+            linesHeight += dc.getFontHeight(EXCLUSION_FONT);
+            gapCount += 1;
         }
         if (gameTimeText != null) {
-            totalHeight += gap + dc.getFontHeight(GAME_TIME_FONT);
+            linesHeight += dc.getFontHeight(gameTimeFont);
+            gapCount += 1;
+        }
+        if (timerLayout) {
+            linesHeight += dc.getFontHeight(timeFont) - timeTuck;
         }
         if (goalieTimerEnabled) {
-            totalHeight += gap + dc.getFontHeight(GOALIE_FONT);
+            linesHeight += dc.getFontHeight(GOALIE_FONT);
+            gapCount += 1;
         }
         if (clockText != null) {
-            totalHeight += gap + dc.getFontHeight(CLOCK_FONT);
+            linesHeight += dc.getFontHeight(CLOCK_FONT);
+            gapCount += 1;
         }
+
+        // Centre each score so even two-digit scores keep separatorGap around the dash.
+        var scoreOffset = (dc.getTextWidthInPixels("00", scoreFont) / 2) + (separatorWidth / 2) + separatorGap;
+
+        if (timerLayout) {
+            // The timer layout's stack is taller: drop the line gaps when the score row at the top, or the
+            // clock line at the bottom, would come too close to the screen edge for the burn-in shift.
+            var stackTop = (height - linesHeight - (gapCount * gap)) / 2;
+            var scoreInkTop = stackTop + (Graphics.getFontAscent(scoreFont) / 5);
+            var scoreRowHalfWidth = scoreOffset + (dc.getTextWidthInPixels("00", scoreFont) / 2);
+            var fits = isRowInside(width, height, scoreInkTop, scoreRowHalfWidth);
+            if (fits && clockText != null) {
+                fits = isRowInside(width, height, height - stackTop, dc.getTextWidthInPixels(clockText, CLOCK_FONT) / 2);
+            }
+            if (!fits) {
+                gap = 0;
+            }
+        }
+        var totalHeight = linesHeight + (gapCount * gap);
 
         var centerX = (width / 2) + getShiftX(minute);
         var y = ((height - totalHeight) / 2) + getShiftY(minute);
 
-        // Centre each score so even two-digit scores keep separatorGap around the dash.
-        var scoreOffset = (dc.getTextWidthInPixels("00", SCORE_FONT) / 2) + (separatorWidth / 2) + separatorGap;
-
         dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
         if (showScore) {
-            dc.drawText(centerX - scoreOffset, y, SCORE_FONT, scoreA.toString(), Graphics.TEXT_JUSTIFY_CENTER);
-            dc.drawText(centerX + scoreOffset, y, SCORE_FONT, scoreB.toString(), Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(centerX - scoreOffset, y, scoreFont, scoreA.toString(), Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(centerX + scoreOffset, y, scoreFont, scoreB.toString(), Graphics.TEXT_JUSTIFY_CENTER);
             dc.fillRectangle(
                 centerX - (separatorWidth / 2),
                 y + (topHeight / 2) - (SCORE_SEPARATOR_HEIGHT / 2),
@@ -143,8 +214,14 @@ class UrbanFootballLowPowerRenderer {
         if (gameTimeText != null) {
             y += gap;
             dc.setColor(gameTimeStopped ? ALERT_COLOR : TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
-            UrbanFootballLayout.drawFittedText(dc, centerX, y, GAME_TIME_FONT, gameTimeText, width, height);
-            y += dc.getFontHeight(GAME_TIME_FONT);
+            UrbanFootballLayout.drawFittedText(dc, centerX, y, gameTimeFont, gameTimeText, width, height);
+            y += dc.getFontHeight(gameTimeFont);
+        }
+
+        if (timerLayout) {
+            dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(centerX, y - timeTuck, timeFont, bigTimeText, Graphics.TEXT_JUSTIFY_CENTER);
+            y += dc.getFontHeight(timeFont) - timeTuck;
         }
 
         if (goalieTimerEnabled) {

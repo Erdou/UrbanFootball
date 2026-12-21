@@ -52,6 +52,10 @@
     <string id="settingMatchThemeTitle">Tema ecranului de meci</string>
     <string id="settingMatchThemeLight">Luminoasă</string>
     <string id="settingMatchThemeDark">Întunecată</string>
+    <string id="settingMatchLayoutTitle">Aspectul ecranului de meci</string>
+    <string id="settingMatchLayoutScore">Scor mare</string>
+    <string id="settingMatchLayoutTimer">Timp mare</string>
+    <string id="matchLayoutTitle">Aspect</string>
     <string id="settingGoalieResetOnConcedeTitle">Resetează cronometrul portarului când echipa mea primește gol</string>
     <string id="settingGoalieResetOnConcedeOff">Dezactivat</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Echipa mea: scorul din stânga</string>

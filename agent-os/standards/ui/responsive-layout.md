@@ -38,6 +38,9 @@ if (dividerY < minDividerY) { dividerY = minDividerY; }
 - The visible width of a line (`getVisibleLineWidth`) is the chord of the round screen at the row a quarter of the line height below its top (where capitals start; measured on fenix 7 Pro fonts, at or above the real cap line) and near its bottom. Do not widen it to the chord at the x-height: titles start with a capital whose stem or bar reaches the cap line at the left edge ("Torwart-Timer", "Timer portiere" in `FONT_MEDIUM` touch the edge of a fenix 7 Pro).
 - Tap handlers must use the same layout functions as `onUpdate` (or the layout cached by the last `onUpdate`).
 - Create named positioning methods (`getTitleY`, `getLayout`, etc.) instead of inline conditionals.
+- A layout that is new on every screen size may compute fixed screens from the font metrics too (the
+  timer layout of the match screen, see match-screen-layouts): only existing fixed layouts must stay
+  pixel-identical.
 
 ## Note
 
