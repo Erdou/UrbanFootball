@@ -1,0 +1,29 @@
+BUTTONS inputButtons=143 startHold=true
+TICK t=32841 ph=1 el=888 stopped=false stopMs=0 rec=true gk=889 gkUndo=false exL=[] exR=[] played=888
+TICK t=33843 ph=1 el=1890 stopped=false stopMs=0 rec=true gk=1891 gkUndo=false exL=[] exR=[] played=1890
+TICK t=34841 ph=1 el=2888 stopped=false stopMs=0 rec=true gk=2889 gkUndo=false exL=[] exR=[] played=2888
+TICK t=35840 ph=1 el=3887 stopped=false stopMs=0 rec=true gk=3888 gkUndo=false exL=[] exR=[] played=3887
+TICK t=36840 ph=1 el=4887 stopped=false stopMs=0 rec=true gk=4888 gkUndo=false exL=[] exR=[] played=4887
+TICK t=37843 ph=1 el=5890 stopped=false stopMs=0 rec=true gk=5891 gkUndo=false exL=[] exR=[] played=5890
+TICK t=38841 ph=1 el=6888 stopped=false stopMs=0 rec=true gk=6889 gkUndo=false exL=[] exR=[] played=6888
+TICK t=39840 ph=1 el=7887 stopped=false stopMs=0 rec=true gk=7888 gkUndo=false exL=[] exR=[] played=7887
+START THRESHOLD t=39879
+STOP t=39879 ph=1 el=7926 stopped=true stopMs=0 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+START REL held=1208 acted=true
+TICK t=40841 ph=1 el=7926 stopped=true stopMs=962 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+TICK t=41840 ph=1 el=7926 stopped=true stopMs=1961 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+TICK t=42840 ph=1 el=7926 stopped=true stopMs=2961 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+TICK t=43840 ph=1 el=7926 stopped=true stopMs=3961 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+TICK t=44843 ph=1 el=7926 stopped=true stopMs=4964 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+TICK t=45840 ph=1 el=7926 stopped=true stopMs=5961 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+TICK t=46840 ph=1 el=7926 stopped=true stopMs=6961 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+TICK t=47840 ph=1 el=7926 stopped=true stopMs=7961 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+TICK t=48840 ph=1 el=7926 stopped=true stopMs=8961 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+TICK t=49840 ph=1 el=7926 stopped=true stopMs=9961 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+TICK t=50840 ph=1 el=7926 stopped=true stopMs=10961 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+START THRESHOLD t=51169
+RESTART t=51169 ph=1 el=7926 stopped=false stopMs=11290 rec=true gk=7927 gkUndo=false exL=[] exR=[] played=7926
+START REL held=1205 acted=true
+TICK t=51841 ph=1 el=8598 stopped=false stopMs=11290 rec=true gk=8599 gkUndo=false exL=[] exR=[] played=8598
+TICK t=52840 ph=1 el=9597 stopped=false stopMs=11290 rec=true gk=9598 gkUndo=false exL=[] exR=[] played=9597
+TICK t=53840 ph=1 el=10597 stopped=false stopMs=11290 rec=true gk=10598 gkUndo=false exL=[] exR=[] played=10597
