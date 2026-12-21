@@ -796,9 +796,12 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             }
 
             if (_view.isRecording) {
+                // A period or break that ended since the last refresh is settled while the session
+                // still records, so its lap closes before the recording stops and the goalie timer
+                // is paused in the phase that follows.
+                _view.pauseMatchTimer();
                 _view.session.stop();
                 _view.pauseGoalieTimer();
-                _view.pauseMatchTimer();
                 _view.isRecording = false;
                 _view.clearScoreUndoWindow();
                 _view.clearScoreAdjustMode();
