@@ -1,0 +1,4 @@
+WS fit team fields=true
+WS next A-C leftLeaves=false
+WS next line bounds [130, 149] screen 260x260
+WS rotate 1: 2-0 leftLeaves=false next=A-C queue=B wins=A1 B0 C0 

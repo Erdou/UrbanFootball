@@ -1,0 +1,12 @@
+WS fit team fields=true
+WS next A-C leftLeaves=false
+WS next line bounds [103, 122] screen 260x260
+WS swap leftLeaves=true
+WS next C-B leftLeaves=true
+WS swap leftLeaves=false
+WS next A-C leftLeaves=false
+WS rotate 1: 2-0 leftLeaves=false next=A-C queue=B wins=A1 B0 C0 
+WS next B-C leftLeaves=true
+WS rotate 2: 0-2 leftLeaves=true next=B-C queue=A wins=A1 B0 C1 
+WS next B-A leftLeaves=false
+WS rotate 3: 0-0 leftLeaves=false next=B-A queue=C wins=A1 B0 C1 

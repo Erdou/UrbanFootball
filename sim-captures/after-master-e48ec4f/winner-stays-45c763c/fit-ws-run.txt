@@ -1,0 +1,13 @@
+== 2026-12-21-09-56-39.fit
+  field_description {'field_name': 'match_left_team_score', 'field_definition_number': 2, 'native_mesg_num': 'lap', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'match_right_team_score', 'field_definition_number': 3, 'native_mesg_num': 'lap', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'match_left_team', 'field_definition_number': 8, 'native_mesg_num': 'lap', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'match_right_team', 'field_definition_number': 9, 'native_mesg_num': 'lap', 'fit_base_type_id': 'uint8', 'units': None}
+  lap 1 {'start_time': '2026-12-21 09:56:39+00:00', 'total_timer_time': '11.572', 'total_elapsed_time': '18.72', 'lap_trigger': 'manual'} dev: {'match_left_team_score': 2, 'match_right_team_score': 0, 'match_left_team': 1, 'match_right_team': 2}
+  lap 2 {'start_time': '2026-12-21 09:56:58+00:00', 'total_timer_time': '11.44', 'total_elapsed_time': '16.133', 'lap_trigger': 'manual'} dev: {'match_left_team_score': 0, 'match_right_team_score': 2, 'match_left_team': 1, 'match_right_team': 3}
+  lap 3 {'start_time': '2026-12-21 09:57:14+00:00', 'total_timer_time': '2.245', 'total_elapsed_time': '9.136', 'lap_trigger': 'manual'} dev: {'match_left_team_score': 0, 'match_right_team_score': 0, 'match_left_team': 2, 'match_right_team': 3}
+  field_description {'field_name': 'left_team_score', 'field_definition_number': 0, 'native_mesg_num': 'session', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'right_team_score', 'field_definition_number': 1, 'native_mesg_num': 'session', 'fit_base_type_id': 'uint8', 'units': None}
+  lap 4 {'start_time': '2026-12-21 09:57:23+00:00', 'total_timer_time': '2.263', 'total_elapsed_time': '2.263', 'lap_trigger': 'session_end'} dev: {'match_left_team_score': 0, 'match_right_team_score': 0, 'match_left_team': 2, 'match_right_team': 1}
+  session {'start_time': '2026-12-21 09:56:39+00:00', 'total_timer_time': '27.52', 'total_elapsed_time': '46.252', 'num_laps': '4', 'sport': 'soccer'} dev: {'left_team_score': 2, 'right_team_score': 2}
+  laps decoded: 4
