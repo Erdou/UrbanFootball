@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Det ultimative dashboard til dine gadekampe og 5-mands-kampe: stilling, spilletid, målmandstimer og dommerværktøjer, gemt som en fodboldaktivitet.
 
 FUNKTIONER
@@ -41,3 +43,22 @@ SUPPORT
 For fejlrapporter og for at abonnere på nyhedsbrevet med opdateringer, besøg: https://linktr.ee/erdou42
 
 Komplet brugervejledning (på engelsk): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Kamptimer: to halvlege med pause eller én periode, med vibrationsalarmer. Hold START inde for at stoppe uret, mens optagelsen fortsætter.
+- Flere kampe i én aktivitet: start en ny kamp fra pausemenuen (Kampe), og behold hver kamps resultat.
+- Tilstanden Vinderen bliver for 3 til 6 hold, med kø og hvert holds sejre.
+- Dommerværktøjer: midlertidige udvisninger, en tæller for forseelser pr. periode og en målgrænse.
+- Fortryd virker nu også for udvisninger, forseelser og nulstillinger af målmandstimeren: gentag samme tryk inden for 3 s.
+- Målmandstimer: forvarsel og automatisk nulstilling, når dit hold lukker et mål ind.
+- Målmandstimerens indstillinger ligger nu i pausemenuen (Indstillinger): at holde BACK inde åbner dem ikke længere.
+- Minuttet for hvert mål (Mål) og et kampresumé, før du gemmer.
+- Slutresultatet gemmes i Garmin Connect, med én omgang pr. kamp (én pr. halvleg ved to halvlege).
+- Valgfri opvarmning før afspark, som sin egen omgang.
+- Holdfarver, mørkt tema, layout med stort ur og klokkeslæt.
+- Reduceret always-on-skærm til AMOLED-ure.
+- BACK på startskærmen går tilbage til opsætningsspørgsmålene.
+- Nye ure: fēnix 9-serien, Enduro 4, Forerunner 70 og 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

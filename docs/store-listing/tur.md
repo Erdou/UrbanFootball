@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Halı saha maçlarınız ve 5'e 5 karşılaşmalarınız için mükemmel kontrol paneli: skor, oyun süresi, kaleci zamanlayıcısı ve hakem araçları, Futbol aktivitesi olarak kaydedilir.
 
 ÖZELLİKLER
@@ -41,3 +43,22 @@ DESTEK
 Hata bildirimleri ve güncellemeler için bültene abone olmak için şu adresi ziyaret edin: https://linktr.ee/erdou42
 
 Ayrıntılı kullanım kılavuzu (İngilizce): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Maç zamanlayıcısı: devre arasıyla iki devre veya tek periyot, titreşimli uyarılarla. Kaydı durdurmadan süreyi durdurmak için START'ı basılı tutun.
+- Tek aktivitede birden çok maç: duraklatma menüsünden (Maçlar) yeni maç başlatın; tüm skorlar saklanır.
+- 3–6 takım için Kazanan kalır modu: sıra ve her takımın galibiyetleri.
+- Hakem araçları: geçici ihraçlar, periyot başına faul sayacı ve gol sınırı.
+- Geri alma artık ihraçlar, fauller ve kaleci sıfırlamaları için de çalışır: aynı hareketi 3 sn içinde tekrarlayın.
+- Kaleci zamanlayıcısı: süre bitmeden uyarı ve takımınız gol yediğinde otomatik sıfırlama.
+- Kaleci zamanlayıcısı ayarları duraklatma menüsüne (Ayarlar) taşındı: BACK'i basılı tutmak artık bunları açmaz.
+- Her golün dakikası (Goller) ve kaydetmeden önce maç özeti.
+- Son skor Garmin Connect'e kaydedilir; her maç bir tur olur (iki devreli maçta her devre ayrı tur).
+- Başlama vuruşundan önce isteğe bağlı ısınma, kendi turunda.
+- Takım renkleri, koyu tema, büyük süre düzeni ve günün saati.
+- AMOLED saatler için sadeleştirilmiş her zaman açık ekran.
+- Başlangıç öncesi ekranda BACK, kurulum sorularına geri döner.
+- Yeni saatler: fēnix 9 serisi, Enduro 4, Forerunner 70 ve 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

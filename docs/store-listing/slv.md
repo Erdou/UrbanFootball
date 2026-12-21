@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Najboljša nadzorna plošča za vaše rekreativne tekme in mali nogomet 5 na 5: rezultat, igralni čas, časovnik vratarja in sodniška orodja, shranjeno kot nogometna dejavnost.
 
 FUNKCIJE
@@ -41,3 +43,22 @@ PODPORA
 Za prijavo napak in prijavo na glasilo z novicami obiščite: https://linktr.ee/erdou42
 
 Celoten uporabniški priročnik (v angleščini): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Časovnik tekme: dva polčasa z odmorom ali en del, z vibracijskimi opozorili. Pridržite START, da ustavite čas, snemanje pa teče naprej.
+- Več tekem v eni dejavnosti: novo tekmo začnete v meniju premora (Tekme), rezultat vsake tekme ostane shranjen.
+- Način Zmagovalec ostane za 3 do 6 ekip z vrstnim redom in zmagami vsake ekipe.
+- Sodniška orodja: začasne izključitve, števec prekrškov na del igre in omejitev golov.
+- Razveljavitev zdaj deluje tudi za izključitve, prekrške in ponastavitve časovnika vratarja: ponovite isto dejanje v 3 s.
+- Časovnik vratarja: zgodnje opozorilo in samodejna ponastavitev, ko vaša ekipa prejme gol.
+- Nastavitve časovnika vratarja so zdaj v meniju premora (Nastavitve): pridržanje BACK jih ne odpre več.
+- Minuta vsakega gola (Goli) in povzetek tekme pred shranjevanjem.
+- Končni rezultat se shrani v Garmin Connect, vsaka tekma je svoj krog (pri dveh polčasih en krog na polčas).
+- Izbirno ogrevanje pred začetnim udarcem kot svoj krog.
+- Barve ekip, temna tema, postavitev z velikim časom in ura.
+- Poenostavljen vedno vklopljen zaslon za ure AMOLED.
+- BACK na zaslonu pred začetkom vas vrne k vprašanjem nastavitve.
+- Nove ure: serija fēnix 9, Enduro 4, Forerunner 70 in 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

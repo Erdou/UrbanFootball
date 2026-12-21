@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Bảng điều khiển tối ưu cho các trận bóng phủi và bóng đá 5 người: tỷ số, đồng hồ trận đấu, hẹn giờ thủ môn và công cụ trọng tài, lưu thành hoạt động Bóng đá.
 
 TÍNH NĂNG
@@ -41,3 +43,22 @@ HỖ TRỢ
 Để báo lỗi và đăng ký nhận bản tin cập nhật, truy cập: https://linktr.ee/erdou42
 
 Hướng dẫn sử dụng đầy đủ (bằng tiếng Anh): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Hẹn giờ trận đấu: Hai hiệp và giờ nghỉ, hoặc một hiệp duy nhất, kèm cảnh báo rung. Giữ START để dừng đồng hồ trong khi vẫn tiếp tục ghi.
+- Nhiều trận trong một hoạt động: Bắt đầu trận mới từ menu tạm dừng (Các trận đấu) và giữ lại mọi tỷ số.
+- Chế độ Đội thắng ở lại cho 3 đến 6 đội, với hàng chờ và số trận thắng của từng đội.
+- Công cụ trọng tài: Truất quyền tạm thời, đếm lỗi theo từng hiệp và giới hạn bàn thắng.
+- Tính năng hủy nay áp dụng cả cho truất quyền, lỗi và lần đặt lại hẹn giờ thủ môn: Lặp lại thao tác đó trong 3 giây.
+- Hẹn giờ thủ môn: Cảnh báo sớm và tự động đặt lại khi đội bạn thủng lưới.
+- Cài đặt hẹn giờ thủ môn đã chuyển vào menu tạm dừng (Cài đặt): Giữ BACK không còn mở chúng nữa.
+- Phút của từng bàn thắng (Bàn thắng) và bản tóm tắt trận đấu trước khi lưu.
+- Tỷ số cuối được lưu vào Garmin Connect, mỗi trận là một vòng (mỗi hiệp một vòng khi chia hai hiệp).
+- Tùy chọn khởi động trước khi giao bóng, ghi thành vòng riêng.
+- Màu đội, giao diện tối, bố cục thời gian lớn và giờ hiện tại.
+- Màn hình luôn bật rút gọn cho đồng hồ AMOLED.
+- Nhấn BACK ở màn hình trước khi bắt đầu để quay lại các câu hỏi thiết lập.
+- Đồng hồ mới được hỗ trợ: Dòng fēnix 9, Enduro 4, Forerunner 70 và 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

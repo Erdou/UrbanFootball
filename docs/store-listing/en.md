@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 The ultimate dashboard for your pickup games and 5-a-side matches: score, game clock, goalie timer and referee tools, saved as a Football activity.
 
 FEATURES
@@ -41,3 +43,22 @@ SUPPORT
 For bug reports and to subscribe to the newsletter for updates, visit: https://linktr.ee/erdou42
 
 Full user guide: https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Match timer: two halves and a break, or one period, with vibration alerts. Hold START to stop the clock while the recording goes on.
+- Several matches in one activity: start a new match from the pause menu (Matches) and keep every score.
+- Winner stays mode for 3 to 6 teams, with the queue and each team's wins.
+- Referee tools: temporary exclusions, a foul counter per period and a goal limit.
+- Undo now covers exclusions, fouls and goalie resets too: repeat the same press within 3 s.
+- Goalie timer: early warning and automatic reset when your team concedes.
+- Goalie timer settings moved to the pause menu (Settings): holding BACK no longer opens them.
+- The minute of every goal (Goals) and a match summary before saving.
+- Final score saved in Garmin Connect, with one lap per match (one per half with half-time).
+- Optional warm-up before kick-off, on its own lap.
+- Team colors, dark theme, large timer layout and time of day.
+- Reduced always-on screen for AMOLED watches.
+- BACK on the pre-start screen goes back to the setup questions.
+- New watches: fēnix 9 series, Enduro 4, Forerunner 70 and 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

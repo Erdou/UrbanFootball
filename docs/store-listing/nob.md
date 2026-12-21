@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Det ultimate dashbordet for løkkefotball og 5-mot-5-kamper: stilling, spilletid, keeper-timer og dommerverktøy, lagret som en fotballaktivitet.
 
 FUNKSJONER
@@ -41,3 +43,22 @@ STØTTE
 For feilrapporter og for å abonnere på nyhetsbrevet med oppdateringer, besøk: https://linktr.ee/erdou42
 
 Fullstendig brukerveiledning (på engelsk): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Kamp-timer: to omganger med pause, eller én periode, med vibrasjonsvarsler. Hold START inne for å stoppe klokken mens opptaket fortsetter.
+- Flere kamper i én aktivitet: start en ny kamp fra pausemenyen (Kamper) og behold hver kamps resultat.
+- Modusen Vinneren blir for 3 til 6 lag, med kø og seire for hvert lag.
+- Dommerverktøy: midlertidige utvisninger, teller for forseelser per periode og en målgrense.
+- Angre fungerer nå også for utvisninger, forseelser og nullstilling av keeper-timeren: gjenta samme trykk innen 3 s.
+- Keeper-timer: forvarsel og automatisk nullstilling når laget ditt slipper inn mål.
+- Innstillingene for keeper-timeren ligger nå i pausemenyen (Innstillinger): å holde BACK inne åpner dem ikke lenger.
+- Minuttet for hvert mål (Mål) og et kampsammendrag før lagring.
+- Sluttresultatet lagres i Garmin Connect, med én runde per kamp (én per omgang med to omganger).
+- Valgfri oppvarming før avspark, som egen runde.
+- Lagfarger, mørkt tema, oppsett med stor tid og klokkeslett.
+- Redusert alltid-på-skjerm for AMOLED-klokker.
+- BACK på startskjermen går tilbake til oppsettspørsmålene.
+- Nye klokker: fēnix 9-serien, Enduro 4, Forerunner 70 og 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

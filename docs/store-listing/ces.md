@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Dokonalý panel pro vaše přátelské zápasy a malou kopanou 5 na 5: skóre, herní čas, časovač brankáře a nástroje rozhodčího, uložené jako fotbalová aktivita.
 
 FUNKCE
@@ -41,3 +43,22 @@ PODPORA
 Pro hlášení chyb a přihlášení k odběru novinek navštivte: https://linktr.ee/erdou42
 
 Úplná uživatelská příručka (v angličtině): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Časovač zápasu: dva poločasy s přestávkou nebo jedna část, s vibračními upozorněními. Podržením START zastavíte čas, záznam přitom běží dál.
+- Více zápasů v jedné aktivitě: nový zápas spustíte z menu pauzy (Zápasy), skóre každého zápasu zůstane uložené.
+- Režim Vítěz zůstává pro 3 až 6 týmů s pořadím čekajících a výhrami každého týmu.
+- Nástroje rozhodčího: dočasná vyloučení, počítadlo faulů za část hry a limit gólů.
+- Zrušení nově funguje i pro vyloučení, fauly a vynulování časovače brankáře: zopakujte stejný úkon do 3 s.
+- Časovač brankáře: včasné upozornění a automatické vynulování, když váš tým inkasuje gól.
+- Nastavení časovače brankáře se přesunulo do menu pauzy (Nastavení): podržení BACK ho už neotevírá.
+- Minuta každého gólu (Góly) a souhrn zápasu před uložením.
+- Konečné skóre se ukládá do Garmin Connect, každý zápas je samostatný okruh (při dvou poločasech jeden na poločas).
+- Volitelná rozcvička před výkopem jako samostatný okruh.
+- Barvy týmů, tmavý motiv, rozvržení s velkým časem a denní čas.
+- Zjednodušený trvale zapnutý displej pro hodinky AMOLED.
+- BACK na obrazovce před startem vrátí otázky nastavení.
+- Nové hodinky: řada fēnix 9, Enduro 4, Forerunner 70 a 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

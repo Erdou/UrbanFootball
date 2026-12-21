@@ -4,9 +4,10 @@ Garmin Connect IQ store description for Urban Football (named "Urban Football - 
 
 ## Before Pasting into the Store
 
+- **Two parts per file:** each language file holds two texts, each introduced by a marker line that is not pasted. The text after `===== DESCRIPTION =====` goes into the store's description field; the text after `===== WHAT'S NEW =====` goes into the "What's new" field of the new version. Replace `vX.Y.Z` with the version number before pasting.
 - **Plain text:** the store shows the description as plain text (on the live listing, `**v1.0.2**` in What's new shows its asterisks). The language files are therefore plain text, ready to paste as they are: section titles on their own line in capitals, `- ` bullets, full URLs, no Markdown marks.
 - **No title line:** the store shows the app's localized name above the description, so each file starts with its tagline.
-- **Length:** the store's description field takes at most 4000 characters (Garmin developer forum reports; no official page states it). Every description here stays under 3800 characters, to leave a margin.
+- **Length:** the store's description field takes at most 4000 characters (Garmin developer forum reports; no official page states it). Every description here stays under 3800 characters, to leave a margin, and every What's new under 1500.
 - **First lines first:** the store reportedly shows the beginning of the description (about 380 characters) before its "More" link, so the tagline and the first features are what most people read.
 - **Labels:** each translation uses the on-watch labels of its language (setup questions, pause menu, Settings rows), taken from `resources-<lang>/strings.xml`.
 

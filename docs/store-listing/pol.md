@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Najlepszy panel do twoich meczów towarzyskich i gier 5 na 5: wynik, czas gry, stoper bramkarza i narzędzia sędziowskie, zapisywane jako aktywność piłkarska.
 
 FUNKCJE
@@ -41,3 +43,22 @@ WSPARCIE
 Aby zgłosić błąd lub zapisać się do newslettera z aktualizacjami, odwiedź: https://linktr.ee/erdou42
 
 Pełna instrukcja obsługi (po angielsku): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Stoper meczu: dwie połowy z przerwą albo jeden okres, z alertami wibracyjnymi. Przytrzymaj START, aby zatrzymać czas, a nagrywanie trwa dalej.
+- Kilka meczów w jednej aktywności: rozpocznij nowy mecz z menu pauzy (Mecze), wynik każdego meczu zostaje zapisany.
+- Tryb Zwycięzca zostaje dla 3–6 drużyn, z kolejką i zwycięstwami każdej drużyny.
+- Narzędzia sędziego: wykluczenia czasowe, licznik fauli na okres i limit goli.
+- Cofanie działa teraz także dla wykluczeń, fauli i resetu stopera bramkarza: powtórz ten sam ruch w ciągu 3 s.
+- Stoper bramkarza: wcześniejsze ostrzeżenie i automatyczny reset, gdy twoja drużyna straci gola.
+- Ustawienia stopera bramkarza przeniesiono do menu pauzy (Ustawienia): przytrzymanie BACK już ich nie otwiera.
+- Minuta każdego gola (Gole) i podsumowanie meczu przed zapisaniem.
+- Wynik końcowy zapisywany w Garmin Connect, każdy mecz to osobne okrążenie (po jednym na połowę, gdy są dwie).
+- Opcjonalna rozgrzewka przed rozpoczęciem meczu jako osobne okrążenie.
+- Kolory drużyn, ciemny motyw, układ z dużym czasem i godzina.
+- Uproszczony ekran zawsze włączony w zegarkach AMOLED.
+- BACK na ekranie przed startem wraca do pytań konfiguracji.
+- Nowe zegarki: seria fēnix 9, Enduro 4, Forerunner 70 i 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

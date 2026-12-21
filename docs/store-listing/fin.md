@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Paras kojelauta pihapeleihin ja 5 vs 5 -otteluihin: tulos, peliaika, maalivahtiajastin ja tuomarin työkalut, tallennettuna jalkapalloaktiviteettina.
 
 OMINAISUUDET
@@ -41,3 +43,22 @@ TUKI
 Virheraportteja ja päivitysten uutiskirjeen tilaamista varten vieraile osoitteessa: https://linktr.ee/erdou42
 
 Täydellinen käyttöopas (englanniksi): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Otteluajastin: kaksi puoliaikaa ja tauko tai yksi jakso, värinähälytyksin. Pidä START painettuna pysäyttääksesi kellon, tallennus jatkuu.
+- Useita otteluita yhdessä aktiviteetissa: aloita uusi ottelu taukovalikosta (Ottelut) ja säilytä jokaisen ottelun tulos.
+- Voittaja jää -tila 3–6 joukkueelle, jonoineen ja joukkueiden voittoineen.
+- Tuomarin työkalut: jäähyt, virhelaskuri jaksoittain ja maaliraja.
+- Peruminen toimii nyt myös jäähyille, virheille ja maalivahtiajastimen nollauksille: toista sama painallus 3 s:n sisällä.
+- Maalivahtiajastin: ennakkovaroitus ja automaattinen nollaus, kun joukkueesi päästää maalin.
+- Maalivahtiajastimen asetukset ovat nyt taukovalikossa (Asetukset): BACK-painikkeen pitäminen ei enää avaa niitä.
+- Jokaisen maalin minuutti (Maalit) ja otteluyhteenveto ennen tallennusta.
+- Lopputulos tallennetaan Garmin Connectiin, ja jokainen ottelu on oma kierroksensa (yksi per puoliaika, jos niitä on kaksi).
+- Valinnainen lämmittely ennen aloituspotkua, omana kierroksenaan.
+- Joukkuevärit, tumma teema, iso aika -asettelu ja kellonaika.
+- Pelkistetty aina päällä -näyttö AMOLED-kelloille.
+- BACK aloitusnäytössä palaa käyttöönoton kysymyksiin.
+- Uudet kellot: fēnix 9 -sarja, Enduro 4, Forerunner 70 ja 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

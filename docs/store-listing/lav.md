@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Labākais panelis tavām draudzības spēlēm un 5 pret 5 mačiem: rezultāts, spēles laiks, vārtsarga taimeris un tiesneša rīki, saglabāti kā futbola aktivitāte.
 
 FUNKCIJAS
@@ -41,3 +43,22 @@ ATBALSTS
 Lai ziņotu par kļūdām un abonētu jaunumu biļetenu, apmeklē: https://linktr.ee/erdou42
 
 Pilna lietošanas pamācība (angļu valodā): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Spēles taimeris: divi puslaiki ar pārtraukumu vai viens periods, ar vibrācijas signāliem. Turi START, lai apturētu pulksteni, kamēr ieraksts turpinās.
+- Vairākas spēles vienā aktivitātē: sāc jaunu spēli pauzes izvēlnē (Spēles), un katras spēles rezultāts saglabājas.
+- Režīms Uzvarētājs paliek 3–6 komandām, ar rindu un katras komandas uzvarām.
+- Tiesneša rīki: pagaidu noraidīšana, pārkāpumu skaitītājs katram periodam un vārtu limits.
+- Atsaukšana tagad darbojas arī noraidīšanai, pārkāpumiem un vārtsarga taimera atiestatīšanai: atkārto to pašu darbību 3 s laikā.
+- Vārtsarga taimeris: iepriekšējs brīdinājums un automātiska atiestatīšana, kad tava komanda ielaiž vārtus.
+- Vārtsarga taimera iestatījumi tagad ir pauzes izvēlnē (Iestatījumi): BACK turēšana tos vairs neatver.
+- Katra vārtu guvuma minūte (Vārti) un spēles kopsavilkums pirms saglabāšanas.
+- Gala rezultāts tiek saglabāts Garmin Connect, un katra spēle ir atsevišķs aplis (viens katram puslaikam, ja tie ir divi).
+- Iesildīšanās pēc izvēles pirms sākuma sitiena, kā atsevišķs aplis.
+- Komandu krāsas, tumšs motīvs, liela laika izkārtojums un diennakts laiks.
+- Vienkāršots vienmēr ieslēgts ekrāns AMOLED pulksteņiem.
+- BACK sākuma ekrānā atgriež pie sagatavošanas jautājumiem.
+- Jauni pulksteņi: fēnix 9 sērija, Enduro 4, Forerunner 70 un 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Dasbor terbaik untuk main bola santai dan pertandingan 5 lawan 5 Anda: skor, waktu main, timer kiper, dan alat wasit, disimpan sebagai aktivitas Sepak Bola.
 
 FITUR
@@ -41,3 +43,22 @@ DUKUNGAN
 Untuk laporan bug dan berlangganan buletin pembaruan, kunjungi: https://linktr.ee/erdou42
 
 Panduan pengguna lengkap (dalam bahasa Inggris): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Timer pertandingan: dua babak dengan jeda, atau satu periode, dengan peringatan getar. Tahan START untuk menghentikan waktu tanpa menghentikan perekaman.
+- Beberapa pertandingan dalam satu aktivitas: mulai pertandingan baru dari menu jeda (Pertandingan) dan simpan semua skor.
+- Mode Pemenang tetap untuk 3–6 tim, dengan antrean dan jumlah kemenangan setiap tim.
+- Alat wasit: pengusiran sementara, penghitung pelanggaran per periode, dan batas gol.
+- Pembatalan kini juga berlaku untuk pengusiran, pelanggaran, dan reset kiper: ulangi tekanan yang sama dalam 3 dtk.
+- Timer kiper: peringatan dini dan reset otomatis saat tim Anda kebobolan.
+- Pengaturan timer kiper pindah ke menu jeda (Pengaturan): menahan BACK tidak lagi membukanya.
+- Menit setiap gol (Gol) dan ringkasan pertandingan sebelum menyimpan.
+- Skor akhir disimpan di Garmin Connect, dengan satu lap per pertandingan (satu per babak jika ada dua babak).
+- Pemanasan opsional sebelum kick-off, dalam lap tersendiri.
+- Warna tim, tema gelap, tata letak waktu besar, dan jam.
+- Layar selalu aktif yang disederhanakan untuk jam AMOLED.
+- BACK di layar sebelum mulai kembali ke pertanyaan persiapan.
+- Jam baru: seri fēnix 9, Enduro 4, Forerunner 70 dan 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

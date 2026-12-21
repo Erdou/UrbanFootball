@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Das ultimative Dashboard für deine Bolzplatz-Kicks und Kleinfeldspiele: Spielstand, Spielzeit, Torwart-Timer und Schiri-Werkzeuge, gespeichert als Fußball-Aktivität.
 
 FUNKTIONEN
@@ -41,3 +43,22 @@ SUPPORT
 Für Fehlerberichte und um den Newsletter für Updates zu abonnieren, besuche: https://linktr.ee/erdou42
 
 Vollständige Anleitung (auf Englisch): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Spiel-Timer: zwei Halbzeiten mit Pause oder eine Spielzeit am Stück, mit Vibrationsalarmen. Halte START gedrückt, um die Uhr anzuhalten, während die Aufzeichnung weiterläuft.
+- Mehrere Spiele in einer Aktivität: Starte im Pausenmenü (Spiele) ein neues Spiel und behalte jeden Spielstand.
+- Modus „Sieger bleibt“ für 3 bis 6 Teams, mit Warteschlange und den Siegen jedes Teams.
+- Schiri-Werkzeuge: Zeitstrafen, ein Foulzähler pro Spielabschnitt und ein Torlimit.
+- Rückgängig gilt jetzt auch für Zeitstrafen, Fouls und Torwart-Resets: dieselbe Eingabe innerhalb von 3 s wiederholen.
+- Torwart-Timer: Vorwarnung und automatischer Reset, wenn dein Team ein Gegentor kassiert.
+- Die Einstellungen des Torwart-Timers sind jetzt im Pausenmenü (Einstellungen): Gedrückthalten von BACK öffnet sie nicht mehr.
+- Die Minute jedes Tores (Tore) und eine Spielzusammenfassung vor dem Speichern.
+- Endstand in Garmin Connect gespeichert, mit einer Runde pro Spiel (eine pro Halbzeit, wenn mit Halbzeiten gespielt wird).
+- Optionales Aufwärmen vor dem Anstoß, als eigene Runde.
+- Teamfarben, dunkles Design, Layout mit großer Spielzeit und Uhrzeit.
+- Reduzierter Always-on-Bildschirm für AMOLED-Uhren.
+- BACK auf dem Startbildschirm führt zurück zu den Einrichtungsfragen.
+- Neue Uhren: fēnix 9-Serie, Enduro 4, Forerunner 70 und 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

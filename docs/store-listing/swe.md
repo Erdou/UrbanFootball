@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Den ultimata instrumentpanelen för dina spontanmatcher och 5-mannamatcher: resultat, speltid, målvaktstimer och domarverktyg, sparat som en fotbollsaktivitet.
 
 FUNKTIONER
@@ -41,3 +43,22 @@ SUPPORT
 För felrapporter och för att prenumerera på nyhetsbrevet med uppdateringar, besök: https://linktr.ee/erdou42
 
 Fullständig användarguide (på engelska): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Matchtimer: två halvlekar med paus, eller en period, med vibrationslarm. Håll in START för att stoppa klockan medan inspelningen fortsätter.
+- Flera matcher i en aktivitet: starta en ny match från pausmenyn (Matcher) och behåll varje matchs resultat.
+- Läget Vinnaren stannar för 3 till 6 lag, med kö och varje lags vinster.
+- Domarverktyg: tillfälliga utvisningar, en räknare för regelbrott per period och en målgräns.
+- Ångra fungerar nu även för utvisningar, regelbrott och nollställningar av målvaktstimern: upprepa samma tryck inom 3 s.
+- Målvaktstimer: förvarning och automatisk nollställning när ditt lag släpper in ett mål.
+- Målvaktstimerns inställningar finns nu i pausmenyn (Inställningar): att hålla in BACK öppnar dem inte längre.
+- Minuten för varje mål (Mål) och en matchsammanfattning innan du sparar.
+- Slutresultatet sparas i Garmin Connect, med ett varv per match (ett per halvlek med två halvlekar).
+- Valfri uppvärmning före avspark, som eget varv.
+- Lagfärger, mörkt tema, layout med stor tid och klockslag.
+- Förenklad alltid på-skärm för AMOLED-klockor.
+- BACK på startskärmen går tillbaka till förberedelsefrågorna.
+- Nya klockor: fēnix 9-serien, Enduro 4, Forerunner 70 och 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

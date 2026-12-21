@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Le tableau de bord ultime pour vos matchs improvisés et vos parties de foot à 5 : score, temps de jeu, chrono gardien et outils d'arbitrage, enregistrés en activité Football.
 
 FONCTIONNALITÉS
@@ -41,3 +43,22 @@ ASSISTANCE
 Pour signaler des bugs et vous abonner à la newsletter pour les mises à jour, visitez : https://linktr.ee/erdou42
 
 Guide d'utilisation complet (en anglais) : https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Chrono de match : deux mi-temps et une pause, ou une seule période, avec alertes vibrantes. Maintenez START pour arrêter le chrono sans couper l'enregistrement.
+- Plusieurs matchs dans une activité : lancez un nouveau match depuis le menu pause (Matchs) et gardez tous les scores.
+- Mode Le gagnant reste de 3 à 6 équipes, avec la file d'attente et les victoires de chaque équipe.
+- Outils d'arbitrage : exclusions temporaires, compteur de fautes par période et limite de buts.
+- L'annulation couvre aussi les exclusions, les fautes et les remises à zéro du gardien : refaites le même geste dans les 3 s.
+- Chrono gardien : alerte avant la fin et remise à zéro automatique quand votre équipe encaisse un but.
+- Les réglages du chrono gardien passent dans le menu pause (Réglages) : le maintien de BACK ne les ouvre plus.
+- La minute de chaque but (Buts) et un récapitulatif du match avant d'enregistrer.
+- Score final enregistré dans Garmin Connect, avec un tour par match (un par mi-temps s'il y en a deux).
+- Échauffement en option avant le coup d'envoi, sur son propre tour.
+- Couleurs d'équipe, thème sombre, disposition chrono en grand et heure du jour.
+- Écran toujours actif réduit pour les montres AMOLED.
+- BACK sur l'écran d'avant-match ramène aux questions de configuration.
+- Nouvelles montres : série fēnix 9, Enduro 4, Forerunner 70 et 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

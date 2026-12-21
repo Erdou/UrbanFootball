@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 A legjobb műszerfal a grundfocihoz és a kispályás meccsekhez: eredmény, játékidő, kapus időzítő és játékvezetői eszközök, labdarúgás tevékenységként mentve.
 
 FUNKCIÓK
@@ -41,3 +43,22 @@ TÁMOGATÁS
 Hibajelentésekért és a hírlevélre való feliratkozásért látogass el ide: https://linktr.ee/erdou42
 
 Teljes használati útmutató (angolul): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Mérkőzés időzítő: két félidő szünettel vagy egyetlen játékrész, rezgéses jelzésekkel. Tartsd lenyomva a START gombot a játékidő megállításához; a rögzítés közben folytatódik.
+- Több meccs egy tevékenységben: új meccset indíthatsz a szünet menüből (Meccsek), és minden eredmény megmarad.
+- A győztes marad mód 3–6 csapatnak, a várakozási sorral és minden csapat győzelmeivel.
+- Játékvezetői eszközök: ideiglenes kiállítások, játékrészenkénti szabálytalanságszámláló és gólhatár.
+- A visszavonás most már a kiállításokra, a szabálytalanságokra és a kapusnullázásra is működik: ismételd meg ugyanazt a mozdulatot 3 mp-en belül.
+- Kapus időzítő: előjelzés a lejárat előtt és automatikus nullázás, ha a csapatod gólt kap.
+- A kapus időzítő beállításai a szünet menübe kerültek (Beállítások): a BACK nyomva tartása már nem nyitja meg őket.
+- Minden gól perce (Gólok) és meccsösszegzés mentés előtt.
+- A végeredmény mentésre kerül a Garmin Connectben, meccsenként egy körrel (két félidő esetén félidőnként egy).
+- Opcionális bemelegítés a kezdőrúgás előtt, saját körrel.
+- Csapatszínek, sötét téma, Nagy idő elrendezés és pontos idő.
+- Egyszerűsített, mindig bekapcsolt kijelző AMOLED órákon.
+- A kezdés előtti képernyőn a BACK visszavisz a beállítási kérdésekhez.
+- Új órák: fēnix 9 sorozat, Enduro 4, Forerunner 70 és 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

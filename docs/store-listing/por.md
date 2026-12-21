@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 O painel definitivo para suas peladas e jogos de futebol de 5: placar, tempo de jogo, cronômetro do goleiro e ferramentas de arbitragem, salvos como atividade de Futebol.
 
 RECURSOS
@@ -41,3 +43,22 @@ SUPORTE
 Para relatar erros e assinar a newsletter de atualizações, visite: https://linktr.ee/erdou42
 
 Guia de uso completo (em inglês): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Cronômetro da partida: dois tempos com intervalo, ou um período único, com alertas por vibração. Segure START para parar o cronômetro sem parar a gravação.
+- Várias partidas em uma atividade: comece uma nova partida pelo menu de pausa (Partidas) e guarde todos os placares.
+- Modo Quem ganha fica de 3 a 6 times, com a fila e as vitórias de cada time.
+- Ferramentas de arbitragem: exclusões temporárias, contador de faltas por período e limite de gols.
+- Desfazer agora vale também para exclusões, faltas e reinícios do goleiro: repita o mesmo gesto em até 3 s.
+- Cronômetro do goleiro: aviso antes do fim e reinício automático quando seu time leva gol.
+- As configurações do cronômetro do goleiro foram para o menu de pausa (Configurações): segurar BACK não as abre mais.
+- O minuto de cada gol (Gols) e um resumo da partida antes de salvar.
+- Placar final salvo no Garmin Connect, com uma volta por partida (uma por tempo, quando há dois tempos).
+- Aquecimento opcional antes do pontapé inicial, em sua própria volta.
+- Cores dos times, tema escuro, disposição com tempo grande e hora do dia.
+- Tela sempre ativa reduzida nos relógios AMOLED.
+- BACK na tela de pré-início volta às perguntas de configuração.
+- Novos relógios: série fēnix 9, Enduro 4, Forerunner 70 e 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

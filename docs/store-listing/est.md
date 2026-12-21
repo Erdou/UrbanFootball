@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Parim armatuurlaud sinu vabaaja- ja 5 vs 5 mängudeks: skoor, mänguaeg, väravavahi taimer ja kohtuniku tööriistad, salvestatuna jalgpallitegevusena.
 
 FUNKTSIOONID
@@ -41,3 +43,22 @@ TUGI
 Veateadete saatmiseks ja uudiskirjaga liitumiseks külasta: https://linktr.ee/erdou42
 
 Täielik kasutusjuhend (inglise keeles): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Mängu taimer: kaks poolaega ja vaheaeg või üks periood, vibratsioonihoiatustega. Hoia START all, et kell peatada, salvestamine jätkub.
+- Mitu mängu ühes tegevuses: alusta pausimenüüst (Mängud) uut mängu ja iga mängu skoor jääb alles.
+- Režiim Võitja jääb 3–6 meeskonnale, koos järjekorra ja iga meeskonna võitudega.
+- Kohtuniku tööriistad: ajutised eemaldamised, vigade loendur perioodi kaupa ja väravate piir.
+- Tühistamine töötab nüüd ka eemaldamiste, vigade ja väravavahi taimeri lähtestamiste puhul: korda sama vajutust 3 s jooksul.
+- Väravavahi taimer: eelhoiatus ja automaatne lähtestamine, kui su meeskond värava sisse laseb.
+- Väravavahi taimeri seaded on nüüd pausimenüüs (Seaded): BACK-nupu allhoidmine neid enam ei ava.
+- Iga värava minut (Väravad) ja mängu kokkuvõte enne salvestamist.
+- Lõpptulemus salvestatakse Garmin Connecti ja iga mäng on eraldi ring (poolaegadega üks ring poolaja kohta).
+- Valikuline soojendus enne avalööki, eraldi ringina.
+- Meeskondade värvid, tume teema, suure aja paigutus ja kellaaeg.
+- Lihtsustatud alati sees ekraan AMOLED-kelladele.
+- BACK stardiekraanil viib tagasi seadistamise küsimuste juurde.
+- Uued kellad: fēnix 9 seeria, Enduro 4, Forerunner 70 ja 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

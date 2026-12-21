@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 El panel definitivo para tus pachangas y partidos de fútbol 5: marcador, tiempo de juego, temporizador de portero y herramientas de árbitro, guardado como actividad de Fútbol.
 
 CARACTERÍSTICAS
@@ -41,3 +43,22 @@ SOPORTE
 Para reportar errores y suscribirte al boletín de actualizaciones, visita: https://linktr.ee/erdou42
 
 Guía de uso completa (en inglés): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Temporizador de partido: dos partes con descanso, o un solo periodo, con avisos por vibración. Mantén START para parar el cronómetro sin detener la grabación.
+- Varios partidos en una actividad: empieza un nuevo partido desde el menú de pausa (Partidos) y conserva todos los marcadores.
+- Modo El ganador se queda de 3 a 6 equipos, con la cola y las victorias de cada equipo.
+- Herramientas de árbitro: exclusiones temporales, contador de faltas por periodo y límite de goles.
+- Deshacer ahora también funciona con exclusiones, faltas y reinicios del portero: repite el mismo gesto en 3 s.
+- Temporizador de portero: aviso previo y reinicio automático cuando tu equipo encaja un gol.
+- Los ajustes del temporizador de portero pasan al menú de pausa (Ajustes): mantener BACK ya no los abre.
+- El minuto de cada gol (Goles) y un resumen del partido antes de guardar.
+- Resultado final guardado en Garmin Connect, con una vuelta por partido (una por parte si se juega a dos partes).
+- Calentamiento opcional antes del saque inicial, en su propia vuelta.
+- Colores de equipo, tema oscuro, diseño con tiempo grande y hora del día.
+- Pantalla siempre activa reducida para relojes AMOLED.
+- BACK en la pantalla previa al inicio vuelve a las preguntas de configuración.
+- Nuevos relojes: serie fēnix 9, Enduro 4, Forerunner 70 y 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

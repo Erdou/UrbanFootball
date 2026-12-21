@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Het ultieme dashboard voor je potjes en 5-tegen-5-wedstrijden: score, speeltijd, keepertimer en scheidsrechterstools, opgeslagen als voetbalactiviteit.
 
 FUNCTIES
@@ -41,3 +43,22 @@ SUPPORT
 Voor bugrapporten en om je te abonneren op de nieuwsbrief voor updates, bezoek: https://linktr.ee/erdou42
 
 Volledige handleiding (in het Engels): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Wedstrijdtimer: twee helften met rust, of één periode, met trilalarmen. Houd START ingedrukt om de klok stil te zetten terwijl de opname doorloopt.
+- Meerdere wedstrijden in één activiteit: start een nieuwe wedstrijd vanuit het pauzemenu (Wedstrijden) en bewaar elke score.
+- Modus Winnaar blijft voor 3 tot 6 teams, met de wachtrij en de overwinningen van elk team.
+- Scheidsrechterstools: tijdstraffen, een foutenteller per periode en een doelpuntenlimiet.
+- Ongedaan maken werkt nu ook voor tijdstraffen, fouten en keeperresets: herhaal dezelfde actie binnen 3 s.
+- Keepertimer: vroege waarschuwing en automatische reset als je team een tegendoelpunt krijgt.
+- De instellingen van de keepertimer staan nu in het pauzemenu (Instellingen): BACK ingedrukt houden opent ze niet meer.
+- De minuut van elk doelpunt (Doelpunten) en een wedstrijdsamenvatting vóór het opslaan.
+- Eindstand opgeslagen in Garmin Connect, met één ronde per wedstrijd (één per helft bij twee helften).
+- Optionele warming-up vóór de aftrap, als eigen ronde.
+- Teamkleuren, donker thema, indeling met grote tijd en tijd van de dag.
+- Beperkt always-on-scherm voor AMOLED-horloges.
+- BACK op het startscherm gaat terug naar de vragen van de voorbereiding.
+- Nieuwe horloges: fēnix 9-serie, Enduro 4, Forerunner 70 en 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

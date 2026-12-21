@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Panoul suprem pentru meciurile tale amicale și partidele de minifotbal: scor, timp de joc, cronometru pentru portar și instrumente de arbitraj, salvate ca activitate Fotbal.
 
 CARACTERISTICI
@@ -41,3 +43,22 @@ ASISTENȚĂ
 Pentru raportarea erorilor și abonarea la newsletter pentru actualizări, vizitează: https://linktr.ee/erdou42
 
 Ghid complet de utilizare (în engleză): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Cronometru meci: două reprize cu pauză sau o singură perioadă, cu alerte prin vibrație. Ține apăsat START pentru a opri cronometrul fără a opri înregistrarea.
+- Mai multe meciuri într-o activitate: începe un meci nou din meniul de pauză (Meciuri) și păstrează toate scorurile.
+- Modul Câștigătorul rămâne pentru 3–6 echipe, cu coada de așteptare și victoriile fiecărei echipe.
+- Instrumente de arbitraj: eliminări temporare, contor de faulturi pe repriză și limită de goluri.
+- Anularea funcționează acum și pentru eliminări, faulturi și resetări ale portarului: repetă aceeași apăsare în 3 s.
+- Cronometru portar: avertizare înainte de final și resetare automată când echipa ta primește gol.
+- Setările cronometrului portarului s-au mutat în meniul de pauză (Setări): apăsarea lungă pe BACK nu le mai deschide.
+- Minutul fiecărui gol (Goluri) și un rezumat al meciului înainte de salvare.
+- Scorul final salvat în Garmin Connect, cu un tur pentru fiecare meci (câte unul pe repriză, dacă sunt două reprize).
+- Încălzire opțională înainte de lovitura de începere, într-un tur separat.
+- Culori de echipă, temă întunecată, aspect cu timp mare și ora curentă.
+- Ecran mereu activ redus pentru ceasurile AMOLED.
+- BACK pe ecranul dinainte de start te întoarce la întrebările de configurare.
+- Ceasuri noi: seria fēnix 9, Enduro 4, Forerunner 70 și 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

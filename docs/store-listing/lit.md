@@ -1,3 +1,5 @@
+===== DESCRIPTION =====
+
 Geriausias skydelis jūsų kiemo futbolui ir 5 prieš 5 rungtynėms: rezultatas, žaidimo laikas, vartininko laikmatis ir teisėjo įrankiai, išsaugomi kaip futbolo veikla.
 
 FUNKCIJOS
@@ -41,3 +43,22 @@ PAGALBA
 Norėdami pranešti apie klaidas ir užsiprenumeruoti naujienlaiškį, apsilankykite: https://linktr.ee/erdou42
 
 Išsamus naudojimo vadovas (anglų kalba): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+vX.Y.Z
+
+- Rungtynių laikmatis: du kėliniai su pertrauka arba vienas periodas, su vibracijos signalais. Laikykite START, kad sustabdytumėte laikrodį, o įrašymas tęsiasi.
+- Kelios rungtynės vienoje veikloje: pradėkite naujas rungtynes iš pauzės meniu (Rungtynės), o kiekvienų rungtynių rezultatas išlieka.
+- Režimas Laimėtojas lieka 3–6 komandoms, su eile ir kiekvienos komandos pergalėmis.
+- Teisėjo įrankiai: laikini pašalinimai, pražangų skaitiklis kiekvienam periodui ir įvarčių riba.
+- Atšaukimas dabar veikia ir pašalinimams, pražangoms bei vartininko laikmačio atstatymams: pakartokite tą patį veiksmą per 3 s.
+- Vartininko laikmatis: išankstinis įspėjimas ir automatinis atstatymas, kai jūsų komanda praleidžia įvartį.
+- Vartininko laikmačio nustatymai dabar yra pauzės meniu (Nustatymai): laikant BACK jie nebeatsidaro.
+- Kiekvieno įvarčio minutė (Įvarčiai) ir rungtynių suvestinė prieš išsaugant.
+- Galutinis rezultatas išsaugomas Garmin Connect, o kiekvienos rungtynės yra atskiras ratas (po vieną kėliniui, jei jų du).
+- Pasirinktinis apšilimas prieš pradinį smūgį, kaip atskiras ratas.
+- Komandų spalvos, tamsi tema, didelio laiko išdėstymas ir paros laikas.
+- Supaprastintas visada įjungtas ekranas AMOLED laikrodžiams.
+- BACK pradžios ekrane grąžina prie paruošimo klausimų.
+- Nauji laikrodžiai: fēnix 9 serija, Enduro 4, Forerunner 70 ir 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).
