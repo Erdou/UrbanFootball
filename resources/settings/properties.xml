@@ -3,6 +3,8 @@
     <property id="showTimeOfDay" type="boolean">false</property>
     <property id="enableExclusions" type="boolean">false</property>
     <property id="exclusionDurationMinutes" type="number">2</property>
+    <property id="enableFoulCounter" type="boolean">false</property>
+    <property id="foulLimit" type="number">5</property>
     <property id="goaliePreAlertSeconds" type="number">0</property>
     <property id="matchTheme" type="number">0</property>
     <property id="matchLayout" type="number">0</property>

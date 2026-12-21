@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Noraidīšanas ilgums (min)</string>
     <string id="exclusionPickerLabel">Noraidīšana</string>
     <string id="exclusionScoreAdjustHint">Noraidīšana: START</string>
+    <string id="settingEnableFoulsTitle">Pārkāpumu skaitītājs</string>
+    <string id="settingFoulLimitTitle">Pārkāpumu limits periodā</string>
+    <string id="foulsSettingsLabel">Pārkāpumi</string>
+    <string id="foulLimitSettingsValue">Limits: $1$</string>
+    <string id="foulAddPickerLabel">Pārkāpums +1</string>
+    <string id="foulRemovePickerLabel">Pārkāpums -1</string>
+    <string id="foulScoreAdjustHint">Pārkāpums: START</string>
+    <string id="fitFoulsLeftLabel">Kreisās komandas pārkāpumi</string>
+    <string id="fitFoulsRightLabel">Labās komandas pārkāpumi</string>
     <string id="matchListTitle">Spēles</string>
     <string id="newMatchConfirmTitle">Jauna spēle?</string>
     <string id="matchSummaryMatchFormat">%1$s. spēle</string>

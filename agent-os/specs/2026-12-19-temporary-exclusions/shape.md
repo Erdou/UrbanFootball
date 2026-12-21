@@ -20,6 +20,9 @@ several at once, distinct vibration when each one ends. Optional and invisible b
   the app gets the key (a ~0.5 s press reaches the app as a short press, ~1 s opens music). The
   simulator does not reproduce this firmware hot key, and the SDK guidelines only document the
   LIGHT and UP holds on 5-button watches.
+- **Shared with the foul counter (2026-12-20):** the picker is the referee picker. With the foul
+  counter on it opens on `Foul +1` and START moves on to the exclusion (see
+  `2026-12-20-foul-counter`); with exclusions alone it is unchanged (START closes it).
 - **Touch:** holding the screen opens the same picker, then a tap on a half picks the team.
   This is the only path on two-button watches; it is disabled with the touchscreen setting.
 - **Limit:** 2 running exclusions per team (a five-a-side team keeps three players; two

@@ -600,6 +600,8 @@ class UrbanFootballMatchSummaryRenderer {
             null,
             false,
             // No large time: the summary keeps the score layout whatever the match screen layout.
+            null,
+            // No foul marks: the summary shows the score and the time played.
             null
         );
     }

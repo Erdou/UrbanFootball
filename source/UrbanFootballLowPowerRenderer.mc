@@ -1,3 +1,4 @@
+import Toybox.Lang;
 using Toybox.Graphics;
 using Toybox.Math;
 
@@ -37,6 +38,12 @@ class UrbanFootballLowPowerRenderer {
     const SHIFT_MAX = 4;
     // Timer layout: room kept between the score row and the screen edge, on top of the shift.
     const TIMER_EDGE_MARGIN = 2;
+
+    // Share of the score font ascent covered by the digits (see UrbanFootballMainScreenRenderer).
+    const FOUL_DIGIT_PERCENT_FIXED = 67;
+    const FOUL_DIGIT_PERCENT_SCALED = 80;
+
+    var _foulRenderer = null;
 
     function initialize() {
     }
@@ -88,6 +95,7 @@ class UrbanFootballLowPowerRenderer {
     // bigTimeText selects the timer layout: gameTimeText is then the clock label, drawn small
     // above the time, and the time takes the score font; null keeps the score layout. During a
     // stoppage only the label turns red there; the time stays gray.
+    // foulMarks: null, or the foul counter's [left count, right count, limit, ...] (see the match screen).
     function drawScreen(
         dc,
         width,
@@ -105,7 +113,8 @@ class UrbanFootballLowPowerRenderer {
         goalieTimerOvertime,
         clockText,
         gameTimeStopped,
-        bigTimeText
+        bigTimeText,
+        foulMarks
     ) as Void {
         dc.setColor(BG_COLOR, BG_COLOR);
         dc.clear();
@@ -181,6 +190,11 @@ class UrbanFootballLowPowerRenderer {
                 separatorWidth,
                 SCORE_SEPARATOR_HEIGHT
             );
+            if (foulMarks != null) {
+                drawFoulIndicators(dc, width, height, centerX, y, scoreOffset, scoreFont, scoreA, scoreB, foulMarks);
+                // The pips leave their own (possibly red) color on the dc; the lines below are gray.
+                dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
+            }
         } else if (titleText != null) {
             UrbanFootballLayout.drawFittedText(dc, centerX, y, TITLE_FONT, titleText, width, height);
         }
@@ -236,5 +250,31 @@ class UrbanFootballLowPowerRenderer {
             dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
             UrbanFootballLayout.drawFittedText(dc, centerX, y, CLOCK_FONT, clockText, width, height);
         }
+    }
+
+    // Foul pips outside each score: the space between the scores belongs to the dash. Gray like the
+    // rest of this screen, red at the limit; no undo mark (the screen is bright while buttons are pressed).
+    // scoreFont: the score row's font (smaller in the timer layout).
+    function drawFoulIndicators(dc, width, height, centerX, scoreY, scoreOffset, scoreFont, scoreA, scoreB, foulMarks as Array) as Void {
+        if (_foulRenderer == null) {
+            _foulRenderer = new UrbanFootballFoulRenderer();
+        }
+        var ascent = Graphics.getFontAscent(scoreFont);
+        var baseline = scoreY + ascent;
+        var digitPercent = UrbanFootballLayout.isScaled(height) ? FOUL_DIGIT_PERCENT_SCALED : FOUL_DIGIT_PERCENT_FIXED;
+        var bandTop = baseline - (ascent * digitPercent / 100);
+        var areaWidth = _foulRenderer.getPreferredWidth(width, height);
+        var leftScoreStart = centerX - scoreOffset - (dc.getTextWidthInPixels(scoreA.toString(), scoreFont) / 2);
+        var rightScoreEnd = centerX + scoreOffset + (dc.getTextWidthInPixels(scoreB.toString(), scoreFont) / 2);
+        var colors = [TEXT_COLOR, TEXT_COLOR, ALERT_COLOR, TEXT_COLOR, null];
+        var margin = _foulRenderer.getSideMargin(width, height);
+        _foulRenderer.drawIndicator(
+            dc, width, height, leftScoreStart - areaWidth, leftScoreStart, margin, false, bandTop, baseline,
+            foulMarks[0], foulMarks[2], false, colors, null
+        );
+        _foulRenderer.drawIndicator(
+            dc, width, height, rightScoreEnd, rightScoreEnd + areaWidth, margin, true, bandTop, baseline,
+            foulMarks[1], foulMarks[2], false, colors, null
+        );
     }
 }

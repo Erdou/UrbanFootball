@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Durée d’exclusion (min)</string>
     <string id="exclusionPickerLabel">Exclusion</string>
     <string id="exclusionScoreAdjustHint">Exclusion : START</string>
+    <string id="settingEnableFoulsTitle">Compteur de fautes</string>
+    <string id="settingFoulLimitTitle">Seuil de fautes par période</string>
+    <string id="foulsSettingsLabel">Fautes</string>
+    <string id="foulLimitSettingsValue">Seuil : $1$</string>
+    <string id="foulAddPickerLabel">Faute +1</string>
+    <string id="foulRemovePickerLabel">Faute -1</string>
+    <string id="foulScoreAdjustHint">Faute : START</string>
+    <string id="fitFoulsLeftLabel">Fautes de l’équipe de gauche</string>
+    <string id="fitFoulsRightLabel">Fautes de l’équipe de droite</string>
     <string id="matchListTitle">Matchs</string>
     <string id="newMatchConfirmTitle">Nouveau match ?</string>
     <string id="matchSummaryMatchFormat">Match %1$s</string>

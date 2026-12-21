@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Udvisningens længde (min)</string>
     <string id="exclusionPickerLabel">Udvisning</string>
     <string id="exclusionScoreAdjustHint">Udvisning: START</string>
+    <string id="settingEnableFoulsTitle">Tæller for forseelser</string>
+    <string id="settingFoulLimitTitle">Grænse for forseelser pr. periode</string>
+    <string id="foulsSettingsLabel">Forseelser</string>
+    <string id="foulLimitSettingsValue">Grænse: $1$</string>
+    <string id="foulAddPickerLabel">Forseelse +1</string>
+    <string id="foulRemovePickerLabel">Forseelse -1</string>
+    <string id="foulScoreAdjustHint">Forseelse: START</string>
+    <string id="fitFoulsLeftLabel">Venstre holds forseelser</string>
+    <string id="fitFoulsRightLabel">Højre holds forseelser</string>
     <string id="matchListTitle">Kampe</string>
     <string id="newMatchConfirmTitle">Ny kamp?</string>
     <string id="matchSummaryMatchFormat">Kamp %1$s</string>

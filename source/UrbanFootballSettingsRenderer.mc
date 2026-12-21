@@ -3,9 +3,9 @@ using Toybox.Graphics;
 using Toybox.WatchUi;
 
 // Draws the screens behind the pause menu's Settings row: the Settings menu itself (team colors,
-// goalie timer, match screen layout and goal limit, with their current values), the two sides with
-// their color ("Colors"), and the list of colors to pick from for one side. Holds no state: the views own the selection and keep the rows
-// drawn last for taps.
+// goalie timer, match screen layout, goal limit and foul counter, with their current values), the two
+// sides with their color ("Colors"), and the list of colors to pick from for one side. Holds no state:
+// the views own the selection and keep the rows drawn last for taps.
 //
 // Like the other pause screens these are always dark. Swatches use the team fills of
 // UrbanFootballMatchPalette (dark theme edges, so Black and Blue get a light gray ring). In the AMOLED
@@ -288,13 +288,29 @@ class UrbanFootballSettingsRenderer {
         ]);
     }
 
+    // Whistle glyph (18 px reference) for the foul counter, seen from the side: round body with a hole in
+    // holeColor (the background), mouthpiece to the right.
+    function drawWhistleIcon(dc, x, y, size, holeColor) as Void {
+        var u = size / 18.0;
+        var bodyX = x - (3 * u).toNumber();
+        dc.fillCircle(bodyX, y, (6 * u).toNumber());
+        dc.fillRectangle(bodyX, y - (6 * u).toNumber(), (12 * u).toNumber(), (5 * u).toNumber());
+        var holeRadius = (2 * u).toNumber();
+        if (holeRadius < 1) {
+            holeRadius = 1;
+        }
+        dc.setColor(holeColor, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(bodyX, y, holeRadius);
+    }
+
     // Point (px, py) of an 18-unit icon grid centred on (x, y).
     function iconPoint(x, y, unit, px, py) {
         return [x + (px * unit).toNumber(), y + (py * unit).toNumber()];
     }
 
     // Settings menu: "Colors" (the two team colors as small swatches under it), "Goalie timer" (its
-    // duration, or No), "Layout" (Large score or Large timer) and "Goal limit" (its number, or No).
+    // duration, or No), "Layout" (Large score or Large timer), "Goal limit" (its number, or No) and
+    // "Fouls" (the foul limit, or No).
     // Rows are drawn like the Colors screen rows, label first; values[i] is the text under row i
     // (unused for Colors). When not every row fits, the rows around the selection are shown, as in the
     // pause menu, with its arrow under the last one while more rows follow.
@@ -345,8 +361,10 @@ class UrbanFootballSettingsRenderer {
                 drawStopwatchIcon(dc, iconX, iconY, iconSize);
             } else if (row == 2) {
                 drawLayoutIcon(dc, iconX, iconY, iconSize);
-            } else {
+            } else if (row == 3) {
                 drawBallIcon(dc, iconX, iconY, iconSize);
+            } else {
+                drawWhistleIcon(dc, iconX, iconY, iconSize, Graphics.COLOR_BLACK);
             }
 
             var labelSlotHeight = rowHeight - valueHeight;

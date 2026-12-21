@@ -43,6 +43,15 @@
     <string id="settingExclusionDurationTitle">Exclusion duration (min)</string>
     <string id="exclusionPickerLabel">Exclusion</string>
     <string id="exclusionScoreAdjustHint">Exclusion: START</string>
+    <string id="settingEnableFoulsTitle">Foul counter</string>
+    <string id="settingFoulLimitTitle">Foul limit per period</string>
+    <string id="foulsSettingsLabel">Fouls</string>
+    <string id="foulLimitSettingsValue">Limit: $1$</string>
+    <string id="foulAddPickerLabel">Foul +1</string>
+    <string id="foulRemovePickerLabel">Foul -1</string>
+    <string id="foulScoreAdjustHint">Foul: START</string>
+    <string id="fitFoulsLeftLabel">Left team fouls</string>
+    <string id="fitFoulsRightLabel">Right team fouls</string>
     <string id="matchListTitle">Matches</string>
     <string id="newMatchConfirmTitle">New match?</string>
     <string id="matchSummaryMatchFormat">Match %1$s</string>

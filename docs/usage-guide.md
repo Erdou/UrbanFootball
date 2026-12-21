@@ -95,7 +95,7 @@ Give each team a color to see at a glance which team plays on which side: on the
 4. Back on the **Colors** screen, the right side is selected, so setting both teams reads left then right. Press **BACK** (or swipe right) to return to the **Settings** menu, and **BACK** again for the pause menu.
 
 - **BACK** in the list of colors keeps the team's color as it was.
-- The **Settings** menu has four rows: **Colors**, **Goalie timer**, **Layout** and **Goal limit**. When they do not all fit (smaller round screens), it shows three at a time and scrolls as you move, with a small arrow under the last row while more rows follow, as in the pause menu; tapping the arrow scrolls without opening anything.
+- The **Settings** menu has five rows: **Colors**, **Goalie timer**, **Layout**, **Goal limit** and **Fouls**. When they do not all fit (smaller round screens), it shows three at a time and scrolls as you move, with a small arrow under the last row while more rows follow, as in the pause menu; tapping the arrow scrolls without opening anything.
 - The new colors show on the match screen as soon as you resume, in the light or dark theme.
 - **Left** and **Right** are the sides of the match screen: the color belongs to the team playing on that side.
 - On watches without UP/DOWN buttons (Venu, vívoactive, Approach S70/S72…), tap the side, then tap the color, or swipe to it and press the top button.
@@ -109,6 +109,7 @@ On watches with an AMOLED screen (for example Forerunner 965, 265 and 165, epix,
 - the score (or the app name before kickoff), the game time and the goalie timer, in dim grey; with the [match timer](#match-timer) on, its line (period, break or full time, with the time left) replaces the game time, before kickoff too, and turns red while the [clock is stopped](#stopping-the-clock); with the **Large timer** layout, that time is drawn large under a small label and the score is smaller (while the clock is stopped, only the small label turns red);
 - the goalie timer turns red in overtime;
 - running temporary exclusions, as small red countdowns under each team's score (the exclusion picker is not shown);
+- with the [foul counter](#foul-counter) on, each team's foul lamps, in grey on the outer side of its score (red at the limit, the count in red past it);
 - the time of day, if **Show time of day** is enabled.
 
 This reduced screen is the same whatever the **Match screen theme**: even with **Light**, it never uses the white background. The whole layout moves by a few pixels every minute so that no pixel stays lit in the same place. As soon as the watch brings the screen back to full brightness, the full match screen returns in the theme you chose. Nothing changes on watches with a MIP screen (for example fēnix 7 or Forerunner 955).
@@ -141,6 +142,7 @@ With the [match timer](#match-timer) on, its countdown starts at this kick-off, 
 | Change goalie timer settings | Pause menu → **Settings** → **Goalie timer** (the new duration applies from kick-off) |
 | Team colors | Pause menu → **Settings** → **Colors** (they show from kick-off) |
 | Large score or large timer | Pause menu → **Settings** → **Layout** (applies as soon as you resume) |
+| Foul counter | Pause menu → **Settings** → **Fouls** (fouls are counted from kick-off) |
 | Matches (pause menu) | Shows match 1 at 0 – 0; a new match can only be started after kick-off |
 
 Only a short BACK press made on the **Warm-up** screen itself kicks off. Holding BACK does not, and neither does coming back to the warm-up with BACK from the pause menu or its settings.
@@ -182,23 +184,24 @@ There are two ways to change the score — **buttons** or **screen taps**. Both 
 
 ### Undo
 
-A goal, an exclusion and a goalie timer reset can each be undone for **3 seconds**: repeat the same press. What can still be undone is shown in gray.
+A goal, an exclusion, a foul and a goalie timer reset can each be undone for **3 seconds**: repeat the same press. What can still be undone is shown in gray.
 
 | Just done | In gray for 3 seconds | To undo it |
 |---|---|---|
 | Goal | That team's score | Press the same button (**UP** or **DOWN**) again, or tap the same half |
 | [Exclusion](#temporary-exclusions) | Its countdown | Press that team's button (**UP** or **DOWN**) again, or tap that team's half |
+| [Foul](#foul-counter) | Its lamp (the count, past the limit) | Press that team's button (**UP** or **DOWN**) again, or tap that team's half |
 | [Goalie timer](#goalie-timer) reset | The **Goalie** line | Short-press **BACK** again, tap the bottom of the screen again, or swipe right |
 
 - Undoing gives one short vibration.
 - An undone exclusion disappears and frees its place among the team's 2.
 - An undone goalie reset puts the countdown back as if the reset had not happened: it goes on from where it was, with the seconds since the reset, overtime and its vibration included. The early warning is neither repeated nor lost.
-- Only the latest goal or exclusion can be undone: a new goal or exclusion takes its place. After an exclusion, the other team's button scores as usual.
+- Only the latest goal, exclusion or foul can be undone: a new one takes its place. After an exclusion or a foul, the other team's button scores as usual, and that goal makes the exclusion or foul final.
 - The goalie reset has its own 3 seconds: after a goal followed by a reset, both can still be undone.
-- Pausing, opening Score Adjust Mode or the exclusion picker, and starting a new match end every undo window.
+- Pausing, opening Score Adjust Mode or the referee picker, and starting a new match end every undo window.
 - With the match timer, the half-time break, a [clock stoppage](#stopping-the-clock) and full time change nothing: a reset or an exclusion made there is undone the same way, and the goalie timer and exclusion countdowns stay stopped until play resumes. Stopping or restarting the clock does not end an undo window either. A reset undone just after the half-time whistle or the kick-off of the second half gives back exactly the goalie time of the replaced countdown.
 - Starting a new match cannot be undone (its confirmation screen is there for that), and neither can the kick-off after the warm-up.
-- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no gray: the countdown and the **Goalie** line stay as they are, and the vibration is the only cue. Undoing works the same.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no gray: the countdown, the foul lamp and the **Goalie** line stay as they are, and the vibration is the only cue. Undoing works the same.
 
 ### Score Adjust Mode
 
@@ -232,6 +235,79 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 - While the picker is open, **START does not pause**; press it again once the picker is closed.
 - Holding DOWN is not used: on fenix, epix and Forerunner watches it opens the watch's own music controls.
 - Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10): hold the bottom button (Score Adjust Mode, where available), press the top button, then tap the team's half; or hold the screen, then tap. Exclusions are not available there when the touchscreen is disabled.
+- With the [foul counter](#foul-counter) also on, the picker opens on a foul: press **START** once to move on to the exclusion (the game line then shows `Exclusion 2:00`), then **UP** or **DOWN**. The reminder in Score Adjust Mode reads `Foul: START` instead, and START in the picker shows the next action instead of closing it (**BACK** or 5 seconds still close it).
+
+---
+
+## Foul Counter
+
+Optional referee tool to count each team's accumulated fouls, as on a futsal scoreboard. Turn it on from the watch's pause menu (**Settings** → **Fouls**, see [below](#turning-the-counter-on-from-the-watch)), or enable **Foul counter** in Urban Football's app settings in Connect IQ and set **Foul limit per period** (1–10, default 5, the futsal value). Both places share the same settings. It is **off by default**; while off, the app behaves and looks exactly as before.
+
+| Action | How |
+|---|---|
+| Count a foul for the **left** team | **Hold UP** (Score Adjust Mode), press **START**, then **UP**; or **hold the screen**, then tap the **left half** |
+| Count a foul for the **right** team | The same, then **DOWN**, or tap the **right half** |
+| Take back a foul counted by mistake | Within 3 seconds: press the same team's button again (or tap the same half) |
+| Take a foul back later | Open the picker, press **START** until the game line shows `Foul -1`, then **UP** or **DOWN** |
+| Close the picker | **BACK**, or wait 5 seconds |
+
+Count the foul for the team that **committed** it.
+
+### Turning the Counter On from the Watch
+
+1. Pause the activity (**START**), select **Settings** (the last row of the pause menu) and press **START**.
+2. Select **Fouls**, the last row (one **UP** press from **Colors**): it shows the current limit (`Limit: 5`), or **No**. Press **START**, or tap it.
+3. Answer **Yes** or **No**. After **Yes**, set the limit with **UP**/**DOWN** (or tap **+** / **−**), 1 to 10, and press **START**, or tap the value or the check mark.
+
+- The counter works as soon as you resume, and the choice is saved at once to the same settings as Garmin Connect, so it is kept for the next sessions.
+- **No** turns the counter off; the counts are kept and show again if you turn it back on during the activity.
+- **BACK** goes back one screen and changes nothing; the **Settings** menu comes back on **Fouls**.
+- Turned on from the pause menu, during an activity, the counter works on the watch at once, but that activity records no foul field in Garmin Connect (see [In Garmin Connect](#in-garmin-connect)): fouls are recorded from the next activity on.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no **Settings** menu (their **Settings** row opens the goalie timer directly): turn the counter on in Garmin Connect there.
+
+### The Referee Picker
+
+Holding UP then pressing START opens the referee picker on `Foul +1`: both scores turn orange and **UP** / **DOWN** (or a tap on a half) count a foul for that team, then the picker closes. **START** moves on to the next action, in this order:
+
+1. `Foul +1` — count a foul.
+2. `Exclusion 2:00` — start a temporary exclusion, when [temporary exclusions](#temporary-exclusions) are enabled.
+3. `Foul -1` — take a foul back, when a team has a foul in this period. Only the teams that have one are highlighted.
+
+Then back to `Foul +1`. With only one action available, START closes the picker. START never pauses while the picker is open.
+
+In Score Adjust Mode, the game line shows the reminder `Foul: START`.
+
+### On the Screen
+
+Each team's fouls show as small lamps between its score and the ball, one lamp per foul up to the limit, filling from the bottom (with a limit above 5, in two columns, the one next to the score first):
+
+- an outlined lamp for each foul still allowed, a filled lamp for each foul committed;
+- at the limit, every lamp turns **red** (monochrome Instinct watches show filled squares instead);
+- past the limit, the number of fouls is shown in red instead of the lamps (`6`, `7`…);
+- for 3 seconds after a foul, its lamp is gray: pressing the same team's button again takes it back.
+
+With [team colors](#team-colors), a colored team's lamps sit between its colored area and the ball, on the screen background, so the red and gray lamps always stand out. On Instinct watches, the right team's lamps move down below the round window in the top right corner when it would hide them.
+
+### Vibrations
+
+| Moment | Vibration |
+|---|---|
+| Foul counted | One short buzz |
+| Foul that reaches the limit, and **every foul after it** | One long buzz then two short ones |
+| Foul taken back | One short light buzz (undo) or one firm buzz (`Foul -1`) |
+
+In futsal, every foul from the limit on gives a direct free kick from the second penalty mark: the vibration reminds you of it each time. Goalie overtime pulses, match alerts and exclusion end alerts wait until it is over.
+
+### Periods and Matches
+
+- With the [match timer](#match-timer) and **Half-time: Yes**, fouls start again from zero when the second half kicks off. During the half-time break, the first half's fouls stay on screen; a foul counted during the break, or after full time, counts for the half that just ended.
+- Without half-time, or without the match timer, fouls add up over the whole match.
+- Starting a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)) starts from zero; saving or discarding the activity clears them. Fouls cannot be counted before kick-off or during the warm-up.
+- There is no manual reset.
+
+### In Garmin Connect
+
+When the foul counter is on as the recording starts, the activity also records **Left team fouls** and **Right team fouls**: in the activity summary, the fouls of the whole activity; in the **Laps** tab, the fouls counted during each lap (one lap per match, see [What Garmin Connect Shows](#what-garmin-connect-shows)). Turned on later in the activity, the counter works on the watch but nothing is recorded for it; turned off during a match, the counts stay and show again when it is turned back on.
 
 ---
 
@@ -362,7 +438,7 @@ A common rule when teams rotate: the match stops as soon as one team has scored 
 ### Setting the Goal Limit on the Watch
 
 1. Pause the activity (**START**), select **Settings** (the last row of the pause menu) and press **START**.
-2. Select **Goal limit**, the last row (three **DOWN** presses, or one **UP** press from **Colors**): it shows the current limit, or **No**. Press **START**, or tap it.
+2. Select **Goal limit**, the fourth row (three **DOWN** presses, or two **UP** presses from **Colors**): it shows the current limit, or **No**. Press **START**, or tap it.
 3. Set the number of goals with **UP**/**DOWN** (or tap **+** / **−**): **No**, then 1 to 20. Press **START**, or tap the value or the check mark, to confirm.
 
 - **BACK** leaves the limit unchanged; in both cases the **Settings** menu comes back on **Goal limit**.
@@ -465,11 +541,12 @@ All five physical buttons on the watch:
 | **BACK** on the pre-start screen | Back to the setup questions (**Warm-up?** first) | — |
 | **BACK** during the warm-up | Kick off the match | — |
 | **BACK** in pause menu | Resume activity | — |
-| **START** in Score Adjust Mode (exclusions enabled) | Open exclusion picker | — |
-| **UP / DOWN** in exclusion picker | Exclude left / right team | — |
+| **START** in Score Adjust Mode (exclusions or foul counter enabled) | Open the referee picker | — |
+| **UP / DOWN** in the referee picker | Foul / exclusion / foul taken back for the left / right team, as shown on the game line | — |
+| **START** in the referee picker | Next action (foul, exclusion, foul taken back), or close it when there is only one | — |
 | **UP/DOWN** in goal timeline | Scroll one page | — |
 | **BACK/START** in goal timeline | Back to pause menu | — |
-| **UP/DOWN** in Settings | Move between Colors, Goalie timer, Layout and Goal limit | — |
+| **UP/DOWN** in Settings | Move between Colors, Goalie timer, Layout, Goal limit and Fouls | — |
 | **START** in Settings | Open the selected entry | — |
 | **BACK** in Settings | Back to the pause menu | — |
 | **UP/DOWN** in Colors | Choose the left or right side | — |
@@ -528,6 +605,8 @@ When you save, the score shown on the watch is stored with the activity: **Left 
 After the watch syncs, open the activity in Garmin Connect: both values appear in the activity summary, with the data recorded by Urban Football. A discarded activity records nothing.
 
 If you played several matches (see below), each match is a lap of the activity, with the left and right team score of that match recorded in the lap, and the activity summary shows the goals of all matches added up for each side. The lap scores are in the activity file, but the Garmin Connect mobile app does not show these lap score columns by default (its laps tab lists time, distance and average speed). With the match timer's half-time, each half, the break and the time after the match are laps too (see [Laps per Half](#laps-per-half)).
+
+With the [foul counter](#foul-counter) on when the recording starts, the activity also records **Left team fouls** and **Right team fouls** (activity summary: the whole activity; **Laps**: each lap).
 
 ---
 

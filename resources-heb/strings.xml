@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">משך הרחקה (דק)</string>
     <string id="exclusionPickerLabel">הרחקה</string>
     <string id="exclusionScoreAdjustHint">הרחקה: START</string>
+    <string id="settingEnableFoulsTitle">מונה עבירות</string>
+    <string id="settingFoulLimitTitle">מגבלת עבירות לפרק</string>
+    <string id="foulsSettingsLabel">עבירות</string>
+    <string id="foulLimitSettingsValue">מגבלה: $1$</string>
+    <string id="foulAddPickerLabel">עבירה +1</string>
+    <string id="foulRemovePickerLabel">עבירה -1</string>
+    <string id="foulScoreAdjustHint">עבירה: START</string>
+    <string id="fitFoulsLeftLabel">עבירות הקבוצה השמאלית</string>
+    <string id="fitFoulsRightLabel">עבירות הקבוצה הימנית</string>
     <string id="matchListTitle">משחקים</string>
     <string id="newMatchConfirmTitle">משחק חדש?</string>
     <string id="matchSummaryMatchFormat">משחק %1$s</string>

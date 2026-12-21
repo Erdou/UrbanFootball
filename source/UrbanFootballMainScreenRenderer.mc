@@ -1,6 +1,7 @@
 import Toybox.Lang;
 using Toybox.Graphics;
 using Toybox.Math;
+using Toybox.WatchUi;
 
 // Values stored by the "matchLayout" app setting.
 enum {
@@ -29,6 +30,28 @@ class UrbanFootballMainScreenRenderer {
 
     // Free space kept between the team color panels and the line below the score.
     const TEAM_PANEL_BOTTOM_CLEARANCE = 2;
+    // Share of the score font ascent covered by the digits, up from their baseline (measured on
+    // fenix 7S, fenix 7 Pro and Forerunner 965, see the team-colors standard): foul pips are
+    // centred on the digits.
+    const FOUL_DIGIT_PERCENT_FIXED = 67;
+    const FOUL_DIGIT_PERCENT_SCALED = 80;
+    // Transparent columns on each side of foot-icon-score.png (56 px wide, ball drawn on 6-49).
+    const FOOT_ICON_SIDE_PADDING = 6;
+    // Space a team color panel leaves before the centre icon (ICON_CLEARANCE of the team panel
+    // renderer, which monochrome builds leave out): foul pips of a colored team go in that space.
+    const TEAM_PANEL_ICON_CLEARANCE = 4;
+    // Margin kept from the panel and from the ball when the pips sit between them (little room there;
+    // scaled screens keep the 260 px reference's 2 px).
+    const FOUL_PANEL_SIDE_MARGIN = 1;
+    const FOUL_PANEL_SIDE_MARGIN_SCALED = 2;
+    // Least space between the score digits and a team panel moved out for the foul indicator
+    // (the panel edge is 3 px wide).
+    const FOUL_DIGIT_PANEL_GAP = 5;
+    // Score digits leave about this share of their advance empty on each side (side bearing): text
+    // widths overstate where the visible digits end.
+    const FOUL_DIGIT_BEARING_DIVISOR = 8;
+    // Ring around the subscreen, as a share of its height (1/5).
+    const SUBSCREEN_RING_DIVISOR = 5;
 
     // Timer layout (match clock large, score reduced). Gaps of the 260 px reference between the ink of
     // consecutive lines: digit or capital tops, baselines, and the descent of text lines.
@@ -62,6 +85,9 @@ class UrbanFootballMainScreenRenderer {
 
     var _exclusionRenderer;
     var _teamPanelRenderer;
+    var _foulRenderer;
+    // Subscreen of the watch as [x, y, width, height] (Instinct), [] when there is none; read once.
+    var _hiddenBox = null;
 
     function initialize() {
         _exclusionRenderer = new UrbanFootballExclusionRenderer();
@@ -458,7 +484,8 @@ class UrbanFootballMainScreenRenderer {
         goalieUndoable,
         exclusionUndoMark as Array<Number> or Null,
         clockStopped as Boolean,
-        timerClock as Array<String or Null> or Null
+        timerClock as Array<String or Null> or Null,
+        foulMarks as Array or Null
     ) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
@@ -565,6 +592,18 @@ class UrbanFootballMainScreenRenderer {
             }
         }
 
+        // Edges of the ball icon (or the timer layout's dash) for the foul pips: the bitmap has transparent
+        // sides.
+        var iconPadding = (showIcon && footIcon != null) ? FOOT_ICON_SIDE_PADDING : 0;
+        // Distance from the centre to the inner edge of the team panels: past the icon or dash, and further
+        // out when the foul indicator needs the room between a panel and the ball.
+        var panelInner = (centerGapWidth / 2) + UrbanFootballLayout.scaleX(TEAM_PANEL_ICON_CLEARANCE, width, height);
+        var foulPanelShift = 0;
+        if (foulMarks != null && teamColors != null) {
+            foulPanelShift = getFoulPanelShift(dc, width, height, scoreFont, panelInner, centerGapWidth, iconPadding, scoreXOffset, scoreA, scoreB);
+            panelInner += foulPanelShift;
+        }
+
         // Team colors: [left, right] TEAM_COLOR_* values, or null when neither team has one.
         var leftTeamColor = TEAM_COLOR_NONE;
         var rightTeamColor = TEAM_COLOR_NONE;
@@ -590,7 +629,8 @@ class UrbanFootballMainScreenRenderer {
                 gameTimeY,
                 lineFont,
                 exclusionRows != null,
-                centerGapWidth,
+                // Wider by the foul room on each side (0 without the foul counter or without the need).
+                centerGapWidth + (2 * foulPanelShift),
                 leftTeamColor,
                 rightTeamColor,
                 !(highlightLeftScore || toggleLeftScore),
@@ -650,13 +690,34 @@ class UrbanFootballMainScreenRenderer {
             dc.drawText(centerX, scoreY, Graphics.FONT_LARGE, "-", Graphics.TEXT_JUSTIFY_CENTER);
         }
 
+        if (foulMarks != null) {
+            drawFoulIndicators(
+                dc,
+                width,
+                height,
+                palette,
+                scoreFont,
+                scoreY,
+                scoreXOffset,
+                scoreA,
+                scoreB,
+                centerGapWidth,
+                iconPadding,
+                panelInner,
+                foulMarks,
+                leftTeamColor != TEAM_COLOR_NONE,
+                rightTeamColor != TEAM_COLOR_NONE,
+                timerClock != null
+            );
+        }
+
         dc.setColor(palette.secondaryText, Graphics.COLOR_TRANSPARENT);
         if (timerClock != null) {
             drawTimerClock(dc, width, height, palette, gameTimeY, timeFont, timeY, timerClock[0], timerClock[1], clockStopped);
         } else if (clockStopped) {
             drawStoppedClockLine(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height, palette);
-        } else if (exclusionRows != null && !UrbanFootballLayout.isScaled(height)) {
-            // The exclusion prompt and reminder can be wider than a game time, and fixed layouts never shrink text.
+        } else if ((exclusionRows != null || foulMarks != null) && !UrbanFootballLayout.isScaled(height)) {
+            // The referee picker prompt and reminder can be wider than a game time, and fixed layouts never shrink text.
             _exclusionRenderer.drawFittedLine(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
         } else {
             UrbanFootballLayout.drawFittedText(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
@@ -720,6 +781,125 @@ class UrbanFootballMainScreenRenderer {
             dc.setColor(palette.pausedDot, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(pausedDotX, pausedDotY, statusDotRadius);
         }
+    }
+
+    // Foul pips of each team between its score and the ball icon (or the timer layout's dash), centred on
+    // the digits. iconWidth: the gap between the panels (ball icon or dash); iconPadding: its transparent
+    // sides. timerLayout: the timer layout's smaller score fonts.
+    // foulMarks: [left count, right count, limit, left latest foul undoable, right latest foul undoable].
+    // leftPanel / rightPanel: that side has a team color panel. The pips then go between the panel and
+    // the ball, on the screen background like everything but the score digits, so their colors (red at
+    // the limit, gray under undo) never meet a team color and the panel edge of a score state never
+    // crosses them.
+    function drawFoulIndicators(
+        dc,
+        width,
+        height,
+        palette,
+        scoreFont,
+        scoreY,
+        scoreXOffset,
+        scoreA,
+        scoreB,
+        iconWidth,
+        iconPadding,
+        panelInner,
+        foulMarks as Array,
+        leftPanel,
+        rightPanel,
+        timerLayout
+    ) as Void {
+        if (_foulRenderer == null) {
+            _foulRenderer = new UrbanFootballFoulRenderer();
+        }
+        var hiddenBox = getHiddenBox();
+        var centerX = width / 2;
+        var ascent = Graphics.getFontAscent(scoreFont);
+        var baseline = scoreY + ascent;
+        var digitPercent = UrbanFootballLayout.isScaled(height) ? FOUL_DIGIT_PERCENT_SCALED : FOUL_DIGIT_PERCENT_FIXED;
+        var digitHeight = ascent * digitPercent / 100;
+        if (timerLayout) {
+            // The timer layout's smaller score fonts: the same digit estimate as its ball icon centring.
+            digitHeight = _exclusionRenderer.getDigitHeight(scoreFont);
+        }
+        var bandTop = baseline - digitHeight;
+        var ballLeft = centerX - (iconWidth / 2) + iconPadding;
+        var ballRight = centerX - (iconWidth / 2) + iconWidth - iconPadding;
+        var colors = [palette.primaryText, palette.secondaryText, palette.foulLimit, palette.scoreUndo, null];
+        var margin = _foulRenderer.getSideMargin(width, height);
+        var panelMargin = UrbanFootballLayout.isScaled(height)
+            ? UrbanFootballLayout.scaleX(FOUL_PANEL_SIDE_MARGIN_SCALED, width, height)
+            : FOUL_PANEL_SIDE_MARGIN;
+
+        var leftStart = centerX - scoreXOffset + (dc.getTextWidthInPixels(scoreA.toString(), scoreFont) / 2);
+        var leftMargin = margin;
+        if (leftPanel) {
+            leftStart = centerX - panelInner;
+            leftMargin = panelMargin;
+        }
+        _foulRenderer.drawIndicator(
+            dc, width, height, leftStart, ballLeft, leftMargin, true, bandTop, baseline,
+            foulMarks[0], foulMarks[2], foulMarks[3], colors, hiddenBox
+        );
+
+        var rightEnd = centerX + scoreXOffset - (dc.getTextWidthInPixels(scoreB.toString(), scoreFont) / 2);
+        var rightMargin = margin;
+        if (rightPanel) {
+            rightEnd = centerX + panelInner;
+            rightMargin = panelMargin;
+        }
+        _foulRenderer.drawIndicator(
+            dc, width, height, ballRight, rightEnd, rightMargin, false, bandTop, baseline,
+            foulMarks[1], foulMarks[2], foulMarks[4], colors, hiddenBox
+        );
+    }
+
+    // How much further from the centre the team panels end so the foul indicator (a count digit or a
+    // full-size pip, plus margins) fits between a panel and the ball. Never closer than
+    // FOUL_DIGIT_PANEL_GAP to the visible score digits on screen (so the panels may move by a few
+    // pixels when a score reaches 10, on watches where this limit applies, such as Venu Sq 2).
+    // 0 where the room is already there (fenix 7 family).
+    function getFoulPanelShift(dc, width, height, scoreFont, panelInner, iconWidth, iconPadding, scoreXOffset, scoreA, scoreB) {
+        if (_foulRenderer == null) {
+            _foulRenderer = new UrbanFootballFoulRenderer();
+        }
+        var margin = UrbanFootballLayout.isScaled(height)
+            ? UrbanFootballLayout.scaleX(FOUL_PANEL_SIDE_MARGIN_SCALED, width, height)
+            : FOUL_PANEL_SIDE_MARGIN;
+        var needed = _foulRenderer.getIndicatorMinWidth(dc, width, height) + (2 * margin);
+        var room = panelInner - ((iconWidth / 2) - iconPadding);
+        var shift = needed - room;
+        if (shift <= 0) {
+            return 0;
+        }
+
+        var bearing = dc.getTextWidthInPixels("8", scoreFont) / FOUL_DIGIT_BEARING_DIVISOR;
+        var leftInner = scoreXOffset - (dc.getTextWidthInPixels(scoreA.toString(), scoreFont) / 2) + bearing;
+        var rightInner = scoreXOffset - (dc.getTextWidthInPixels(scoreB.toString(), scoreFont) / 2) + bearing;
+        var digitsInner = (leftInner < rightInner) ? leftInner : rightInner;
+        var maxShift = digitsInner - UrbanFootballLayout.scaleX(FOUL_DIGIT_PANEL_GAP, width, height) - panelInner;
+        if (shift > maxShift) {
+            shift = maxShift;
+        }
+        return (shift > 0) ? shift : 0;
+    }
+
+    // The watch's subscreen (round window of Instinct watches) and the ring around it, which hide what
+    // is drawn under them. The ring is outside the box getSubscreen() returns: about a fifth of the
+    // window's size on Instinct E and Instinct 3 Solar (13 px on 176 px screens, 8 px on 166 px).
+    function getHiddenBox() as Array<Number> or Null {
+        if (_hiddenBox == null) {
+            _hiddenBox = [] as Array<Number>;
+            if (WatchUi has :getSubscreen) {
+                var box = WatchUi.getSubscreen();
+                if (box != null) {
+                    var ring = box.height / SUBSCREEN_RING_DIVISOR;
+                    _hiddenBox = [box.x - ring, box.y - ring, box.width + (2 * ring), box.height + (2 * ring)] as Array<Number>;
+                }
+            }
+        }
+        var hiddenBox = _hiddenBox as Array<Number>;
+        return (hiddenBox.size() == 4) ? hiddenBox : null;
     }
 
     // The match clock line during a stoppage, on a filled band that reads at a glance. Same slot as the

@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Thời gian truất quyền (phút)</string>
     <string id="exclusionPickerLabel">Truất quyền</string>
     <string id="exclusionScoreAdjustHint">Truất quyền: START</string>
+    <string id="settingEnableFoulsTitle">Bộ đếm lỗi</string>
+    <string id="settingFoulLimitTitle">Giới hạn lỗi mỗi hiệp</string>
+    <string id="foulsSettingsLabel">Lỗi</string>
+    <string id="foulLimitSettingsValue">Giới hạn: $1$</string>
+    <string id="foulAddPickerLabel">Lỗi +1</string>
+    <string id="foulRemovePickerLabel">Lỗi -1</string>
+    <string id="foulScoreAdjustHint">Lỗi: START</string>
+    <string id="fitFoulsLeftLabel">Lỗi của đội bên trái</string>
+    <string id="fitFoulsRightLabel">Lỗi của đội bên phải</string>
     <string id="matchListTitle">Các trận đấu</string>
     <string id="newMatchConfirmTitle">Trận đấu mới?</string>
     <string id="matchSummaryMatchFormat">Trận %1$s</string>

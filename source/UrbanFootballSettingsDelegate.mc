@@ -20,8 +20,10 @@ class UrbanFootballSettingsDelegate extends WatchUi.BehaviorDelegate {
             _app.openGoalieSettingsFromPause();
         } else if (_view.isLayoutSelected()) {
             _app.openMatchLayoutView();
-        } else {
+        } else if (_view.isGoalLimitSelected()) {
             _app.openGoalLimitView();
+        } else {
+            _app.openFoulModeView(false);
         }
     }
 
