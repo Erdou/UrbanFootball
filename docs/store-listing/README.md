@@ -2,6 +2,15 @@
 
 Garmin Connect IQ store description for Football Scorekeeper, translated into every supported language.
 
+## Before Pasting into the Store
+
+- **Length:** the store's description field takes at most 4000 characters (Garmin developer forum reports; no official page states it). Every file here stays under 3800 characters, Markdown marks included, to leave a margin.
+- **Plain text:** according to the same forum reports, the store shows the description as plain text. Bold marks, tables and the link appear as typed unless you remove the `**`, `|` and `[…](…)` marks when pasting.
+- **First lines first:** the store reportedly shows the beginning of the description (about 380 characters) before its "More" link, so the tagline and the first features are what most people read.
+- **Labels:** each translation uses the on-watch labels of its language (setup questions, pause menu, Settings rows), taken from `resources-<lang>/strings.xml`.
+
+## Languages
+
 | Language | File |
 |---|---|
 | English | [en.md](en.md) |
