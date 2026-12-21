@@ -596,6 +596,11 @@ class UrbanFootballActivityView extends WatchUi.View {
             // the goalie timer keeps running.
             return;
         }
+        if (_goaliePausedRemainingSeconds != null) {
+            // Already frozen at the instant of a stoppage that the goal limit has just ended.
+            _lastGoalieAlertAt = null;
+            return;
+        }
 
         freezeGoalieTimerAt(getMatchPhaseStartedAt(System.getTimer()));
     }

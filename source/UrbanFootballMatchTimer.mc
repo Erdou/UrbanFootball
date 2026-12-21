@@ -321,7 +321,8 @@ class UrbanFootballMatchTimer {
     // A transition already due at nowMs is applied first: a match whose time ran out at that moment
     // ends on time. Returns the events, like update(): the period end (when a period was being
     // played) then the match end. Nothing happens before kick-off or after the match is over.
-    // The clock keeps its running state, as with a normal full time.
+    // A stoppage in progress ends with the match (its time is counted up to nowMs): after full time
+    // the clock follows the activity only, as with a normal full time.
     function finishEarly(nowMs) as Lang.Array<Lang.Array<Lang.Number> > {
         var events = update(nowMs);
         if (_phase != UrbanFootballMatch.PHASE_PLAYING && _phase != UrbanFootballMatch.PHASE_BREAK) {
@@ -331,9 +332,14 @@ class UrbanFootballMatchTimer {
         _earlyEndPhase = _phase;
         _earlyEndElapsedMs = getPhaseElapsedMs(nowMs);
         _earlyEndPreAlertDone = _preAlertDone;
+        if (_stopped) {
+            foldStoppageTime(nowMs);
+            _stopped = false;
+        }
         if (_phase == UrbanFootballMatch.PHASE_PLAYING) {
             events.add([UrbanFootballMatch.EVENT_PERIOD_END, _periodIndex]);
         }
+        _runningSince = _activityPaused ? null : nowMs;
         enterPhase(UrbanFootballMatch.PHASE_FINISHED, 0, nowMs);
         _endReason = UrbanFootballMatch.END_REASON_GOAL_LIMIT;
         events.add([UrbanFootballMatch.EVENT_MATCH_END, _periodIndex]);
@@ -349,7 +355,8 @@ class UrbanFootballMatchTimer {
 
     // Takes an early end back: the match goes on in the period or break where it stopped, with the
     // time it had then (the time spent over is not counted, as if the clock had been stopped) and
-    // the same pre-alert state. The clock keeps its running state (activity recording or paused).
+    // the same pre-alert state. The clock runs unless the activity is paused; a stoppage that was on
+    // at the end is not restored (the match goes on in play).
     // Returns [EVENT_MATCH_REOPEN, periodIndex], or nothing when there is no early end to take back.
     function reopen(nowMs) as Lang.Array<Lang.Array<Lang.Number> > {
         var events = [] as Lang.Array<Lang.Array<Lang.Number> >;
@@ -360,9 +367,7 @@ class UrbanFootballMatchTimer {
         _phase = _earlyEndPhase;
         _phaseElapsedMs = _earlyEndElapsedMs;
         _preAlertDone = _earlyEndPreAlertDone;
-        if (_runningSince != null) {
-            _runningSince = nowMs;
-        }
+        _runningSince = _activityPaused ? null : nowMs;
         _endReason = UrbanFootballMatch.END_REASON_NONE;
         _earlyEndPhase = null;
         _earlyEndElapsedMs = 0;
