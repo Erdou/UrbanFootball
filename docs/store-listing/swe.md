@@ -46,7 +46,7 @@ Fullständig användarguide (på engelska): https://github.com/Erdou/UrbanFootba
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Matchtimer: två halvlekar med paus, eller en period, med vibrationslarm. Håll in START för att stoppa klockan medan inspelningen fortsätter.
 - Flera matcher i en aktivitet: starta en ny match från pausmenyn (Matcher) och behåll varje matchs resultat.

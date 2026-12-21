@@ -46,7 +46,7 @@ Hướng dẫn sử dụng đầy đủ (bằng tiếng Anh): https://github.com
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Hẹn giờ trận đấu: Hai hiệp và giờ nghỉ, hoặc một hiệp duy nhất, kèm cảnh báo rung. Giữ START để dừng đồng hồ trong khi vẫn tiếp tục ghi.
 - Nhiều trận trong một hoạt động: Bắt đầu trận mới từ menu tạm dừng (Các trận đấu) và giữ lại mọi tỷ số.

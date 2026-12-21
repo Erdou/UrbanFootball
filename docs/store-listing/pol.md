@@ -46,7 +46,7 @@ Pełna instrukcja obsługi (po angielsku): https://github.com/Erdou/UrbanFootbal
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Stoper meczu: dwie połowy z przerwą albo jeden okres, z alertami wibracyjnymi. Przytrzymaj START, aby zatrzymać czas, a nagrywanie trwa dalej.
 - Kilka meczów w jednej aktywności: rozpocznij nowy mecz z menu pauzy (Mecze), wynik każdego meczu zostaje zapisany.

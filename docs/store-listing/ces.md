@@ -46,7 +46,7 @@ Pro hlášení chyb a přihlášení k odběru novinek navštivte: https://linkt
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Časovač zápasu: dva poločasy s přestávkou nebo jedna část, s vibračními upozorněními. Podržením START zastavíte čas, záznam přitom běží dál.
 - Více zápasů v jedné aktivitě: nový zápas spustíte z menu pauzy (Zápasy), skóre každého zápasu zůstane uložené.

@@ -46,7 +46,7 @@ Guide d'utilisation complet (en anglais) : https://github.com/Erdou/UrbanFootbal
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Chrono de match : deux mi-temps et une pause, ou une seule période, avec alertes vibrantes. Maintenez START pour arrêter le chrono sans couper l'enregistrement.
 - Plusieurs matchs dans une activité : lancez un nouveau match depuis le menu pause (Matchs) et gardez tous les scores.

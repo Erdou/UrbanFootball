@@ -46,7 +46,7 @@ Volledige handleiding (in het Engels): https://github.com/Erdou/UrbanFootball/bl
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Wedstrijdtimer: twee helften met rust, of één periode, met trilalarmen. Houd START ingedrukt om de klok stil te zetten terwijl de opname doorloopt.
 - Meerdere wedstrijden in één activiteit: start een nieuwe wedstrijd vanuit het pauzemenu (Wedstrijden) en bewaar elke score.

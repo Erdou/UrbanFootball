@@ -46,7 +46,7 @@ Ghid complet de utilizare (în engleză): https://github.com/Erdou/UrbanFootball
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Cronometru meci: două reprize cu pauză sau o singură perioadă, cu alerte prin vibrație. Ține apăsat START pentru a opri cronometrul fără a opri înregistrarea.
 - Mai multe meciuri într-o activitate: începe un meci nou din meniul de pauză (Meciuri) și păstrează toate scorurile.

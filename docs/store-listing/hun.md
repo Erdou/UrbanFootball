@@ -46,7 +46,7 @@ Teljes használati útmutató (angolul): https://github.com/Erdou/UrbanFootball/
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Mérkőzés időzítő: két félidő szünettel vagy egyetlen játékrész, rezgéses jelzésekkel. Tartsd lenyomva a START gombot a játékidő megállításához; a rögzítés közben folytatódik.
 - Több meccs egy tevékenységben: új meccset indíthatsz a szünet menüből (Meccsek), és minden eredmény megmarad.

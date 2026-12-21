@@ -46,7 +46,7 @@ Guía de uso completa (en inglés): https://github.com/Erdou/UrbanFootball/blob/
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Temporizador de partido: dos partes con descanso, o un solo periodo, con avisos por vibración. Mantén START para parar el cronómetro sin detener la grabación.
 - Varios partidos en una actividad: empieza un nuevo partido desde el menú de pausa (Partidos) y conserva todos los marcadores.

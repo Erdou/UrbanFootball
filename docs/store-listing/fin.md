@@ -46,7 +46,7 @@ Täydellinen käyttöopas (englanniksi): https://github.com/Erdou/UrbanFootball/
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Otteluajastin: kaksi puoliaikaa ja tauko tai yksi jakso, värinähälytyksin. Pidä START painettuna pysäyttääksesi kellon, tallennus jatkuu.
 - Useita otteluita yhdessä aktiviteetissa: aloita uusi ottelu taukovalikosta (Ottelut) ja säilytä jokaisen ottelun tulos.

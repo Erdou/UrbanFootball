@@ -46,7 +46,7 @@ Celoten uporabniški priročnik (v angleščini): https://github.com/Erdou/Urban
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Časovnik tekme: dva polčasa z odmorom ali en del, z vibracijskimi opozorili. Pridržite START, da ustavite čas, snemanje pa teče naprej.
 - Več tekem v eni dejavnosti: novo tekmo začnete v meniju premora (Tekme), rezultat vsake tekme ostane shranjen.

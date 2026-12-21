@@ -46,7 +46,7 @@ Guia de uso completo (em inglês): https://github.com/Erdou/UrbanFootball/blob/m
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Cronômetro da partida: dois tempos com intervalo, ou um período único, com alertas por vibração. Segure START para parar o cronômetro sem parar a gravação.
 - Várias partidas em uma atividade: comece uma nova partida pelo menu de pausa (Partidas) e guarde todos os placares.

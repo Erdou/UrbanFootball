@@ -46,7 +46,7 @@ Pilna lietošanas pamācība (angļu valodā): https://github.com/Erdou/UrbanFoo
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Spēles taimeris: divi puslaiki ar pārtraukumu vai viens periods, ar vibrācijas signāliem. Turi START, lai apturētu pulksteni, kamēr ieraksts turpinās.
 - Vairākas spēles vienā aktivitātē: sāc jaunu spēli pauzes izvēlnē (Spēles), un katras spēles rezultāts saglabājas.

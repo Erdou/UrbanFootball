@@ -46,7 +46,7 @@ Panduan pengguna lengkap (dalam bahasa Inggris): https://github.com/Erdou/UrbanF
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Timer pertandingan: dua babak dengan jeda, atau satu periode, dengan peringatan getar. Tahan START untuk menghentikan waktu tanpa menghentikan perekaman.
 - Beberapa pertandingan dalam satu aktivitas: mulai pertandingan baru dari menu jeda (Pertandingan) dan simpan semua skor.

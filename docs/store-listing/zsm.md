@@ -46,7 +46,7 @@ Panduan pengguna penuh (dalam bahasa Inggeris): https://github.com/Erdou/UrbanFo
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Pemasa perlawanan: dua separuh masa dengan rehat, atau satu tempoh, dengan amaran getaran. Tahan START untuk menghentikan masa tanpa menghentikan rakaman.
 - Beberapa perlawanan dalam satu aktiviti: mulakan perlawanan baharu dari menu jeda (Perlawanan) dan simpan semua skor.

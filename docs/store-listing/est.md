@@ -46,7 +46,7 @@ Täielik kasutusjuhend (inglise keeles): https://github.com/Erdou/UrbanFootball/
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Mängu taimer: kaks poolaega ja vaheaeg või üks periood, vibratsioonihoiatustega. Hoia START all, et kell peatada, salvestamine jätkub.
 - Mitu mängu ühes tegevuses: alusta pausimenüüst (Mängud) uut mängu ja iga mängu skoor jääb alles.

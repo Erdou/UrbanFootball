@@ -46,7 +46,7 @@ Komplet brugervejledning (på engelsk): https://github.com/Erdou/UrbanFootball/b
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Kamptimer: to halvlege med pause eller én periode, med vibrationsalarmer. Hold START inde for at stoppe uret, mens optagelsen fortsætter.
 - Flere kampe i én aktivitet: start en ny kamp fra pausemenuen (Kampe), og behold hver kamps resultat.

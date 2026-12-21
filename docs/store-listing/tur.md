@@ -46,7 +46,7 @@ Ayrıntılı kullanım kılavuzu (İngilizce): https://github.com/Erdou/UrbanFoo
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Maç zamanlayıcısı: devre arasıyla iki devre veya tek periyot, titreşimli uyarılarla. Kaydı durdurmadan süreyi durdurmak için START'ı basılı tutun.
 - Tek aktivitede birden çok maç: duraklatma menüsünden (Maçlar) yeni maç başlatın; tüm skorlar saklanır.

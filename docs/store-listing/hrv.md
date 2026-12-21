@@ -46,7 +46,7 @@ Potpuni korisnički priručnik (na engleskom): https://github.com/Erdou/UrbanFoo
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Mjerač utakmice: dva poluvremena s odmorom ili jedno razdoblje, s vibracijskim upozorenjima. Držite START da zaustavite vrijeme, a snimanje se nastavlja.
 - Više utakmica u jednoj aktivnosti: novu utakmicu pokrenite iz izbornika pauze (Utakmice), rezultat svake utakmice ostaje spremljen.

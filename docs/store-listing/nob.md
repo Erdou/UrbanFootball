@@ -46,7 +46,7 @@ Fullstendig brukerveiledning (på engelsk): https://github.com/Erdou/UrbanFootba
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Kamp-timer: to omganger med pause, eller én periode, med vibrasjonsvarsler. Hold START inne for å stoppe klokken mens opptaket fortsetter.
 - Flere kamper i én aktivitet: start en ny kamp fra pausemenyen (Kamper) og behold hver kamps resultat.

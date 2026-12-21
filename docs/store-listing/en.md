@@ -46,7 +46,7 @@ Full user guide: https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-g
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Match timer: two halves and a break, or one period, with vibration alerts. Hold START to stop the clock while the recording goes on.
 - Several matches in one activity: start a new match from the pause menu (Matches) and keep every score.

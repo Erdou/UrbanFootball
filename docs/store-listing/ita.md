@@ -46,7 +46,7 @@ Guida d'uso completa (in inglese): https://github.com/Erdou/UrbanFootball/blob/m
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Timer partita: due tempi con intervallo, o un tempo unico, con avvisi a vibrazione. Tieni premuto START per fermare il cronometro mentre la registrazione continua.
 - Più partite in un'attività: avvia una nuova partita dal menu pausa (Partite) e conserva tutti i punteggi.

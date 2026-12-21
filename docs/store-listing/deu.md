@@ -46,7 +46,7 @@ Vollständige Anleitung (auf Englisch): https://github.com/Erdou/UrbanFootball/b
 
 ===== WHAT'S NEW =====
 
-vX.Y.Z
+v1.1.0
 
 - Spiel-Timer: zwei Halbzeiten mit Pause oder eine Spielzeit am Stück, mit Vibrationsalarmen. Halte START gedrückt, um die Uhr anzuhalten, während die Aufzeichnung weiterläuft.
 - Mehrere Spiele in einer Aktivität: Starte im Pausenmenü (Spiele) ein neues Spiel und behalte jeden Spielstand.
