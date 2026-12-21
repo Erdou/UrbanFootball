@@ -813,9 +813,11 @@ class UrbanFootballMainScreenRenderer {
         }
     }
 
-    // Winner stays: the letter of each team beside the outer edge of its score, centred on the digits.
-    // A letter that would leave the screen or reach the heart rate gauge (two-digit score on a small
-    // screen) is left out. scoreCenters, scoreTexts and colors: [left, right].
+    // Winner stays: the letter of each team beside the outer edge of its score, centred on the digits,
+    // or else level with their baseline (lower, so further from the heart rate gauge: the smaller score
+    // of the timer layout sits close to it). A letter that would still cross the round edge or reach
+    // the gauge (two-digit score on a 260 px screen) is left out. scoreCenters, scoreTexts and colors:
+    // [left, right].
     (:colorDisplay)
     function drawTeamLetters(
         dc,
@@ -830,17 +832,16 @@ class UrbanFootballMainScreenRenderer {
         colors as Array<Number>
     ) as Void {
         var font = TEAM_LETTER_FONT;
-        var digitCenterY = scoreY + Graphics.getFontAscent(scoreFont) - (_exclusionRenderer.getDigitHeight(scoreFont) / 2);
+        var baseline = scoreY + Graphics.getFontAscent(scoreFont);
+        var digitHeight = _exclusionRenderer.getDigitHeight(scoreFont);
         var letterAscent = Graphics.getFontAscent(font);
         var capHeight = _exclusionRenderer.getDigitHeight(font);
-        var letterY = digitCenterY - letterAscent + (capHeight / 2);
-        var capTop = letterY + letterAscent - capHeight;
-        var capBottom = letterY + letterAscent;
+        // Cap tops to try: centred on the digits, then sitting on their baseline.
+        var capTops = [baseline - (digitHeight / 2) - (capHeight / 2), baseline - capHeight] as Array<Number>;
         var gap = UrbanFootballLayout.scaleX(TEAM_LETTER_GAP, width, height);
         var margin = UrbanFootballLayout.scaleX(TEAM_LETTER_EDGE_MARGIN, width, height);
         var centerX = width / 2;
         var centerY = height / 2;
-        var halfVisible = _exclusionRenderer.getVisibleHalfWidth(width, height, capTop, capBottom) - margin;
         var gaugeRadius = heartRateRenderer.getGaugeInnerRadius(width, height) - margin;
         var gaugeBottom = heartRateRenderer.getGaugeBottom(width, height);
 
@@ -848,21 +849,25 @@ class UrbanFootballMainScreenRenderer {
             var isLeft = (side == 0);
             var scoreHalfWidth = dc.getTextWidthInPixels(scoreTexts[side], scoreFont) / 2;
             var letterWidth = dc.getTextWidthInPixels(letters[side], font);
-            // Edge of the letter next to the score, then its outer edge.
+            // Edge of the letter next to the score, then how far its outer edge is from the centre.
             var innerX = isLeft ? scoreCenters[side] - scoreHalfWidth - gap : scoreCenters[side] + scoreHalfWidth + gap;
             var reach = isLeft ? centerX - (innerX - letterWidth) : (innerX + letterWidth) - centerX;
-            if (reach > halfVisible) {
-                continue;
-            }
-            if (capTop < gaugeBottom) {
-                // Level with the gauge: stay inside its inner circle.
-                var rise = centerY - capTop;
-                if ((reach * reach) + (rise * rise) > (gaugeRadius * gaugeRadius)) {
+            for (var i = 0; i < capTops.size(); i += 1) {
+                var capTop = capTops[i];
+                if (reach > _exclusionRenderer.getVisibleHalfWidth(width, height, capTop, capTop + capHeight) - margin) {
                     continue;
                 }
+                if (capTop < gaugeBottom) {
+                    // Level with the gauge: stay inside its inner circle.
+                    var rise = centerY - capTop;
+                    if ((reach * reach) + (rise * rise) > (gaugeRadius * gaugeRadius)) {
+                        continue;
+                    }
+                }
+                dc.setColor(colors[side], Graphics.COLOR_TRANSPARENT);
+                dc.drawText(innerX, capTop + capHeight - letterAscent, font, letters[side], isLeft ? Graphics.TEXT_JUSTIFY_RIGHT : Graphics.TEXT_JUSTIFY_LEFT);
+                break;
             }
-            dc.setColor(colors[side], Graphics.COLOR_TRANSPARENT);
-            dc.drawText(innerX, letterY, font, letters[side], isLeft ? Graphics.TEXT_JUSTIFY_RIGHT : Graphics.TEXT_JUSTIFY_LEFT);
         }
     }
 
