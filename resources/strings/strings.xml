@@ -45,6 +45,8 @@
     <string id="exclusionScoreAdjustHint">Exclusion: START</string>
     <string id="settingEnableFoulsTitle">Foul counter</string>
     <string id="settingFoulLimitTitle">Foul limit per period</string>
+    <string id="foulsSettingsLabel">Fouls</string>
+    <string id="foulLimitSettingsValue">Limit: $1$</string>
     <string id="foulAddPickerLabel">Foul +1</string>
     <string id="foulRemovePickerLabel">Foul -1</string>
     <string id="foulScoreAdjustHint">Foul: START</string>

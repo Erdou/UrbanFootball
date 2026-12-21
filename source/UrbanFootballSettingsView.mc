@@ -3,9 +3,9 @@ using Toybox.Application;
 using Toybox.System;
 using Toybox.WatchUi;
 
-// Settings menu opened from the pause menu's last row: team colors, goalie timer, match screen layout
-// and goal limit, each with its current value. Values are read from the app on each draw. When the
-// four rows do not fit, the list scrolls like the pause menu's.
+// Settings menu opened from the pause menu's last row: team colors, goalie timer, match screen layout,
+// goal limit and foul counter, each with its current value. Values are read from the app on each draw.
+// When the rows do not all fit, the list scrolls like the pause menu's.
 (:colorDisplay)
 class UrbanFootballSettingsView extends WatchUi.View {
 
@@ -14,7 +14,8 @@ class UrbanFootballSettingsView extends WatchUi.View {
     const ROW_GOALIE = 1;
     const ROW_LAYOUT = 2;
     const ROW_GOAL_LIMIT = 3;
-    const ROW_COUNT = 4;
+    const ROW_FOULS = 4;
+    const ROW_COUNT = 5;
 
     var _renderer;
     var _palette;
@@ -23,6 +24,8 @@ class UrbanFootballSettingsView extends WatchUi.View {
     var _labels as Array<String> = [] as Array<String>;
     var _goalieOffText = null;
     var _goalieMinutesSuffix = null;
+    // Value of the Fouls row when the counter is on: "Limit: $1$".
+    var _foulLimitFormat = null;
     // Values of the Layout row: [Large score, Large timer].
     var _layoutNames as Array<String> = [] as Array<String>;
     var _selectedIndex = ROW_COLORS;
@@ -45,7 +48,8 @@ class UrbanFootballSettingsView extends WatchUi.View {
             WatchUi.loadResource(Rez.Strings.teamColorsTitle),
             WatchUi.loadResource(Rez.Strings.goalieModeTitle),
             WatchUi.loadResource(Rez.Strings.matchLayoutTitle),
-            WatchUi.loadResource(Rez.Strings.goalLimitTitle)
+            WatchUi.loadResource(Rez.Strings.goalLimitTitle),
+            WatchUi.loadResource(Rez.Strings.foulsSettingsLabel)
         ] as Array<String>;
         _layoutNames = [
             WatchUi.loadResource(Rez.Strings.settingMatchLayoutScore),
@@ -54,6 +58,7 @@ class UrbanFootballSettingsView extends WatchUi.View {
         _goalieOffText = WatchUi.loadResource(Rez.Strings.goalieModeNo);
         // Same text as the goalie duration screen: the number, then " min".
         _goalieMinutesSuffix = WatchUi.loadResource(Rez.Strings.goalieDurationValueSuffix);
+        _foulLimitFormat = WatchUi.loadResource(Rez.Strings.foulLimitSettingsValue);
 
         var deviceSettings = System.getDeviceSettings();
         if (deviceSettings has :requiresBurnInProtection) {
@@ -71,6 +76,10 @@ class UrbanFootballSettingsView extends WatchUi.View {
 
     function isLayoutSelected() {
         return _selectedIndex == ROW_LAYOUT;
+    }
+
+    function isGoalLimitSelected() {
+        return _selectedIndex == ROW_GOAL_LIMIT;
     }
 
     // UP moves up (step -1), DOWN moves down (step 1); the list loops.
@@ -131,6 +140,11 @@ class UrbanFootballSettingsView extends WatchUi.View {
             goalLimitValue = app.getGoalLimit().toString();
         }
         var layoutValue = _layoutNames[(app.getMatchLayout() == MATCH_LAYOUT_TIMER) ? 1 : 0];
+        // The limit under "Fouls" ("Limit: 5"): unlike "Goal limit", the label alone does not say it.
+        var foulsValue = _goalieOffText;
+        if (app.areFoulsEnabled()) {
+            foulsValue = Lang.format(_foulLimitFormat, [app.getFoulLimit()]);
+        }
         var lowPower = isLowPowerDisplay();
         var shiftX = 0;
         var shiftY = 0;
@@ -148,7 +162,7 @@ class UrbanFootballSettingsView extends WatchUi.View {
             _title,
             _labels,
             sideColors,
-            [null, goalieValue, layoutValue, goalLimitValue] as Array<String or Null>,
+            [null, goalieValue, layoutValue, goalLimitValue, foulsValue] as Array<String or Null>,
             _selectedIndex,
             lowPower,
             shiftX,
