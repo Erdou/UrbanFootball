@@ -95,7 +95,7 @@ Give each team a color to see at a glance which team plays on which side: on the
 4. Back on the **Colors** screen, the right side is selected, so setting both teams reads left then right. Press **BACK** (or swipe right) to return to the **Settings** menu, and **BACK** again for the pause menu.
 
 - **BACK** in the list of colors keeps the team's color as it was.
-- The **Settings** menu has five rows: **Colors**, **Goalie timer**, **Layout**, **Goal limit** and **Fouls**. When they do not all fit (smaller round screens), it shows three at a time and scrolls as you move, with a small arrow under the last row while more rows follow, as in the pause menu; tapping the arrow scrolls without opening anything.
+- The **Settings** menu has six rows: **Colors**, **Goalie timer**, **Layout**, **Goal limit**, **Fouls** and **Winner stays**. When they do not all fit (smaller round screens), it shows three at a time and scrolls as you move, with a small arrow under the last row while more rows follow, as in the pause menu; tapping the arrow scrolls without opening anything.
 - The new colors show on the match screen as soon as you resume, in the light or dark theme.
 - **Left** and **Right** are the sides of the match screen: the color belongs to the team playing on that side. With [winner stays](#winner-stays), each side also shows its team's letter, and the color goes with that team.
 - On watches without UP/DOWN buttons (Venu, vívoactive, Approach S70/S72…), tap the side, then tap the color, or swipe to it and press the top button.
@@ -122,7 +122,7 @@ This reduced screen is the same whatever the **Match screen theme**: even with *
 | Pause recording | Press **START** again while recording |
 | Stop the match clock, keep recording | Hold **START** until it vibrates during a half (match timer on, see [Stopping the Clock](#stopping-the-clock)) |
 
-On pause, a menu appears with six options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)), **Matches** and **Settings** ([team colors](#choosing-colors-on-the-watch), [goalie timer](#changing-the-goalie-timer-from-the-pause-menu), [match screen layout](#choosing-the-layout-on-the-watch) and [goal limit](#setting-the-goal-limit-on-the-watch)). Use UP/DOWN to navigate and START to confirm, or tap an option. **Settings** is the last row: one **UP** press from **Resume** reaches it, a second one reaches **Matches**, and a third one **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
+On pause, a menu appears with six options: **Resume**, **Save**, **Discard**, **Goals** (the [goal timeline](#goal-timeline)), **Matches** and **Settings** ([team colors](#choosing-colors-on-the-watch), [goalie timer](#changing-the-goalie-timer-from-the-pause-menu), [match screen layout](#choosing-the-layout-on-the-watch), [goal limit](#setting-the-goal-limit-on-the-watch), [fouls](#turning-the-counter-on-from-the-watch) and [winner stays](#winner-stays)). Use UP/DOWN to navigate and START to confirm, or tap an option. **Settings** is the last row: one **UP** press from **Resume** reaches it, a second one reaches **Matches**, and a third one **Goals**. When not every row fits on the screen, a small arrow under the last visible row shows that the list continues; tap it, swipe, or press DOWN to scroll.
 
 ### Warm-up Phase (optional)
 
@@ -256,7 +256,7 @@ Count the foul for the team that **committed** it.
 ### Turning the Counter On from the Watch
 
 1. Pause the activity (**START**), select **Settings** (the last row of the pause menu) and press **START**.
-2. Select **Fouls**, the last row (one **UP** press from **Colors**): it shows the current limit (`Limit: 5`), or **No**. Press **START**, or tap it.
+2. Select **Fouls**, the fifth row (two **UP** presses from **Colors**): it shows the current limit (`Limit: 5`), or **No**. Press **START**, or tap it.
 3. Answer **Yes** or **No**. After **Yes**, set the limit with **UP**/**DOWN** (or tap **+** / **−**), 1 to 10, and press **START**, or tap the value or the check mark.
 
 - The counter works as soon as you resume, and the choice is saved at once to the same settings as Garmin Connect, so it is kept for the next sessions.
@@ -656,7 +656,7 @@ It is available on color watches only: monochrome Instinct watches (Instinct E, 
 
 ### Turning It On
 
-- On the watch: pause menu → **Settings** → **Winner stays**, the last row of the menu. Choose **No**, or the number of teams: **3** to **6**. **START** (or a tap) confirms; **BACK** leaves it unchanged.
+- On the watch: pause the activity (**START**), select **Settings** (the last row of the pause menu) and press **START**; then select **Winner stays**, the last row of the **Settings** menu (one **UP** press from **Colors**), with its podium icon: it shows the number of teams, or **No**. Press **START**, or tap it, and set the number with **UP**/**DOWN** (or tap **+** / **−**): **No**, then **3** to **6**. **START** (or a tap on the value or the check mark) confirms; **BACK** leaves it unchanged; in both cases the **Settings** menu comes back on **Winner stays**. It is available during the warm-up and during the match.
 - Or with **Winner stays (number of teams)** in Urban Football's app settings in Connect IQ (**Off**, 3, 4, 5, 6).
 
 Both places share the same setting, and it is remembered between sessions, so the next session starts with the same number of teams: set it back to **No** for a session with two teams.

@@ -22,7 +22,9 @@ the version without it (screens, FIT, pause menu).
   `getSideTeamLetters()`, `isWinnerStaysOn()`, `getWinnerStays()` (the model, or null when off).
 - The App reads the `winnerStaysTeams` property (0, 3–6; Garmin Connect list) and pushes it with
   `applyWinnerStays()` (main view opened, settings changed, value set on the watch). The Settings row
-  writes the same property (`setWinnerStaysTeams()`), so the value is kept between sessions. The App
+  (sixth and last, `SETTINGS_ROW_WINNER_STAYS`, podium icon, value = number of teams or No) opens
+  `UrbanFootballWinnerStaysView`, the goalie duration screen re-titled (No, 3–6); confirming writes
+  the same property (`setWinnerStaysTeams()`), so the value is kept between sessions. The App
   also holds the choice of the **New match?** confirmation (`_newMatchLeftLeaves`, `swapNewMatchLeaver()`).
 - Monochrome builds leave the mode out: the model, the module and every call to them are
   `(:colorDisplay)`, with `(:monochromeDisplay)` stubs (`isWinnerStaysOn()` false, `getTeamOnSide()`
@@ -67,8 +69,11 @@ rotate(left, right, leftLeaves, nextMatchNumber):
 
 - Match screen: `getSideTeamLetters()` is passed to `drawScreen()`; null keeps the screen identical.
   `drawTeamLetters()` puts each letter (`FONT_SMALL`) beside the outer edge of its score, centred on
-  the digits; a letter that would cross the round edge or reach the heart rate gauge is left out (two-
-  digit scores on 260 px screens). On a filled team panel it takes the team text color, otherwise
+  the digits, or else level with their baseline (the timer layout's smaller score sits close to the
+  gauge); a letter that would still cross the round edge or reach the heart rate gauge is left out
+  (two-digit scores on 260 px screens). Same code in both layouts (see match-screen-layouts): it reads
+  the layout's score font, position and offset. The foul pips sit on the inner side, between the
+  score and the ball, so they never meet a letter. On a filled team panel it takes the team text color, otherwise
   `secondaryText`. The always-on screen shows no letters.
 - Matches list: a "Wins" header row, one row per team in playing order (pitch with the play marker,
   then the queue numbered from 1) with the wins, then the matches with their letters at the edges of a
@@ -89,3 +94,7 @@ rotate(left, right, leftLeaves, nextMatchNumber):
   (`UrbanFootballFitContributor(session, withTeams)`), and follow the lap score fields, held 2 s with them
   after a lap closes. Ids 4–7 are kept for the foul counter.
 - The session score fields still add up each side of the screen.
+- With the match timer's half-time, a match has several laps (period laps): each carries the teams of
+  the match. Foul fields (ids 4–7, foul counter) are separate: the foul counts belong to the two teams
+  of the match being played (`getMatchTeamOnSide()`, 0 kicked off on the left), not to the rotating
+  team ids, so the foul counter works the same with or without the mode.
