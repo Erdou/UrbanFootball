@@ -1,0 +1,35 @@
+== 2026-12-21-12-43-14.fit
+  field_description {'field_name': 'match_left_team_score', 'field_definition_number': 2, 'native_mesg_num': 'lap', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'match_right_team_score', 'field_definition_number': 3, 'native_mesg_num': 'lap', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'match_left_team', 'field_definition_number': 8, 'native_mesg_num': 'lap', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'match_right_team', 'field_definition_number': 9, 'native_mesg_num': 'lap', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'lap_left_team_fouls', 'field_definition_number': 6, 'native_mesg_num': 'lap', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'lap_right_team_fouls', 'field_definition_number': 7, 'native_mesg_num': 'lap', 'fit_base_type_id': 'uint8', 'units': None}
+  lap 1 {'start_time': '2026-12-21 12:43:14+00:00', 'total_timer_time': '60.895', 'total_elapsed_time': '60.895', 'lap_trigger': 'manual'} dev: {'match_left_team_score': 0, 'match_right_team_score': 0, 'match_left_team': 1, 'match_right_team': 2, 'lap_left_team_fouls': 1, 'lap_right_team_fouls': 0}
+  lap 2 {'start_time': '2026-12-21 12:44:15+00:00', 'total_timer_time': '60.001', 'total_elapsed_time': '60.001', 'lap_trigger': 'manual'} dev: {'match_left_team_score': 0, 'match_right_team_score': 0, 'match_left_team': 1, 'match_right_team': 2, 'lap_left_team_fouls': 0, 'lap_right_team_fouls': 0}
+  lap 3 {'start_time': '2026-12-21 12:45:15+00:00', 'total_timer_time': '12.341', 'total_elapsed_time': '12.341', 'lap_trigger': 'manual'} dev: {'match_left_team_score': 2, 'match_right_team_score': 0, 'match_left_team': 1, 'match_right_team': 2, 'lap_left_team_fouls': 0, 'lap_right_team_fouls': 0}
+  lap 4 {'start_time': '2026-12-21 12:45:28+00:00', 'total_timer_time': '2.194', 'total_elapsed_time': '6.767', 'lap_trigger': 'manual'} dev: {'match_left_team_score': 2, 'match_right_team_score': 0, 'match_left_team': 1, 'match_right_team': 2, 'lap_left_team_fouls': 0, 'lap_right_team_fouls': 0}
+  lap 5 {'start_time': '2026-12-21 12:45:34+00:00', 'total_timer_time': '9.242', 'total_elapsed_time': '9.242', 'lap_trigger': 'manual'} dev: {'match_left_team_score': 0, 'match_right_team_score': 2, 'match_left_team': 1, 'match_right_team': 3, 'lap_left_team_fouls': 0, 'lap_right_team_fouls': 0}
+  lap 6 {'start_time': '2026-12-21 12:45:44+00:00', 'total_timer_time': '2.191', 'total_elapsed_time': '6.618', 'lap_trigger': 'manual'} dev: {'match_left_team_score': 0, 'match_right_team_score': 2, 'match_left_team': 1, 'match_right_team': 3, 'lap_left_team_fouls': 0, 'lap_right_team_fouls': 0}
+  field_description {'field_name': 'left_team_score', 'field_definition_number': 0, 'native_mesg_num': 'session', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'right_team_score', 'field_definition_number': 1, 'native_mesg_num': 'session', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'left_team_fouls', 'field_definition_number': 4, 'native_mesg_num': 'session', 'fit_base_type_id': 'uint8', 'units': None}
+  field_description {'field_name': 'right_team_fouls', 'field_definition_number': 5, 'native_mesg_num': 'session', 'fit_base_type_id': 'uint8', 'units': None}
+  lap 7 {'start_time': '2026-12-21 12:45:50+00:00', 'total_timer_time': '2.225', 'total_elapsed_time': '2.225', 'lap_trigger': 'session_end'} dev: {'match_left_team_score': 0, 'match_right_team_score': 0, 'match_left_team': 2, 'match_right_team': 3, 'lap_left_team_fouls': 0, 'lap_right_team_fouls': 0}
+  session {'start_time': '2026-12-21 12:43:14+00:00', 'total_timer_time': '149.089', 'total_elapsed_time': '158.089', 'num_laps': '7', 'sport': 'soccer'} dev: {'left_team_score': 2, 'right_team_score': 2, 'left_team_fouls': 1, 'right_team_fouls': 0}
+  laps decoded: 7
+== 2026-12-21-12-43-14.fit
+  event   timer start at 2026-12-21 12:43:14+00:00
+  lap     start=2026-12-21 12:43:14+00:00 timer=60.895 elapsed=60.895 trigger=manual event=lap/stop
+  lap     start=2026-12-21 12:44:15+00:00 timer=60.001 elapsed=60.001 trigger=manual event=lap/stop
+  lap     start=2026-12-21 12:45:15+00:00 timer=12.341 elapsed=12.341 trigger=manual event=lap/stop
+  event   timer stop_all at 2026-12-21 12:45:30+00:00
+  event   timer start at 2026-12-21 12:45:34+00:00
+  lap     start=2026-12-21 12:45:28+00:00 timer=2.194 elapsed=6.767 trigger=manual event=lap/stop
+  lap     start=2026-12-21 12:45:34+00:00 timer=9.242 elapsed=9.242 trigger=manual event=lap/stop
+  event   timer stop_all at 2026-12-21 12:45:46+00:00
+  event   timer start at 2026-12-21 12:45:50+00:00
+  lap     start=2026-12-21 12:45:44+00:00 timer=2.191 elapsed=6.618 trigger=manual event=lap/stop
+  event   timer stop_all at 2026-12-21 12:45:53+00:00
+  lap     start=2026-12-21 12:45:50+00:00 timer=2.225 elapsed=2.225 trigger=session_end event=lap/stop
+  session num_laps=7 timer=149.089 elapsed=158.089 sport=soccer/generic {}
