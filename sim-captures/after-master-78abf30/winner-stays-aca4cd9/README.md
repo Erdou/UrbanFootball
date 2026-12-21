@@ -27,4 +27,4 @@ Les dossiers `*-fr` utilisent une surcouche de chaînes françaises (simulateur 
 - venusq2 : `w2-lx-ptc-vsq2` suit la traduction tactile de la demande (« key enter » après le maintien) et donne 3 exclusions au lieu de fautes ; `w2-lx-ptc-vsq2b` (maintien puis toucher du côté, comme #28) donne bien 2-1 fautes, exclusion et but.
 - Écarts mesurés, fenix7pro sans couleurs (lx-03) : lettre A → chiffre 8 px, A → embout de jauge ≈ 14 px en diagonale, A → bord ≈ 30 px ; chiffre → B 8 px, B → jauge rouge ≈ 8 px en diagonale ; pastilles → tiret 15 px.
 - fenix7pro avec couleurs (chrono en grand) : panneau → pastilles 2 px, pastilles → tiret 1 px, tiret → pastilles 2 px, pastilles → panneau 1 px. Mêmes valeurs au pixel sur master (idx-01) : hérité de #19 / #28.
-- ws-10b (10-10, wsptn fenix7pro) : lettres présentes, ne touchent ni jauge ni bord ni chiffres.
+- ws-10b (10-10, wsptn fenix7pro) : lettres présentes. A → chiffre 11 px, A → embout de jauge 9 px (vertical), A → bord ≈ 19 px ; chiffre → B 9 px, B → jauge rouge 15 px (vertical), B → bord ≥ 15 px ; chiffres → pastilles 8 et 12 px.
