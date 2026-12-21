@@ -58,7 +58,7 @@ On a five-button watch (fēnix, epix, Forerunner, Instinct…), Urban Football u
 9. Goalie change: press **BACK** briefly. The goalie countdown starts again from the full duration. When it reaches zero, the watch vibrates every second until you reset it.
 10. Press **START** to pause. The pause menu offers **Resume**, **Save**, **Discard**, **Goals**, **Matches** and **Settings**; **BACK** resumes.
 
-    ![The pause menu: TIMER with the activity time, a red ring, Resume selected, then Save and Discard](images/guide/pause-menu.png)
+    ![The pause menu: TIMER with the activity time, a red ring, Resume selected, then Save and Discard, and an arrow because the list continues](images/guide/pause-menu.png)
 
 11. To finish, select **Save** (one **DOWN** press) and press **START**. The **Save?** screen shows the match summary: press **START** again. **Activity saved** appears and the app closes; the activity syncs to Garmin Connect like any other.
 
@@ -141,7 +141,7 @@ With **Yes**:
 
 ### The match screen
 
-![The match screen in the light theme: heart rate gauge, 2 – 1 with the ball icon between the scores, Game: 00:4x, Goalie: 06:1x](images/guide/match.png)
+![The match screen in the light theme: heart rate gauge, 2 – 1 with the ball icon between the scores, Game: 00:45, Goalie: 06:15](images/guide/match.png)
 
 - **Heart rate gauge** at the top, colored by heart rate zone, with your heart rate.
 - **Score**: the left team's score on the left, the right team's on the right, the ball icon between them. Left and right are the sides of the screen, and they never switch (see [Left and right](#left-and-right)).
@@ -224,7 +224,7 @@ With the match timer on, the game line counts down:
 | Half-time break | **Break** and the time left; the second half starts on its own when the break ends |
 | After the last period | **Full time**: the activity keeps recording and scores can still be changed until you pause and save |
 
-![A half being played: 1 – 1, Period 1/2: 44:1x](images/guide/match-timer-period.png) ![Half-time break: Break and the time left](images/guide/match-timer-break.png) ![Full time: the score 2 – 1 and Full time on the game line](images/guide/match-full-time.png)
+![A half being played: 1 – 1, Period 1/2: 44:11](images/guide/match-timer-period.png) ![Half-time break: Break and the time left](images/guide/match-timer-break.png) ![Full time: the score 2 – 1, Full time on the game line, the goalie timer stopped](images/guide/match-full-time.png)
 
 - **START** on the pre-start screen kicks off the first half (after a [warm-up](#warm-up), **BACK** does).
 - Pausing the activity pauses the match timer (half or break), and resuming continues it where it stopped.
@@ -259,7 +259,7 @@ For an injury, a lost ball or a discussion, stop the match clock without pausing
 | Restart it | Hold **START** again until it vibrates (one shorter vibration) |
 | Pause the activity | Press **START** briefly, as always (during a stoppage too) |
 
-![Clock stopped: Stopped: 44:1x on an orange band](images/guide/match-clock-stopped.png)
+![Clock stopped: Stopped: 44:10 on an orange band](images/guide/match-clock-stopped.png)
 
 - A press counts as a hold from 0.7 s: the clock stops (or restarts) at that moment, while you still hold **START**, and letting go afterwards does nothing more. During a half, a short press pauses as soon as you let go, so the watch can tell a press from a hold. Everywhere else (no match timer, before kick-off, warm-up, half-time break, full time, Score Adjust Mode, referee picker) **START** acts as soon as you press it.
 - While the clock is stopped, the game line reads **Stopped** with the time where it stopped, on an orange band (black band on monochrome Instinct watches; red text on the always-on screen of AMOLED watches). The period number comes back when the clock restarts. With the **Large timer** [layout](#match-screen-layout), only the small label above the time reads **Stopped** on the band (red on the always-on screen); the large time keeps its color.
@@ -326,7 +326,7 @@ When the goalie timer is on, the **Goalie** line counts down from its duration (
 
 When it reaches zero, it enters **overtime**: the line turns red and counts up with a minus sign, and a **vibration pulse** repeats about every second until you reset the timer or pause the activity.
 
-![Goalie overtime: Goalie: -00:0x in red](images/guide/match-goalie-overtime.png)
+![Goalie overtime with a 1-minute goalie timer: Goalie: -00:09 in red](images/guide/match-goalie-overtime.png)
 
 - Only a short **BACK** press made on the match screen itself resets the goalie timer. It keeps running when **BACK** closes Score Adjust Mode or the referee picker, and when **BACK** brings you back to the match from the pause menu or from another screen. Before the first **START**, **BACK** on the pre-start screen goes back to the setup questions instead.
 - Holding **BACK** does nothing in Urban Football: on some watches, such as the fēnix 7 Pro, the watch itself uses a **BACK** hold (to show its glances). A **BACK** press counts as short when it is released within 0.7 s; a slightly longer press is ignored, without any vibration, so press and release **BACK** briskly.
@@ -494,10 +494,10 @@ The new match starts right away: the recording resumes, the score goes back to *
 
 **Matches** in the pause menu lists the matches of the activity, the latest first:
 
-- the match being played, marked with a green ▶ and its current score;
+- the match being played, marked with a green ▶, with its number and its current score;
 - every finished match, with its number and final score.
 
-![The Matches screen: the match being played at 0 – 1, then match 1, 2 – 1](images/guide/match-list.png)
+![The Matches screen: match 2, being played, at 0 – 1 with a green play mark, then match 1, 2 – 1, and the green plus for a new match](images/guide/match-list.png)
 
 Press **UP**/**DOWN** or swipe up/down to scroll when the list is longer than the screen. Press **BACK** (or swipe right) to return to the pause menu. The list shows the latest 99 finished matches; every match, however many, keeps its own lap in Garmin Connect (see [Several matches in Garmin Connect](#several-matches-in-garmin-connect)).
 
@@ -537,7 +537,7 @@ The rotation happens when you start a new match (see [Starting a new match](#sta
 
 **Matches** in the pause menu starts with the teams, under a **Wins** header: first the two teams on the pitch (marked ▶, left team first), then the waiting teams, numbered in the order they will come on, each with its number of wins. The matches follow, each with its two letters around the score (**3  A 2 - 1 B**). Scroll with **UP**/**DOWN** (or a swipe).
 
-![Matches with winner stays: Wins header, A and C on the pitch, B waiting, then the matches with their letters](images/guide/winner-stays-matches.png)
+![Matches with winner stays: the Wins header, A (1 win) and C on the pitch, B first in the queue; the matches follow below the arrow](images/guide/winner-stays-matches.png)
 
 - A match is won by the score. A draw gives no win, even to the team that stays on.
 - A win counts when the next match starts: the match being played is not counted yet.
@@ -596,7 +596,7 @@ The timeline always matches the score:
 
 The last row of the pause menu, **Settings**, changes things on the watch, during the match or the warm-up, without the phone. Each row shows its current value.
 
-![The Settings menu: Colors with the red and blue team colors, Goalie timer 7 min, Layout Large score](images/guide/settings-menu.png) ![The end of the Settings menu: Goal limit, Fouls and Winner stays, each at No](images/guide/settings-menu-end.png)
+![The Settings menu: Colors with the red and blue team colors, Goalie timer 7 min, Layout Large score, and an arrow because the list continues](images/guide/settings-menu.png) ![The end of the Settings menu: Goal limit, Fouls and Winner stays, each at No, Winner stays selected](images/guide/settings-menu-end.png)
 
 | Row | Shows | Opens | From **Colors** |
 |---|---|---|---|
@@ -608,7 +608,7 @@ The last row of the pause menu, **Settings**, changes things on the watch, durin
 | **Winner stays** | The number of teams, or **No** | [Winner stays](#turning-it-on) (No, 3–6) | 1 × **UP** |
 
 - The menu opens on **Colors**. Move with **UP**/**DOWN** (or swipe up/down) and press **START**, or tap a row. **BACK** (or a swipe right) returns to the pause menu.
-- When the rows do not all fit (smaller round screens), it shows three at a time and scrolls as you move, with a small arrow under the last row while more rows follow, as in the pause menu; tapping the arrow scrolls without opening anything.
+- When the rows do not all fit (on the fēnix 7 Pro, for example), it shows three at a time and scrolls as you move, with a small arrow under the last row while more rows follow, as in the pause menu; tapping the arrow scrolls without opening anything.
 - After a change (or **BACK** on a setting screen), the menu comes back on the row you opened.
 - Everything except the goalie timer is saved at once to the same settings as Garmin Connect, so it is kept for the next sessions and shown in the phone's settings. The goalie timer belongs to this session, like the setup answers.
 - Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no **Settings** menu: their **Settings** row opens the goalie timer directly. Set the layout, the goal limit and the foul counter in Garmin Connect there (team colors and winner stays need a color screen).
@@ -629,7 +629,7 @@ Set them on the watch (below), or with **Left team color** and **Right team colo
 3. The list of colors opens on the team's current color, in the middle of the screen, with the colors before and after it above and below. Press **UP**/**DOWN**, or swipe up/down, to move through the list (it loops: after **Pink** comes **None**). Press **START** to pick the color in the middle, or tap any color shown.
 4. Back on the **Colors** screen, the right side is selected, so setting both teams reads left then right. Press **BACK** (or swipe right) to return to the **Settings** menu, and **BACK** again for the pause menu.
 
-![The Colors screen: Left Red and Right Blue](images/guide/settings-colors.png) ![The list of colors, opened on Red in the middle](images/guide/settings-color-list.png)
+![The Colors screen: Left Red and Right Blue](images/guide/settings-colors.png) ![The list of colors of the left team, opened on Red in the middle, with Black above and Orange and Yellow below](images/guide/settings-color-list.png)
 
 - **BACK** in the list of colors keeps the team's color as it was.
 - The new colors show on the match screen as soon as you resume, in the light or dark theme.
