@@ -116,6 +116,9 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _requestedMatchAlert = MATCH_ALERT_NONE;
     // Set by the match hooks when the current batch of transitions closes a period lap.
     var _periodLapRequested = false;
+    // A period lap that could not close because the activity was paused (a goal-limit end during a
+    // pause): it closes at the resume, which gives the lap the same timer time.
+    var _periodLapPending = false;
     // Latest format requested by the App, kept for the next match of the activity.
     var _matchFormat = null;
     // "First to N goals" (off by default): ends the match before its time when a team reaches N.
@@ -311,8 +314,13 @@ class UrbanFootballActivityView extends WatchUi.View {
         _matchTimer.pause(now);
     }
 
+    // Call once the session records again: a period lap left pending by a pause closes now.
     function resumeMatchTimer() as Void {
         _matchTimer.resume(System.getTimer());
+        if (_periodLapPending) {
+            _periodLapPending = false;
+            closeScoredLap();
+        }
     }
 
     // True during a stoppage: the match clock is stopped while the activity keeps recording.
@@ -352,6 +360,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         _matchTimer.reset();
         _matchAlertPulsesLeft = 0;
         _countUpEndGameTimeMs = null;
+        _periodLapPending = false;
     }
 
     // "New match" in the same activity: the latest format starts again from its first period.
@@ -393,8 +402,10 @@ class UrbanFootballActivityView extends WatchUi.View {
 
         // One lap per batch: when a period end and the next kick-off land on the same tick (0-minute
         // break, or a whole break between two refreshes), no empty lap is recorded for the break.
-        if (_periodLapRequested) {
-            closeScoredLap();
+        if (_periodLapRequested && !closeScoredLap() && activityStarted && !isRecording) {
+            // Only a goal-limit end can come while paused (the match clock is paused): its lap
+            // closes at the resume.
+            _periodLapPending = true;
         }
 
         // One alert per batch: the most important transition wins (a 0-minute break ends one period
@@ -431,12 +442,19 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Full time, on the clock or at the goal limit (getMatchEndReason() tells which).
     function onMatchFinished() as Void {
         requestMatchAlert(MATCH_ALERT_FULL_TIME);
+        // The time after the match gets its own lap: the period end already asked for it in the same
+        // batch, except after a goal-limit end during the half-time break, where it closes the break lap.
+        requestPeriodLap();
     }
 
     // A match the goal limit had ended goes on (score corrected under the limit): back in the period
-    // or the break where it stopped, with the period-start pulse.
+    // or the break where it stopped, with the period-start pulse. No lap: the one opened at the end
+    // goes on until the period really ends, so the period is split in two laps at the moment of the
+    // end rather than leaving a lap of a few seconds. A lap still pending from an end during the same
+    // pause is dropped.
     function onMatchReopened(periodIndex) as Void {
         _countUpEndGameTimeMs = null;
+        _periodLapPending = false;
         if (_matchTimer.getPhase() == UrbanFootballMatch.PHASE_PLAYING) {
             resumeGoalieTimerAfterReopen();
         }
