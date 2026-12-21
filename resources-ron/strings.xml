@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Eliminare: START</string>
     <string id="settingEnableFoulsTitle">Contor de faulturi</string>
     <string id="settingFoulLimitTitle">Limită de faulturi pe repriză</string>
+    <string id="foulsSettingsLabel">Faulturi</string>
+    <string id="foulLimitSettingsValue">Limită: $1$</string>
     <string id="foulAddPickerLabel">Fault +1</string>
     <string id="foulRemovePickerLabel">Fault -1</string>
     <string id="foulScoreAdjustHint">Fault: START</string>

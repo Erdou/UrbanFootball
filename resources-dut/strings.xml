@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Tijdstraf: START</string>
     <string id="settingEnableFoulsTitle">Foutenteller</string>
     <string id="settingFoulLimitTitle">Foutenlimiet per periode</string>
+    <string id="foulsSettingsLabel">Fouten</string>
+    <string id="foulLimitSettingsValue">Limiet: $1$</string>
     <string id="foulAddPickerLabel">Fout +1</string>
     <string id="foulRemovePickerLabel">Fout -1</string>
     <string id="foulScoreAdjustHint">Fout: START</string>

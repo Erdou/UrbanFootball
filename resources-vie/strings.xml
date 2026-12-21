@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Truất quyền: START</string>
     <string id="settingEnableFoulsTitle">Bộ đếm lỗi</string>
     <string id="settingFoulLimitTitle">Giới hạn lỗi mỗi hiệp</string>
+    <string id="foulsSettingsLabel">Lỗi</string>
+    <string id="foulLimitSettingsValue">Giới hạn: $1$</string>
     <string id="foulAddPickerLabel">Lỗi +1</string>
     <string id="foulRemovePickerLabel">Lỗi -1</string>
     <string id="foulScoreAdjustHint">Lỗi: START</string>

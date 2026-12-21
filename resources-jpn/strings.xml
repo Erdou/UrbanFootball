@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">退場: START</string>
     <string id="settingEnableFoulsTitle">ファウルカウンター</string>
     <string id="settingFoulLimitTitle">ピリオドごとのファウル上限</string>
+    <string id="foulsSettingsLabel">ファウル</string>
+    <string id="foulLimitSettingsValue">上限: $1$</string>
     <string id="foulAddPickerLabel">ファウル +1</string>
     <string id="foulRemovePickerLabel">ファウル -1</string>
     <string id="foulScoreAdjustHint">ファウル: START</string>

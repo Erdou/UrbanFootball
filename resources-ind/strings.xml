@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Pengusiran: START</string>
     <string id="settingEnableFoulsTitle">Penghitung pelanggaran</string>
     <string id="settingFoulLimitTitle">Batas pelanggaran per babak</string>
+    <string id="foulsSettingsLabel">Pelanggaran</string>
+    <string id="foulLimitSettingsValue">Batas: $1$</string>
     <string id="foulAddPickerLabel">Pelanggaran +1</string>
     <string id="foulRemovePickerLabel">Pelanggaran -1</string>
     <string id="foulScoreAdjustHint">Pelanggaran: START</string>

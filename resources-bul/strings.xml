@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Изгонване: START</string>
     <string id="settingEnableFoulsTitle">Брояч на фаулове</string>
     <string id="settingFoulLimitTitle">Лимит фаулове за период</string>
+    <string id="foulsSettingsLabel">Фаулове</string>
+    <string id="foulLimitSettingsValue">Лимит: $1$</string>
     <string id="foulAddPickerLabel">Фаул +1</string>
     <string id="foulRemovePickerLabel">Фаул -1</string>
     <string id="foulScoreAdjustHint">Фаул: START</string>

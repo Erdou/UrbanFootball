@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Vyloučení: START</string>
     <string id="settingEnableFoulsTitle">Počítadlo faulů</string>
     <string id="settingFoulLimitTitle">Limit faulů na periodu</string>
+    <string id="foulsSettingsLabel">Fauly</string>
+    <string id="foulLimitSettingsValue">Limit: $1$</string>
     <string id="foulAddPickerLabel">Faul +1</string>
     <string id="foulRemovePickerLabel">Faul -1</string>
     <string id="foulScoreAdjustHint">Faul: START</string>

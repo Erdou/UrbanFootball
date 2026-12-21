@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Esclusione: START</string>
     <string id="settingEnableFoulsTitle">Contafalli</string>
     <string id="settingFoulLimitTitle">Limite falli per tempo</string>
+    <string id="foulsSettingsLabel">Falli</string>
+    <string id="foulLimitSettingsValue">Limite: $1$</string>
     <string id="foulAddPickerLabel">Fallo +1</string>
     <string id="foulRemovePickerLabel">Fallo -1</string>
     <string id="foulScoreAdjustHint">Fallo: START</string>

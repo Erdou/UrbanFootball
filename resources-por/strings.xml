@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Exclusão: START</string>
     <string id="settingEnableFoulsTitle">Contador de faltas</string>
     <string id="settingFoulLimitTitle">Limite de faltas por período</string>
+    <string id="foulsSettingsLabel">Faltas</string>
+    <string id="foulLimitSettingsValue">Limite: $1$</string>
     <string id="foulAddPickerLabel">Falta +1</string>
     <string id="foulRemovePickerLabel">Falta -1</string>
     <string id="foulScoreAdjustHint">Falta: START</string>

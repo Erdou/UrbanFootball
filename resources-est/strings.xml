@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Eemaldamine: START</string>
     <string id="settingEnableFoulsTitle">Vigade loendur</string>
     <string id="settingFoulLimitTitle">Vigade piir perioodi kohta</string>
+    <string id="foulsSettingsLabel">Vead</string>
+    <string id="foulLimitSettingsValue">Piir: $1$</string>
     <string id="foulAddPickerLabel">Viga +1</string>
     <string id="foulRemovePickerLabel">Viga -1</string>
     <string id="foulScoreAdjustHint">Viga: START</string>

@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">罚下: START</string>
     <string id="settingEnableFoulsTitle">犯规计数</string>
     <string id="settingFoulLimitTitle">每时段犯规上限</string>
+    <string id="foulsSettingsLabel">犯规</string>
+    <string id="foulLimitSettingsValue">上限：$1$</string>
     <string id="foulAddPickerLabel">犯规 +1</string>
     <string id="foulRemovePickerLabel">犯规 -1</string>
     <string id="foulScoreAdjustHint">犯规: START</string>

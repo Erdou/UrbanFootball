@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Utvisning: START</string>
     <string id="settingEnableFoulsTitle">Räknare för regelbrott</string>
     <string id="settingFoulLimitTitle">Gräns för regelbrott per period</string>
+    <string id="foulsSettingsLabel">Regelbrott</string>
+    <string id="foulLimitSettingsValue">Gräns: $1$</string>
     <string id="foulAddPickerLabel">Regelbrott +1</string>
     <string id="foulRemovePickerLabel">Regelbrott -1</string>
     <string id="foulScoreAdjustHint">Regelbrott: START</string>

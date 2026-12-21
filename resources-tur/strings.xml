@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">İhraç: START</string>
     <string id="settingEnableFoulsTitle">Faul sayacı</string>
     <string id="settingFoulLimitTitle">Devre başına faul sınırı</string>
+    <string id="foulsSettingsLabel">Fauller</string>
+    <string id="foulLimitSettingsValue">Sınır: $1$</string>
     <string id="foulAddPickerLabel">Faul +1</string>
     <string id="foulRemovePickerLabel">Faul -1</string>
     <string id="foulScoreAdjustHint">Faul: START</string>

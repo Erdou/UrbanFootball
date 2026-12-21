@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Noraidīšana: START</string>
     <string id="settingEnableFoulsTitle">Pārkāpumu skaitītājs</string>
     <string id="settingFoulLimitTitle">Pārkāpumu limits periodā</string>
+    <string id="foulsSettingsLabel">Pārkāpumi</string>
+    <string id="foulLimitSettingsValue">Limits: $1$</string>
     <string id="foulAddPickerLabel">Pārkāpums +1</string>
     <string id="foulRemovePickerLabel">Pārkāpums -1</string>
     <string id="foulScoreAdjustHint">Pārkāpums: START</string>

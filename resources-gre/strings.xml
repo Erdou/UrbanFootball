@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Αποβολή: START</string>
     <string id="settingEnableFoulsTitle">Μετρητής φάουλ</string>
     <string id="settingFoulLimitTitle">Όριο φάουλ ανά περίοδο</string>
+    <string id="foulsSettingsLabel">Φάουλ</string>
+    <string id="foulLimitSettingsValue">Όριο: $1$</string>
     <string id="foulAddPickerLabel">Φάουλ +1</string>
     <string id="foulRemovePickerLabel">Φάουλ -1</string>
     <string id="foulScoreAdjustHint">Φάουλ: START</string>

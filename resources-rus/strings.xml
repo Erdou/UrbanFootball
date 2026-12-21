@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Удаление: START</string>
     <string id="settingEnableFoulsTitle">Счётчик фолов</string>
     <string id="settingFoulLimitTitle">Лимит фолов за период</string>
+    <string id="foulsSettingsLabel">Фолы</string>
+    <string id="foulLimitSettingsValue">Лимит: $1$</string>
     <string id="foulAddPickerLabel">Фол +1</string>
     <string id="foulRemovePickerLabel">Фол -1</string>
     <string id="foulScoreAdjustHint">Фол: START</string>

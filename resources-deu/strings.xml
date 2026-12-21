@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Zeitstrafe: START</string>
     <string id="settingEnableFoulsTitle">Foulzähler</string>
     <string id="settingFoulLimitTitle">Foul-Limit pro Abschnitt</string>
+    <string id="foulsSettingsLabel">Fouls</string>
+    <string id="foulLimitSettingsValue">Limit: $1$</string>
     <string id="foulAddPickerLabel">Foul +1</string>
     <string id="foulRemovePickerLabel">Foul -1</string>
     <string id="foulScoreAdjustHint">Foul: START</string>

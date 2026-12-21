@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Wykluczenie: START</string>
     <string id="settingEnableFoulsTitle">Licznik fauli</string>
     <string id="settingFoulLimitTitle">Limit fauli na część</string>
+    <string id="foulsSettingsLabel">Faule</string>
+    <string id="foulLimitSettingsValue">Limit: $1$</string>
     <string id="foulAddPickerLabel">Faul +1</string>
     <string id="foulRemovePickerLabel">Faul -1</string>
     <string id="foulScoreAdjustHint">Faul: START</string>

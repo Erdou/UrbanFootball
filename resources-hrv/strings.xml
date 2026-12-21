@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Isključenje: START</string>
     <string id="settingEnableFoulsTitle">Brojač prekršaja</string>
     <string id="settingFoulLimitTitle">Granica prekršaja po dijelu</string>
+    <string id="foulsSettingsLabel">Prekršaji</string>
+    <string id="foulLimitSettingsValue">Granica: $1$</string>
     <string id="foulAddPickerLabel">Prekršaj +1</string>
     <string id="foulRemovePickerLabel">Prekršaj -1</string>
     <string id="foulScoreAdjustHint">Prekršaj: START</string>

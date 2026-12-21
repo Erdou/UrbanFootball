@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Pašalinimas: START</string>
     <string id="settingEnableFoulsTitle">Pražangų skaitiklis</string>
     <string id="settingFoulLimitTitle">Pražangų riba per kėlinį</string>
+    <string id="foulsSettingsLabel">Pražangos</string>
+    <string id="foulLimitSettingsValue">Riba: $1$</string>
     <string id="foulAddPickerLabel">Pražanga +1</string>
     <string id="foulRemovePickerLabel">Pražanga -1</string>
     <string id="foulScoreAdjustHint">Pražanga: START</string>

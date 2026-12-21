@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">הרחקה: START</string>
     <string id="settingEnableFoulsTitle">מונה עבירות</string>
     <string id="settingFoulLimitTitle">מגבלת עבירות לפרק</string>
+    <string id="foulsSettingsLabel">עבירות</string>
+    <string id="foulLimitSettingsValue">מגבלה: $1$</string>
     <string id="foulAddPickerLabel">עבירה +1</string>
     <string id="foulRemovePickerLabel">עבירה -1</string>
     <string id="foulScoreAdjustHint">עבירה: START</string>

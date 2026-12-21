@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Udvisning: START</string>
     <string id="settingEnableFoulsTitle">Tæller for forseelser</string>
     <string id="settingFoulLimitTitle">Grænse for forseelser pr. periode</string>
+    <string id="foulsSettingsLabel">Forseelser</string>
+    <string id="foulLimitSettingsValue">Grænse: $1$</string>
     <string id="foulAddPickerLabel">Forseelse +1</string>
     <string id="foulRemovePickerLabel">Forseelse -1</string>
     <string id="foulScoreAdjustHint">Forseelse: START</string>

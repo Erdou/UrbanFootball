@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Jäähy: START</string>
     <string id="settingEnableFoulsTitle">Virhelaskuri</string>
     <string id="settingFoulLimitTitle">Virheraja erää kohden</string>
+    <string id="foulsSettingsLabel">Virheet</string>
+    <string id="foulLimitSettingsValue">Raja: $1$</string>
     <string id="foulAddPickerLabel">Virhe +1</string>
     <string id="foulRemovePickerLabel">Virhe -1</string>
     <string id="foulScoreAdjustHint">Virhe: START</string>

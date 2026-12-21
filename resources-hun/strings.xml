@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Kiállítás: START</string>
     <string id="settingEnableFoulsTitle">Szabálytalanság-számláló</string>
     <string id="settingFoulLimitTitle">Szabálytalanság-határ játékrészenként</string>
+    <string id="foulsSettingsLabel">Szabálytalanságok</string>
+    <string id="foulLimitSettingsValue">Határ: $1$</string>
     <string id="foulAddPickerLabel">Szabálytalanság +1</string>
     <string id="foulRemovePickerLabel">Szabálytalanság -1</string>
     <string id="foulScoreAdjustHint">Szabálytalanság: START</string>

@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">퇴장: START</string>
     <string id="settingEnableFoulsTitle">파울 카운터</string>
     <string id="settingFoulLimitTitle">피리어드당 파울 한도</string>
+    <string id="foulsSettingsLabel">파울</string>
+    <string id="foulLimitSettingsValue">한도: $1$</string>
     <string id="foulAddPickerLabel">파울 +1</string>
     <string id="foulRemovePickerLabel">파울 -1</string>
     <string id="foulScoreAdjustHint">파울: START</string>

@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Izključitev: START</string>
     <string id="settingEnableFoulsTitle">Števec prekrškov</string>
     <string id="settingFoulLimitTitle">Meja prekrškov na del</string>
+    <string id="foulsSettingsLabel">Prekrški</string>
+    <string id="foulLimitSettingsValue">Meja: $1$</string>
     <string id="foulAddPickerLabel">Prekršek +1</string>
     <string id="foulRemovePickerLabel">Prekršek -1</string>
     <string id="foulScoreAdjustHint">Prekršek: START</string>

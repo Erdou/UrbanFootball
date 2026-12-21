@@ -42,6 +42,8 @@
     <string id="exclusionScoreAdjustHint">Вилучення: START</string>
     <string id="settingEnableFoulsTitle">Лічильник фолів</string>
     <string id="settingFoulLimitTitle">Ліміт фолів за період</string>
+    <string id="foulsSettingsLabel">Фоли</string>
+    <string id="foulLimitSettingsValue">Ліміт: $1$</string>
     <string id="foulAddPickerLabel">Фол +1</string>
     <string id="foulRemovePickerLabel">Фол -1</string>
     <string id="foulScoreAdjustHint">Фол: START</string>
