@@ -734,7 +734,13 @@ class UrbanFootballApp extends Application.AppBase {
         WatchUi.switchToView(_mainView, _mainDelegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
+    // With winner stays, a pause once the match is over (full time or goal limit) opens on Matches,
+    // where the next match starts: START, START, START instead of going up the menu first.
     function openPauseMenuView() as Void {
+        if (_mainView != null && _mainView.isWinnerStaysOn() && _mainView.isMatchFinished()) {
+            openPauseMenuViewWithSelection(PAUSE_MENU_MATCHES_INDEX);
+            return;
+        }
         openPauseMenuViewWithSelection(null);
     }
 
