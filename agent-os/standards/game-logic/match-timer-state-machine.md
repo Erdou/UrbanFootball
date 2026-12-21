@@ -53,7 +53,7 @@ function getStoppageMs(now)  // total stoppage time of the match, counted while 
 - Only during a period: never in `PRE_MATCH`, `BREAK`, `FINISHED`, or in count-up mode (the count-up game time is the activity timer). A period whose end is due but not yet processed cannot be stopped: the view calls `update()` and dispatches first.
 - The clock holds its exact value (milliseconds folded, no tick involved); a period cannot end during a stoppage, so no transition or event happens while stopped.
 - `getStoppageMs` excludes activity pauses (`_stoppageSince` is folded on `pause`, set again on `resume`); `reset()` clears the stoppage and its total.
-- Stopping or restarting the clock closes no undo record (see score-undo-window).
+- Stopping or restarting the clock closes no undo record (see score-undo-window), and no FIT lap: `stopMatchClock()` dispatches only a transition already due, and the period lap closes when the period really ends, so its lap time is the period plus its stoppages.
 - A stoppage is not an event: the view's command methods `stopMatchClock()` / `restartMatchClock()` call the hooks `onMatchClockStopped(now)` / `onMatchClockRestarted(now)` with the instant of the command.
 
 ## Events
