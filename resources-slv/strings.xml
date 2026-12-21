@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Barve</string>
     <string id="teamColorsLeft">Levo</string>
     <string id="teamColorsRight">Desno</string>
+    <string id="goalLimitTitle">Omejitev golov</string>
+    <string id="settingGoalLimitTitle">Omejitev golov (0 = izklopljena)</string>
 </strings>

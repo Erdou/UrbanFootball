@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Màu sắc</string>
     <string id="teamColorsLeft">Bên trái</string>
     <string id="teamColorsRight">Bên phải</string>
+    <string id="goalLimitTitle">Giới hạn bàn thắng</string>
+    <string id="settingGoalLimitTitle">Giới hạn bàn thắng (0 = tắt)</string>
 </strings>

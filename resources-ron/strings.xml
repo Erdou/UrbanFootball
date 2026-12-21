@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Culori</string>
     <string id="teamColorsLeft">Stânga</string>
     <string id="teamColorsRight">Dreapta</string>
+    <string id="goalLimitTitle">Limită de goluri</string>
+    <string id="settingGoalLimitTitle">Limită de goluri (0 = oprită)</string>
 </strings>

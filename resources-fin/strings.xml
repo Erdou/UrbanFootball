@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Värit</string>
     <string id="teamColorsLeft">Vasen</string>
     <string id="teamColorsRight">Oikea</string>
+    <string id="goalLimitTitle">Maaliraja</string>
+    <string id="settingGoalLimitTitle">Maaliraja (0 = pois)</string>
 </strings>

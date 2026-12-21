@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Kolory</string>
     <string id="teamColorsLeft">Lewa</string>
     <string id="teamColorsRight">Prawa</string>
+    <string id="goalLimitTitle">Limit goli</string>
+    <string id="settingGoalLimitTitle">Limit goli (0 = wył.)</string>
 </strings>

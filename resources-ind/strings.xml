@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Warna</string>
     <string id="teamColorsLeft">Kiri</string>
     <string id="teamColorsRight">Kanan</string>
+    <string id="goalLimitTitle">Batas gol</string>
+    <string id="settingGoalLimitTitle">Batas gol (0 = mati)</string>
 </strings>

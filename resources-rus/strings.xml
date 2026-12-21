@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Цвета</string>
     <string id="teamColorsLeft">Слева</string>
     <string id="teamColorsRight">Справа</string>
+    <string id="goalLimitTitle">Лимит голов</string>
+    <string id="settingGoalLimitTitle">Лимит голов (0 = выкл.)</string>
 </strings>

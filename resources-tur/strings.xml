@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Renkler</string>
     <string id="teamColorsLeft">Sol</string>
     <string id="teamColorsRight">Sağ</string>
+    <string id="goalLimitTitle">Gol sınırı</string>
+    <string id="settingGoalLimitTitle">Gol sınırı (0 = kapalı)</string>
 </strings>

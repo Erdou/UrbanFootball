@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Värvid</string>
     <string id="teamColorsLeft">Vasak</string>
     <string id="teamColorsRight">Parem</string>
+    <string id="goalLimitTitle">Väravate piir</string>
+    <string id="settingGoalLimitTitle">Väravate piir (0 = väljas)</string>
 </strings>

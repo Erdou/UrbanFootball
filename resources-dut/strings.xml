@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Kleuren</string>
     <string id="teamColorsLeft">Links</string>
     <string id="teamColorsRight">Rechts</string>
+    <string id="goalLimitTitle">Doelpuntenlimiet</string>
+    <string id="settingGoalLimitTitle">Doelpuntenlimiet (0 = uit)</string>
 </strings>

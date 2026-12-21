@@ -13,6 +13,8 @@ app-lifecycle:
 game-logic:
   activity-session-lifecycle:
     description: Session persists across settings trips; first-start vs resume behaviors
+  goal-limit:
+    description: First to N goals ends the match like full time, once the goal cannot be undone; a correction under N takes it back
   goalie-pre-alert:
     description: One-shot double vibration before goalie time runs out, re-armed per cycle
   goalie-timer-state-machine:

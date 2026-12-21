@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">צבעים</string>
     <string id="teamColorsLeft">שמאל</string>
     <string id="teamColorsRight">ימין</string>
+    <string id="goalLimitTitle">מגבלת שערים</string>
+    <string id="settingGoalLimitTitle">מגבלת שערים (0 = כבויה)</string>
 </strings>

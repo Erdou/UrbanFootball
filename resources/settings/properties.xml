@@ -11,4 +11,6 @@
     <!-- Match timer: chosen on the watch; these are the defaults it starts from. -->
     <property id="matchLengthMinutes" type="number">90</property>
     <property id="matchPreAlertMinutes" type="number">2</property>
+    <!-- Goals a team needs to end the match before its time; 0 = off. -->
+    <property id="goalLimit" type="number">0</property>
 </properties>

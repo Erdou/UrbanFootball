@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Farver</string>
     <string id="teamColorsLeft">Venstre</string>
     <string id="teamColorsRight">Højre</string>
+    <string id="goalLimitTitle">Målgrænse</string>
+    <string id="settingGoalLimitTitle">Målgrænse (0 = fra)</string>
 </strings>

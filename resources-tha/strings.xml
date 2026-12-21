@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">สี</string>
     <string id="teamColorsLeft">ซ้าย</string>
     <string id="teamColorsRight">ขวา</string>
+    <string id="goalLimitTitle">จำกัดจำนวนประตู</string>
+    <string id="settingGoalLimitTitle">จำกัดจำนวนประตู (0 = ปิด)</string>
 </strings>

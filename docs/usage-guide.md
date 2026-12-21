@@ -218,6 +218,7 @@ To review it, pause the activity and choose **Goals** in the pause menu:
 - One row per goal, oldest first. The **centre column** is the score after that goal; the **minute** sits on the side that scored (left team on the left, as on the match screen), and the scorer's number is brighter.
 - Minutes follow the football convention: the minute being played, so a goal at **12:03** on the game clock is shown as **13'**.
 - With the [match timer](#match-timer) on, minutes count the time played in the match, half-time break excluded: a goal 1:30 into the second half of a 2 × 45 match is **47'**. A goal entered during the break or after full time gets the last minute of the half or of the match (**45'**, **90'**), and one entered while the [clock is stopped](#stopping-the-clock) gets the minute at which it stopped.
+- After the [goal limit](#goal-limit) has ended the match, with or without the match timer, a goal entered gets the minute in which the match ended.
 - Scroll with **UP/DOWN** or by **swiping up/down**: each step moves one page and keeps the last row of the previous page on screen. A bar on the right edge shows where you are in a long list.
 - Press **BACK** or **START** (or swipe right) to go back to the pause menu.
 
@@ -276,7 +277,7 @@ For an injury, a lost ball or a discussion, stop the match clock without pausing
 - What follows play stops too: the [temporary exclusion](#temporary-exclusions) countdowns and the [goalie timer](#goalie-timer) (no early warning or overtime pulse meanwhile), to the millisecond, and they restart with the clock. The warning before the end of the half and the end-of-half alerts come later by as long as the stoppage lasted.
 - Goals still count during a stoppage, with the minute at which the clock stopped, and do not restart it. Score Adjust Mode, the exclusion picker and a goalie reset (**BACK**) work as usual; a goalie timer reset during the stoppage shows the full duration and starts when the clock restarts. An exclusion started during the stoppage keeps its full length until the clock restarts.
 - Stopping or restarting the clock keeps the 3-second [undo](#undo) of the last goal, exclusion or goalie reset: undoing a reset made just before the stop puts back the countdown where it would have stopped, and undoing one made during the stoppage puts back the stopped value.
-- Pausing during a stoppage keeps it: after **Resume** the clock is still stopped until you hold START again. Starting a new match, saving or discarding ends it.
+- Pausing during a stoppage keeps it: after **Resume** the clock is still stopped until you hold START again. Starting a new match, saving or discarding ends it, and so does the [goal limit](#goal-limit) when it ends the match during the stoppage.
 - The clock can only be stopped during a half: not during the half-time break, after full time, before kick-off, or without the match timer (the count-up game time is the activity's own time). If the half ends while you are holding START, nothing happens (double short vibration).
 - Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10) use a hold of the top button themselves (controls menu): the clock stoppage is not available there for now, and START works exactly as before.
 
@@ -308,9 +309,53 @@ With **Half-time: Yes**, the activity is split into laps at every whistle, so Ga
 - A [clock stoppage](#stopping-the-clock) starts no lap: the activity keeps recording, so the half's lap also covers the stoppage, and its **Time** in Garmin Connect is the half's length plus the stoppages.
 - Starting a new match closes the lap in progress (a half, the break or the time after the match) with the score of the match just finished; the new match gets its own laps.
 - If you undo or remove a goal right after the end of a half, the lap of that half keeps it; the following laps and the activity summary do not.
+- A [goal limit](#goal-limit) end closes the lap of the half (or of the break) like full time; if a correction then puts the match back on, no lap is added and the half goes on in the lap that started at the end.
 - If you save straight after full time, the last lap only lasts a few seconds.
 
 With **Half-time: No**, or without the match timer, there is no extra lap: the match is a single lap, as before.
+
+---
+
+## Goal Limit
+
+A common rule when teams rotate: the match stops as soon as one team has scored a set number of goals, or when the time is up, whichever comes first. Set the number of goals (1–20) on the watch, from **Settings** → **Goal limit** in the pause menu (see [Setting the Goal Limit on the Watch](#setting-the-goal-limit-on-the-watch)), or with **Goal limit (0 = off)** in Urban Football's app settings in Connect IQ. Both places share the same setting. It is **off by default**; while off, the app behaves and looks exactly as before. The limit is remembered between sessions and applies to every match, new matches of the same activity included.
+
+- It works with or without the [match timer](#match-timer): with it, the match ends at the limit or at full time, whichever comes first; without it, the match is "first to N goals".
+- Before kick-off, the pre-start screen reminds you of it, for example **Goal limit: 2**, under the match timer line. On the smallest screens (Instinct with the time of day shown), the app name above it makes room for it when the lines would not fit otherwise. Nothing shows it on the match screen.
+- Changing it during a match applies to that match at once: if a team already has that many goals, the match ends (with the activity paused, you see **Full time** when you resume). After the limit has ended a match, raising it above the score or setting it to **No** puts the match back on, as a [disallowed goal](#goal-disallowed) does.
+
+### Setting the Goal Limit on the Watch
+
+1. Pause the activity (**START**), select **Settings** (the last row of the pause menu) and press **START**.
+2. Select **Goal limit**, the third row (two **DOWN** presses, or one **UP** press from **Colors**): it shows the current limit, or **No**. Press **START**, or tap it.
+3. Set the number of goals with **UP**/**DOWN** (or tap **+** / **−**): **No**, then 1 to 20. Press **START**, or tap the value or the check mark, to confirm.
+
+- **BACK** leaves the limit unchanged; in both cases the **Settings** menu comes back on **Goal limit**.
+- The new limit is saved at once to the same setting as Garmin Connect, so it is kept for the next sessions.
+- It is available during the match and during the optional warm-up.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no **Settings** menu (their **Settings** row opens the goalie timer directly): set the limit in Garmin Connect there.
+
+### When a Team Reaches the Limit
+
+- The goal that reaches the limit keeps its [3-second undo window](#undo): undo it there and nothing ends. The match ends when the window closes: after 3 seconds, or sooner if you pause or open the exclusion picker.
+- While **Score Adjust Mode** is open the match does not end: it waits until the mode closes, so a goal removed there never ends the match.
+- Then it is exactly like full time on the clock: **5 pulses**, the game line shows **Full time** (with or without the match timer), the goalie timer and the temporary exclusions stop, and the activity keeps recording. Scores can still be changed; goals entered afterwards get the last minute of the match in the [goal timeline](#goal-timeline).
+- If time runs out while that goal is still in its undo window, the match simply ends on time.
+- A goalie timer reset or an exclusion made just before the end can still be [undone](#undo) after it, as after full time on the clock: the goalie timer then shows the time it would have had at the end, and stays stopped.
+- If the limit is reached during the half-time break (a goal entered late), the match ends there: there is no second half.
+- If the limit is reached while the [clock is stopped](#stopping-the-clock) (a goal during the stoppage, or the limit lowered in **Settings**), the match ends and the stoppage with it: the line shows **Full time**, not **Stopped**. The time played stops where the clock stopped.
+- With **Half-time: Yes**, the end closes the lap of the half, or of the break, as full time does, and the time after the match gets its own lap (see [Laps per Half](#laps-per-half)). If the activity is paused at that moment, the lap closes when you resume.
+- The [end-of-match summary](#end-of-match-summary) (**Save?**, **New match?**) shows the time played up to the end, and only the halves actually played: a match ended in the first half has a single half row.
+- To play the next match, use **Matches** → **New match** in the pause menu, as after any match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
+
+### Goal Disallowed
+
+If a correction in Score Adjust Mode leaves both teams under the limit again, the match goes on where it stopped, with **one long pulse**: the match timer (period or break), the goalie timer and the exclusions run again from the time they had when the match ended. The time the match spent over is not counted by them, as if the clock had been stopped. Without the match timer, the game time is the time since kick-off and keeps counting throughout.
+
+A match that ended on time never starts again, whatever the score.
+
+- If the match had ended during a clock stoppage, it goes on with the clock running: the stoppage does not come back (hold START to stop it again).
+- With **Half-time: Yes**, a disallowed goal adds no lap: the half goes on in the lap that started at the end, so that half is split in two laps at the moment of the end.
 
 ---
 
@@ -333,7 +378,7 @@ When the timer reaches zero it enters **overtime** and a **vibration pulse** rep
 ### Changing the Goalie Timer from the Pause Menu
 
 1. Pause the activity (**START**), select **Settings** (the last row) and press **START**.
-2. Select **Goalie timer**, which shows the current duration (or **No**), and press **START**. On monochrome Instinct watches, **Settings** opens it directly.
+2. Select **Goalie timer**, the second row, which shows the current duration (or **No**), and press **START**. On monochrome Instinct watches, **Settings** opens it directly.
 3. Answer **Yes** or **No**, as in the setup. After **Yes**, set the duration with **UP**/**DOWN** and press **START**.
 
 - Confirming works like a reset: when you resume, the countdown restarts from the full duration, any overtime vibration stops and the early warning is re-armed. Pausing has already ended the [undo](#undo) windows, so no earlier goal or goalie reset can bring the previous countdown back, and nothing stays gray.
@@ -389,7 +434,7 @@ All five physical buttons on the watch:
 | **UP / DOWN** in exclusion picker | Exclude left / right team | — |
 | **UP/DOWN** in goal timeline | Scroll one page | — |
 | **BACK/START** in goal timeline | Back to pause menu | — |
-| **UP/DOWN** in Settings | Choose Colors or Goalie timer | — |
+| **UP/DOWN** in Settings | Choose Colors, Goalie timer or Goal limit | — |
 | **START** in Settings | Open the selected entry | — |
 | **BACK** in Settings | Back to the pause menu | — |
 | **UP/DOWN** in Colors | Choose the left or right side | — |
@@ -397,6 +442,8 @@ All five physical buttons on the watch:
 | **UP/DOWN** in the list of colors | Previous / next color | — |
 | **START** in the list of colors | Pick the color in the middle | — |
 | **BACK** in Colors / list of colors | Back to Settings / to Colors (no change) | — |
+| **UP/DOWN** in Goal limit | One goal more / less (No below 1) | — |
+| **START** / **BACK** in Goal limit | Confirm / leave unchanged, back to Settings | — |
 
 ---
 
@@ -409,7 +456,7 @@ After pausing, the pause menu offers:
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
 - **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 - **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
-- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches) and change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)).
+- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches), change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)) and set the goal limit (see [Setting the Goal Limit on the Watch](#setting-the-goal-limit-on-the-watch); not on monochrome Instinct watches).
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
 

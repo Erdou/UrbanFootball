@@ -22,6 +22,7 @@ A goal, an exclusion and a manual goalie reset can each be undone for 3 seconds 
 - Not undoable: Score Adjust decrements, new match (its FIT lap is already closed; its confirmation screen protects it), kick-off after the warm-up
 - Monochrome builds draw no gray mark on the exclusion countdown or the goalie line (`UrbanFootballMatchPalette.showsUndoMarks()`): gray comes out black there, and the goalie line would cover the game line on Instinct. The vibration is the cue
 - Undo feedback: the goal undo's short vibration (`vibrate(25, 60)`)
+- Goal limit (see goal-limit): the goal still in its window does not count; the match ends only once the window has closed, whatever closes it (expiry, pause, exclusion picker, an exclusion replacing the record). The view reads that goal through `getUndoableGoalSide()` only, and `onUndoTimerTick()` checks the limit right after the expiry
 
 ## What an undo puts back
 

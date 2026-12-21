@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">カラー</string>
     <string id="teamColorsLeft">左チーム</string>
     <string id="teamColorsRight">右チーム</string>
+    <string id="goalLimitTitle">得点上限</string>
+    <string id="settingGoalLimitTitle">得点上限(0 = オフ)</string>
 </strings>

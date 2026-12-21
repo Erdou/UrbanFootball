@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Farben</string>
     <string id="teamColorsLeft">Links</string>
     <string id="teamColorsRight">Rechts</string>
+    <string id="goalLimitTitle">Torlimit</string>
+    <string id="settingGoalLimitTitle">Torlimit (0 = aus)</string>
 </strings>

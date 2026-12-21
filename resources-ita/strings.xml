@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Colori</string>
     <string id="teamColorsLeft">Sinistra</string>
     <string id="teamColorsRight">Destra</string>
+    <string id="goalLimitTitle">Limite di gol</string>
+    <string id="settingGoalLimitTitle">Limite di gol (0 = disattivato)</string>
 </strings>

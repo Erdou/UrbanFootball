@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Spalvos</string>
     <string id="teamColorsLeft">Kairė</string>
     <string id="teamColorsRight">Dešinė</string>
+    <string id="goalLimitTitle">Įvarčių riba</string>
+    <string id="settingGoalLimitTitle">Įvarčių riba (0 = išjungta)</string>
 </strings>

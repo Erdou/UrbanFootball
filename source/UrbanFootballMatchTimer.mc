@@ -11,6 +11,13 @@ module UrbanFootballMatch {
     const EVENT_PRE_ALERT = 1;
     const EVENT_PERIOD_END = 2;
     const EVENT_MATCH_END = 3;
+    // A match ended early by the goal limit starts again where it stopped (score corrected below the limit).
+    const EVENT_MATCH_REOPEN = 4;
+
+    // Why the match is over (PHASE_FINISHED).
+    const END_REASON_NONE = 0;
+    const END_REASON_TIME = 1;
+    const END_REASON_GOAL_LIMIT = 2;
 }
 
 // Match clock split into periods, independent of the goalie timer and of the activity timer.
@@ -18,6 +25,8 @@ module UrbanFootballMatch {
 //
 // Phases: PRE_MATCH -> PLAYING (period 1) -> BREAK -> PLAYING (period 2) -> ... -> FINISHED.
 // With periodCount == 0 (count-up mode) the match goes PRE_MATCH -> PLAYING and never ends on its own.
+// finishEarly() ends it from PLAYING or BREAK before its time (goal limit); reopen() takes such an
+// early end back, to the phase and time where it stopped.
 //
 // kickOff() and update() return the events that happened, in order, as [eventType, periodIndex] pairs.
 // The caller dispatches them; this class never calls back into views.
@@ -42,6 +51,12 @@ class UrbanFootballMatchTimer {
     // Clock reference while running; null while held (activity paused or stoppage).
     var _runningSince = null;
     var _preAlertDone = false;
+    var _endReason = UrbanFootballMatch.END_REASON_NONE;
+    // Where an early end stopped the match (phase, time into it, pre-alert state), so that reopen()
+    // can start it again from there. _earlyEndPhase is null unless the match ended early.
+    var _earlyEndPhase = null;
+    var _earlyEndElapsedMs = 0;
+    var _earlyEndPreAlertDone = false;
     // The activity is paused (between pause() and resume()).
     var _activityPaused = false;
     // A stoppage holds the clock (between stopClock() and restartClock()).
@@ -90,6 +105,16 @@ class UrbanFootballMatchTimer {
 
     function isRunning() {
         return _runningSince != null;
+    }
+
+    function isFinished() {
+        return _phase == UrbanFootballMatch.PHASE_FINISHED;
+    }
+
+    // END_REASON_TIME when the last period ran out, END_REASON_GOAL_LIMIT after finishEarly(),
+    // END_REASON_NONE while the match is not over.
+    function getEndReason() {
+        return _endReason;
     }
 
     // True during a stoppage, whether the activity records or is paused.
@@ -157,25 +182,29 @@ class UrbanFootballMatchTimer {
 
     // Time played in the match, half-time breaks excluded: the periods already played plus the
     // current one. During a break or after full time it stays 1 ms short of the end of the period
-    // just played, so it still reads as that period's last minute. 0 before kick-off.
+    // just played, so it still reads as that period's last minute; after an early end it stays at the
+    // time the match stopped. 0 before kick-off. In count-up mode it is the time since kick-off.
     function getPlayedMs(nowMs) {
         if (_phase == UrbanFootballMatch.PHASE_PRE_MATCH || _periodIndex < 1) {
             return 0;
         }
 
-        var playedInPeriod = _periodMs - 1;
+        var playedInPeriod = _periodMs;
         if (_phase == UrbanFootballMatch.PHASE_PLAYING) {
-            var elapsedMs = getPhaseElapsedMs(nowMs);
-            if (elapsedMs < playedInPeriod) {
-                playedInPeriod = elapsedMs;
-            }
+            playedInPeriod = getPhaseElapsedMs(nowMs);
+        } else if (_phase == UrbanFootballMatch.PHASE_FINISHED && _earlyEndPhase == UrbanFootballMatch.PHASE_PLAYING) {
+            playedInPeriod = _earlyEndElapsedMs;
+        }
+        if (isPeriodMode() && playedInPeriod > _periodMs - 1) {
+            playedInPeriod = _periodMs - 1;
         }
         return ((_periodIndex - 1) * _periodMs) + playedInPeriod;
     }
 
     // Length of the match played so far, half-time breaks excluded, for a summary: like
     // getPlayedMs() but not held 1 ms short, so a finished 2 x 45 reads 90:00, and a period
-    // already over counts in full during the break. 0 before kick-off.
+    // already over counts in full during the break. After a goal-limit end it stops at the time the
+    // match stopped. 0 before kick-off.
     function getPlayedDurationMs(nowMs) {
         if (_phase == UrbanFootballMatch.PHASE_PRE_MATCH || _periodIndex < 1) {
             return 0;
@@ -186,6 +215,11 @@ class UrbanFootballMatchTimer {
             var elapsedMs = getPhaseElapsedMs(nowMs);
             if (elapsedMs < playedInPeriod) {
                 playedInPeriod = elapsedMs;
+            }
+        } else if (_phase == UrbanFootballMatch.PHASE_FINISHED && _earlyEndPhase == UrbanFootballMatch.PHASE_PLAYING) {
+            // Goal-limit end during a period: the time played stops where the match stopped.
+            if (_earlyEndElapsedMs < playedInPeriod) {
+                playedInPeriod = _earlyEndElapsedMs;
             }
         }
         return ((_periodIndex - 1) * _periodMs) + playedInPeriod;
@@ -273,10 +307,73 @@ class UrbanFootballMatchTimer {
         _phaseElapsedMs = 0;
         _runningSince = null;
         _preAlertDone = false;
+        _endReason = UrbanFootballMatch.END_REASON_NONE;
+        _earlyEndPhase = null;
+        _earlyEndElapsedMs = 0;
+        _earlyEndPreAlertDone = false;
         _activityPaused = false;
         _stopped = false;
         _stoppageMs = 0;
         _stoppageSince = null;
+    }
+
+    // Ends the match now, before its time (goal limit), from a period or a half-time break.
+    // A transition already due at nowMs is applied first: a match whose time ran out at that moment
+    // ends on time. Returns the events, like update(): the period end (when a period was being
+    // played) then the match end. Nothing happens before kick-off or after the match is over.
+    // A stoppage in progress ends with the match (its time is counted up to nowMs): after full time
+    // the clock follows the activity only, as with a normal full time.
+    function finishEarly(nowMs) as Lang.Array<Lang.Array<Lang.Number> > {
+        var events = update(nowMs);
+        if (_phase != UrbanFootballMatch.PHASE_PLAYING && _phase != UrbanFootballMatch.PHASE_BREAK) {
+            return events;
+        }
+
+        _earlyEndPhase = _phase;
+        _earlyEndElapsedMs = getPhaseElapsedMs(nowMs);
+        _earlyEndPreAlertDone = _preAlertDone;
+        if (_stopped) {
+            foldStoppageTime(nowMs);
+            _stopped = false;
+        }
+        if (_phase == UrbanFootballMatch.PHASE_PLAYING) {
+            events.add([UrbanFootballMatch.EVENT_PERIOD_END, _periodIndex]);
+        }
+        _runningSince = _activityPaused ? null : nowMs;
+        enterPhase(UrbanFootballMatch.PHASE_FINISHED, 0, nowMs);
+        _endReason = UrbanFootballMatch.END_REASON_GOAL_LIMIT;
+        events.add([UrbanFootballMatch.EVENT_MATCH_END, _periodIndex]);
+        return events;
+    }
+
+    // True for a match ended by finishEarly(); a match that ran its time never starts again.
+    function canReopen() {
+        return _phase == UrbanFootballMatch.PHASE_FINISHED
+            && _endReason == UrbanFootballMatch.END_REASON_GOAL_LIMIT
+            && _earlyEndPhase != null;
+    }
+
+    // Takes an early end back: the match goes on in the period or break where it stopped, with the
+    // time it had then (the time spent over is not counted, as if the clock had been stopped) and
+    // the same pre-alert state. The clock runs unless the activity is paused; a stoppage that was on
+    // at the end is not restored (the match goes on in play).
+    // Returns [EVENT_MATCH_REOPEN, periodIndex], or nothing when there is no early end to take back.
+    function reopen(nowMs) as Lang.Array<Lang.Array<Lang.Number> > {
+        var events = [] as Lang.Array<Lang.Array<Lang.Number> >;
+        if (!canReopen()) {
+            return events;
+        }
+
+        _phase = _earlyEndPhase;
+        _phaseElapsedMs = _earlyEndElapsedMs;
+        _preAlertDone = _earlyEndPreAlertDone;
+        _runningSince = _activityPaused ? null : nowMs;
+        _endReason = UrbanFootballMatch.END_REASON_NONE;
+        _earlyEndPhase = null;
+        _earlyEndElapsedMs = 0;
+        _earlyEndPreAlertDone = false;
+        events.add([UrbanFootballMatch.EVENT_MATCH_REOPEN, _periodIndex]);
+        return events;
     }
 
     // Folds the running time into the phase: the clock then holds its exact value.
@@ -324,6 +421,7 @@ class UrbanFootballMatchTimer {
                 events.add([UrbanFootballMatch.EVENT_PERIOD_END, _periodIndex]);
                 if (isFinalPeriod()) {
                     enterPhase(UrbanFootballMatch.PHASE_FINISHED, periodOverflowMs, nowMs);
+                    _endReason = UrbanFootballMatch.END_REASON_TIME;
                     events.add([UrbanFootballMatch.EVENT_MATCH_END, _periodIndex]);
                     break;
                 }

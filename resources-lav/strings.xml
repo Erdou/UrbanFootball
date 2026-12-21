@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Krāsas</string>
     <string id="teamColorsLeft">Pa kreisi</string>
     <string id="teamColorsRight">Pa labi</string>
+    <string id="goalLimitTitle">Vārtu limits</string>
+    <string id="settingGoalLimitTitle">Vārtu limits (0 = izslēgts)</string>
 </strings>

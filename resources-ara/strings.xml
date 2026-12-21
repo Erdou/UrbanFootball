@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">الألوان</string>
     <string id="teamColorsLeft">اليسار</string>
     <string id="teamColorsRight">اليمين</string>
+    <string id="goalLimitTitle">حد الأهداف</string>
+    <string id="settingGoalLimitTitle">حد الأهداف (0 = إيقاف)</string>
 </strings>

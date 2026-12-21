@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">顏色</string>
     <string id="teamColorsLeft">左側</string>
     <string id="teamColorsRight">右側</string>
+    <string id="goalLimitTitle">進球上限</string>
+    <string id="settingGoalLimitTitle">進球上限(0 = 關閉)</string>
 </strings>

@@ -91,4 +91,6 @@
     <string id="teamColorsTitle">Colors</string>
     <string id="teamColorsLeft">Left</string>
     <string id="teamColorsRight">Right</string>
+    <string id="goalLimitTitle">Goal limit</string>
+    <string id="settingGoalLimitTitle">Goal limit (0 = off)</string>
 </strings>

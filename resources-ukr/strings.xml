@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Кольори</string>
     <string id="teamColorsLeft">Ліворуч</string>
     <string id="teamColorsRight">Праворуч</string>
+    <string id="goalLimitTitle">Ліміт голів</string>
+    <string id="settingGoalLimitTitle">Ліміт голів (0 = вимк.)</string>
 </strings>

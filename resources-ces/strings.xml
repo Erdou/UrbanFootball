@@ -88,4 +88,6 @@
     <string id="teamColorsTitle">Barvy</string>
     <string id="teamColorsLeft">Vlevo</string>
     <string id="teamColorsRight">Vpravo</string>
+    <string id="goalLimitTitle">Limit gólů</string>
+    <string id="settingGoalLimitTitle">Limit gólů (0 = vyp.)</string>
 </strings>
