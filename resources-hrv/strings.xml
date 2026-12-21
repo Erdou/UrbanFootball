@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Dio</string>
     <string id="matchBreakLabel">Odmor</string>
     <string id="matchFullTimeLabel">Kraj utakmice</string>
+    <string id="matchStoppedLabel">Zaustavljeno</string>
     <string id="matchModeTitle">Mjerač utakmice</string>
     <string id="matchDurationTitle">Trajanje utakmice</string>
     <string id="matchHalfTimeTitle">Poluvrijeme</string>

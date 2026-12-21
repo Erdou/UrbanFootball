@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Periode</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Kampslutt</string>
+    <string id="matchStoppedLabel">Stoppet</string>
     <string id="matchModeTitle">Kamp-timer</string>
     <string id="matchDurationTitle">Kamplengde</string>
     <string id="matchHalfTimeTitle">To omganger</string>

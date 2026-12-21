@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">ช่วง</string>
     <string id="matchBreakLabel">พัก</string>
     <string id="matchFullTimeLabel">จบการแข่งขัน</string>
+    <string id="matchStoppedLabel">หยุดเวลา</string>
     <string id="matchModeTitle">ตัวจับเวลาการแข่งขัน</string>
     <string id="matchDurationTitle">ระยะเวลาการแข่งขัน</string>
     <string id="matchHalfTimeTitle">แบ่งสองครึ่ง</string>

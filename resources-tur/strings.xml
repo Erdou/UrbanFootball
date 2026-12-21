@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Devre</string>
     <string id="matchBreakLabel">Ara</string>
     <string id="matchFullTimeLabel">Maç sonu</string>
+    <string id="matchStoppedLabel">Durduruldu</string>
     <string id="matchModeTitle">Maç zamanlayıcısı</string>
     <string id="matchDurationTitle">Maç süresi</string>
     <string id="matchHalfTimeTitle">İki devre</string>

@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Περίοδος</string>
     <string id="matchBreakLabel">Διάλειμμα</string>
     <string id="matchFullTimeLabel">Τέλος αγώνα</string>
+    <string id="matchStoppedLabel">Διακοπή</string>
     <string id="matchModeTitle">Χρονόμετρο αγώνα</string>
     <string id="matchDurationTitle">Διάρκεια αγώνα</string>
     <string id="matchHalfTimeTitle">Ημίχρονο</string>

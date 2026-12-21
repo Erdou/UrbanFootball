@@ -19,6 +19,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Live score tracking for both teams
 - Game timer display tied to recording state
 - Optional match timer, chosen at setup: total match duration counting down, optional half-time with a break, a warning before each half ends and vibration alerts at half-time and full time (off by default; the game time then counts up as before). With half-time, each half, the break and the time after full time are their own laps in Garmin Connect, for heart rate and distance per half
+- Clock stoppage with the match timer: hold START during a half to stop the match clock while the activity keeps recording (exclusions and goalie timer stop too), hold it again to restart
 - Goalie timer: enable/disable, custom duration (1-99 min), quick reset; can be changed during the match from the pause menu (**Settings**)
 - Overtime pulse vibration alerts when goalie time is exceeded
 - Optional goalie early warning: one short double vibration 15 s to 2 min before goalie time runs out (off by default)
@@ -69,6 +70,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `START` in Score Adjust Mode (exclusions enabled): open the exclusion picker, then `UP` = left team, `DOWN` = right team
 - `DOWN` in Score Adjust Mode: -1 selected score
 - `START` or `ENTER`: start/stop activity recording
+- `START` held about 1 s during a half (match timer on): stop / restart the match clock, recording continues
 - Pause menu → `Matches`: match list; `START` there, then `START` again to confirm, starts a new match
 - `ESC` short press: reset goalie timer (during the optional warm-up: kick off the match; on the pre-start screen, before START: back to the setup questions to change an answer)
 - `ESC` long press: nothing (some watches use a BACK hold themselves); goalie timer settings are in the pause menu (Settings → Goalie timer)

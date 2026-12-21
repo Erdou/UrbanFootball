@@ -1,6 +1,6 @@
 ---
 name: Match Timer State Machine
-description: Period-based match clock with explicit phases and ordered events; per-period features hook into the view's match handlers
+description: Period-based match clock with explicit phases, ordered events and clock stoppages; per-period features hook into the view's match handlers
 type: standard
 ---
 
@@ -34,8 +34,27 @@ function getPhaseElapsedMs(nowMs) {
 ```
 
 - `pause(now)` folds the running time into `_phaseElapsedMs`; `resume(now)` sets `_runningSince`.
+- Two independent reasons hold the clock: the activity pause (`pause` / `resume`, `_activityPaused`) and a stoppage (`stopClock` / `restartClock`, `_stopped`). It runs only when neither holds it, so resuming the activity during a stoppage keeps the clock stopped.
 - A transition carries the overflow into the next phase (`elapsed - duration`), so a late tick never shifts the rest of the match.
 - `update(now)` loops until no transition is due, so one call may cross several phases.
+
+## Stoppage
+
+The referee stops the match clock while the activity keeps recording (injury, lost ball, discussion).
+
+```monkeyc
+function canStopClock(now)   // period mode, PLAYING, not stopped, period end not yet due
+function stopClock(now)      // false when canStopClock(now) is false; folds the running time
+function restartClock(now)   // false when no stoppage; runs again unless the activity is paused
+function isClockStopped()
+function getStoppageMs(now)  // total stoppage time of the match, counted while the activity records
+```
+
+- Only during a period: never in `PRE_MATCH`, `BREAK`, `FINISHED`, or in count-up mode (the count-up game time is the activity timer). A period whose end is due but not yet processed cannot be stopped: the view calls `update()` and dispatches first.
+- The clock holds its exact value (milliseconds folded, no tick involved); a period cannot end during a stoppage, so no transition or event happens while stopped.
+- `getStoppageMs` excludes activity pauses (`_stoppageSince` is folded on `pause`, set again on `resume`); `reset()` clears the stoppage and its total.
+- Stopping or restarting the clock closes no undo record (see score-undo-window), and no FIT lap: `stopMatchClock()` dispatches only a transition already due, and the period lap closes when the period really ends, so its lap time is the period plus its stoppages.
+- A stoppage is not an event: the view's command methods `stopMatchClock()` / `restartMatchClock()` call the hooks `onMatchClockStopped(now)` / `onMatchClockRestarted(now)` with the instant of the command.
 
 ## Events
 
@@ -73,6 +92,8 @@ A half-time side switch changes `getTeamOnSide()` in the view, the only side ↔
 | Save / discard | `resetMatchTimer()` |
 | New match (pause menu, same activity) | `restartMatchTimer()`: reset, latest format, kick-off |
 | Every refresh tick (1 s) | `update()` + dispatch, then one match alert pulse |
+| START hold during a period (see ui/input-state-machine) | `stopMatchClock()` / `restartMatchClock()`: `update()` + dispatch, then stop or restart at the same `now` |
+| New match, save, discard | `reset()` ends a stoppage |
 | Settings / main view opened | `configureMatchTimer(periodCount, matchMinutes, break, warning)`: ignored after kick-off |
 
 ## Haptics
@@ -86,14 +107,17 @@ Match alerts are runs of single pulses, one per refresh tick (some Forerunners i
 | Next period starts | 1 × 800 ms |
 | Full time | 5 × 600 ms |
 
+The stoppage cues are played by the delegate when the command succeeds, outside the match alert queue: one 500 ms buzz when the clock stops, one 250 ms buzz when it restarts, the double short refusal buzz when a hold comes too late (the period ended while START was held).
+
 ## Rules
 
 - The format is chosen on the watch during setup (Match Timer → Match Duration → Half-time → Break Duration, before the goalie question; views and delegates subclass the goalie screens). Half-time maps to 2 equal periods, no half-time to 1; the total duration is split in seconds (45 min → 2 × 22:30). The break (1–30 min) defaults to match / 6 (nearest minute, at least 1) and follows later changes of the duration until the user confirms a different value. The warning and the duration screen's starting value come from Garmin Connect settings (`readNumberSetting` with clamping).
-- Temporary exclusions run only while the match is in play: `shouldExclusionClockRun()` also requires `isMatchInPlay()` (false during `BREAK` and `FINISHED`). The tick dispatches match events before syncing the exclusion clock.
-- The goalie timer follows the same rule: `isGoalieClockRunning()` = recording and in play. `onMatchPeriodEnded` snapshots it (`freezeGoalieTimerForMatch`), `onMatchPeriodStarted` for periods after the first resumes it; pause/resume/reset while frozen keep the snapshot (a reset, manual or on a conceded goal, sets it to the full duration). Freeze and release use the exact end and kick-off of the period (`getMatchPhaseStartedAt(now)` = `now - getPhaseElapsedMs(now)`), not the refresh tick that notices them up to a second later: the goalie runs exactly as long as the match clock, keeps its millisecond phase across the break, and a whole-second snapshot (goalie reset during the break) never puts its second boundaries on the ticks. If a whole break goes by between two refreshes, nothing is frozen. Early warning and overtime pulses only run while it runs. The conceded-goal undo works on elapsed time so it crosses a freeze or a release (see goalie-timer-state-machine).
+- Temporary exclusions run only while the match is in play: `shouldExclusionClockRun()` also requires `isMatchInPlay()` (false during `BREAK`, a stoppage and `FINISHED`). The tick dispatches match events before syncing the exclusion clock; a stoppage syncs it at the instant of the command (`syncExclusionClockAt(now)`).
+- The goalie timer follows the same rule: `isGoalieClockRunning()` = recording and in play. `onMatchPeriodEnded` snapshots it (`freezeGoalieTimerForMatch`), `onMatchPeriodStarted` for periods after the first resumes it; pause/resume/reset while frozen keep the snapshot (a reset, manual or on a conceded goal, sets it to the full duration). Freeze and release use the exact end and kick-off of the period (`getMatchPhaseStartedAt(now)` = `now - getPhaseElapsedMs(now)`), not the refresh tick that notices them up to a second later: the goalie runs exactly as long as the match clock, keeps its millisecond phase across the break, and a whole-second snapshot (goalie reset during the break) never puts its second boundaries on the ticks. If a whole break goes by between two refreshes, nothing is frozen. A stoppage freezes and releases it at the instant of the command (`freezeGoalieTimerAt(now)` / `releaseGoalieTimerAt(now)`, shared with the period end and kick-off); a goalie reset during the stoppage leaves the full duration, which starts when the clock restarts. Early warning and overtime pulses only run while it runs. The conceded-goal undo works on elapsed time so it crosses a freeze or a release (see goalie-timer-state-machine).
 - The match duration screen moves by 1 minute up to 10, then by 5 up to 120; the break screen stays 1–30 by 1 minute. The App passes everything to the view through `configureMatchTimer`; the format is frozen at kick-off.
 - The model still supports up to 4 periods; only 1 or 2 are offered on screen.
-- Goal minutes (goal timeline) use `getPlayedMs(now)` in period mode: periods already played plus the current one, breaks excluded, capped 1 ms before the end of the period during a break or after full time.
-- The end-of-match summary uses `getPlayedDurationMs(now)`: the same time played, but a period already over counts in full (a finished 2 × 45 reads 90:00). A match ended before its planned length (goal limit) must make both return the time really played.
-- Pausing the activity pauses the match clock in every phase, so a period or break cannot end while the pause menu is open.
+- Goal minutes (goal timeline) use `getPlayedMs(now)` in period mode: periods already played plus the current one, breaks and stoppages excluded, capped 1 ms before the end of the period during a break or after full time. A goal entered during a stoppage takes the time at which the clock stopped.
+- The end-of-match summary uses `getPlayedDurationMs(now)`: the same time played, stoppages excluded, but a period already over counts in full (a finished 2 × 45 reads 90:00). Opened during a stoppage, it shows the time at which the clock stopped. A match ended before its planned length (goal limit) must make both return the time really played.
+- Pausing the activity pauses the match clock in every phase, so a period or break cannot end while the pause menu is open. A stoppage survives an activity pause and resume.
+- Display: during a stoppage `formatMatchLine` uses the "Stopped" label with the frozen time; the match screen draws that line on a band (`palette.clockStoppedFill` / `clockStoppedText`: orange and black, inverted text colors on monochrome), the always-on screen in red. A prompt in its place (exclusion picker, Score Adjust reminder) is drawn as usual.
 - Keep the timer free of UI, haptics and session calls; put reactions in the view hooks.
