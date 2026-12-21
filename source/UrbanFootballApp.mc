@@ -28,6 +28,7 @@ class UrbanFootballApp extends Application.AppBase {
     const SETTINGS_ROW_LAYOUT = 2;
     const SETTINGS_ROW_GOAL_LIMIT = 3;
     const SETTINGS_ROW_FOULS = 4;
+    const SETTINGS_ROW_WINNER_STAYS = 5;
     // Values of the goalieResetOnConcede setting: which score is the wearer's team.
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
@@ -342,6 +343,21 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getWinnerStaysTeams() {
         return _winnerStaysTeams;
+    }
+
+    // Winner stays screen (No, 3 to 6 teams), opened from the Settings menu of the pause menu (color
+    // watches only: monochrome builds leave the mode out).
+    (:colorDisplay)
+    function openWinnerStaysView() as Void {
+        var view = new UrbanFootballWinnerStaysView(_winnerStaysTeams);
+        var delegate = new UrbanFootballWinnerStaysDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // After a confirmation or BACK on the winner stays screen: back to its row of the Settings menu.
+    (:colorDisplay)
+    function returnFromWinnerStaysView() as Void {
+        openSettingsView(SETTINGS_ROW_WINNER_STAYS);
     }
 
     // Number of teams chosen on the watch (0 = off): applied at once and written to the same setting as
