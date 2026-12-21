@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">Periode</string>
     <string id="matchBreakLabel">Rust</string>
     <string id="matchFullTimeLabel">Einde wedstrijd</string>
+    <string id="matchStoppedLabel">Gestopt</string>
     <string id="matchModeTitle">Wedstrijdtimer</string>
     <string id="matchDurationTitle">Wedstrijdduur</string>
     <string id="matchHalfTimeTitle">Rust</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">Kleuren</string>
     <string id="teamColorsLeft">Links</string>
     <string id="teamColorsRight">Rechts</string>
+    <string id="goalLimitTitle">Doelpuntenlimiet</string>
+    <string id="settingGoalLimitTitle">Doelpuntenlimiet (0 = uit)</string>
 </strings>

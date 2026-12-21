@@ -88,4 +88,9 @@
              title="@Strings.settingMatchPreAlertMinutesTitle">
         <settingConfig type="numeric" min="0" max="10" />
     </setting>
+    <!-- Goal limit: also set on the watch (pause menu, Settings), which writes the same property. -->
+    <setting propertyKey="@Properties.goalLimit"
+             title="@Strings.settingGoalLimitTitle">
+        <settingConfig type="numeric" min="0" max="20" />
+    </setting>
 </settings>

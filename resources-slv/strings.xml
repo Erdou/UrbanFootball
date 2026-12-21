@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">Del</string>
     <string id="matchBreakLabel">Odmor</string>
     <string id="matchFullTimeLabel">Konec tekme</string>
+    <string id="matchStoppedLabel">Ustavljeno</string>
     <string id="matchModeTitle">Časovnik tekme</string>
     <string id="matchDurationTitle">Trajanje tekme</string>
     <string id="matchHalfTimeTitle">Dva polčasa</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">Barve</string>
     <string id="teamColorsLeft">Levo</string>
     <string id="teamColorsRight">Desno</string>
+    <string id="goalLimitTitle">Omejitev golov</string>
+    <string id="settingGoalLimitTitle">Omejitev golov (0 = izklopljena)</string>
 </strings>

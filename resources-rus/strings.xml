@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">Период</string>
     <string id="matchBreakLabel">Перерыв</string>
     <string id="matchFullTimeLabel">Конец матча</string>
+    <string id="matchStoppedLabel">Остановлено</string>
     <string id="matchModeTitle">Таймер матча</string>
     <string id="matchDurationTitle">Длительность матча</string>
     <string id="matchHalfTimeTitle">Два тайма</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">Цвета</string>
     <string id="teamColorsLeft">Слева</string>
     <string id="teamColorsRight">Справа</string>
+    <string id="goalLimitTitle">Лимит голов</string>
+    <string id="settingGoalLimitTitle">Лимит голов (0 = выкл.)</string>
 </strings>

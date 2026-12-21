@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">Περίοδος</string>
     <string id="matchBreakLabel">Διάλειμμα</string>
     <string id="matchFullTimeLabel">Τέλος αγώνα</string>
+    <string id="matchStoppedLabel">Διακοπή</string>
     <string id="matchModeTitle">Χρονόμετρο αγώνα</string>
     <string id="matchDurationTitle">Διάρκεια αγώνα</string>
     <string id="matchHalfTimeTitle">Ημίχρονο</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">Χρώματα</string>
     <string id="teamColorsLeft">Αριστερά</string>
     <string id="teamColorsRight">Δεξιά</string>
+    <string id="goalLimitTitle">Όριο γκολ</string>
+    <string id="settingGoalLimitTitle">Όριο γκολ (0 = ανενεργό)</string>
 </strings>

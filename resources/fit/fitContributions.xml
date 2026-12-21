@@ -16,7 +16,7 @@
             precision="0"
             dataLabel="@Strings.fitScoreRightLabel"
             unitLabel="@Strings.fitScoreUnitLabel" />
-        <!-- Lap: score of the match played in each lap (laps table). -->
+        <!-- Lap: score of the match played in each lap, at the end of the lap (laps table). -->
         <fitField id="2"
             displayInChart="false"
             displayInActivityLaps="true"

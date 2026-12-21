@@ -65,7 +65,9 @@ like every other match screen color; renderers never hard-code them.
 
 - **Settings** is the last row of the pause menu (index 5). On color builds it opens
   `UrbanFootballSettingsView` (Colors, with the two swatches under it, Goalie timer, with its
-  duration or No, and Layout, with Large score or Large timer, see match-screen-layouts); Colors opens `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
+  duration or No, Layout, with Large score or Large timer, see match-screen-layouts, and Goal limit,
+  with its number or No; UP/DOWN and vertical swipes move through the four rows in a loop, a tap
+  picks the nearest row shown; see game-logic/goal-limit). Colors opens `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
   and color name; UP/DOWN or a vertical swipe moves to the other side. START or a tap opens
   `UrbanFootballTeamColorPickerView` for that side: the eleven
   choices in `TEAM_COLOR_*` order, the current one in the middle, neighbors above and below as whole
@@ -86,11 +88,16 @@ like every other match screen color; renderers never hard-code them.
   palette (`getTeamFill`, `isTeamPanelOutlined`, `getTeamEdge`: Black and Blue get a light gray ring).
   None is a slashed gray ring. Color names are the `settingTeamColor*` strings, shared with the
   Garmin Connect list, so a new color adds one string used in both places.
-- The Settings menu's three rows reuse the Colors screen's row (name over an XTINY value) with the
-  middle row centred on the screen; `getMenuLayout()` tightens the gap, then steps the names down
-  (MEDIUM, SMALL, TINY) until the selection markers of the first and last rows lie inside the edge.
-  The Colors screen keeps `getSidesLayout()` (two rows). Values are always drawn in XTINY, even when
-  a long one runs into the edge.
+- The Settings menu's rows reuse the Colors screen's row (name over an XTINY value), centred on the
+  screen. `getMenuLayout(..., rowCount)` tries all rows with the Colors screen's gap, then a tighter
+  one, then smaller names (MEDIUM, SMALL, TINY), until the selection markers of the first and last
+  rows lie inside the screen and its round edge; when no font fits them all, it tries one row fewer
+  with room for the pause menu's "the list continues" arrow under them. The rows shown follow the
+  selection as in the pause menu (`getMenuScrollOffset`: the selected row is the last one shown unless
+  near the top), the arrow is drawn while rows follow, and a tap on it only selects the next row
+  (the list scrolls), as in the pause menu. The draw returns the rows shown for taps. The Colors
+  screen keeps `getSidesLayout()` (two rows). Values are always drawn in XTINY, even when a long one
+  runs into the edge.
 - Titles (`SETTINGS`, `COLORS`, `LEFT`, `RIGHT`) start at the 260 px reference height and move down
   until they fit `getVisibleLineWidth()` (they are XTINY already, so `drawFittedTitle` could not shrink
   them); row texts step down a font size on every screen size, never past the edge.

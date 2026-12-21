@@ -84,6 +84,7 @@
     <string id="matchPeriodLabel">Period</string>
     <string id="matchBreakLabel">Break</string>
     <string id="matchFullTimeLabel">Full time</string>
+    <string id="matchStoppedLabel">Stopped</string>
     <string id="matchModeTitle">Match timer</string>
     <string id="matchDurationTitle">Match duration</string>
     <string id="matchHalfTimeTitle">Half-time</string>
@@ -94,4 +95,6 @@
     <string id="teamColorsTitle">Colors</string>
     <string id="teamColorsLeft">Left</string>
     <string id="teamColorsRight">Right</string>
+    <string id="goalLimitTitle">Goal limit</string>
+    <string id="settingGoalLimitTitle">Goal limit (0 = off)</string>
 </strings>

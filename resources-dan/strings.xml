@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">Periode</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Slutfløjt</string>
+    <string id="matchStoppedLabel">Stoppet</string>
     <string id="matchModeTitle">Kamptimer</string>
     <string id="matchDurationTitle">Kampens længde</string>
     <string id="matchHalfTimeTitle">Halvleg</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">Farver</string>
     <string id="teamColorsLeft">Venstre</string>
     <string id="teamColorsRight">Højre</string>
+    <string id="goalLimitTitle">Målgrænse</string>
+    <string id="settingGoalLimitTitle">Målgrænse (0 = fra)</string>
 </strings>

@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">Periood</string>
     <string id="matchBreakLabel">Vaheaeg</string>
     <string id="matchFullTimeLabel">Mängu lõpp</string>
+    <string id="matchStoppedLabel">Peatatud</string>
     <string id="matchModeTitle">Mängu taimer</string>
     <string id="matchDurationTitle">Mängu kestus</string>
     <string id="matchHalfTimeTitle">Poolaeg</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">Värvid</string>
     <string id="teamColorsLeft">Vasak</string>
     <string id="teamColorsRight">Parem</string>
+    <string id="goalLimitTitle">Väravate piir</string>
+    <string id="settingGoalLimitTitle">Väravate piir (0 = väljas)</string>
 </strings>

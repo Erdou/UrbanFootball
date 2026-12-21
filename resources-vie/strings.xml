@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">Hiệp</string>
     <string id="matchBreakLabel">Nghỉ</string>
     <string id="matchFullTimeLabel">Hết giờ</string>
+    <string id="matchStoppedLabel">Dừng giờ</string>
     <string id="matchModeTitle">Hẹn giờ trận đấu</string>
     <string id="matchDurationTitle">Thời lượng trận đấu</string>
     <string id="matchHalfTimeTitle">Hai hiệp</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">Màu sắc</string>
     <string id="teamColorsLeft">Bên trái</string>
     <string id="teamColorsRight">Bên phải</string>
+    <string id="goalLimitTitle">Giới hạn bàn thắng</string>
+    <string id="settingGoalLimitTitle">Giới hạn bàn thắng (0 = tắt)</string>
 </strings>

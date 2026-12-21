@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">时段</string>
     <string id="matchBreakLabel">休息</string>
     <string id="matchFullTimeLabel">比赛结束</string>
+    <string id="matchStoppedLabel">停表</string>
     <string id="matchModeTitle">比赛计时器</string>
     <string id="matchDurationTitle">比赛时长</string>
     <string id="matchHalfTimeTitle">分上下半场</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">颜色</string>
     <string id="teamColorsLeft">左侧</string>
     <string id="teamColorsRight">右侧</string>
+    <string id="goalLimitTitle">进球上限</string>
+    <string id="settingGoalLimitTitle">进球上限(0 = 关闭)</string>
 </strings>

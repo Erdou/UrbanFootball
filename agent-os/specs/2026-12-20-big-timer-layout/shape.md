@@ -19,6 +19,12 @@ menu's Settings entry (#18) was merged: a third row, Layout.
   260 px screens: the menu tightens the gap, then uses smaller names. Monochrome Instinct watches
   keep their Settings row opening the goalie timer directly (#18): a menu for one more row would cost
   memory on the 128 KB watches, and the layout stays available in Garmin Connect there.
+- **With the goal limit (#25) and the clock stoppage (#24)**, merged before this branch: the Settings
+  menu has four rows (Colors, Goalie timer, Layout, Goal limit) and scrolls like the pause menu when
+  they do not all fit. During a stoppage the timer layout puts only the small "Stopped" label on the
+  orange band and keeps the large time in its color (owner's choice "A"; always-on: label red, time
+  gray). A match ended by the goal limit shows "Full time" in the time slot, and the time comes back
+  when a correction reopens it.
 - **Large timer = "timer in the centre"** (variant A): from the top, heart rate header, reduced score
   (ball icon, team panels), exclusion countdowns, small clock label, large time, goalie line, clock.
   The time takes the middle of the screen, where a round screen is widest; the score keeps its band

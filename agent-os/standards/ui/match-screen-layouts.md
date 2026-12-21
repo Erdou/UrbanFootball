@@ -13,9 +13,10 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
 ## One clock source
 
 - `UrbanFootballActivityView.getMatchClockParts(activityInfo)` returns `[label, time or null]`. It is the
-  only place that decides what the match clock says: the count-up game time, or with the match timer
-  `getMatchLineParts()` (period countdown under "Period 1/2" or "Game", break countdown under "Break",
-  "Full time" with no time). A new clock state changes these functions only. The pre-start screen's
+  only place that decides what the match clock says: the count-up game time, or whenever
+  `showsMatchLine()` (match timer on, or a match ended by the goal limit) `getMatchLineParts()` (period
+  countdown under "Period 1/2" or "Game", "Stopped" during a clock stoppage, break countdown under
+  "Break", "Full time" with no time). A new clock state changes these functions only. The pre-start screen's
   match line (`formatMatchLine`) joins the same parts.
 - The score layout joins the parts with `formatTimeLine(label, time)` ("Game: 12:34", the label alone
   when the time is null); the timer layout and the always-on screen draw the label small and the time
@@ -31,6 +32,13 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
   (`lineFont`, the font of the line under the score, is `FONT_TINY` there).
 
 ## Timer layout
+
+- Clock stoppage (owner's choice): `drawScreen` gets `clockStopped` before `timerClock`. In the timer
+  layout only the small label ("Stopped") goes on the stoppage band (`drawStoppedClockLine` at the
+  label's row, `FONT_XTINY`); the large time keeps the primary text color. A prompt in the label's place
+  (exclusion picker, Score Adjust reminder) clears the band, as in the score layout. On the always-on
+  screen `gameTimeStopped` turns the label red and the time stays gray
+  (`UrbanFootballLowPowerRenderer.drawScreen(..., clockText, gameTimeStopped, bigTimeText)`).
 
 - From the top: heart rate header (unchanged); score with the ball icon and the team panels, reduced;
   exclusion countdowns (the same one-line band as in the score layout); clock label (`FONT_XTINY`,
@@ -81,7 +89,8 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
 ## On-watch setting
 
 - `matchLayout` is a plain property read in `UrbanFootballApp.loadSettings()` (`getMatchLayout()`).
-  Pause menu → Settings → Layout (color builds) opens `UrbanFootballMatchLayoutView`, the goalie
+  Pause menu → Settings → Layout, the third of four rows (Colors, Goalie timer, Layout, Goal limit;
+  the menu scrolls when they do not all fit, see team-colors), on color builds, opens `UrbanFootballMatchLayoutView`, the goalie
   timer question's screen (`UrbanFootballGoalieModeView`) with its own title and options, on the
   current layout; its names step down a font until they fit between the markers. START goes through
   `UrbanFootballApp.setMatchLayout()`, which updates the session value and writes **the same

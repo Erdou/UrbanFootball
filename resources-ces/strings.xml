@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">Perioda</string>
     <string id="matchBreakLabel">Přestávka</string>
     <string id="matchFullTimeLabel">Konec zápasu</string>
+    <string id="matchStoppedLabel">Zastaveno</string>
     <string id="matchModeTitle">Časovač zápasu</string>
     <string id="matchDurationTitle">Délka zápasu</string>
     <string id="matchHalfTimeTitle">Poločas</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">Barvy</string>
     <string id="teamColorsLeft">Vlevo</string>
     <string id="teamColorsRight">Vpravo</string>
+    <string id="goalLimitTitle">Limit gólů</string>
+    <string id="settingGoalLimitTitle">Limit gólů (0 = vyp.)</string>
 </strings>

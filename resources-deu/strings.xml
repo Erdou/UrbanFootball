@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">Abschnitt</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Spielende</string>
+    <string id="matchStoppedLabel">Gestoppt</string>
     <string id="matchModeTitle">Spiel-Timer</string>
     <string id="matchDurationTitle">Spieldauer</string>
     <string id="matchHalfTimeTitle">Halbzeit</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">Farben</string>
     <string id="teamColorsLeft">Links</string>
     <string id="teamColorsRight">Rechts</string>
+    <string id="goalLimitTitle">Torlimit</string>
+    <string id="settingGoalLimitTitle">Torlimit (0 = aus)</string>
 </strings>

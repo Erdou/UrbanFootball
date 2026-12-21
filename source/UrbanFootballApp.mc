@@ -19,6 +19,7 @@ class UrbanFootballApp extends Application.AppBase {
     const SETTINGS_ROW_COLORS = 0;
     const SETTINGS_ROW_GOALIE = 1;
     const SETTINGS_ROW_LAYOUT = 2;
+    const SETTINGS_ROW_GOAL_LIMIT = 3;
     // Values of the goalieResetOnConcede setting: which score is the wearer's team.
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
@@ -69,6 +70,8 @@ class UrbanFootballApp extends Application.AppBase {
     var _matchBreakMinutes = null;
     var _matchDefaultMinutes = 90;
     var _matchPreAlertMinutes = 2;
+    // "First to N goals": goals a team needs to end the match, 0 = off (default).
+    var _goalLimit = 0;
 
     function initialize() {
         AppBase.initialize();
@@ -159,6 +162,7 @@ class UrbanFootballApp extends Application.AppBase {
 
         _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 120);
         _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
+        _goalLimit = readNumberSetting("goalLimit", 0, 0, UrbanFootballGoalLimit.MAX_GOALS);
     }
 
     // Monochrome watches ignore the setting: they cannot show the colors.
@@ -199,6 +203,7 @@ class UrbanFootballApp extends Application.AppBase {
     function onSettingsChanged() as Void {
         loadSettings();
         applyMatchTimerSettings();
+        applyGoalLimit();
         if (!_exclusionsEnabled && _mainView != null) {
             // Turning the feature off mid-match drops running exclusions and their alerts.
             _mainView.clearExclusions();
@@ -237,6 +242,50 @@ class UrbanFootballApp extends Application.AppBase {
         }
         _mainView.configureMatchTimer(periodCount, getMatchDurationMinutes(), breakMinutes, _matchPreAlertMinutes);
     }
+
+    // Unlike the match format, the goal limit applies to the match being played at once.
+    function applyGoalLimit() as Void {
+        if (_mainView != null) {
+            _mainView.configureGoalLimit(_goalLimit);
+        }
+    }
+
+    function getGoalLimit() {
+        return _goalLimit;
+    }
+
+    // Goal limit chosen on the watch: applied to the match being played at once and written to the
+    // same setting as Garmin Connect, so it is kept for the next sessions.
+    function setGoalLimit(goals) as Void {
+        if (!(goals instanceof Toybox.Lang.Number) || goals < 0) {
+            goals = 0;
+        } else if (goals > UrbanFootballGoalLimit.MAX_GOALS) {
+            goals = UrbanFootballGoalLimit.MAX_GOALS;
+        }
+        _goalLimit = goals;
+        try {
+            Application.Properties.setValue("goalLimit", goals);
+        } catch (ex) {
+            // The limit still applies to this session if the setting cannot be stored.
+        }
+        applyGoalLimit();
+    }
+
+    // Goal limit screen (No, 1 to 20), opened from the Settings menu of the pause menu (color watches;
+    // monochrome watches, whose Settings row opens the goalie timer directly, use Garmin Connect).
+    (:colorDisplay)
+    function openGoalLimitView() as Void {
+        var view = new UrbanFootballGoalLimitView(_goalLimit);
+        var delegate = new UrbanFootballGoalLimitDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // After a confirmation or BACK on the goal limit screen: back to its row of the Settings menu.
+    (:colorDisplay)
+    function returnFromGoalLimitView() as Void {
+        openSettingsView(SETTINGS_ROW_GOAL_LIMIT);
+    }
+
 
     function setMatchTimerEnabled(enabled) as Void {
         _matchTimerEnabled = enabled;
@@ -602,6 +651,7 @@ class UrbanFootballApp extends Application.AppBase {
 
         _mainView.configureGoalieTimer(_goalieTimerEnabled, _goalieTimerDurationMinutes, shouldResetTimer);
         applyMatchTimerSettings();
+        applyGoalLimit();
         WatchUi.switchToView(_mainView, _mainDelegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
@@ -697,7 +747,7 @@ class UrbanFootballApp extends Application.AppBase {
         openPauseMenuViewWithSelection(4);
     }
 
-    // Pause menu → Settings. Color watches: a menu with Colors and Goalie timer, Colors selected.
+    // Pause menu → Settings. Color watches: a menu with Colors, Goalie timer and Goal limit, Colors selected.
     (:colorDisplay)
     function openPauseMenuSettings() as Void {
         openSettingsView(SETTINGS_ROW_COLORS);

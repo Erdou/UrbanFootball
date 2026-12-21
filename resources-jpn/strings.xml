@@ -81,6 +81,7 @@
     <string id="matchPeriodLabel">ピリオド</string>
     <string id="matchBreakLabel">休憩</string>
     <string id="matchFullTimeLabel">試合終了</string>
+    <string id="matchStoppedLabel">停止</string>
     <string id="matchModeTitle">試合タイマー</string>
     <string id="matchDurationTitle">試合時間</string>
     <string id="matchHalfTimeTitle">ハーフタイム</string>
@@ -91,4 +92,6 @@
     <string id="teamColorsTitle">カラー</string>
     <string id="teamColorsLeft">左チーム</string>
     <string id="teamColorsRight">右チーム</string>
+    <string id="goalLimitTitle">得点上限</string>
+    <string id="settingGoalLimitTitle">得点上限(0 = オフ)</string>
 </strings>

@@ -84,8 +84,10 @@ class UrbanFootballLowPowerRenderer {
 
     // titleText replaces the score before kickoff. Exclusion texts (one line of running
     // countdowns per team, drawn under its score), gameTimeText and clockText may be null.
+    // gameTimeStopped draws the game time line in red (match clock stoppage).
     // bigTimeText selects the timer layout: gameTimeText is then the clock label, drawn small
-    // above the time, and the time takes the score font; null keeps the score layout.
+    // above the time, and the time takes the score font; null keeps the score layout. During a
+    // stoppage only the label turns red there; the time stays gray.
     function drawScreen(
         dc,
         width,
@@ -102,6 +104,7 @@ class UrbanFootballLowPowerRenderer {
         goalieTimeText,
         goalieTimerOvertime,
         clockText,
+        gameTimeStopped,
         bigTimeText
     ) as Void {
         dc.setColor(BG_COLOR, BG_COLOR);
@@ -210,11 +213,13 @@ class UrbanFootballLowPowerRenderer {
 
         if (gameTimeText != null) {
             y += gap;
+            dc.setColor(gameTimeStopped ? ALERT_COLOR : TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
             UrbanFootballLayout.drawFittedText(dc, centerX, y, gameTimeFont, gameTimeText, width, height);
             y += dc.getFontHeight(gameTimeFont);
         }
 
         if (timerLayout) {
+            dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
             dc.drawText(centerX, y - timeTuck, timeFont, bigTimeText, Graphics.TEXT_JUSTIFY_CENTER);
             y += dc.getFontHeight(timeFont) - timeTuck;
         }
