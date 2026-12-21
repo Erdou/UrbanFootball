@@ -12,6 +12,8 @@ using Toybox.WatchUi;
 // Holds no match state. Fonts are chosen from the real font metrics: the largest combination
 // whose lines all fit inside the screen edge, clear of the obstacles, wins; period rows are
 // dropped last, so the score and the time played are always shown.
+// With winner stays, New match? adds a line under the time played with the next match ("Next: A - B",
+// see setNextText); it is kept when the period rows have to go.
 class UrbanFootballMatchSummaryRenderer {
 
     // 260 px reference values, scaled on tall screens.
@@ -40,6 +42,7 @@ class UrbanFootballMatchSummaryRenderer {
     const INFO_COLOR = Graphics.COLOR_LT_GRAY;
     const ROW_LABEL_COLOR = Graphics.COLOR_LT_GRAY;
     const ROW_SCORE_COLOR = Graphics.COLOR_WHITE;
+    const NEXT_COLOR = Graphics.COLOR_WHITE;
 
     const RESERVED_PERIOD_ROWS = 2;
     // Radius hidden by the Instinct subscreen and its bezel, in percent of the window's radius.
@@ -62,6 +65,11 @@ class UrbanFootballMatchSummaryRenderer {
     // Instinct subscreen seen as the round window it is, [centre x, centre y, radius], or null:
     // its bounding box would also block the free corner below its left side.
     var _subscreenCircle = null;
+    // Winner stays: the next match line, or null (Save?, and New match? without the mode).
+    var _nextText = null;
+    var _layoutNextText = null;
+    // [top, bottom] of the next match line as last drawn, for taps; null when not drawn.
+    var _nextLineBounds = null;
 
     function initialize() {
         _gameTimeLabel = WatchUi.loadResource(Rez.Strings.gameTimeLabel);
@@ -74,6 +82,14 @@ class UrbanFootballMatchSummaryRenderer {
     }
 
     // ---- Texts ----
+
+    function setNextText(text) as Void {
+        _nextText = text;
+    }
+
+    function getNextLineBounds() {
+        return _nextLineBounds;
+    }
 
     function formatDuration(totalSeconds) {
         if (totalSeconds < 0) {
@@ -317,10 +333,12 @@ class UrbanFootballMatchSummaryRenderer {
     }
 
     // Tries one combination of fonts. Returns null when it does not fit, otherwise
-    // [titleX, titleY, scoreY, infoY, firstRowY, rowSpacing] (cell tops).
+    // [titleX, titleY, scoreY, infoY, firstRowY, rowSpacing, nextY] (cell tops; nextY is 0 without
+    // a next match line).
     function tryLayout(
         dc, width, height, title, titleFont, scoreFont, smallFont, showRows, rowCount,
-        scoreHalfWidth, infoText, rowHalfWidth, withBars, obstacles as Lang.Array<Lang.Array<Lang.Number> >
+        scoreHalfWidth, infoText, rowHalfWidth, withBars, obstacles as Lang.Array<Lang.Array<Lang.Number> >,
+        nextText
     ) {
         var titleHeight = getTextBottom(titleFont) - getGlyphTop(titleFont);
         var scoreHeight = getScoreBottom(scoreFont, height, withBars) - getGlyphTop(scoreFont);
@@ -331,6 +349,9 @@ class UrbanFootballMatchSummaryRenderer {
         var rowGap = getGap(ROW_GAP, height);
 
         var total = titleHeight + titleGap + scoreHeight + infoGap + smallHeight;
+        if (nextText != null) {
+            total += infoGap + smallHeight;
+        }
         if (showRows) {
             total += rowsGap + (rowCount * smallHeight) + ((rowCount - 1) * rowGap);
         }
@@ -344,12 +365,19 @@ class UrbanFootballMatchSummaryRenderer {
         var titleOffset = 0;
         var scoreOffset = titleHeight + titleGap;
         var infoOffset = scoreOffset + scoreHeight + infoGap;
+        var nextOffset = infoOffset + smallHeight + infoGap;
         var rowsOffset = infoOffset + smallHeight + rowsGap;
+        if (nextText != null) {
+            rowsOffset = nextOffset + smallHeight + rowsGap;
+        }
         var rowSpacing = smallHeight + rowGap;
 
         tops = constrainLine(tops, width, height, titleOffset, titleHeight, dc.getTextWidthInPixels(title, titleFont) / 2, obstacles);
         tops = constrainLine(tops, width, height, scoreOffset, scoreHeight, scoreHalfWidth, obstacles);
         tops = constrainLine(tops, width, height, infoOffset, smallHeight, dc.getTextWidthInPixels(infoText, smallFont) / 2, obstacles);
+        if (nextText != null) {
+            tops = constrainLine(tops, width, height, nextOffset, smallHeight, dc.getTextWidthInPixels(nextText, smallFont) / 2, obstacles);
+        }
         if (showRows) {
             for (var i = 0; i < rowCount; i += 1) {
                 tops = constrainLine(tops, width, height, rowsOffset + (i * rowSpacing), smallHeight, rowHalfWidth, obstacles);
@@ -370,7 +398,8 @@ class UrbanFootballMatchSummaryRenderer {
             top + scoreOffset - getGlyphTop(scoreFont),
             top + infoOffset - getGlyphTop(smallFont),
             firstRowY,
-            rowSpacing
+            rowSpacing,
+            (nextText != null) ? top + nextOffset - getGlyphTop(smallFont) : 0
         ] as Lang.Array<Lang.Number>;
     }
 
@@ -405,9 +434,11 @@ class UrbanFootballMatchSummaryRenderer {
     // Returns false, having drawn nothing, when the summary does not fit beside the icons: the
     // caller then draws its plain question.
     function drawSummary(dc, width, height, title, summary, teamColors, obstacles as Lang.Array<Lang.Array<Lang.Number> >) as Lang.Boolean {
-        if (_layoutSummary != summary) {
+        _nextLineBounds = null;
+        if (_layoutSummary != summary || !isSameText(_layoutNextText, _nextText)) {
             _layout = computeLayout(dc, width, height, title, summary, teamColors, obstacles);
             _layoutSummary = summary;
+            _layoutNextText = _nextText;
         }
         if (_layout == null) {
             return false;
@@ -429,6 +460,12 @@ class UrbanFootballMatchSummaryRenderer {
 
         dc.setColor(INFO_COLOR, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX, lines[3], fonts[2], infoText, Graphics.TEXT_JUSTIFY_CENTER);
+
+        if (_nextText != null) {
+            dc.setColor(NEXT_COLOR, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(centerX, lines[6], fonts[2], _nextText, Graphics.TEXT_JUSTIFY_CENTER);
+            _nextLineBounds = [lines[6], lines[6] + dc.getFontHeight(fonts[2] as Graphics.FontDefinition)];
+        }
 
         if (showRows) {
             var columnGap = UrbanFootballLayout.scaleX(ROW_COLUMN_GAP, width, height);
@@ -491,7 +528,7 @@ class UrbanFootballMatchSummaryRenderer {
                 layout = tryLayout(
                     dc, width, height, title, fonts[0], fonts[1], fonts[2], showRows, rowCount,
                     getScoreHalfWidth(dc, fonts[1], leftText, rightText, width, height),
-                    infoText, rowHalfWidth, withBars, allObstacles
+                    infoText, rowHalfWidth, withBars, allObstacles, _nextText
                 );
             }
         }
@@ -503,6 +540,13 @@ class UrbanFootballMatchSummaryRenderer {
 
         // The reserved room stays empty when the summary has fewer rows (none without periods).
         return [layout, fonts, showRows && summary.getPeriodRowCount() > 0, columns, infoText];
+    }
+
+    function isSameText(a, b) {
+        if (a == null || b == null) {
+            return a == null && b == null;
+        }
+        return a.equals(b);
     }
 
     function drawScore(dc, width, height, centerX, y, font, leftText, rightText, teamColors) as Void {

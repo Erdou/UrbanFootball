@@ -103,4 +103,10 @@
     <string id="teamColorsRight">右側</string>
     <string id="goalLimitTitle">進球上限</string>
     <string id="settingGoalLimitTitle">進球上限(0 = 關閉)</string>
+    <string id="winnerStaysTitle">勝者留場</string>
+    <string id="settingWinnerStaysTitle">勝者留場(球隊數)</string>
+    <string id="winnerStaysNextFormat">下一場:%1$s</string>
+    <string id="winnerStaysWinsTitle">勝場</string>
+    <string id="fitTeamLeftLabel">左側球隊</string>
+    <string id="fitTeamRightLabel">右側球隊</string>
 </strings>

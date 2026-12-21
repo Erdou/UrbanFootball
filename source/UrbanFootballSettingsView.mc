@@ -4,7 +4,7 @@ using Toybox.System;
 using Toybox.WatchUi;
 
 // Settings menu opened from the pause menu's last row: team colors, goalie timer, match screen layout,
-// goal limit and foul counter, each with its current value. Values are read from the app on each draw.
+// goal limit, foul counter and winner stays, each with its current value. Values are read from the app on each draw.
 // When the rows do not all fit, the list scrolls like the pause menu's.
 (:colorDisplay)
 class UrbanFootballSettingsView extends WatchUi.View {
@@ -15,7 +15,8 @@ class UrbanFootballSettingsView extends WatchUi.View {
     const ROW_LAYOUT = 2;
     const ROW_GOAL_LIMIT = 3;
     const ROW_FOULS = 4;
-    const ROW_COUNT = 5;
+    const ROW_WINNER_STAYS = 5;
+    const ROW_COUNT = 6;
 
     var _renderer;
     var _palette;
@@ -49,7 +50,8 @@ class UrbanFootballSettingsView extends WatchUi.View {
             WatchUi.loadResource(Rez.Strings.goalieModeTitle),
             WatchUi.loadResource(Rez.Strings.matchLayoutTitle),
             WatchUi.loadResource(Rez.Strings.goalLimitTitle),
-            WatchUi.loadResource(Rez.Strings.foulsSettingsLabel)
+            WatchUi.loadResource(Rez.Strings.foulsSettingsLabel),
+            WatchUi.loadResource(Rez.Strings.winnerStaysTitle)
         ] as Array<String>;
         _layoutNames = [
             WatchUi.loadResource(Rez.Strings.settingMatchLayoutScore),
@@ -76,6 +78,10 @@ class UrbanFootballSettingsView extends WatchUi.View {
 
     function isLayoutSelected() {
         return _selectedIndex == ROW_LAYOUT;
+    }
+
+    function isWinnerStaysSelected() {
+        return _selectedIndex == ROW_WINNER_STAYS;
     }
 
     function isGoalLimitSelected() {
@@ -145,6 +151,11 @@ class UrbanFootballSettingsView extends WatchUi.View {
         if (app.areFoulsEnabled()) {
             foulsValue = Lang.format(_foulLimitFormat, [app.getFoulLimit()]);
         }
+        // The number of teams alone, or No, like the goal limit.
+        var winnerStaysValue = _goalieOffText;
+        if (app.getWinnerStaysTeams() > 0) {
+            winnerStaysValue = app.getWinnerStaysTeams().toString();
+        }
         var lowPower = isLowPowerDisplay();
         var shiftX = 0;
         var shiftY = 0;
@@ -162,7 +173,7 @@ class UrbanFootballSettingsView extends WatchUi.View {
             _title,
             _labels,
             sideColors,
-            [null, goalieValue, layoutValue, goalLimitValue, foulsValue] as Array<String or Null>,
+            [null, goalieValue, layoutValue, goalLimitValue, foulsValue, winnerStaysValue] as Array<String or Null>,
             _selectedIndex,
             lowPower,
             shiftX,

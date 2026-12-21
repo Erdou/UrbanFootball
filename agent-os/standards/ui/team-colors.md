@@ -12,6 +12,9 @@ like every other match screen color; renderers never hard-code them.
 
 ## Colors
 
+- Colors belong to team ids (`getTeamColor(team)`, `getTeamOnSide(isLeft)`): 0 and 1 use the
+  `leftTeamColor` / `rightTeamColor` settings; with winner stays, teams 2–5 (C–F) use the hidden
+  properties `teamCColor` … `teamFColor`, set on the watch only (see winner-stays).
 - `TEAM_COLOR_*` values are stored by the `leftTeamColor` / `rightTeamColor` settings: append new
   colors at the end, never renumber, and keep `TEAM_COLOR_COUNT`, `TEAM_COLOR_FILLS`,
   `settings.xml` and the `settingTeamColor*` strings (all locales) in step.
@@ -68,8 +71,9 @@ like every other match screen color; renderers never hard-code them.
 - **Settings** is the last row of the pause menu (index 5). On color builds it opens
   `UrbanFootballSettingsView` (Colors, with the two swatches under it, Goalie timer, with its
   duration or No, Layout, with Large score or Large timer, see match-screen-layouts, Goal limit,
-  with its number or No, see game-logic/goal-limit, and Fouls, with "Limit: N" or No, see the
-  foul-counter spec; UP/DOWN and vertical swipes move through the five rows in a loop, a tap
+  with its number or No, see game-logic/goal-limit, Fouls, with "Limit: N" or No, see the
+  foul-counter spec, and Winner stays, with its number of teams or No, see game-logic/winner-stays;
+  UP/DOWN and vertical swipes move through the six rows in a loop, a tap
   picks the nearest row shown). Colors opens `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
   and color name; UP/DOWN or a vertical swipe moves to the other side. START or a tap opens
   `UrbanFootballTeamColorPickerView` for that side: the eleven

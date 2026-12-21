@@ -103,4 +103,10 @@
     <string id="teamColorsRight">Høyre</string>
     <string id="goalLimitTitle">Målgrense</string>
     <string id="settingGoalLimitTitle">Målgrense (0 = av)</string>
+    <string id="winnerStaysTitle">Vinneren blir</string>
+    <string id="settingWinnerStaysTitle">Vinneren blir (antall lag)</string>
+    <string id="winnerStaysNextFormat">Neste: %1$s</string>
+    <string id="winnerStaysWinsTitle">Seire</string>
+    <string id="fitTeamLeftLabel">Venstre lag</string>
+    <string id="fitTeamRightLabel">Høyre lag</string>
 </strings>

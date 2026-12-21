@@ -103,4 +103,10 @@
     <string id="teamColorsRight">اليمين</string>
     <string id="goalLimitTitle">حد الأهداف</string>
     <string id="settingGoalLimitTitle">حد الأهداف (0 = إيقاف)</string>
+    <string id="winnerStaysTitle">الفائز يبقى</string>
+    <string id="settingWinnerStaysTitle">الفائز يبقى (عدد الفرق)</string>
+    <string id="winnerStaysNextFormat">التالي: %1$s</string>
+    <string id="winnerStaysWinsTitle">الانتصارات</string>
+    <string id="fitTeamLeftLabel">الفريق الأيسر</string>
+    <string id="fitTeamRightLabel">الفريق الأيمن</string>
 </strings>

@@ -9,6 +9,9 @@ class UrbanFootballMatchListView extends WatchUi.View {
     var _currentLeft;
     var _currentRight;
     var _canStartNewMatch;
+    // Winner stays: the model (teams, queue, wins), or null without the mode.
+    var _winnerStays;
+    var _winsTitle = null;
     var _renderer;
     var _title = null;
     var _firstRow = 0;
@@ -16,12 +19,17 @@ class UrbanFootballMatchListView extends WatchUi.View {
 
     // currentLeft / currentRight: score of the match being played (the activity is paused while
     // the list is open, so it cannot change). canStartNewMatch: false before kick-off.
-    function initialize(history, currentLeft, currentRight, canStartNewMatch) {
+    // winnerStays: the winner-stays model while the mode is on, otherwise null.
+    function initialize(history, currentLeft, currentRight, canStartNewMatch, winnerStays) {
         View.initialize();
         _history = history;
         _currentLeft = currentLeft;
         _currentRight = currentRight;
         _canStartNewMatch = canStartNewMatch;
+        _winnerStays = winnerStays;
+        if (winnerStays != null) {
+            _winsTitle = WatchUi.loadResource(Rez.Strings.winnerStaysWinsTitle).toUpper();
+        }
         _renderer = new UrbanFootballMatchListRenderer();
         _title = WatchUi.loadResource(Rez.Strings.matchListTitle).toUpper();
     }
@@ -42,7 +50,7 @@ class UrbanFootballMatchListView extends WatchUi.View {
             step = 1;
         }
 
-        var target = _renderer.clampFirstRow(_firstRow + (direction * step), _renderer.getTotalRows(_history), _visibleRows);
+        var target = _renderer.clampFirstRow(_firstRow + (direction * step), _renderer.getTotalRows(_history, _winnerStays), _visibleRows);
         if (target != _firstRow) {
             _firstRow = target;
             WatchUi.requestUpdate();
@@ -59,11 +67,13 @@ class UrbanFootballMatchListView extends WatchUi.View {
             _currentLeft,
             _currentRight,
             _firstRow,
-            _canStartNewMatch
+            _canStartNewMatch,
+            _winnerStays,
+            _winsTitle
         );
         if (visibleRows > 0) {
             _visibleRows = visibleRows;
         }
-        _firstRow = _renderer.clampFirstRow(_firstRow, _renderer.getTotalRows(_history), _visibleRows);
+        _firstRow = _renderer.clampFirstRow(_firstRow, _renderer.getTotalRows(_history, _winnerStays), _visibleRows);
     }
 }

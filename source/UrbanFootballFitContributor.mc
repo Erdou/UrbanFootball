@@ -14,6 +14,9 @@ using Toybox.FitContributor;
 // Foul fields (foul counter) are created only when the counter is on as the recording is created:
 // otherwise the activity carries no foul field at all and Garmin Connect shows it as before.
 // Session foul fields hold the fouls of the whole activity, lap foul fields those counted during the lap.
+// Team fields (winner stays) are created only when the mode is on as the recording is created: they
+// hold the teams of the match played in each lap (1 = A ... 6 = F). Otherwise the activity carries no
+// team field at all and Garmin Connect shows it as before.
 class UrbanFootballFitContributor {
 
     const FIELD_ID_SESSION_SCORE_LEFT = 0;
@@ -24,6 +27,9 @@ class UrbanFootballFitContributor {
     const FIELD_ID_SESSION_FOULS_RIGHT = 5;
     const FIELD_ID_LAP_FOULS_LEFT = 6;
     const FIELD_ID_LAP_FOULS_RIGHT = 7;
+    // 8 and 9: winner-stays teams.
+    const FIELD_ID_LAP_TEAM_LEFT = 8;
+    const FIELD_ID_LAP_TEAM_RIGHT = 9;
     // 255 is the "invalid" value of a FIT uint8 field.
     const MAX_FIELD_VALUE = 254;
 
@@ -35,12 +41,19 @@ class UrbanFootballFitContributor {
     var _sessionFoulsRightField = null;
     var _lapFoulsLeftField = null;
     var _lapFoulsRightField = null;
+    var _lapTeamLeftField = null;
+    var _lapTeamRightField = null;
 
-    function initialize(session, withFouls) {
+    // withFouls / withTeams: the foul counter / winner stays is on, so its fields are created too.
+    function initialize(session, withFouls, withTeams) {
         _sessionScoreLeftField = createScoreField(session, "left_team_score", FIELD_ID_SESSION_SCORE_LEFT, FitContributor.MESG_TYPE_SESSION);
         _sessionScoreRightField = createScoreField(session, "right_team_score", FIELD_ID_SESSION_SCORE_RIGHT, FitContributor.MESG_TYPE_SESSION);
         _lapScoreLeftField = createScoreField(session, "match_left_team_score", FIELD_ID_LAP_SCORE_LEFT, FitContributor.MESG_TYPE_LAP);
         _lapScoreRightField = createScoreField(session, "match_right_team_score", FIELD_ID_LAP_SCORE_RIGHT, FitContributor.MESG_TYPE_LAP);
+        if (withTeams) {
+            _lapTeamLeftField = createScoreField(session, "match_left_team", FIELD_ID_LAP_TEAM_LEFT, FitContributor.MESG_TYPE_LAP);
+            _lapTeamRightField = createScoreField(session, "match_right_team", FIELD_ID_LAP_TEAM_RIGHT, FitContributor.MESG_TYPE_LAP);
+        }
         setSessionScore(0, 0);
         setMatchScore(0, 0);
 
@@ -93,6 +106,12 @@ class UrbanFootballFitContributor {
     function setLapFouls(foulsLeft, foulsRight) as Void {
         setFieldValue(_lapFoulsLeftField, foulsLeft);
         setFieldValue(_lapFoulsRightField, foulsRight);
+    }
+
+    // Teams of the match being played (lap message), 1 = A; nothing without the team fields.
+    function setMatchTeams(leftTeam, rightTeam) as Void {
+        setFieldValue(_lapTeamLeftField, leftTeam);
+        setFieldValue(_lapTeamRightField, rightTeam);
     }
 
     function setFieldValue(field, value) as Void {

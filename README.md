@@ -38,6 +38,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Optional team colors: each team's half of the score area takes the color chosen for it, on the watch from **Settings** → **Colors** in the pause menu or in the settings (none by default, remembered between sessions; color watches only)
 - Undo for 3 seconds, by repeating the same press: a goal, an exclusion started by mistake, or a goalie timer reset (shown in gray meanwhile)
 - Optional goal limit ("first to N goals", off by default), set on the watch (pause menu → Settings → Goal limit) or in the app settings: the match ends as soon as a team reaches N goals (1–20), or at full time with the match timer, whichever comes first; the goal still in its 3-second undo window does not count yet, and a correction that leaves both teams under N puts the match back on
+- Optional winner-stays mode for 3 to 6 teams (off by default, color watches): set on the watch (pause menu → Settings → Winner stays) or in the app settings; at each new match the loser goes to the back of the queue and the next team comes on in its place, the match screen shows the team letters, **Matches** shows the queue and the wins, and **New match?** shows the next match (`UP` swaps the team that goes off)
 - Optional warm-up phase before kick-off, chosen on the watch with the **Warm-up?** setup question (No by default): recording starts with START, `BACK` kicks off the match, and the warm-up gets its own lap in Garmin Connect
 
 ## Quick Start
@@ -74,7 +75,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `DOWN` in Score Adjust Mode: -1 selected score
 - `START` or `ENTER`: start/stop activity recording
 - `START` held about 1 s during a half (match timer on): stop / restart the match clock, recording continues
-- Pause menu → `Matches`: match list; `START` there, then `START` again to confirm, starts a new match
+- Pause menu → `Matches`: match list; `START` there, then `START` again to confirm, starts a new match (winner stays: `UP` on the confirmation makes the other team go off; once a match is over, the pause menu opens on `Matches`)
 - `ESC` short press: reset goalie timer (during the optional warm-up: kick off the match; on the pre-start screen, before START: back to the setup questions to change an answer)
 - `ESC` long press: nothing (some watches use a BACK hold themselves); goalie timer settings are in the pause menu (Settings → Goalie timer)
 - Pause menu → **Goals**: goal timeline (`UP`/`DOWN` or swipe to scroll, `BACK` to return)

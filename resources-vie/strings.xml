@@ -103,4 +103,10 @@
     <string id="teamColorsRight">Bên phải</string>
     <string id="goalLimitTitle">Giới hạn bàn thắng</string>
     <string id="settingGoalLimitTitle">Giới hạn bàn thắng (0 = tắt)</string>
+    <string id="winnerStaysTitle">Đội thắng ở lại</string>
+    <string id="settingWinnerStaysTitle">Đội thắng ở lại (số đội)</string>
+    <string id="winnerStaysNextFormat">Tiếp theo: %1$s</string>
+    <string id="winnerStaysWinsTitle">Thắng</string>
+    <string id="fitTeamLeftLabel">Đội bên trái</string>
+    <string id="fitTeamRightLabel">Đội bên phải</string>
 </strings>

@@ -6,6 +6,7 @@ using Toybox.WatchUi;
 // "Colors" screen opened from the pause menu: the team on each side of the match screen with its
 // color. START (or a tap) on a side opens the color list for it. Colors are read from the app on each
 // draw, so a change made in Garmin Connect while the screen is open shows at once.
+// With winner stays, each side also names its team ("Left · C"): the color belongs to that team.
 (:colorDisplay)
 class UrbanFootballTeamColorsView extends WatchUi.View {
 
@@ -100,7 +101,7 @@ class UrbanFootballTeamColorsView extends WatchUi.View {
             dc.getHeight(),
             _palette,
             _title,
-            _sideLabels,
+            [app.getSideLabel(_sideLabels[0], true), app.getSideLabel(_sideLabels[1], false)] as Array<String>,
             _colorNames,
             sideColors,
             _leftSelected,

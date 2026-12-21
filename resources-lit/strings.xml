@@ -103,4 +103,10 @@
     <string id="teamColorsRight">Dešinė</string>
     <string id="goalLimitTitle">Įvarčių riba</string>
     <string id="settingGoalLimitTitle">Įvarčių riba (0 = išjungta)</string>
+    <string id="winnerStaysTitle">Laimėtojas lieka</string>
+    <string id="settingWinnerStaysTitle">Laimėtojas lieka (komandų skaičius)</string>
+    <string id="winnerStaysNextFormat">Kitos: %1$s</string>
+    <string id="winnerStaysWinsTitle">Pergalės</string>
+    <string id="fitTeamLeftLabel">Kairė komanda</string>
+    <string id="fitTeamRightLabel">Dešinė komanda</string>
 </strings>

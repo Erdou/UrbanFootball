@@ -39,6 +39,12 @@ class UrbanFootballNewMatchConfirmDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
 
+        if (key == WatchUi.KEY_UP && _view.hasNextTeams()) {
+            // Winner stays: the other team goes off.
+            _app.swapNewMatchLeaver();
+            return true;
+        }
+
         // Consume other hardware keys so the confirmation screen stays modal.
         return true;
     }
@@ -73,6 +79,9 @@ class UrbanFootballNewMatchConfirmDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
 
+        if (_view.isTapOnNextLine(x, y, width, height)) {
+            _app.swapNewMatchLeaver();
+        }
         return true;
     }
 }

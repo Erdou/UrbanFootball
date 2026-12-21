@@ -103,4 +103,10 @@
     <string id="teamColorsRight">Parem</string>
     <string id="goalLimitTitle">Väravate piir</string>
     <string id="settingGoalLimitTitle">Väravate piir (0 = väljas)</string>
+    <string id="winnerStaysTitle">Võitja jääb</string>
+    <string id="settingWinnerStaysTitle">Võitja jääb (meeskondade arv)</string>
+    <string id="winnerStaysNextFormat">Järgmine: %1$s</string>
+    <string id="winnerStaysWinsTitle">Võidud</string>
+    <string id="fitTeamLeftLabel">Vasak meeskond</string>
+    <string id="fitTeamRightLabel">Parem meeskond</string>
 </strings>

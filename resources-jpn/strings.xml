@@ -103,4 +103,10 @@
     <string id="teamColorsRight">右チーム</string>
     <string id="goalLimitTitle">得点上限</string>
     <string id="settingGoalLimitTitle">得点上限(0 = オフ)</string>
+    <string id="winnerStaysTitle">勝ち残り</string>
+    <string id="settingWinnerStaysTitle">勝ち残り(チーム数)</string>
+    <string id="winnerStaysNextFormat">次: %1$s</string>
+    <string id="winnerStaysWinsTitle">勝利数</string>
+    <string id="fitTeamLeftLabel">左チーム</string>
+    <string id="fitTeamRightLabel">右チーム</string>
 </strings>

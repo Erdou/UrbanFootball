@@ -288,6 +288,23 @@ class UrbanFootballSettingsRenderer {
         ]);
     }
 
+    // Podium glyph (18 px reference), for winner stays: the winner's block in the middle, highest.
+    function drawPodiumIcon(dc, x, y, size) as Void {
+        var u = size / 18.0;
+        var bottom = y + (9 * u).toNumber();
+        var left = x - (9 * u).toNumber();
+        var middle = x - (3 * u).toNumber();
+        var right = x + (4 * u).toNumber();
+        var blockWidth = (5 * u).toNumber();
+        var middleWidth = (6 * u).toNumber();
+        var leftTop = y + (1 * u).toNumber();
+        var middleTop = y - (7 * u).toNumber();
+        var rightTop = y + (4 * u).toNumber();
+        dc.fillRectangle(left, leftTop, blockWidth, bottom - leftTop);
+        dc.fillRectangle(middle, middleTop, middleWidth, bottom - middleTop);
+        dc.fillRectangle(right, rightTop, blockWidth, bottom - rightTop);
+    }
+
     // Whistle glyph (18 px reference) for the foul counter, seen from the side: round body with a hole in
     // holeColor (the background), mouthpiece to the right.
     function drawWhistleIcon(dc, x, y, size, holeColor) as Void {
@@ -363,8 +380,10 @@ class UrbanFootballSettingsRenderer {
                 drawLayoutIcon(dc, iconX, iconY, iconSize);
             } else if (row == 3) {
                 drawBallIcon(dc, iconX, iconY, iconSize);
-            } else {
+            } else if (row == 4) {
                 drawWhistleIcon(dc, iconX, iconY, iconSize, Graphics.COLOR_BLACK);
+            } else {
+                drawPodiumIcon(dc, iconX, iconY, iconSize);
             }
 
             var labelSlotHeight = rowHeight - valueHeight;

@@ -45,7 +45,7 @@ shouldReopen(endReason, left, right):
 ## Rules
 
 - A new match (`startNewMatch()`) restarts the timer, which clears the end and its reason; the limit stays as set.
-- Features that react to the end of a match use `onMatchFinished()` and `getMatchEndReason()`, never the limit itself. Winner-stays rotation reads the finished matches in `matchHistory`.
+- Features that react to the end of a match use `onMatchFinished()` and `getMatchEndReason()`, never the limit itself. Winner-stays rotation happens at New match from the score, whatever ended the match (see winner-stays).
 - Clock stoppage (#24): a goal-limit end during a stoppage ends it (`finishEarly()` folds its time and clears it; the goalie timer keeps the snapshot taken at the stoppage, `freezeGoalieTimerForMatch()` does not take another). After the end the clock follows the activity only; `reopen()` runs it unless the activity is paused and never restores the stoppage.
 - Period laps (#22): the end closes the period lap through `onMatchPeriodEnded`, or the break lap through `onMatchFinished()` (which calls `requestPeriodLap()`; one lap per batch). An end while the activity is paused leaves `_periodLapPending`, closed by `resumeMatchTimer()` (same timer time). `onMatchReopened()` adds no lap and drops a pending one: the period goes on in the lap opened at the end.
 - End-of-match summary (`buildMatchSummary()`): after a goal-limit end, `getPlayedDurationMs()` stops at the time of the end (a period cut short counts only what was played) and the count-up time is the game time of the end; the summary lists the periods reached only, so a match ended in the first half shows one half row.

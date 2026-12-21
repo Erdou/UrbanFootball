@@ -91,7 +91,7 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
 ## On-watch setting
 
 - `matchLayout` is a plain property read in `UrbanFootballApp.loadSettings()` (`getMatchLayout()`).
-  Pause menu → Settings → Layout, the third of five rows (Colors, Goalie timer, Layout, Goal limit, Fouls;
+  Pause menu → Settings → Layout, the third of six rows (Colors, Goalie timer, Layout, Goal limit, Fouls, Winner stays;
   the menu scrolls when they do not all fit, see team-colors), on color builds, opens `UrbanFootballMatchLayoutView`, the goalie
   timer question's screen (`UrbanFootballGoalieModeView`) with its own title and options, on the
   current layout; its names step down a font until they fit between the markers. START goes through

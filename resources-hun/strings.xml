@@ -103,4 +103,10 @@
     <string id="teamColorsRight">Jobb</string>
     <string id="goalLimitTitle">Gólhatár</string>
     <string id="settingGoalLimitTitle">Gólhatár (0 = ki)</string>
+    <string id="winnerStaysTitle">A győztes marad</string>
+    <string id="settingWinnerStaysTitle">A győztes marad (csapatok száma)</string>
+    <string id="winnerStaysNextFormat">Következő: %1$s</string>
+    <string id="winnerStaysWinsTitle">Győzelmek</string>
+    <string id="fitTeamLeftLabel">Bal oldali csapat</string>
+    <string id="fitTeamRightLabel">Jobb oldali csapat</string>
 </strings>

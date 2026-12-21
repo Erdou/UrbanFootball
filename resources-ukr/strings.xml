@@ -103,4 +103,10 @@
     <string id="teamColorsRight">Праворуч</string>
     <string id="goalLimitTitle">Ліміт голів</string>
     <string id="settingGoalLimitTitle">Ліміт голів (0 = вимк.)</string>
+    <string id="winnerStaysTitle">Переможець лишається</string>
+    <string id="settingWinnerStaysTitle">Переможець лишається (кількість команд)</string>
+    <string id="winnerStaysNextFormat">Далі: %1$s</string>
+    <string id="winnerStaysWinsTitle">Перемоги</string>
+    <string id="fitTeamLeftLabel">Ліва команда</string>
+    <string id="fitTeamRightLabel">Права команда</string>
 </strings>

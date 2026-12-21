@@ -5,6 +5,8 @@ using Toybox.WatchUi;
 // "New match?" confirmation, laid out like the Save and Discard confirmations:
 // START (or the "+" icon) confirms, DOWN / BACK (or the arrow) go back to the match list.
 // Under the question, the end-of-match summary of the match it closes, as on "Save?".
+// With winner stays, a last line names the next match ("Next: A - B", left team first); UP or a tap
+// on it swaps the team that goes off.
 class UrbanFootballNewMatchConfirmView extends WatchUi.View {
 
     const ACTION_INDICATOR_PEN_WIDTH = 6;
@@ -17,12 +19,20 @@ class UrbanFootballNewMatchConfirmView extends WatchUi.View {
     const TITLE_OFFSET_Y = 16;
     const PLUS_ICON_SIZE = 22;
     const PLUS_ICON_STROKE = 4;
+    // Extra height around the next match line that still counts as a tap on it.
+    const NEXT_LINE_TAP_MARGIN = 8;
+    const PLACEHOLDER = "%1$s";
 
     var _title = null;
     var _iconRenderer;
     var _summary = null;
     var _teamColors = null;
     var _summaryRenderer;
+    // Winner stays: "Next: A - B", or null.
+    var _nextText = null;
+    var _nextFormat = null;
+    // [top, bottom] of the next match line drawn under the plain question (summary too tall).
+    var _fallbackNextBounds = null;
 
     function initialize() {
         View.initialize();
@@ -38,6 +48,59 @@ class UrbanFootballNewMatchConfirmView extends WatchUi.View {
     function setSummary(summary, teamColors) as Void {
         _summary = summary;
         _teamColors = teamColors;
+    }
+
+    // nextLetters: [left, right] letters of the next match (winner stays), or null.
+    (:colorDisplay)
+    function setNextTeams(nextLetters) as Void {
+        _nextText = null;
+        if (nextLetters != null) {
+            if (_nextFormat == null) {
+                _nextFormat = WatchUi.loadResource(Rez.Strings.winnerStaysNextFormat);
+            }
+            var letters = nextLetters as Lang.Array<Lang.String>;
+            var pairing = letters[0] + " - " + letters[1];
+            var format = _nextFormat as Lang.String;
+            var index = format.find(PLACEHOLDER);
+            if (index == null) {
+                _nextText = format + " " + pairing;
+            } else {
+                _nextText = format.substring(0, index) + pairing + format.substring(index + PLACEHOLDER.length(), format.length());
+            }
+        }
+        _summaryRenderer.setNextText(_nextText);
+    }
+
+    // Monochrome builds leave winner stays out: never called there.
+    (:monochromeDisplay)
+    function setNextTeams(nextLetters) as Void {
+    }
+
+    function hasNextTeams() {
+        return _nextText != null;
+    }
+
+    // A tap on the next match line, as last drawn.
+    (:colorDisplay)
+    function isTapOnNextLine(x, y, width, height) {
+        if (_nextText == null) {
+            return false;
+        }
+        var bounds = _summaryRenderer.getNextLineBounds();
+        if (bounds == null) {
+            bounds = _fallbackNextBounds;
+        }
+        if (bounds == null) {
+            return false;
+        }
+        var lineBounds = bounds as Lang.Array<Lang.Number>;
+        var margin = UrbanFootballLayout.scaleY(NEXT_LINE_TAP_MARGIN, height);
+        return y >= lineBounds[0] - margin && y <= lineBounds[1] + margin;
+    }
+
+    (:monochromeDisplay)
+    function isTapOnNextLine(x, y, width, height) {
+        return false;
     }
 
     function hasSummary() {
@@ -155,9 +218,16 @@ class UrbanFootballNewMatchConfirmView extends WatchUi.View {
         drawNewMatchIcon(dc, getNewMatchIconCenterX(width), getNewMatchIconCenterY(height), width, height);
 
         // A summary that does not fit beside the icons (very tall fonts) leaves the plain question.
+        _fallbackNextBounds = null;
         if (!showSummary || !_summaryRenderer.drawSummary(dc, width, height, _title, _summary, _teamColors, getSummaryObstacles(width, height))) {
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             UrbanFootballLayout.drawFittedText(dc, centerX, getTitleY(height), Graphics.FONT_MEDIUM, _title, width, height);
+            if (_nextText != null) {
+                // The next match stays under the question: it is what the confirmation decides.
+                var nextY = getTitleY(height) + Graphics.getFontHeight(Graphics.FONT_MEDIUM);
+                UrbanFootballLayout.drawFittedText(dc, centerX, nextY, Graphics.FONT_SMALL, _nextText, width, height);
+                _fallbackNextBounds = [nextY, nextY + Graphics.getFontHeight(Graphics.FONT_SMALL)];
+            }
         }
 
         drawBackIcon(dc, getBackIconCenterX(width), getBackIconCenterY(height), width, height);

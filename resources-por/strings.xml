@@ -103,4 +103,10 @@
     <string id="teamColorsRight">Direita</string>
     <string id="goalLimitTitle">Limite de gols</string>
     <string id="settingGoalLimitTitle">Limite de gols (0 = desativado)</string>
+    <string id="winnerStaysTitle">Quem ganha fica</string>
+    <string id="settingWinnerStaysTitle">Quem ganha fica (número de times)</string>
+    <string id="winnerStaysNextFormat">Próxima: %1$s</string>
+    <string id="winnerStaysWinsTitle">Vitórias</string>
+    <string id="fitTeamLeftLabel">Time da esquerda</string>
+    <string id="fitTeamRightLabel">Time da direita</string>
 </strings>

@@ -19,7 +19,8 @@ class UrbanFootballApp extends Application.AppBase {
     // Settings that store the color of team 0 (left at kick-off) and team 1 (right at kick-off).
     const TEAM0_COLOR_PROPERTY = "leftTeamColor";
     const TEAM1_COLOR_PROPERTY = "rightTeamColor";
-    // Pause menu row of Settings (last row).
+    // Pause menu rows of Matches and Settings (last row).
+    const PAUSE_MENU_MATCHES_INDEX = 4;
     const PAUSE_MENU_SETTINGS_INDEX = 5;
     // Rows of the Settings menu (color watches).
     const SETTINGS_ROW_COLORS = 0;
@@ -27,6 +28,7 @@ class UrbanFootballApp extends Application.AppBase {
     const SETTINGS_ROW_LAYOUT = 2;
     const SETTINGS_ROW_GOAL_LIMIT = 3;
     const SETTINGS_ROW_FOULS = 4;
+    const SETTINGS_ROW_WINNER_STAYS = 5;
     // Values of the goalieResetOnConcede setting: which score is the wearer's team.
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
@@ -67,6 +69,8 @@ class UrbanFootballApp extends Application.AppBase {
     // TEAM_COLOR_* of team 0 (left at kick-off) and team 1 (right at kick-off).
     var _team0Color = TEAM_COLOR_NONE;
     var _team1Color = TEAM_COLOR_NONE;
+    // TEAM_COLOR_* of teams C to F (winner stays; color watches only, see loadExtraTeamColors).
+    var _extraTeamColors as Toybox.Lang.Array<Toybox.Lang.Number> = [] as Toybox.Lang.Array<Toybox.Lang.Number>;
     // Answer to the "Warm-up?" setup question (No by default); read at the first START.
     var _warmUpEnabled = false;
     // Match timer: chosen on the watch before the goalie timer, off by default (count-up game time).
@@ -81,6 +85,10 @@ class UrbanFootballApp extends Application.AppBase {
     var _matchPreAlertMinutes = 2;
     // "First to N goals": goals a team needs to end the match, 0 = off (default).
     var _goalLimit = 0;
+    // Winner stays: number of teams taking turns, 0 = off (default). Always 0 on monochrome builds.
+    var _winnerStaysTeams = 0;
+    // "New match?" with winner stays: true when the left team goes off (UP swaps it).
+    var _newMatchLeftLeaves = null;
 
     function initialize() {
         AppBase.initialize();
@@ -176,6 +184,8 @@ class UrbanFootballApp extends Application.AppBase {
 
         _team0Color = loadTeamColor(TEAM0_COLOR_PROPERTY);
         _team1Color = loadTeamColor(TEAM1_COLOR_PROPERTY);
+        loadExtraTeamColors();
+        _winnerStaysTeams = loadWinnerStaysTeams();
 
         _matchDefaultMinutes = readNumberSetting("matchLengthMinutes", 90, 1, 120);
         _matchPreAlertMinutes = readNumberSetting("matchPreAlertMinutes", 2, 0, 10);
@@ -196,6 +206,39 @@ class UrbanFootballApp extends Application.AppBase {
             // Missing or unreadable setting: no team color.
         }
         return TEAM_COLOR_NONE;
+    }
+
+    // 0 (off) or 3 to 6 teams; anything else turns the mode off.
+    (:colorDisplay)
+    function loadWinnerStaysTeams() {
+        var teams = readNumberSetting("winnerStaysTeams", 0, 0, UrbanFootballWinnerStays.MAX_TEAMS);
+        return (teams < UrbanFootballWinnerStays.MIN_TEAMS) ? 0 : teams;
+    }
+
+    // Monochrome watches leave the mode out and ignore the setting.
+    (:monochromeDisplay)
+    function loadWinnerStaysTeams() {
+        return 0;
+    }
+
+    // Settings that store the colors of teams C to F (winner stays; A and B use the two above).
+    (:colorDisplay)
+    function getExtraTeamColorProperties() as Toybox.Lang.Array<Toybox.Lang.String> {
+        return ["teamCColor", "teamDColor", "teamEColor", "teamFColor"] as Toybox.Lang.Array<Toybox.Lang.String>;
+    }
+
+    (:colorDisplay)
+    function loadExtraTeamColors() as Void {
+        var keys = getExtraTeamColorProperties();
+        _extraTeamColors = [] as Toybox.Lang.Array<Toybox.Lang.Number>;
+        for (var i = 0; i < keys.size(); i += 1) {
+            _extraTeamColors.add(loadTeamColor(keys[i]));
+        }
+    }
+
+    // Monochrome watches have no team colors.
+    (:monochromeDisplay)
+    function loadExtraTeamColors() as Void {
     }
 
     function readNumberSetting(key, defaultValue, minValue, maxValue) {
@@ -221,6 +264,7 @@ class UrbanFootballApp extends Application.AppBase {
         loadSettings();
         applyMatchTimerSettings();
         applyGoalLimit();
+        applyWinnerStays();
         if (!_exclusionsEnabled && _mainView != null) {
             // Turning the feature off mid-match drops running exclusions and their alerts.
             _mainView.clearExclusions();
@@ -283,6 +327,55 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getGoalLimit() {
         return _goalLimit;
+    }
+
+    // Like the goal limit, winner stays applies to the activity at once (see configureWinnerStays).
+    (:colorDisplay)
+    function applyWinnerStays() as Void {
+        if (_mainView != null) {
+            _mainView.configureWinnerStays(_winnerStaysTeams);
+        }
+    }
+
+    (:monochromeDisplay)
+    function applyWinnerStays() as Void {
+    }
+
+    function getWinnerStaysTeams() {
+        return _winnerStaysTeams;
+    }
+
+    // Winner stays screen (No, 3 to 6 teams), opened from the Settings menu of the pause menu (color
+    // watches only: monochrome builds leave the mode out).
+    (:colorDisplay)
+    function openWinnerStaysView() as Void {
+        var view = new UrbanFootballWinnerStaysView(_winnerStaysTeams);
+        var delegate = new UrbanFootballWinnerStaysDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // After a confirmation or BACK on the winner stays screen: back to its row of the Settings menu.
+    (:colorDisplay)
+    function returnFromWinnerStaysView() as Void {
+        openSettingsView(SETTINGS_ROW_WINNER_STAYS);
+    }
+
+    // Number of teams chosen on the watch (0 = off): applied at once and written to the same setting as
+    // Garmin Connect, so it is kept for the next sessions.
+    (:colorDisplay)
+    function setWinnerStaysTeams(teams) as Void {
+        if (!(teams instanceof Toybox.Lang.Number) || teams < UrbanFootballWinnerStays.MIN_TEAMS) {
+            teams = 0;
+        } else if (teams > UrbanFootballWinnerStays.MAX_TEAMS) {
+            teams = UrbanFootballWinnerStays.MAX_TEAMS;
+        }
+        _winnerStaysTeams = teams;
+        try {
+            Application.Properties.setValue("winnerStaysTeams", teams);
+        } catch (ex) {
+            // The mode still applies to this session if the setting cannot be stored.
+        }
+        applyWinnerStays();
     }
 
     // Goal limit chosen on the watch: applied to the match being played at once and written to the
@@ -488,9 +581,19 @@ class UrbanFootballApp extends Application.AppBase {
         return false;
     }
 
-    // TEAM_COLOR_* chosen for a team (0 = left at kick-off, 1 = right at kick-off).
+    // TEAM_COLOR_* chosen for a team (0 = left at kick-off, 1 = right at kick-off; with winner
+    // stays, 0 = A, 1 = B, 2 to 5 = C to F).
     function getTeamColor(team) {
-        return (team == 0) ? _team0Color : _team1Color;
+        if (team == 0) {
+            return _team0Color;
+        }
+        if (team == 1) {
+            return _team1Color;
+        }
+        if (team >= 2 && team - 2 < _extraTeamColors.size()) {
+            return _extraTeamColors[team - 2];
+        }
+        return TEAM_COLOR_NONE;
     }
 
     function isWarmUpEnabled() {
@@ -551,13 +654,20 @@ class UrbanFootballApp extends Application.AppBase {
         if (!(colorId instanceof Toybox.Lang.Number) || colorId < TEAM_COLOR_NONE || colorId >= TEAM_COLOR_COUNT) {
             return;
         }
+        var propertyKey = TEAM1_COLOR_PROPERTY;
         if (team == 0) {
             _team0Color = colorId;
-        } else {
+            propertyKey = TEAM0_COLOR_PROPERTY;
+        } else if (team == 1) {
             _team1Color = colorId;
+        } else if (team >= 2 && team - 2 < _extraTeamColors.size()) {
+            _extraTeamColors[team - 2] = colorId;
+            propertyKey = getExtraTeamColorProperties()[team - 2];
+        } else {
+            return;
         }
         try {
-            Application.Properties.setValue((team == 0) ? TEAM0_COLOR_PROPERTY : TEAM1_COLOR_PROPERTY, colorId);
+            Application.Properties.setValue(propertyKey, colorId);
         } catch (ex) {
             // The color still applies to this session if the setting cannot be stored.
         }
@@ -568,6 +678,16 @@ class UrbanFootballApp extends Application.AppBase {
     function getTeamOnSide(isLeft) {
         ensureMainActivityComponents();
         return _mainView.getTeamOnSide(isLeft);
+    }
+
+    // Label of a side on the Colors screens: "Left", or "Left · C" with winner stays (the team there).
+    (:colorDisplay)
+    function getSideLabel(label, isLeft) {
+        ensureMainActivityComponents();
+        if (!_mainView.isWinnerStaysOn()) {
+            return label;
+        }
+        return label + " · " + UrbanFootballWinnerStays.getLetter(_mainView.getTeamOnSide(isLeft));
     }
 
     function onStop(state) {
@@ -729,10 +849,17 @@ class UrbanFootballApp extends Application.AppBase {
         _mainView.configureGoalieTimer(_goalieTimerEnabled, _goalieTimerDurationMinutes, shouldResetTimer);
         applyMatchTimerSettings();
         applyGoalLimit();
+        applyWinnerStays();
         WatchUi.switchToView(_mainView, _mainDelegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
+    // With winner stays, a pause once the match is over (full time or goal limit) opens on Matches,
+    // where the next match starts: START, START, START instead of going up the menu first.
     function openPauseMenuView() as Void {
+        if (_mainView != null && _mainView.isWinnerStaysOn() && _mainView.isMatchFinished()) {
+            openPauseMenuViewWithSelection(PAUSE_MENU_MATCHES_INDEX);
+            return;
+        }
         openPauseMenuViewWithSelection(null);
     }
 
@@ -814,14 +941,15 @@ class UrbanFootballApp extends Application.AppBase {
             _mainView.matchHistory,
             _mainView.scoreA,
             _mainView.scoreB,
-            _mainView.canStartNewMatch()
+            _mainView.canStartNewMatch(),
+            _mainView.getWinnerStays()
         );
         var delegate = new UrbanFootballMatchListDelegate(self, view);
         WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
     function returnToPauseMenuFromMatchList() as Void {
-        openPauseMenuViewWithSelection(4);
+        openPauseMenuViewWithSelection(PAUSE_MENU_MATCHES_INDEX);
     }
 
     // Pause menu → Settings. Color watches: a menu with Colors, Goalie timer and Goal limit, Colors selected.
@@ -923,7 +1051,56 @@ class UrbanFootballApp extends Application.AppBase {
 
         // Summary of the match this confirmation closes.
         _newMatchConfirmView.setSummary(buildMatchSummary(), getSummaryTeamColors());
+        prepareNewMatchNextTeams();
         WatchUi.switchToView(_newMatchConfirmView, _newMatchConfirmDelegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // Winner stays: the loser goes off (after a draw, the team on the pitch the longest); UP swaps it.
+    (:colorDisplay)
+    function prepareNewMatchNextTeams() as Void {
+        _newMatchLeftLeaves = null;
+        var winnerStays = _mainView.getWinnerStays();
+        if (winnerStays != null) {
+            _newMatchLeftLeaves = (winnerStays as UrbanFootballWinnerStaysModel).isLeftDefaultLeaver(_mainView.scoreA, _mainView.scoreB);
+        }
+        updateNewMatchNextTeams();
+    }
+
+    (:monochromeDisplay)
+    function prepareNewMatchNextTeams() as Void {
+        _newMatchLeftLeaves = null;
+        _newMatchConfirmView.setNextTeams(null);
+    }
+
+    // "Next: A - B" on the New match? confirmation, or nothing without winner stays.
+    (:colorDisplay)
+    function updateNewMatchNextTeams() as Void {
+        var winnerStays = _mainView.getWinnerStays();
+        if (winnerStays == null || _newMatchLeftLeaves == null) {
+            _newMatchConfirmView.setNextTeams(null);
+            return;
+        }
+        var next = (winnerStays as UrbanFootballWinnerStaysModel).getNextTeams(_newMatchLeftLeaves);
+        _newMatchConfirmView.setNextTeams([
+            UrbanFootballWinnerStays.getLetter(next[0]),
+            UrbanFootballWinnerStays.getLetter(next[1])
+        ]);
+    }
+
+    // UP (or a tap on the "Next" line) on New match?: the other team goes off instead.
+    (:colorDisplay)
+    function swapNewMatchLeaver() as Void {
+        if (_mainView == null || _newMatchLeftLeaves == null || _mainView.getWinnerStays() == null) {
+            return;
+        }
+        _newMatchLeftLeaves = !_newMatchLeftLeaves;
+        updateNewMatchNextTeams();
+        WatchUi.requestUpdate();
+    }
+
+    // Never called: monochrome builds show no "Next" line.
+    (:monochromeDisplay)
+    function swapNewMatchLeaver() as Void {
     }
 
     function returnToMatchListFromNewMatchConfirm() as Void {
@@ -941,7 +1118,8 @@ class UrbanFootballApp extends Application.AppBase {
             _mainView.session.start();
             _mainView.isRecording = true;
         }
-        _mainView.startNewMatch();
+        _mainView.startNewMatch(_newMatchLeftLeaves);
+        _newMatchLeftLeaves = null;
         _mainDelegate.playStartFeedback();
 
         WatchUi.switchToView(_mainView, _mainDelegate, WatchUi.SLIDE_IMMEDIATE);

@@ -16,4 +16,11 @@
     <property id="matchPreAlertMinutes" type="number">2</property>
     <!-- Goals a team needs to end the match before its time; 0 = off. -->
     <property id="goalLimit" type="number">0</property>
+    <!-- Winner stays: number of teams taking turns, 0 = off; also set on the watch. -->
+    <property id="winnerStaysTeams" type="number">0</property>
+    <!-- Colors of teams C to F (winner stays), chosen on the watch only. -->
+    <property id="teamCColor" type="number">0</property>
+    <property id="teamDColor" type="number">0</property>
+    <property id="teamEColor" type="number">0</property>
+    <property id="teamFColor" type="number">0</property>
 </properties>

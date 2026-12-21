@@ -33,6 +33,8 @@ game-logic:
     description: Long-press decrement mode for score correction without touchscreen
   score-undo-window:
     description: 3-second undo of the last goal, exclusion or goalie reset by repeating the same press; UrbanFootballUndoModel records
+  winner-stays:
+    description: 3 to 6 teams rotate at each New match (loser to the back of the queue, winner keeps its side); pure model, color builds only
 
 resources:
   localization-scope:

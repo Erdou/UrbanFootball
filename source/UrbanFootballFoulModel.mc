@@ -14,8 +14,10 @@ enum {
 //
 // Pure data: no timers, drawing, haptics or input. The activity view owns one instance, tells it
 // when a period kicks off, when a FIT lap opens and when the match ends, and maps the sides of the
-// screen to teams (getTeamOnSide()). Every count here belongs to a team: 0 is the team that kicked
-// off on the left, 1 the other one, so a half-time side switch never moves fouls between teams.
+// screen to teams (getMatchTeamOnSide()). Every count here belongs to a team of the match: 0 is the
+// team that kicked off on the left, 1 the other one, so a half-time side switch never moves fouls
+// between teams. With winner stays these are still the two teams of the match being played, not the
+// rotating team letters.
 //
 // Interface for the coordinator (the activity view) and for the undo feature:
 // - add(team): one more foul for that team in the current period; returns its new period count.

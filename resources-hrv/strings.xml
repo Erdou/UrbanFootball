@@ -103,4 +103,10 @@
     <string id="teamColorsRight">Desno</string>
     <string id="goalLimitTitle">Ograničenje golova</string>
     <string id="settingGoalLimitTitle">Ograničenje golova (0 = isključeno)</string>
+    <string id="winnerStaysTitle">Pobjednik ostaje</string>
+    <string id="settingWinnerStaysTitle">Pobjednik ostaje (broj ekipa)</string>
+    <string id="winnerStaysNextFormat">Sljedeća: %1$s</string>
+    <string id="winnerStaysWinsTitle">Pobjede</string>
+    <string id="fitTeamLeftLabel">Lijeva ekipa</string>
+    <string id="fitTeamRightLabel">Desna ekipa</string>
 </strings>

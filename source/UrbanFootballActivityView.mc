@@ -147,6 +147,9 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Count-up mode only: game time at which the goal limit ended the match. Goals entered after
     // that are stamped with it, as goals after full time get the last minute of a timed match.
     var _countUpEndGameTimeMs = null;
+    // "Winner stays" (off by default): teams, queue and wins of the activity. Created the first time
+    // the mode is turned on; always null on monochrome builds, which leave the mode out.
+    var _winnerStays = null;
 
     var _refreshTimer;
     var _startAnimationTimer;
@@ -1081,9 +1084,10 @@ class UrbanFootballActivityView extends WatchUi.View {
         session = newSession;
         _fitContributor = null;
         if (newSession != null) {
-            // The foul fields exist only when the foul counter is on as the recording is created.
+            // The foul and team fields exist only when the foul counter / winner stays is on as the
+            // recording is created.
             var app = Application.getApp() as UrbanFootballApp;
-            _fitContributor = new UrbanFootballFitContributor(newSession, app.areFoulsEnabled());
+            _fitContributor = new UrbanFootballFitContributor(newSession, app.areFoulsEnabled(), isWinnerStaysOn());
             syncScoreToFit();
         }
     }
@@ -1109,11 +1113,12 @@ class UrbanFootballActivityView extends WatchUi.View {
         // first "New match"). Foul fields (when they exist) follow the same rule: the lap holds the
         // fouls counted since it opened, the session those of the whole activity.
         if (_fitContributor != null) {
-            var leftTeam = getTeamOnSide(true);
-            var rightTeam = getTeamOnSide(false);
+            var leftTeam = getMatchTeamOnSide(true);
+            var rightTeam = getMatchTeamOnSide(false);
             if (_lapFieldsHeldUntil == null) {
                 _fitContributor.setMatchScore(scoreA, scoreB);
                 _fitContributor.setLapFouls(_fouls.getLapCount(leftTeam), _fouls.getLapCount(rightTeam));
+                syncTeamsToFit();
             }
             _fitContributor.setSessionScore(
                 matchHistory.getFinishedLeftTotal() + scoreA,
@@ -1160,15 +1165,17 @@ class UrbanFootballActivityView extends WatchUi.View {
     // The caller resumes the session first: the closed match keeps its own FIT lap, with its score
     // in the lap fields, and the next lap starts now. Score, game clock, goalie timer,
     // exclusions and goal timeline restart.
+    // leftLeaves: with winner stays, true when the left team goes off (null: the default leaver, see
+    // UrbanFootballWinnerStaysModel); ignored without the mode.
     // Returns false (nothing changed) before kick-off.
-    function startNewMatch() {
+    function startNewMatch(leftLeaves) {
         if (!canStartNewMatch()) {
             return false;
         }
 
-        // The closed lap carries this match's score.
+        // The closed lap carries this match's score (and teams).
         closeScoredLap();
-        matchHistory.finishMatch(scoreA, scoreB);
+        finishMatchInHistory(leftLeaves);
         // Fouls belong to the match too; the activity keeps their total for its FIT field.
         _fouls.finishMatch();
 
@@ -1437,14 +1444,14 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function getFoulCount(isLeft) {
-        return _fouls.getCount(getTeamOnSide(isLeft));
+        return _fouls.getCount(getMatchTeamOnSide(isLeft));
     }
 
     // Counts a foul for the team on that side and closes the picker. Returns null when nothing was
     // counted (99 already), otherwise whether this foul gives the limit alert.
     function addFoul(isLeft, limit) {
         clearExclusionPicker();
-        var team = getTeamOnSide(isLeft);
+        var team = getMatchTeamOnSide(isLeft);
         var before = _fouls.getCount(team);
         if (_fouls.add(team) == before) {
             return null;
@@ -1460,7 +1467,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Late correction ("Foul -1" in the picker): one foul less for that side in the current period.
     function removeFoul(isLeft) {
         clearExclusionPicker();
-        if (!_fouls.remove(getTeamOnSide(isLeft))) {
+        if (!_fouls.remove(getMatchTeamOnSide(isLeft))) {
             return false;
         }
         syncScoreToFit();
@@ -1479,7 +1486,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             return false;
         }
 
-        var undone = _fouls.undoLast(getTeamOnSide(_undo.isTeamLeft()));
+        var undone = _fouls.undoLast(getMatchTeamOnSide(_undo.isTeamLeft()));
         _undo.clearTeam();
         scheduleUndoTimer();
         if (undone) {
@@ -1825,8 +1832,110 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     // Colors belong to teams, not sides: team 0 kicks off on the left. A half-time side switch
     // only has to change this mapping (and move the scores) for the colors to follow the teams.
+    // With winner stays, the team on each side changes from match to match (team ids 0 = A ...).
+    (:colorDisplay)
+    function getTeamOnSide(isLeft) {
+        if (isWinnerStaysOn()) {
+            return (_winnerStays as UrbanFootballWinnerStaysModel).getTeamOnSide(isLeft);
+        }
+        return isLeft ? 0 : 1;
+    }
+
+    (:monochromeDisplay)
     function getTeamOnSide(isLeft) {
         return isLeft ? 0 : 1;
+    }
+
+    // Team of the match being played on a side, for counts that belong to the match (fouls): 0 is the
+    // team that kicked off on the left. Same as getTeamOnSide() without winner stays; with it,
+    // getTeamOnSide() gives the rotating team (A to F), which those counts do not know.
+    function getMatchTeamOnSide(isLeft) {
+        return isLeft ? 0 : 1;
+    }
+
+    // Records the match being closed in the history and, with winner stays, rotates the teams.
+    (:colorDisplay)
+    function finishMatchInHistory(leftLeaves) as Void {
+        if (!isWinnerStaysOn()) {
+            matchHistory.finishMatch(scoreA, scoreB, null, null);
+            return;
+        }
+        var model = _winnerStays as UrbanFootballWinnerStaysModel;
+        matchHistory.finishMatch(scoreA, scoreB, model.getLeftTeam(), model.getRightTeam());
+        if (leftLeaves == null) {
+            leftLeaves = model.isLeftDefaultLeaver(scoreA, scoreB);
+        }
+        model.rotate(scoreA, scoreB, leftLeaves, matchHistory.getCurrentMatchNumber());
+    }
+
+    (:monochromeDisplay)
+    function finishMatchInHistory(leftLeaves) as Void {
+        matchHistory.finishMatch(scoreA, scoreB, null, null);
+    }
+
+    // Winner stays: the teams of the match in the lap fields (1 = A), 0 once the mode is turned off.
+    // The fields exist only when the mode was on as the recording was created.
+    (:colorDisplay)
+    function syncTeamsToFit() as Void {
+        var leftTeam = 0;
+        var rightTeam = 0;
+        if (isWinnerStaysOn()) {
+            var model = _winnerStays as UrbanFootballWinnerStaysModel;
+            leftTeam = model.getLeftTeam() + 1;
+            rightTeam = model.getRightTeam() + 1;
+        }
+        _fitContributor.setMatchTeams(leftTeam, rightTeam);
+    }
+
+    (:monochromeDisplay)
+    function syncTeamsToFit() as Void {
+    }
+
+    // Winner stays: number of teams from the app (0 = off). The rotation starts with the match being
+    // played as A against B; see UrbanFootballWinnerStaysModel for changes during the activity.
+    (:colorDisplay)
+    function configureWinnerStays(teams) as Void {
+        if (_winnerStays == null) {
+            if (teams == null || teams <= 0) {
+                return;
+            }
+            _winnerStays = new UrbanFootballWinnerStaysModel();
+        }
+        (_winnerStays as UrbanFootballWinnerStaysModel).setTeamCount(teams, matchHistory.getCurrentMatchNumber());
+        syncScoreToFit();
+    }
+
+    (:colorDisplay)
+    function isWinnerStaysOn() {
+        return _winnerStays != null && (_winnerStays as UrbanFootballWinnerStaysModel).isEnabled();
+    }
+
+    (:monochromeDisplay)
+    function isWinnerStaysOn() {
+        return false;
+    }
+
+    // The winner-stays model while the mode is on, otherwise null.
+    function getWinnerStays() {
+        return isWinnerStaysOn() ? _winnerStays : null;
+    }
+
+    // [left, right] team letters for the match screen, or null without winner stays.
+    (:colorDisplay)
+    function getSideTeamLetters() {
+        if (!isWinnerStaysOn()) {
+            return null;
+        }
+        var model = _winnerStays as UrbanFootballWinnerStaysModel;
+        return [
+            UrbanFootballWinnerStays.getLetter(model.getLeftTeam()),
+            UrbanFootballWinnerStays.getLetter(model.getRightTeam())
+        ];
+    }
+
+    (:monochromeDisplay)
+    function getSideTeamLetters() {
+        return null;
     }
 
     // [left, right] team colors for the match screen, or null when neither team has one.
@@ -2069,7 +2178,8 @@ class UrbanFootballActivityView extends WatchUi.View {
                 exclusionUndoMark,
                 gameLineStopped,
                 timerClock,
-                foulsEnabled ? getFoulMarks(app) : null
+                foulsEnabled ? getFoulMarks(app) : null,
+                getSideTeamLetters()
             );
         }
 
