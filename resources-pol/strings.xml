@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Prawa</string>
     <string id="goalLimitTitle">Limit goli</string>
     <string id="settingGoalLimitTitle">Limit goli (0 = wył.)</string>
+    <string id="winnerStaysTitle">Zwycięzca zostaje</string>
+    <string id="settingWinnerStaysTitle">Zwycięzca zostaje (liczba drużyn)</string>
+    <string id="winnerStaysNextFormat">Następny: %1$s</string>
+    <string id="winnerStaysWinsTitle">Wygrane</string>
+    <string id="fitTeamLeftLabel">Lewa drużyna</string>
+    <string id="fitTeamRightLabel">Prawa drużyna</string>
 </strings>

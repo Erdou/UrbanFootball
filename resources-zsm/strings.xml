@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Kanan</string>
     <string id="goalLimitTitle">Had gol</string>
     <string id="settingGoalLimitTitle">Had gol (0 = mati)</string>
+    <string id="winnerStaysTitle">Pemenang kekal</string>
+    <string id="settingWinnerStaysTitle">Pemenang kekal (bilangan pasukan)</string>
+    <string id="winnerStaysNextFormat">Seterusnya: %1$s</string>
+    <string id="winnerStaysWinsTitle">Menang</string>
+    <string id="fitTeamLeftLabel">Pasukan kiri</string>
+    <string id="fitTeamRightLabel">Pasukan kanan</string>
 </strings>

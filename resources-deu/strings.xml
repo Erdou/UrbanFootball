@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Rechts</string>
     <string id="goalLimitTitle">Torlimit</string>
     <string id="settingGoalLimitTitle">Torlimit (0 = aus)</string>
+    <string id="winnerStaysTitle">Sieger bleibt</string>
+    <string id="settingWinnerStaysTitle">Sieger bleibt (Anzahl Teams)</string>
+    <string id="winnerStaysNextFormat">Nächstes: %1$s</string>
+    <string id="winnerStaysWinsTitle">Siege</string>
+    <string id="fitTeamLeftLabel">Linkes Team</string>
+    <string id="fitTeamRightLabel">Rechtes Team</string>
 </strings>

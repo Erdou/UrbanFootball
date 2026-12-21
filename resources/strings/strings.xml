@@ -93,4 +93,16 @@
     <string id="teamColorsRight">Right</string>
     <string id="goalLimitTitle">Goal limit</string>
     <string id="settingGoalLimitTitle">Goal limit (0 = off)</string>
+
+    <!-- Winner stays -->
+    <string id="winnerStaysTitle">Winner stays</string>
+    <string id="settingWinnerStaysTitle">Winner stays (number of teams)</string>
+    <string id="winnerStaysNextFormat">Next: %1$s</string>
+    <string id="winnerStaysWinsTitle">Wins</string>
+    <string id="fitTeamLeftLabel">Left team</string>
+    <string id="fitTeamRightLabel">Right team</string>
+    <string id="settingWinnerStays3" translatable="false">3</string>
+    <string id="settingWinnerStays4" translatable="false">4</string>
+    <string id="settingWinnerStays5" translatable="false">5</string>
+    <string id="settingWinnerStays6" translatable="false">6</string>
 </strings>

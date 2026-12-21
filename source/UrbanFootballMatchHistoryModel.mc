@@ -14,8 +14,14 @@ class UrbanFootballMatchHistoryModel {
     const CAPACITY_STEP = 8;
     // Scores are clamped to 0-99, so one byte per side is enough.
     const SCORE_PACK = 256;
+    const SCORES_MASK = 0xFFFF;
+    // Winner stays: the teams on each side, as team id + 1 (0 = played without the mode), 3 bits each
+    // above the scores.
+    const LEFT_TEAM_SHIFT = 16;
+    const RIGHT_TEAM_SHIFT = 19;
+    const TEAM_MASK = 7;
 
-    // Packed entries (left * SCORE_PACK + right), oldest listed match first.
+    // Packed entries (left * SCORE_PACK + right, and the teams above), oldest listed match first.
     var _entries as Lang.Array<Lang.Number or Null> = [] as Lang.Array<Lang.Number or Null>;
     var _listedCount = 0;
     var _finishedCount = 0;
@@ -55,9 +61,10 @@ class UrbanFootballMatchHistoryModel {
         return _rightTotal;
     }
 
-    // Records the score of the match being played and moves on to the next match.
+    // Records the score of the match being played and moves on to the next match. leftTeam / rightTeam:
+    // winner-stays team ids (0 = A) on each side, or null without the mode.
     // Returns the number of the match that was finished.
-    function finishMatch(leftScore, rightScore) {
+    function finishMatch(leftScore, rightScore, leftTeam, rightTeam) {
         var left = clampScore(leftScore);
         var right = clampScore(rightScore);
 
@@ -71,7 +78,8 @@ class UrbanFootballMatchHistoryModel {
             grow();
         }
 
-        _entries[_listedCount] = (left * SCORE_PACK) + right;
+        _entries[_listedCount] = (left * SCORE_PACK) + right
+            + (packTeam(leftTeam) << LEFT_TEAM_SHIFT) + (packTeam(rightTeam) << RIGHT_TEAM_SHIFT);
         _listedCount += 1;
         _finishedCount += 1;
         _leftTotal += left;
@@ -90,11 +98,30 @@ class UrbanFootballMatchHistoryModel {
     }
 
     function getListedLeftScore(index) {
-        return (_entries[index] as Lang.Number) / SCORE_PACK;
+        return ((_entries[index] as Lang.Number) & SCORES_MASK) / SCORE_PACK;
     }
 
     function getListedRightScore(index) {
         return (_entries[index] as Lang.Number) % SCORE_PACK;
+    }
+
+    // Winner-stays team id (0 = A) on the left / right of a listed match, or -1 when it was played
+    // without the mode. Color watches only: monochrome builds leave winner stays out.
+    (:colorDisplay)
+    function getListedLeftTeam(index) {
+        return (((_entries[index] as Lang.Number) >> LEFT_TEAM_SHIFT) & TEAM_MASK) - 1;
+    }
+
+    (:colorDisplay)
+    function getListedRightTeam(index) {
+        return (((_entries[index] as Lang.Number) >> RIGHT_TEAM_SHIFT) & TEAM_MASK) - 1;
+    }
+
+    function packTeam(team) {
+        if (team == null || team < 0 || team >= TEAM_MASK) {
+            return 0;
+        }
+        return team + 1;
     }
 
     function clampScore(score) {

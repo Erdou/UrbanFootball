@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Sağ</string>
     <string id="goalLimitTitle">Gol sınırı</string>
     <string id="settingGoalLimitTitle">Gol sınırı (0 = kapalı)</string>
+    <string id="winnerStaysTitle">Kazanan kalır</string>
+    <string id="settingWinnerStaysTitle">Kazanan kalır (takım sayısı)</string>
+    <string id="winnerStaysNextFormat">Sıradaki: %1$s</string>
+    <string id="winnerStaysWinsTitle">Galibiyetler</string>
+    <string id="fitTeamLeftLabel">Sol takım</string>
+    <string id="fitTeamRightLabel">Sağ takım</string>
 </strings>

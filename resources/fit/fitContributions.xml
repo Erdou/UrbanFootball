@@ -31,5 +31,20 @@
             precision="0"
             dataLabel="@Strings.fitScoreRightLabel"
             unitLabel="@Strings.fitScoreUnitLabel" />
+        <!-- Winner stays (fields created only when it is on): teams of the match played in each lap, 1 = A. -->
+        <fitField id="8"
+            displayInChart="false"
+            displayInActivityLaps="true"
+            sortOrder="8"
+            precision="0"
+            dataLabel="@Strings.fitTeamLeftLabel"
+            unitLabel="@Strings.fitScoreUnitLabel" />
+        <fitField id="9"
+            displayInChart="false"
+            displayInActivityLaps="true"
+            sortOrder="9"
+            precision="0"
+            dataLabel="@Strings.fitTeamRightLabel"
+            unitLabel="@Strings.fitScoreUnitLabel" />
     </fitContributions>
 </resources>

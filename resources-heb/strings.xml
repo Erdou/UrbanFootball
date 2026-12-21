@@ -90,4 +90,10 @@
     <string id="teamColorsRight">ימין</string>
     <string id="goalLimitTitle">מגבלת שערים</string>
     <string id="settingGoalLimitTitle">מגבלת שערים (0 = כבויה)</string>
+    <string id="winnerStaysTitle">המנצח נשאר</string>
+    <string id="settingWinnerStaysTitle">המנצח נשאר (מספר קבוצות)</string>
+    <string id="winnerStaysNextFormat">הבא: %1$s</string>
+    <string id="winnerStaysWinsTitle">ניצחונות</string>
+    <string id="fitTeamLeftLabel">הקבוצה השמאלית</string>
+    <string id="fitTeamRightLabel">הקבוצה הימנית</string>
 </strings>

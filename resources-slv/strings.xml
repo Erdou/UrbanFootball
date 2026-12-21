@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Desno</string>
     <string id="goalLimitTitle">Omejitev golov</string>
     <string id="settingGoalLimitTitle">Omejitev golov (0 = izklopljena)</string>
+    <string id="winnerStaysTitle">Zmagovalec ostane</string>
+    <string id="settingWinnerStaysTitle">Zmagovalec ostane (število ekip)</string>
+    <string id="winnerStaysNextFormat">Naslednja: %1$s</string>
+    <string id="winnerStaysWinsTitle">Zmage</string>
+    <string id="fitTeamLeftLabel">Leva ekipa</string>
+    <string id="fitTeamRightLabel">Desna ekipa</string>
 </strings>

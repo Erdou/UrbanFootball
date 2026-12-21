@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Dreapta</string>
     <string id="goalLimitTitle">Limită de goluri</string>
     <string id="settingGoalLimitTitle">Limită de goluri (0 = oprită)</string>
+    <string id="winnerStaysTitle">Câștigătorul rămâne</string>
+    <string id="settingWinnerStaysTitle">Câștigătorul rămâne (număr de echipe)</string>
+    <string id="winnerStaysNextFormat">Următorul: %1$s</string>
+    <string id="winnerStaysWinsTitle">Victorii</string>
+    <string id="fitTeamLeftLabel">Echipa din stânga</string>
+    <string id="fitTeamRightLabel">Echipa din dreapta</string>
 </strings>

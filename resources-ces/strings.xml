@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Vpravo</string>
     <string id="goalLimitTitle">Limit gólů</string>
     <string id="settingGoalLimitTitle">Limit gólů (0 = vyp.)</string>
+    <string id="winnerStaysTitle">Vítěz zůstává</string>
+    <string id="settingWinnerStaysTitle">Vítěz zůstává (počet týmů)</string>
+    <string id="winnerStaysNextFormat">Další: %1$s</string>
+    <string id="winnerStaysWinsTitle">Výhry</string>
+    <string id="fitTeamLeftLabel">Levý tým</string>
+    <string id="fitTeamRightLabel">Pravý tým</string>
 </strings>

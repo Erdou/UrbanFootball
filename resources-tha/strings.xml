@@ -90,4 +90,10 @@
     <string id="teamColorsRight">ขวา</string>
     <string id="goalLimitTitle">จำกัดจำนวนประตู</string>
     <string id="settingGoalLimitTitle">จำกัดจำนวนประตู (0 = ปิด)</string>
+    <string id="winnerStaysTitle">ผู้ชนะอยู่ต่อ</string>
+    <string id="settingWinnerStaysTitle">ผู้ชนะอยู่ต่อ (จำนวนทีม)</string>
+    <string id="winnerStaysNextFormat">ถัดไป: %1$s</string>
+    <string id="winnerStaysWinsTitle">ชนะ</string>
+    <string id="fitTeamLeftLabel">ทีมซ้าย</string>
+    <string id="fitTeamRightLabel">ทีมขวา</string>
 </strings>

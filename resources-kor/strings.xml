@@ -90,4 +90,10 @@
     <string id="teamColorsRight">오른쪽</string>
     <string id="goalLimitTitle">골 제한</string>
     <string id="settingGoalLimitTitle">골 제한(0 = 끄기)</string>
+    <string id="winnerStaysTitle">승자 잔류</string>
+    <string id="settingWinnerStaysTitle">승자 잔류(팀 수)</string>
+    <string id="winnerStaysNextFormat">다음: %1$s</string>
+    <string id="winnerStaysWinsTitle">승리</string>
+    <string id="fitTeamLeftLabel">왼쪽 팀</string>
+    <string id="fitTeamRightLabel">오른쪽 팀</string>
 </strings>

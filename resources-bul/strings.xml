@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Вдясно</string>
     <string id="goalLimitTitle">Лимит голове</string>
     <string id="settingGoalLimitTitle">Лимит голове (0 = изкл.)</string>
+    <string id="winnerStaysTitle">Победителят остава</string>
+    <string id="settingWinnerStaysTitle">Победителят остава (брой отбори)</string>
+    <string id="winnerStaysNextFormat">Следващ: %1$s</string>
+    <string id="winnerStaysWinsTitle">Победи</string>
+    <string id="fitTeamLeftLabel">Ляв отбор</string>
+    <string id="fitTeamRightLabel">Десен отбор</string>
 </strings>

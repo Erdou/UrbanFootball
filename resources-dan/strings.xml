@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Højre</string>
     <string id="goalLimitTitle">Målgrænse</string>
     <string id="settingGoalLimitTitle">Målgrænse (0 = fra)</string>
+    <string id="winnerStaysTitle">Vinderen bliver</string>
+    <string id="settingWinnerStaysTitle">Vinderen bliver (antal hold)</string>
+    <string id="winnerStaysNextFormat">Næste: %1$s</string>
+    <string id="winnerStaysWinsTitle">Sejre</string>
+    <string id="fitTeamLeftLabel">Venstre hold</string>
+    <string id="fitTeamRightLabel">Højre hold</string>
 </strings>

@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Pa labi</string>
     <string id="goalLimitTitle">Vārtu limits</string>
     <string id="settingGoalLimitTitle">Vārtu limits (0 = izslēgts)</string>
+    <string id="winnerStaysTitle">Uzvarētājs paliek</string>
+    <string id="settingWinnerStaysTitle">Uzvarētājs paliek (komandu skaits)</string>
+    <string id="winnerStaysNextFormat">Nākamā: %1$s</string>
+    <string id="winnerStaysWinsTitle">Uzvaras</string>
+    <string id="fitTeamLeftLabel">Kreisā komanda</string>
+    <string id="fitTeamRightLabel">Labā komanda</string>
 </strings>

@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Δεξιά</string>
     <string id="goalLimitTitle">Όριο γκολ</string>
     <string id="settingGoalLimitTitle">Όριο γκολ (0 = ανενεργό)</string>
+    <string id="winnerStaysTitle">Ο νικητής μένει</string>
+    <string id="settingWinnerStaysTitle">Ο νικητής μένει (αριθμός ομάδων)</string>
+    <string id="winnerStaysNextFormat">Επόμενος: %1$s</string>
+    <string id="winnerStaysWinsTitle">Νίκες</string>
+    <string id="fitTeamLeftLabel">Αριστερή ομάδα</string>
+    <string id="fitTeamRightLabel">Δεξιά ομάδα</string>
 </strings>

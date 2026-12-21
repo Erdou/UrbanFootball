@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Rechts</string>
     <string id="goalLimitTitle">Doelpuntenlimiet</string>
     <string id="settingGoalLimitTitle">Doelpuntenlimiet (0 = uit)</string>
+    <string id="winnerStaysTitle">Winnaar blijft</string>
+    <string id="settingWinnerStaysTitle">Winnaar blijft (aantal teams)</string>
+    <string id="winnerStaysNextFormat">Volgende: %1$s</string>
+    <string id="winnerStaysWinsTitle">Zeges</string>
+    <string id="fitTeamLeftLabel">Linkerteam</string>
+    <string id="fitTeamRightLabel">Rechterteam</string>
 </strings>

@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Справа</string>
     <string id="goalLimitTitle">Лимит голов</string>
     <string id="settingGoalLimitTitle">Лимит голов (0 = выкл.)</string>
+    <string id="winnerStaysTitle">Победитель остаётся</string>
+    <string id="settingWinnerStaysTitle">Победитель остаётся (число команд)</string>
+    <string id="winnerStaysNextFormat">Далее: %1$s</string>
+    <string id="winnerStaysWinsTitle">Победы</string>
+    <string id="fitTeamLeftLabel">Левая команда</string>
+    <string id="fitTeamRightLabel">Правая команда</string>
 </strings>

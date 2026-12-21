@@ -86,4 +86,16 @@
              title="@Strings.settingGoalLimitTitle">
         <settingConfig type="numeric" min="0" max="20" />
     </setting>
+    <!-- Winner stays: also set on the watch (pause menu, Settings), which writes the same property.
+         Ignored by monochrome watches, which leave the mode out. -->
+    <setting propertyKey="@Properties.winnerStaysTeams"
+             title="@Strings.settingWinnerStaysTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.settingGoalieResetOnConcedeOff</listEntry>
+            <listEntry value="3">@Strings.settingWinnerStays3</listEntry>
+            <listEntry value="4">@Strings.settingWinnerStays4</listEntry>
+            <listEntry value="5">@Strings.settingWinnerStays5</listEntry>
+            <listEntry value="6">@Strings.settingWinnerStays6</listEntry>
+        </settingConfig>
+    </setting>
 </settings>

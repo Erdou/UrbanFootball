@@ -90,4 +90,10 @@
     <string id="teamColorsRight">Oikea</string>
     <string id="goalLimitTitle">Maaliraja</string>
     <string id="settingGoalLimitTitle">Maaliraja (0 = pois)</string>
+    <string id="winnerStaysTitle">Voittaja jää</string>
+    <string id="settingWinnerStaysTitle">Voittaja jää (joukkueiden määrä)</string>
+    <string id="winnerStaysNextFormat">Seuraava: %1$s</string>
+    <string id="winnerStaysWinsTitle">Voitot</string>
+    <string id="fitTeamLeftLabel">Vasen joukkue</string>
+    <string id="fitTeamRightLabel">Oikea joukkue</string>
 </strings>

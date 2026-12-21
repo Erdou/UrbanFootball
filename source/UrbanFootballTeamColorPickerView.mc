@@ -1,4 +1,5 @@
 import Toybox.Lang;
+using Toybox.Application;
 using Toybox.System;
 using Toybox.WatchUi;
 
@@ -26,7 +27,8 @@ class UrbanFootballTeamColorPickerView extends WatchUi.View {
         _renderer = new UrbanFootballSettingsRenderer();
         _palette = new UrbanFootballMatchPalette(MATCH_THEME_DARK);
         _lowPowerRenderer = new UrbanFootballLowPowerRenderer();
-        _title = WatchUi.loadResource(isLeftSide ? Rez.Strings.teamColorsLeft : Rez.Strings.teamColorsRight).toUpper();
+        var app = Application.getApp() as UrbanFootballApp;
+        _title = app.getSideLabel(WatchUi.loadResource(isLeftSide ? Rez.Strings.teamColorsLeft : Rez.Strings.teamColorsRight), isLeftSide).toUpper();
         _colorNames = UrbanFootballSettingsRenderer.loadColorNames();
 
         var deviceSettings = System.getDeviceSettings();

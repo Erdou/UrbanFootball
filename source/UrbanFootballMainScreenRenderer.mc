@@ -23,6 +23,11 @@ class UrbanFootballMainScreenRenderer {
     // Free space kept between the team color panels and the line below the score.
     const TEAM_PANEL_BOTTOM_CLEARANCE = 2;
 
+    // Winner stays: team letter beside the outer edge of each score (260 px reference).
+    const TEAM_LETTER_FONT = Graphics.FONT_SMALL;
+    const TEAM_LETTER_GAP = 6;
+    const TEAM_LETTER_EDGE_MARGIN = 4;
+
     var _exclusionRenderer;
     var _teamPanelRenderer;
 
@@ -211,7 +216,8 @@ class UrbanFootballMainScreenRenderer {
         teamColors as Array<Number> or Null,
         goalieUndoable,
         exclusionUndoMark as Array<Number> or Null,
-        clockStopped as Boolean
+        clockStopped as Boolean,
+        teamLetters as Array<String> or Null
     ) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
@@ -341,6 +347,30 @@ class UrbanFootballMainScreenRenderer {
         dc.setColor(rightScoreColor, Graphics.COLOR_TRANSPARENT);
         dc.drawText(centerX + scoreXOffset, scoreY, scoreFont, scoreB.toString(), Graphics.TEXT_JUSTIFY_CENTER);
 
+        if (teamLetters != null) {
+            // On its team's panel when it is filled, otherwise on the background.
+            var leftLetterColor = palette.secondaryText;
+            if (leftTeamColor != TEAM_COLOR_NONE && !(highlightLeftScore || toggleLeftScore)) {
+                leftLetterColor = palette.getTeamText(leftTeamColor);
+            }
+            var rightLetterColor = palette.secondaryText;
+            if (rightTeamColor != TEAM_COLOR_NONE && !(highlightRightScore || toggleRightScore)) {
+                rightLetterColor = palette.getTeamText(rightTeamColor);
+            }
+            drawTeamLetters(
+                dc,
+                width,
+                height,
+                heartRateRenderer,
+                teamLetters,
+                scoreFont,
+                scoreY,
+                [centerX - scoreXOffset, centerX + scoreXOffset],
+                [scoreA.toString(), scoreB.toString()],
+                [leftLetterColor, rightLetterColor]
+            );
+        }
+
         var iconX = centerX - (iconWidth / 2);
         var iconY = scoreY + ((scoreHeight - iconHeight) / 2);
 
@@ -418,6 +448,75 @@ class UrbanFootballMainScreenRenderer {
             dc.setColor(palette.pausedDot, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(pausedDotX, pausedDotY, statusDotRadius);
         }
+    }
+
+    // Winner stays: the letter of each team beside the outer edge of its score, centred on the digits.
+    // A letter that would leave the screen or reach the heart rate gauge (two-digit score on a small
+    // screen) is left out. scoreCenters, scoreTexts and colors: [left, right].
+    (:colorDisplay)
+    function drawTeamLetters(
+        dc,
+        width,
+        height,
+        heartRateRenderer,
+        letters as Array<String>,
+        scoreFont,
+        scoreY,
+        scoreCenters as Array<Number>,
+        scoreTexts as Array<String>,
+        colors as Array<Number>
+    ) as Void {
+        var font = TEAM_LETTER_FONT;
+        var digitCenterY = scoreY + Graphics.getFontAscent(scoreFont) - (_exclusionRenderer.getDigitHeight(scoreFont) / 2);
+        var letterAscent = Graphics.getFontAscent(font);
+        var capHeight = _exclusionRenderer.getDigitHeight(font);
+        var letterY = digitCenterY - letterAscent + (capHeight / 2);
+        var capTop = letterY + letterAscent - capHeight;
+        var capBottom = letterY + letterAscent;
+        var gap = UrbanFootballLayout.scaleX(TEAM_LETTER_GAP, width, height);
+        var margin = UrbanFootballLayout.scaleX(TEAM_LETTER_EDGE_MARGIN, width, height);
+        var centerX = width / 2;
+        var centerY = height / 2;
+        var halfVisible = _exclusionRenderer.getVisibleHalfWidth(width, height, capTop, capBottom) - margin;
+        var gaugeRadius = heartRateRenderer.getGaugeInnerRadius(width, height) - margin;
+        var gaugeBottom = heartRateRenderer.getGaugeBottom(width, height);
+
+        for (var side = 0; side < 2; side += 1) {
+            var isLeft = (side == 0);
+            var scoreHalfWidth = dc.getTextWidthInPixels(scoreTexts[side], scoreFont) / 2;
+            var letterWidth = dc.getTextWidthInPixels(letters[side], font);
+            // Edge of the letter next to the score, then its outer edge.
+            var innerX = isLeft ? scoreCenters[side] - scoreHalfWidth - gap : scoreCenters[side] + scoreHalfWidth + gap;
+            var reach = isLeft ? centerX - (innerX - letterWidth) : (innerX + letterWidth) - centerX;
+            if (reach > halfVisible) {
+                continue;
+            }
+            if (capTop < gaugeBottom) {
+                // Level with the gauge: stay inside its inner circle.
+                var rise = centerY - capTop;
+                if ((reach * reach) + (rise * rise) > (gaugeRadius * gaugeRadius)) {
+                    continue;
+                }
+            }
+            dc.setColor(colors[side], Graphics.COLOR_TRANSPARENT);
+            dc.drawText(innerX, letterY, font, letters[side], isLeft ? Graphics.TEXT_JUSTIFY_RIGHT : Graphics.TEXT_JUSTIFY_LEFT);
+        }
+    }
+
+    // Monochrome builds leave winner stays out: never called there.
+    (:monochromeDisplay)
+    function drawTeamLetters(
+        dc,
+        width,
+        height,
+        heartRateRenderer,
+        letters as Array<String>,
+        scoreFont,
+        scoreY,
+        scoreCenters as Array<Number>,
+        scoreTexts as Array<String>,
+        colors as Array<Number>
+    ) as Void {
     }
 
     // The match clock line during a stoppage, on a filled band that reads at a glance. Same slot as the
