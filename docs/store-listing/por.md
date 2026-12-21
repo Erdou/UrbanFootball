@@ -1,42 +1,51 @@
 # Placar de Futebol
 
-O painel definitivo para os seus jogos informais e partidas de 5-a-side.
+O painel definitivo para suas peladas e jogos de futebol de 5: placar, tempo de jogo, cronômetro do goleiro e ferramentas de arbitragem, salvos como atividade de Futebol.
 
-## Funcionalidades
+## Recursos
 
-- **Placar:** Toque à esquerda (Equipa A) ou à direita (Equipa B) para adicionar golos.
-- **Temporizador do Guarda-Redes:** Toque na zona inferior para reiniciar o temporizador do guarda-redes (com vibração).
-- **Gravação de Atividade:** Regista GPS, frequência cardíaca e guarda o jogo como atividade de Futebol.
-- **Ecrã tátil ou botões:** Toque no ecrã ou use os botões físicos (o ecrã tátil pode ser desativado nas definições da aplicação). Também funciona nos Instinct 3 e Instinct E, que só têm botões.
+- **Placar:** Toque em uma metade da tela ou pressione UP / DOWN para marcar um gol. Repita o mesmo gesto em até 3 s para desfazer o último gol, exclusão, falta ou reinício do goleiro.
+- **Cronômetro do goleiro:** Contagem regressiva (1–99 min) com vibração quando o tempo estoura, reiniciada com BACK ou um toque na parte de baixo da tela. Opcionais: aviso antes do fim e reinício automático quando seu time leva gol.
+- **Cronômetro da partida (opcional):** Dois tempos com intervalo, ou um período único, com alertas por vibração. Segure START para parar o cronômetro (lesão, bola perdida) sem parar a gravação.
+- **Várias partidas:** Comece uma nova partida pelo menu de pausa (Partidas) sem parar a gravação. Modo Quem ganha fica (3 a 6 times) com a fila e as vitórias.
+- **Arbitragem (opcional):** Exclusões temporárias com contagem regressiva, contador de faltas por período com alerta no limite e limite de gols (quem fizer N gols primeiro).
+- **Resumo da partida:** O minuto de cada gol (Gols) e um resumo antes de salvar: placar, tempo jogado, gols por tempo.
+- **Garmin Connect:** Atividade de Futebol com GPS (ao ar livre) e frequência cardíaca. O placar final é salvo e cada partida é uma volta (uma por tempo, quando há dois tempos). Volta de aquecimento opcional.
+- **Tela:** Cores dos times, tema claro ou escuro, placar grande ou tempo grande, hora do dia e tela sempre ativa nos relógios AMOLED.
+- **Tela sensível ao toque ou botões:** Toque na tela ou use os botões físicos (a tela sensível ao toque pode ser desativada nas configurações do app). Também funciona nos Instinct 3 e Instinct E, que só têm botões.
 
-## Controlos
+## Configuração e ajustes
+
+Antes do pontapé inicial, o relógio pergunta Tipo (Exterior / Interior), Cronômetro da partida, Cronômetro do goleiro e Aquecimento?; BACK na tela de pré-início volta para mudar uma resposta.
+
+Menu de pausa → Configurações: Cores, Cronômetro do goleiro, Disposição, Limite de gols, Faltas, Quem ganha fica. As outras opções ficam nas configurações do app. Instinct monocromáticos: Configurações abre o cronômetro do goleiro; sem cores dos times nem Quem ganha fica.
+
+## Controles
 
 ### Botões físicos
 
-| Botão | Ação | Função |
+| Botão | Pressionar | Segurar |
 |---|---|---|
-| **START/STOP** (top-right) | Premir | Iniciar ou pausar a gravação |
-| **START/STOP** (top-right) | Premir (no menu de pausa) | Confirmar a opção selecionada (Retomar/Guardar/Descartar) |
-| **UP/MENU** (top-left) | Premir | +1 pontuação esquerda |
-| **UP/MENU** (top-left) | Pressão longa | Entrar no modo Ajuste de Pontuação (lado esquerdo selecionado) |
-| **UP/MENU** (top-left) | Premir (em Ajuste de Pontuação) | Alternar entre lado esquerdo/direito |
-| **DOWN** (bottom-left) | Premir | +1 pontuação direita |
-| **DOWN** (bottom-left) | Premir (em Ajuste de Pontuação) | −1 no lado selecionado |
-| **DOWN** (bottom-left) | Premir (no ecrã de confirmação) | Voltar ao menu de pausa |
-| **BACK/LAP** (bottom-right) | Premir | Reiniciar temporizador do guarda-redes |
-| **BACK/LAP** (bottom-right) | Pressão longa | Abrir configuração do temporizador do guarda-redes |
-| **BACK/LAP** (bottom-right) | Premir (em Ajuste de Pontuação) | Sair do modo Ajuste de Pontuação |
-| **BACK/LAP** (bottom-right) | Premir (no ecrã de confirmação) | Voltar ao menu de pausa |
+| **START** | Iniciar / pausar, confirmar | Parar / retomar o cronômetro da partida (durante um tempo) |
+| **UP** | +1 no placar da esquerda | Modo de correção do placar |
+| **DOWN** | +1 no placar da direita | — |
+| **BACK** | Reiniciar o cronômetro do goleiro (aquecimento: pontapé inicial) | — |
 
-### Zonas táteis
+Modo de correção do placar: UP troca de lado, DOWN −1, START exclusão / falta se ativadas (depois UP ou DOWN para o time), BACK sai. Segurar BACK ou DOWN não tem função.
+
+### Zonas de toque
 
 | Zona | Ação | Função |
 |---|---|---|
-| Metade esquerda do ecrã | Toque | +1 pontuação esquerda |
-| Metade direita do ecrã | Toque | +1 pontuação direita |
-| ~30% inferior do ecrã | Toque | Reiniciar temporizador do guarda-redes |
-| Lado destacado (durante a janela de anulação de 3s) | Toque | Anular a última pontuação |
+| Metade esquerda / direita | Toque | +1 no placar da esquerda / direita |
+| ~30% inferior | Toque | Reiniciar o cronômetro do goleiro |
+| Qualquer lugar | Deslizar para a direita | Igual a BACK (sem pontapé inicial) |
+| Qualquer lugar | Toque longo | Exclusão / falta (se ativadas), depois toque em uma metade |
+
+Nos relógios sem botões UP / DOWN (Venu, vívoactive…), não é possível parar o cronômetro da partida.
 
 ## Suporte
 
-Para reportar erros e subscrever a newsletter para atualizações, visite: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+Para relatar erros e assinar a newsletter de atualizações, visite: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+
+Guia de uso completo (em inglês): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md

@@ -1,42 +1,51 @@
 # Jalgpalli tulemuste loendur
 
-Parim juhtpaneel sinu vabaaja- ja 5-a-side mängudeks.
+Parim armatuurlaud sinu vabaaja- ja 5 vs 5 mängudeks: skoor, mänguaeg, väravavahi taimer ja kohtuniku tööriistad, salvestatuna jalgpallitegevusena.
 
 ## Funktsioonid
 
-- **Tulemustabel:** Puuduta vasakut (Meeskond A) voi paremat (Meeskond B), et lisada varat.
-- **Varavavahi taimer:** Puuduta alumist ala, et lahtestada varavavahi taimer (vibratsiooniga).
-- **Tegevuse salvestamine:** Jalgib GPS-i, pulssi ja salvestab matsi kui jalgpallitegevuse.
+- **Tulemustabel:** Puuduta ekraani üht poolt või vajuta UP / DOWN, et värav lisada. Korda sama vajutust 3 s jooksul, et tühistada viimane värav, eemaldamine, viga või väravavahi taimeri lähtestamine.
+- **Väravavahi taimer:** Pöördloendus (1–99 min) ja vibratsioon aja ületamisel, lähtestamine BACK-nupuga või puudutusega ekraani alaosas. Valikuliselt eelhoiatus ja automaatne lähtestamine, kui su meeskond värava sisse laseb.
+- **Mängu taimer (valikuline):** Kaks poolaega ja vaheaeg või üks periood, vibratsioonihoiatustega. Hoia START all, et kell peatada (vigastus, kadunud pall), salvestamine jätkub.
+- **Mitu mängu:** Alusta pausimenüüst (Mängud) uut mängu salvestamist peatamata. Režiim Võitja jääb (3–6 meeskonda) koos järjekorra ja võitudega.
+- **Kohtuniku tööriistad (valikuline):** Ajutised eemaldamised pöördloendusega, vigade loendur perioodi kaupa koos hoiatusega piiri juures ning väravate piir (kes esimesena N väravat).
+- **Mängu ülevaade:** Iga värava minut (Väravad) ja kokkuvõte enne salvestamist: skoor, mängitud aeg, väravad poolaegade kaupa.
+- **Garmin Connect:** Jalgpallitegevus GPS-iga (väljas) ja pulsiga. Lõpptulemus salvestatakse ja iga mäng on eraldi ring (poolaegadega üks ring poolaja kohta). Valikuline soojendusring.
+- **Ekraan:** Meeskondade värvid, hele või tume teema, suur skoor või suur aeg, kellaaeg, alati sees ekraan AMOLED-kelladele.
 - **Puuteekraan või nupud:** Puuduta ekraani või kasuta füüsilisi nuppe (puuteekraani saab rakenduse seadetes keelata). Töötab ka ainult nuppudega kelladel Instinct 3 ja Instinct E.
+
+## Seadistamine ja seaded
+
+Enne avalööki küsib kell: Tüüp (Väljas / Siseruumis), Mängu taimer, Väravavahi taimer ja Soojendus?; BACK stardiekraanil viib tagasi, et vastust muuta.
+
+Pausimenüü → Seaded: Värvid, Väravavahi taimer, Paigutus, Väravate piir, Vead, Võitja jääb. Muud valikud on rakenduse seadetes. Ühevärviline Instinct: Seaded avab väravavahi taimeri; meeskondade värve ega režiimi Võitja jääb pole.
 
 ## Juhtimine
 
-### Fuusilised nupud
+### Füüsilised nupud
 
-| Nupp | Toiming | Mida teeb |
+| Nupp | Vajutus | Pikk vajutus |
 |---|---|---|
-| **START/STOP** (top-right) | Vajuta | Alusta voi peata salvestamine |
-| **START/STOP** (top-right) | Vajuta (pausi menuus) | Kinnita valitud valik (Jatka/Salvesta/Kustuta) |
-| **UP/MENU** (top-left) | Vajuta | +1 vasak skoor |
-| **UP/MENU** (top-left) | Pikk vajutus | Sisene skoori kohandamise reziiimi (vasak pool valitud) |
-| **UP/MENU** (top-left) | Vajuta (skoori kohandamises) | Vaheta vasaku/parema poole vahel |
-| **DOWN** (bottom-left) | Vajuta | +1 parem skoor |
-| **DOWN** (bottom-left) | Vajuta (skoori kohandamises) | −1 valitud poolel |
-| **DOWN** (bottom-left) | Vajuta (kinnitusekraanil) | Tagasi pausi menuusse |
-| **BACK/LAP** (bottom-right) | Vajuta | Lahtesta varavavahi taimer |
-| **BACK/LAP** (bottom-right) | Pikk vajutus | Ava varavavahi taimeri seaded |
-| **BACK/LAP** (bottom-right) | Vajuta (skoori kohandamises) | Valju skoori kohandamise reziimist |
-| **BACK/LAP** (bottom-right) | Vajuta (kinnitusekraanil) | Tagasi pausi menuusse |
+| **START** | Start / paus, kinnitamine | Mängukella peatamine / taaskäivitamine (poolaja ajal) |
+| **UP** | +1 värav vasakule | Skoori parandamise režiim |
+| **DOWN** | +1 värav paremale | — |
+| **BACK** | Väravavahi taimeri lähtestamine (soojendus: avalöök) | — |
 
-### Puuteekraani tsoonid
+Skoori parandamise režiim: UP vahetab poolt, DOWN −1, START eemaldamine / viga, kui lubatud (siis UP või DOWN meeskonna valimiseks), BACK väljub. BACK- ja DOWN-nupu pikka vajutust ei kasutata.
 
-| Tsoon | Toiming | Mida teeb |
+### Puutealad
+
+| Ala | Toiming | Tulemus |
 |---|---|---|
-| Ekraani vasak pool | Puuduta | +1 vasak skoor |
-| Ekraani parem pool | Puuduta | +1 parem skoor |
-| Ekraani alumine ~30% | Puuduta | Lahtesta varavavahi taimer |
-| Esiletostud pool (3s tagasivotmise akna jooksul) | Puuduta | Tuhista viimane skoor |
+| Vasak / parem pool | Puudutus | +1 värav vasakule / paremale |
+| Alumine ~30% | Puudutus | Väravavahi taimeri lähtestamine |
+| Ükskõik kus | Pühkimine paremale | Nagu BACK (ilma avalöögita) |
+| Ükskõik kus | Pikk puudutus | Eemaldamine / viga (kui lubatud), siis puuduta üht poolt |
+
+Ilma UP / DOWN-nuppudeta kelladel (Venu, vívoactive…) ei saa mängukella peatada.
 
 ## Tugi
 
-Veateadete ja uudiskirjaga liitumiseks kulasta: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+Veateadete saatmiseks ja uudiskirjaga liitumiseks külasta: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+
+Täielik kasutusjuhend (inglise keeles): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md

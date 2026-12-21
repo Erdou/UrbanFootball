@@ -1,42 +1,51 @@
 # Bảng Ghi Bàn Bóng Đá
 
-Bảng điều khiển tối ưu cho các trận đấu phủi và 5-a-side.
+Bảng điều khiển tối ưu cho các trận bóng phủi và bóng đá 5 người: tỷ số, đồng hồ trận đấu, hẹn giờ thủ môn và công cụ trọng tài, lưu thành hoạt động Bóng đá.
 
 ## Tính năng
 
-- **Bảng tỉ số:** Chạm trái (Đội A) hoặc phải (Đội B) để thêm bàn thắng.
-- **Bộ đếm thời gian thủ môn:** Chạm vùng phía dưới để đặt lại bộ đếm thời gian thủ môn (có rung).
-- **Ghi lại hoạt động:** Theo dõi GPS, nhịp tim và lưu trận đấu dưới dạng hoạt động bóng đá.
+- **Bảng tỷ số:** Chạm một nửa màn hình hoặc nhấn UP / DOWN để thêm bàn thắng. Lặp lại thao tác đó trong 3 giây để hủy bàn thắng, truất quyền, lỗi hoặc lần đặt lại hẹn giờ thủ môn gần nhất.
+- **Hẹn giờ thủ môn:** Đếm ngược (1–99 phút), rung khi quá giờ, đặt lại bằng BACK hoặc chạm cuối màn hình. Tùy chọn cảnh báo sớm và tự động đặt lại khi đội bạn thủng lưới.
+- **Hẹn giờ trận đấu (tùy chọn):** Hai hiệp và giờ nghỉ, hoặc một hiệp duy nhất, kèm cảnh báo rung. Giữ START để dừng đồng hồ (chấn thương, đi nhặt bóng) trong khi vẫn tiếp tục ghi.
+- **Nhiều trận đấu:** Bắt đầu trận mới từ menu tạm dừng (Các trận đấu) mà không dừng ghi. Chế độ Đội thắng ở lại (3 đến 6 đội) với hàng chờ và số trận thắng.
+- **Công cụ trọng tài (tùy chọn):** Truất quyền tạm thời có đếm ngược, đếm lỗi theo từng hiệp có cảnh báo khi chạm giới hạn, và giới hạn bàn thắng (đội nào ghi đủ N bàn trước).
+- **Xem lại trận đấu:** Phút của từng bàn thắng (Bàn thắng) và bản tóm tắt trước khi lưu: tỷ số, thời gian thi đấu, bàn thắng mỗi hiệp.
+- **Garmin Connect:** Hoạt động Bóng đá với GPS (ngoài trời) và nhịp tim. Tỷ số cuối được lưu và mỗi trận là một vòng (mỗi hiệp một vòng khi chia hai hiệp). Tùy chọn vòng khởi động.
+- **Hiển thị:** Màu đội, giao diện sáng hoặc tối, tỷ số lớn hoặc thời gian lớn, giờ hiện tại, màn hình luôn bật cho đồng hồ AMOLED.
 - **Màn hình cảm ứng hoặc nút bấm:** Chạm vào màn hình hoặc dùng nút vật lý (có thể tắt cảm ứng trong cài đặt ứng dụng). Cũng hoạt động trên Instinct 3 và Instinct E, vốn chỉ có nút bấm.
+
+## Thiết lập và cài đặt
+
+Trước khi giao bóng, đồng hồ hỏi Loại (Ngoài trời / Trong nhà), Hẹn giờ trận đấu, Hẹn giờ thủ môn và Khởi động?; nhấn BACK ở màn hình trước khi bắt đầu để quay lại đổi câu trả lời.
+
+Menu tạm dừng → Cài đặt: Màu sắc, Hẹn giờ thủ môn, Bố cục, Giới hạn bàn thắng, Lỗi, Đội thắng ở lại. Các tùy chọn khác nằm trong cài đặt ứng dụng. Instinct đơn sắc: Cài đặt mở thẳng hẹn giờ thủ môn; không có màu đội hay Đội thắng ở lại.
 
 ## Điều khiển
 
 ### Nút vật lý
 
-| Nút | Thao tác | Chức năng |
+| Nút | Nhấn | Giữ |
 |---|---|---|
-| **START/STOP** (top-right) | Nhấn | Bắt đầu hoặc tạm dừng ghi |
-| **START/STOP** (top-right) | Nhấn (trong menu tạm dừng) | Xác nhận tùy chọn đã chọn (Tiếp tục/Lưu/Hủy) |
-| **UP/MENU** (top-left) | Nhấn | Điểm trái +1 |
-| **UP/MENU** (top-left) | Nhấn giữ | Vào chế độ điều chỉnh điểm (chọn bên trái) |
-| **UP/MENU** (top-left) | Nhấn (trong chế độ điều chỉnh điểm) | Chuyển đổi giữa bên trái/phải |
-| **DOWN** (bottom-left) | Nhấn | Điểm phải +1 |
-| **DOWN** (bottom-left) | Nhấn (trong chế độ điều chỉnh điểm) | Điểm bên đã chọn −1 |
-| **DOWN** (bottom-left) | Nhấn (trong màn hình xác nhận) | Quay lại menu tạm dừng |
-| **BACK/LAP** (bottom-right) | Nhấn | Đặt lại bộ đếm thời gian thủ môn |
-| **BACK/LAP** (bottom-right) | Nhấn giữ | Mở cài đặt bộ đếm thời gian thủ môn |
-| **BACK/LAP** (bottom-right) | Nhấn (trong chế độ điều chỉnh điểm) | Thoát chế độ điều chỉnh điểm |
-| **BACK/LAP** (bottom-right) | Nhấn (trong màn hình xác nhận) | Quay lại menu tạm dừng |
+| **START** | Bắt đầu / tạm dừng, xác nhận | Dừng / chạy lại đồng hồ trận đấu (trong một hiệp) |
+| **UP** | +1 tỷ số bên trái | Chế độ chỉnh tỷ số |
+| **DOWN** | +1 tỷ số bên phải | — |
+| **BACK** | Đặt lại hẹn giờ thủ môn (khi khởi động: giao bóng) | — |
 
-### Vùng màn hình cảm ứng
+Chế độ chỉnh tỷ số: UP đổi bên, DOWN −1, START truất quyền / lỗi nếu đã bật (rồi UP hoặc DOWN để chọn đội), BACK để thoát. Không dùng thao tác giữ BACK và DOWN.
+
+### Vùng cảm ứng
 
 | Vùng | Thao tác | Chức năng |
 |---|---|---|
-| Nửa trái màn hình | Chạm | Điểm trái +1 |
-| Nửa phải màn hình | Chạm | Điểm phải +1 |
-| Phần dưới ~30% màn hình | Chạm | Đặt lại bộ đếm thời gian thủ môn |
-| Bên được tô sáng (trong cửa sổ hoàn tác 3s) | Chạm | Hoàn tác điểm vừa ghi |
+| Nửa trái / phải | Chạm | +1 tỷ số trái / phải |
+| ~30% phía dưới | Chạm | Đặt lại hẹn giờ thủ môn |
+| Bất kỳ đâu | Vuốt sang phải | Như BACK (trừ giao bóng) |
+| Bất kỳ đâu | Giữ | Truất quyền / lỗi (nếu đã bật), rồi chạm một nửa màn hình |
+
+Trên đồng hồ không có nút UP / DOWN (Venu, vívoactive…), không thể dừng đồng hồ trận đấu.
 
 ## Hỗ trợ
 
 Để báo lỗi và đăng ký nhận bản tin cập nhật, truy cập: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+
+Hướng dẫn sử dụng đầy đủ (bằng tiếng Anh): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
