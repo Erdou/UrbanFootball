@@ -1,42 +1,64 @@
-# Compteur de Buts Football
+===== DESCRIPTION =====
 
-Le tableau de bord ultime pour vos matchs improvisés et vos parties à 5-a-side.
+Le tableau de bord ultime pour vos matchs improvisés et vos parties de foot à 5 : score, temps de jeu, chrono gardien et outils d'arbitrage, enregistrés en activité Football.
 
-## Fonctionnalités
+FONCTIONNALITÉS
 
-- **Tableau de score :** Appuyez à gauche (Équipe A) ou à droite (Équipe B) pour ajouter des buts.
-- **Chrono Gardien :** Appuyez sur la zone inférieure pour réinitialiser le chrono du gardien (avec vibration).
-- **Enregistrement d'activité :** Suit le GPS, la fréquence cardiaque et enregistre le match en tant qu'activité Football.
-- **Écran tactile ou boutons :** Appuyez sur l'écran ou utilisez les boutons physiques (l'écran tactile peut être désactivé dans les paramètres de l'application). Fonctionne aussi sur les montres Instinct 3 et Instinct E, qui n'ont que des boutons.
+- Tableau de score : Appuyez sur une moitié de l'écran ou sur UP / DOWN pour ajouter un but. Refaites le même geste dans les 3 s pour annuler un but, une exclusion, une faute ou une remise à zéro du gardien.
+- Chrono gardien : Compte à rebours (1–99 min) avec vibration en dépassement, remis à zéro par BACK ou un appui en bas de l'écran. En option : alerte avant la fin et remise à zéro automatique quand votre équipe encaisse un but.
+- Chrono de match (option) : Deux mi-temps et une pause, ou une seule période, avec alertes vibrantes. Maintenez START pour arrêter le chrono (blessure, ballon perdu) sans couper l'enregistrement.
+- Plusieurs matchs : Lancez un nouveau match depuis le menu pause (Matchs) sans arrêter l'enregistrement. Mode Le gagnant reste (3 à 6 équipes) avec la file d'attente et les victoires.
+- Arbitrage (option) : Exclusions temporaires avec compte à rebours, compteur de fautes par période avec alerte à la limite, et limite de buts (le premier à N buts).
+- Bilan du match : La minute de chaque but (Buts) et un récapitulatif avant d'enregistrer : score, temps joué, buts par mi-temps.
+- Garmin Connect : Activité Football avec GPS (extérieur) et fréquence cardiaque. Le score final est enregistré et chaque match est un tour (un par mi-temps s'il y en a deux). Échauffement en option, sur son propre tour.
+- Affichage : Couleurs d'équipe, thème clair ou sombre, score en grand ou chrono en grand, heure du jour, écran toujours actif pour les montres AMOLED.
+- Écran tactile ou boutons : Appuyez sur l'écran ou utilisez les boutons physiques (l'écran tactile peut être désactivé dans les paramètres de l'application). Fonctionne aussi sur les montres Instinct 3 et Instinct E, qui n'ont que des boutons.
 
-## Commandes
+CONFIGURATION ET RÉGLAGES
 
-### Boutons physiques
+Avant le coup d'envoi, la montre demande Type (Extérieur / Intérieur), Chrono de match, Chrono gardien et Échauffement ? ; BACK sur l'écran d'avant-match permet de revenir changer une réponse.
 
-| Bouton | Action | Fonction |
-|---|---|---|
-| **START/STOP** (top-right) | Appui | Démarrer ou mettre en pause l'enregistrement |
-| **START/STOP** (top-right) | Appui (dans le menu pause) | Confirmer l'option sélectionnée (Reprendre/Sauvegarder/Supprimer) |
-| **UP/MENU** (top-left) | Appui | +1 score gauche |
-| **UP/MENU** (top-left) | Appui long | Entrer en mode Ajustement du score (côté gauche sélectionné) |
-| **UP/MENU** (top-left) | Appui (en Ajustement du score) | Basculer entre côté gauche/droit |
-| **DOWN** (bottom-left) | Appui | +1 score droit |
-| **DOWN** (bottom-left) | Appui (en Ajustement du score) | −1 sur le côté sélectionné |
-| **DOWN** (bottom-left) | Appui (sur l'écran de confirmation) | Revenir au menu pause |
-| **BACK/LAP** (bottom-right) | Appui | Réinitialiser le chrono gardien |
-| **BACK/LAP** (bottom-right) | Appui long | Ouvrir la configuration du chrono gardien |
-| **BACK/LAP** (bottom-right) | Appui (en Ajustement du score) | Quitter le mode Ajustement du score |
-| **BACK/LAP** (bottom-right) | Appui (sur l'écran de confirmation) | Revenir au menu pause |
+Menu pause → Réglages : Couleurs, Chrono gardien, Disposition, Limite de buts, Fautes, Le gagnant reste. Les autres options sont dans les paramètres de l'application. Instinct monochromes : Réglages ouvre le chrono gardien ; ni couleurs d'équipe ni Le gagnant reste.
 
-### Zones tactiles
+COMMANDES
 
-| Zone | Action | Fonction |
-|---|---|---|
-| Moitié gauche de l'écran | Appui | +1 score gauche |
-| Moitié droite de l'écran | Appui | +1 score droit |
-| ~30% inférieur de l'écran | Appui | Réinitialiser le chrono gardien |
-| Côté surligné (pendant la fenêtre d'annulation de 3s) | Appui | Annuler le dernier score |
+Boutons physiques :
+- START : appui = démarrer / mettre en pause, valider ; maintien = arrêter / relancer le chrono de match (pendant une mi-temps)
+- UP : appui = +1 score gauche ; maintien = mode Ajustement du score
+- DOWN : appui = +1 score droit
+- BACK : appui = remettre à zéro le chrono gardien (échauffement : coup d'envoi)
 
-## Assistance
+Mode Ajustement du score : UP change de côté, DOWN −1, START exclusion / faute si activées (puis UP ou DOWN pour l'équipe), BACK pour sortir. Les maintiens de BACK et DOWN ne sont pas utilisés.
 
-Pour signaler des bugs et vous abonner à la newsletter pour les mises à jour, visitez : [linktr.ee/erdou42](https://linktr.ee/erdou42)
+Zones tactiles :
+- Moitié gauche / droite (appui) : +1 score gauche / droit
+- ~30 % inférieurs (appui) : remettre à zéro le chrono gardien
+- Partout (balayage vers la droite) : comme BACK (sauf coup d'envoi)
+- Partout (appui long) : exclusion / faute (si activées), puis appui sur une moitié
+
+Sur les montres sans boutons UP / DOWN (Venu, vívoactive…), le chrono de match ne peut pas être arrêté.
+
+ASSISTANCE
+
+Pour signaler des bugs et vous abonner à la newsletter pour les mises à jour, visitez : https://linktr.ee/erdou42
+
+Guide d'utilisation complet (en anglais) : https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+v1.1.0
+
+- Chrono de match : deux mi-temps et une pause, ou une seule période, avec alertes vibrantes. Maintenez START pour arrêter le chrono sans couper l'enregistrement.
+- Plusieurs matchs dans une activité : lancez un nouveau match depuis le menu pause (Matchs) et gardez tous les scores.
+- Mode Le gagnant reste de 3 à 6 équipes, avec la file d'attente et les victoires de chaque équipe.
+- Outils d'arbitrage : exclusions temporaires, compteur de fautes par période et limite de buts.
+- L'annulation couvre aussi les exclusions, les fautes et les remises à zéro du gardien : refaites le même geste dans les 3 s.
+- Chrono gardien : alerte avant la fin et remise à zéro automatique quand votre équipe encaisse un but.
+- Les réglages du chrono gardien passent dans le menu pause (Réglages) : le maintien de BACK ne les ouvre plus.
+- La minute de chaque but (Buts) et un récapitulatif du match avant d'enregistrer.
+- Score final enregistré dans Garmin Connect, avec un tour par match (un par mi-temps s'il y en a deux).
+- Échauffement en option avant le coup d'envoi, sur son propre tour.
+- Couleurs d'équipe, thème sombre, disposition chrono en grand et heure du jour.
+- Écran toujours actif réduit pour les montres AMOLED.
+- BACK sur l'écran d'avant-match ramène aux questions de configuration.
+- Nouvelles montres : série fēnix 9, Enduro 4, Forerunner 70 et 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

@@ -1,42 +1,64 @@
-# Jalgpalli tulemuste loendur
+===== DESCRIPTION =====
 
-Parim juhtpaneel sinu vabaaja- ja 5-a-side mängudeks.
+Parim armatuurlaud sinu vabaaja- ja 5 vs 5 mängudeks: skoor, mänguaeg, väravavahi taimer ja kohtuniku tööriistad, salvestatuna jalgpallitegevusena.
 
-## Funktsioonid
+FUNKTSIOONID
 
-- **Tulemustabel:** Puuduta vasakut (Meeskond A) voi paremat (Meeskond B), et lisada varat.
-- **Varavavahi taimer:** Puuduta alumist ala, et lahtestada varavavahi taimer (vibratsiooniga).
-- **Tegevuse salvestamine:** Jalgib GPS-i, pulssi ja salvestab matsi kui jalgpallitegevuse.
-- **Puuteekraan või nupud:** Puuduta ekraani või kasuta füüsilisi nuppe (puuteekraani saab rakenduse seadetes keelata). Töötab ka ainult nuppudega kelladel Instinct 3 ja Instinct E.
+- Tulemustabel: Puuduta ekraani üht poolt või vajuta UP / DOWN, et värav lisada. Korda sama vajutust 3 s jooksul, et tühistada viimane värav, eemaldamine, viga või väravavahi taimeri lähtestamine.
+- Väravavahi taimer: Pöördloendus (1–99 min) ja vibratsioon aja ületamisel, lähtestamine BACK-nupuga või puudutusega ekraani alaosas. Valikuliselt eelhoiatus ja automaatne lähtestamine, kui su meeskond värava sisse laseb.
+- Mängu taimer (valikuline): Kaks poolaega ja vaheaeg või üks periood, vibratsioonihoiatustega. Hoia START all, et kell peatada (vigastus, kadunud pall), salvestamine jätkub.
+- Mitu mängu: Alusta pausimenüüst (Mängud) uut mängu salvestamist peatamata. Režiim Võitja jääb (3–6 meeskonda) koos järjekorra ja võitudega.
+- Kohtuniku tööriistad (valikuline): Ajutised eemaldamised pöördloendusega, vigade loendur perioodi kaupa koos hoiatusega piiri juures ning väravate piir (kes esimesena N väravat).
+- Mängu ülevaade: Iga värava minut (Väravad) ja kokkuvõte enne salvestamist: skoor, mängitud aeg, väravad poolaegade kaupa.
+- Garmin Connect: Jalgpallitegevus GPS-iga (väljas) ja pulsiga. Lõpptulemus salvestatakse ja iga mäng on eraldi ring (poolaegadega üks ring poolaja kohta). Valikuline soojendusring.
+- Ekraan: Meeskondade värvid, hele või tume teema, suur skoor või suur aeg, kellaaeg, alati sees ekraan AMOLED-kelladele.
+- Puuteekraan või nupud: Puuduta ekraani või kasuta füüsilisi nuppe (puuteekraani saab rakenduse seadetes keelata). Töötab ka ainult nuppudega kelladel Instinct 3 ja Instinct E.
 
-## Juhtimine
+SEADISTAMINE JA SEADED
 
-### Fuusilised nupud
+Enne avalööki küsib kell: Tüüp (Väljas / Siseruumis), Mängu taimer, Väravavahi taimer ja Soojendus?; BACK stardiekraanil viib tagasi, et vastust muuta.
 
-| Nupp | Toiming | Mida teeb |
-|---|---|---|
-| **START/STOP** (top-right) | Vajuta | Alusta voi peata salvestamine |
-| **START/STOP** (top-right) | Vajuta (pausi menuus) | Kinnita valitud valik (Jatka/Salvesta/Kustuta) |
-| **UP/MENU** (top-left) | Vajuta | +1 vasak skoor |
-| **UP/MENU** (top-left) | Pikk vajutus | Sisene skoori kohandamise reziiimi (vasak pool valitud) |
-| **UP/MENU** (top-left) | Vajuta (skoori kohandamises) | Vaheta vasaku/parema poole vahel |
-| **DOWN** (bottom-left) | Vajuta | +1 parem skoor |
-| **DOWN** (bottom-left) | Vajuta (skoori kohandamises) | −1 valitud poolel |
-| **DOWN** (bottom-left) | Vajuta (kinnitusekraanil) | Tagasi pausi menuusse |
-| **BACK/LAP** (bottom-right) | Vajuta | Lahtesta varavavahi taimer |
-| **BACK/LAP** (bottom-right) | Pikk vajutus | Ava varavavahi taimeri seaded |
-| **BACK/LAP** (bottom-right) | Vajuta (skoori kohandamises) | Valju skoori kohandamise reziimist |
-| **BACK/LAP** (bottom-right) | Vajuta (kinnitusekraanil) | Tagasi pausi menuusse |
+Pausimenüü → Seaded: Värvid, Väravavahi taimer, Paigutus, Väravate piir, Vead, Võitja jääb. Muud valikud on rakenduse seadetes. Ühevärviline Instinct: Seaded avab väravavahi taimeri; meeskondade värve ega režiimi Võitja jääb pole.
 
-### Puuteekraani tsoonid
+JUHTIMINE
 
-| Tsoon | Toiming | Mida teeb |
-|---|---|---|
-| Ekraani vasak pool | Puuduta | +1 vasak skoor |
-| Ekraani parem pool | Puuduta | +1 parem skoor |
-| Ekraani alumine ~30% | Puuduta | Lahtesta varavavahi taimer |
-| Esiletostud pool (3s tagasivotmise akna jooksul) | Puuduta | Tuhista viimane skoor |
+Füüsilised nupud:
+- START: vajutus = start / paus, kinnitamine; pikk vajutus = mängukella peatamine / taaskäivitamine (poolaja ajal)
+- UP: vajutus = +1 värav vasakule; pikk vajutus = skoori parandamise režiim
+- DOWN: vajutus = +1 värav paremale
+- BACK: vajutus = väravavahi taimeri lähtestamine (soojendus: avalöök)
 
-## Tugi
+Skoori parandamise režiim: UP vahetab poolt, DOWN −1, START eemaldamine / viga, kui lubatud (siis UP või DOWN meeskonna valimiseks), BACK väljub. BACK- ja DOWN-nupu pikka vajutust ei kasutata.
 
-Veateadete ja uudiskirjaga liitumiseks kulasta: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+Puutealad:
+- Vasak / parem pool (puudutus): +1 värav vasakule / paremale
+- Alumine ~30% (puudutus): väravavahi taimeri lähtestamine
+- Ükskõik kus (pühkimine paremale): nagu BACK (ilma avalöögita)
+- Ükskõik kus (pikk puudutus): eemaldamine / viga (kui lubatud), siis puuduta üht poolt
+
+Ilma UP / DOWN-nuppudeta kelladel (Venu, vívoactive…) ei saa mängukella peatada.
+
+TUGI
+
+Veateadete saatmiseks ja uudiskirjaga liitumiseks külasta: https://linktr.ee/erdou42
+
+Täielik kasutusjuhend (inglise keeles): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+v1.1.0
+
+- Mängu taimer: kaks poolaega ja vaheaeg või üks periood, vibratsioonihoiatustega. Hoia START all, et kell peatada, salvestamine jätkub.
+- Mitu mängu ühes tegevuses: alusta pausimenüüst (Mängud) uut mängu ja iga mängu skoor jääb alles.
+- Režiim Võitja jääb 3–6 meeskonnale, koos järjekorra ja iga meeskonna võitudega.
+- Kohtuniku tööriistad: ajutised eemaldamised, vigade loendur perioodi kaupa ja väravate piir.
+- Tühistamine töötab nüüd ka eemaldamiste, vigade ja väravavahi taimeri lähtestamiste puhul: korda sama vajutust 3 s jooksul.
+- Väravavahi taimer: eelhoiatus ja automaatne lähtestamine, kui su meeskond värava sisse laseb.
+- Väravavahi taimeri seaded on nüüd pausimenüüs (Seaded): BACK-nupu allhoidmine neid enam ei ava.
+- Iga värava minut (Väravad) ja mängu kokkuvõte enne salvestamist.
+- Lõpptulemus salvestatakse Garmin Connecti ja iga mäng on eraldi ring (poolaegadega üks ring poolaja kohta).
+- Valikuline soojendus enne avalööki, eraldi ringina.
+- Meeskondade värvid, tume teema, suure aja paigutus ja kellaaeg.
+- Lihtsustatud alati sees ekraan AMOLED-kelladele.
+- BACK stardiekraanil viib tagasi seadistamise küsimuste juurde.
+- Uued kellad: fēnix 9 seeria, Enduro 4, Forerunner 70 ja 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

@@ -1,42 +1,64 @@
-# Jalkapallotulostaulukko
+===== DESCRIPTION =====
 
-Paras kojelauta pelikerhojen ja 5-a-side otteluihisi.
+Paras kojelauta pihapeleihin ja 5 vs 5 -otteluihin: tulos, peliaika, maalivahtiajastin ja tuomarin työkalut, tallennettuna jalkapalloaktiviteettina.
 
-## Ominaisuudet
+OMINAISUUDET
 
-- **Tulostaulukko:** Napauta vasemmalle (Joukkue A) tai oikealle (Joukkue B) lisataksesi maaleja.
-- **Maalivahtitajastin:** Napauta ala-aluetta nollataksesi maalivahtitajastimen (varinalla).
-- **Suorituksen tallennus:** Seuraa GPS:aa, syketieto ja tallentaa ottelun jalkapallotoimintona.
-- **Kosketusnäyttö tai painikkeet:** Napauta näyttöä tai käytä fyysisiä painikkeita (kosketusnäytön voi poistaa käytöstä sovelluksen asetuksista). Toimii myös Instinct 3- ja Instinct E -kelloissa, joissa on vain painikkeet.
+- Tulostaulu: Napauta näytön puoliskoa tai paina UP / DOWN lisätäksesi maalin. Toista sama painallus 3 s:n sisällä peruaksesi viimeisimmän maalin, jäähyn, virheen tai maalivahtiajastimen nollauksen.
+- Maalivahtiajastin: Lähtölaskenta (1–99 min) ja värinä ajan ylittyessä, nollaus BACK-painikkeella tai napautuksella näytön alaosaan. Valinnaisesti ennakkovaroitus ja automaattinen nollaus, kun joukkueesi päästää maalin.
+- Otteluajastin (valinnainen): Kaksi puoliaikaa ja tauko tai yksi jakso, värinähälytyksin. Pidä START painettuna pysäyttääksesi kellon (loukkaantuminen, kadonnut pallo), tallennus jatkuu.
+- Useita otteluita: Aloita uusi ottelu taukovalikosta (Ottelut) keskeyttämättä tallennusta. Voittaja jää -tila (3–6 joukkuetta) jonoineen ja voittoineen.
+- Tuomarin työkalut (valinnainen): Jäähyt lähtölaskennalla, virhelaskuri jaksoittain ja hälytys rajalla sekä maaliraja (ensimmäinen N maaliin).
+- Otteluyhteenveto: Jokaisen maalin minuutti (Maalit) ja yhteenveto ennen tallennusta: tulos, peliaika, maalit puoliajoittain.
+- Garmin Connect: Jalkapalloaktiviteetti GPS:llä (ulkona) ja sykkeellä. Lopputulos tallennetaan ja jokainen ottelu on oma kierroksensa (yksi per puoliaika, jos niitä on kaksi). Valinnainen lämmittelykierros.
+- Näyttö: Joukkuevärit, vaalea tai tumma teema, iso tulos tai iso aika, kellonaika, aina päällä -näyttö AMOLED-kelloille.
+- Kosketusnäyttö tai painikkeet: Napauta näyttöä tai käytä fyysisiä painikkeita (kosketusnäytön voi poistaa käytöstä sovelluksen asetuksista). Toimii myös Instinct 3- ja Instinct E -kelloissa, joissa on vain painikkeet.
 
-## Ohjaus
+KÄYTTÖÖNOTTO JA ASETUKSET
 
-### Fyysiset painikkeet
+Ennen aloituspotkua kello kysyy Tyyppi (Ulkona / Sisätila), Otteluajastin, Maalivahtiajastin ja Lämmitelläänkö?; BACK aloitusnäytössä palaa kysymyksiin, jos haluat muuttaa vastausta.
 
-| Painike | Toiminto | Mita se tekee |
-|---|---|---|
-| **START/STOP** (top-right) | Paina | Aloita tai keskeyta tallennus |
-| **START/STOP** (top-right) | Paina (taukovalikossa) | Vahvista valittu vaihtoehto (Jatka/Tallenna/Hylkaa) |
-| **UP/MENU** (top-left) | Paina | +1 vasen tulos |
-| **UP/MENU** (top-left) | Pitka painallus | Siirry tulosten saatotilaan (vasen puoli valittu) |
-| **UP/MENU** (top-left) | Paina (tulosten saadossa) | Vaihda vasemman/oikean puolen valilla |
-| **DOWN** (bottom-left) | Paina | +1 oikea tulos |
-| **DOWN** (bottom-left) | Paina (tulosten saadossa) | −1 valitulta puolelta |
-| **DOWN** (bottom-left) | Paina (vahvistusnayotolla) | Takaisin taukovalikkoon |
-| **BACK/LAP** (bottom-right) | Paina | Nollaa maalivahtitajastin |
-| **BACK/LAP** (bottom-right) | Pitka painallus | Avaa maalivahtitajastimen asetukset |
-| **BACK/LAP** (bottom-right) | Paina (tulosten saadossa) | Poistu tulosten saatotilasta |
-| **BACK/LAP** (bottom-right) | Paina (vahvistusnayotolla) | Takaisin taukovalikkoon |
+Taukovalikko → Asetukset: Värit, Maalivahtiajastin, Asettelu, Maaliraja, Virheet, Voittaja jää. Muut valinnat löytyvät sovelluksen asetuksista. Mustavalkoinen Instinct: Asetukset avaa maalivahtiajastimen; ei joukkuevärejä eikä Voittaja jää -tilaa.
 
-### Kosketusnaytonalueet
+KÄYTTÖ
 
-| Alue | Toiminto | Mita se tekee |
-|---|---|---|
-| Naytonvasen puolisko | Napauta | +1 vasen tulos |
-| Naytonoikea puolisko | Napauta | +1 oikea tulos |
-| Naytonalin ~30% | Napauta | Nollaa maalivahtitajastin |
-| Korostettu puoli (3s kumoamisikkunan aikana) | Napauta | Kumoa viimeisin tulos |
+Painikkeet:
+- START: painallus = aloitus / tauko, vahvistus; pitkä painallus = ottelukellon pysäytys / uudelleenkäynnistys (puoliajan aikana)
+- UP: painallus = +1 maali vasemmalle; pitkä painallus = tuloksen korjaustila
+- DOWN: painallus = +1 maali oikealle
+- BACK: painallus = maalivahtiajastimen nollaus (lämmittely: aloituspotku)
 
-## Tuki
+Tuloksen korjaustila: UP vaihtaa puolta, DOWN −1, START jäähy / virhe, jos käytössä (sitten UP tai DOWN joukkueen mukaan), BACK poistuu. BACK- ja DOWN-painikkeen pitkää painallusta ei käytetä.
 
-Virheraportteihin ja uutiskirjeen tilaamiseen vieraile: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+Kosketusalueet:
+- Vasen / oikea puolisko (napautus): +1 maali vasemmalle / oikealle
+- Alin ~30 % (napautus): maalivahtiajastimen nollaus
+- Missä tahansa (pyyhkäisy oikealle): kuten BACK (ei aloituspotkua)
+- Missä tahansa (pitkä painallus): jäähy / virhe (jos käytössä), sitten napautus puoliskoon
+
+Kelloissa, joissa ei ole UP / DOWN-painikkeita (Venu, vívoactive…), ottelukelloa ei voi pysäyttää.
+
+TUKI
+
+Virheraportteja ja päivitysten uutiskirjeen tilaamista varten vieraile osoitteessa: https://linktr.ee/erdou42
+
+Täydellinen käyttöopas (englanniksi): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+v1.1.0
+
+- Otteluajastin: kaksi puoliaikaa ja tauko tai yksi jakso, värinähälytyksin. Pidä START painettuna pysäyttääksesi kellon, tallennus jatkuu.
+- Useita otteluita yhdessä aktiviteetissa: aloita uusi ottelu taukovalikosta (Ottelut) ja säilytä jokaisen ottelun tulos.
+- Voittaja jää -tila 3–6 joukkueelle, jonoineen ja joukkueiden voittoineen.
+- Tuomarin työkalut: jäähyt, virhelaskuri jaksoittain ja maaliraja.
+- Peruminen toimii nyt myös jäähyille, virheille ja maalivahtiajastimen nollauksille: toista sama painallus 3 s:n sisällä.
+- Maalivahtiajastin: ennakkovaroitus ja automaattinen nollaus, kun joukkueesi päästää maalin.
+- Maalivahtiajastimen asetukset ovat nyt taukovalikossa (Asetukset): BACK-painikkeen pitäminen ei enää avaa niitä.
+- Jokaisen maalin minuutti (Maalit) ja otteluyhteenveto ennen tallennusta.
+- Lopputulos tallennetaan Garmin Connectiin, ja jokainen ottelu on oma kierroksensa (yksi per puoliaika, jos niitä on kaksi).
+- Valinnainen lämmittely ennen aloituspotkua, omana kierroksenaan.
+- Joukkuevärit, tumma teema, iso aika -asettelu ja kellonaika.
+- Pelkistetty aina päällä -näyttö AMOLED-kelloille.
+- BACK aloitusnäytössä palaa käyttöönoton kysymyksiin.
+- Uudet kellot: fēnix 9 -sarja, Enduro 4, Forerunner 70 ja 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

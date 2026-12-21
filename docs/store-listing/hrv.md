@@ -1,42 +1,64 @@
-# Football Scorekeeper
+===== DESCRIPTION =====
 
-Najbolja nadzorna ploca za vase rekreativne utakmice i 5-a-side mецeve.
+Najbolja nadzorna ploča za vaše rekreativne utakmice i mali nogomet 5 na 5: rezultat, vrijeme igre, mjerač golmana i sudački alati, spremljeno kao nogometna aktivnost.
 
-## Znacajke
+ZNAČAJKE
 
-- **Semafor:** Dodirnite lijevo (Tim A) ili desno (Tim B) za dodavanje golova.
-- **Mjerac vremena vratara:** Dodirnite donje podrucje za resetiranje mjeraca vremena vratara (s vibracijom).
-- **Snimanje aktivnosti:** Prati GPS, puls i sprema utakmicu kao nogometnu aktivnost.
-- **Zaslon na dodir ili gumbi:** Dodirnite zaslon ili koristite fizičke gumbe (zaslon na dodir može se onemogućiti u postavkama aplikacije). Radi i na satovima Instinct 3 i Instinct E, koji imaju samo gumbe.
+- Semafor: Dodirnite polovicu zaslona ili pritisnite UP / DOWN za dodavanje gola. Ponovite isti potez unutar 3 s da poništite zadnji gol, isključenje, prekršaj ili resetiranje mjerača golmana.
+- Mjerač golmana: Odbrojavanje (1–99 min) s vibracijom nakon isteka vremena, resetiranje gumbom BACK ili dodirom na dnu zaslona. Po želji: rano upozorenje i automatsko resetiranje kad vaša ekipa primi gol.
+- Mjerač utakmice (opcija): Dva poluvremena s odmorom ili jedno razdoblje, s vibracijskim upozorenjima. Držite START da zaustavite vrijeme (ozljeda, izgubljena lopta), a snimanje se nastavlja.
+- Više utakmica: Novu utakmicu pokrenite iz izbornika pauze (Utakmice) bez zaustavljanja snimanja. Način Pobjednik ostaje (3 do 6 ekipa) s redoslijedom čekanja i pobjedama.
+- Sudački alati (opcija): Privremena isključenja s odbrojavanjem, brojač prekršaja po razdoblju s upozorenjem na granici i ograničenje golova (igra do N golova).
+- Pregled utakmice: Minuta svakog gola (Golovi) i sažetak prije spremanja: rezultat, odigrano vrijeme, golovi po poluvremenima.
+- Garmin Connect: Nogometna aktivnost s GPS-om (vani) i pulsom. Konačni rezultat se sprema, a svaka utakmica je zaseban krug (po jedan za poluvrijeme kad su dva). Neobavezno zagrijavanje kao zaseban krug.
+- Prikaz: Boje ekipa, svijetla ili tamna tema, veliki rezultat ili veliko vrijeme, doba dana, uvijek uključen zaslon na satovima AMOLED.
+- Zaslon na dodir ili gumbi: Dodirnite zaslon ili koristite fizičke gumbe (zaslon na dodir može se onemogućiti u postavkama aplikacije). Radi i na satovima Instinct 3 i Instinct E, koji imaju samo gumbe.
 
-## Upravljanje
+PRIPREMA I POSTAVKE
 
-### Fizicki gumbi
+Prije početnog udarca sat pita Vrsta (Vani / Unutra), Mjerač utakmice, Mjerač golmana i Zagrijavanje?; BACK na zaslonu prije početka vraća vas na pitanja da promijenite odgovor.
 
-| Gumb | Radnja | Sto radi |
-|---|---|---|
-| **START/STOP** (top-right) | Pritisnite | Pokrenite ili pauzirajte snimanje |
-| **START/STOP** (top-right) | Pritisnite (u izborniku pauze) | Potvrdite odabranu opciju (Nastavi/Spremi/Odbaci) |
-| **UP/MENU** (top-left) | Pritisnite | +1 lijevi rezultat |
-| **UP/MENU** (top-left) | Dugi pritisak | Udite u nacin prilagodbe rezultata (odabrana lijeva strana) |
-| **UP/MENU** (top-left) | Pritisnite (u prilagodbi rezultata) | Prebacujte se izmedu lijeve/desne strane |
-| **DOWN** (bottom-left) | Pritisnite | +1 desni rezultat |
-| **DOWN** (bottom-left) | Pritisnite (u prilagodbi rezultata) | −1 na odabranoj strani |
-| **DOWN** (bottom-left) | Pritisnite (na zaslonu potvrde) | Natrag u izbornik pauze |
-| **BACK/LAP** (bottom-right) | Pritisnite | Resetirajte mjerac vremena vratara |
-| **BACK/LAP** (bottom-right) | Dugi pritisak | Otvorite konfiguraciju mjeraca vremena vratara |
-| **BACK/LAP** (bottom-right) | Pritisnite (u prilagodbi rezultata) | Izadite iz nacina prilagodbe rezultata |
-| **BACK/LAP** (bottom-right) | Pritisnite (na zaslonu potvrde) | Natrag u izbornik pauze |
+Izbornik pauze → Postavke: Boje, Mjerač golmana, Raspored, Ograničenje golova, Prekršaji, Pobjednik ostaje. Ostale opcije su u postavkama aplikacije. Jednobojni Instinct: Postavke otvaraju mjerač golmana; nema boja ekipa ni načina Pobjednik ostaje.
 
-### Zone zaslona na dodir
+UPRAVLJANJE
 
-| Zona | Radnja | Sto radi |
-|---|---|---|
-| Lijeva polovica zaslona | Dodirnite | +1 lijevi rezultat |
-| Desna polovica zaslona | Dodirnite | +1 desni rezultat |
-| Donjih ~30% zaslona | Dodirnite | Resetirajte mjerac vremena vratara |
-| Oznacena strana (tijekom 3s prozora za ponistenje) | Dodirnite | Ponistite zadnji bod |
+Fizički gumbi:
+- START: pritisak = početak / pauza, potvrda; držanje = zaustavljanje / ponovno pokretanje vremena utakmice (tijekom poluvremena)
+- UP: pritisak = +1 lijevi rezultat; držanje = način ispravka rezultata
+- DOWN: pritisak = +1 desni rezultat
+- BACK: pritisak = resetiranje mjerača golmana (zagrijavanje: početni udarac)
 
-## Podrska
+Način ispravka rezultata: UP mijenja stranu, DOWN −1, START isključenje / prekršaj ako su uključeni (zatim UP ili DOWN za ekipu), BACK izlaz. Držanje BACK i DOWN ne koristi se.
 
-Za prijavu gresaka i pretplatu na bilten s novostima posjetite: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+Zone zaslona na dodir:
+- Lijeva / desna polovica (dodir): +1 lijevi / desni rezultat
+- Donjih ~30 % (dodir): resetiranje mjerača golmana
+- Bilo gdje (povlačenje udesno): kao BACK (bez početnog udarca)
+- Bilo gdje (držanje): isključenje / prekršaj (ako su uključeni), zatim dodir polovice
+
+Na satovima bez gumba UP / DOWN (Venu, vívoactive…) vrijeme utakmice ne može se zaustaviti.
+
+PODRŠKA
+
+Za prijavu grešaka i pretplatu na bilten s novostima posjetite: https://linktr.ee/erdou42
+
+Potpuni korisnički priručnik (na engleskom): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+v1.1.0
+
+- Mjerač utakmice: dva poluvremena s odmorom ili jedno razdoblje, s vibracijskim upozorenjima. Držite START da zaustavite vrijeme, a snimanje se nastavlja.
+- Više utakmica u jednoj aktivnosti: novu utakmicu pokrenite iz izbornika pauze (Utakmice), rezultat svake utakmice ostaje spremljen.
+- Način Pobjednik ostaje za 3 do 6 ekipa s redoslijedom čekanja i pobjedama svake ekipe.
+- Sudački alati: privremena isključenja, brojač prekršaja po razdoblju i ograničenje golova.
+- Poništavanje sada radi i za isključenja, prekršaje i resetiranje mjerača golmana: ponovite isti potez unutar 3 s.
+- Mjerač golmana: rano upozorenje i automatsko resetiranje kad vaša ekipa primi gol.
+- Postavke mjerača golmana premještene su u izbornik pauze (Postavke): držanje BACK ih više ne otvara.
+- Minuta svakog gola (Golovi) i sažetak utakmice prije spremanja.
+- Konačni rezultat sprema se u Garmin Connect, a svaka utakmica je zaseban krug (po jedan za poluvrijeme kad su dva).
+- Neobavezno zagrijavanje prije početnog udarca kao zaseban krug.
+- Boje ekipa, tamna tema, raspored s velikim vremenom i doba dana.
+- Pojednostavljen uvijek uključen zaslon za satove AMOLED.
+- BACK na zaslonu prije početka vraća vas na pitanja postavljanja.
+- Novi satovi: serija fēnix 9, Enduro 4, Forerunner 70 i 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

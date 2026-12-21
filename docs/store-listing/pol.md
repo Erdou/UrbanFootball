@@ -1,42 +1,64 @@
-# Football Scorekeeper
+===== DESCRIPTION =====
 
-Najlepszy panel do twoich meczow towarzyskich i gier 5-a-side.
+Najlepszy panel do twoich meczów towarzyskich i gier 5 na 5: wynik, czas gry, stoper bramkarza i narzędzia sędziowskie, zapisywane jako aktywność piłkarska.
 
-## Funkcje
+FUNKCJE
 
-- **Tablica wynikow:** Dotknij lewej strony (Druzyna A) lub prawej (Druzyna B), aby dodac gola.
-- **Timer bramkarza:** Dotknij dolnej czesci ekranu, aby zresetowac timer bramkarza (z wibracja).
-- **Nagrywanie aktywnosci:** Sledzi GPS, tetno i zapisuje mecz jako aktywnosc pilkarska.
-- **Ekran dotykowy lub przyciski:** Dotknij ekranu lub użyj przycisków fizycznych (ekran dotykowy można wyłączyć w ustawieniach aplikacji). Działa też na zegarkach Instinct 3 i Instinct E, które mają tylko przyciski.
+- Tablica wyników: Dotknij połowy ekranu lub naciśnij UP / DOWN, aby dodać gola. Powtórz ten sam ruch w ciągu 3 s, aby cofnąć ostatniego gola, wykluczenie, faul lub reset stopera bramkarza.
+- Stoper bramkarza: Odliczanie (1–99 min) z wibracją po upływie czasu, reset przyciskiem BACK lub dotknięciem dołu ekranu. Opcjonalnie: wcześniejsze ostrzeżenie i automatyczny reset, gdy twoja drużyna straci gola.
+- Stoper meczu (opcja): Dwie połowy z przerwą albo jeden okres, z alertami wibracyjnymi. Przytrzymaj START, aby zatrzymać czas (kontuzja, zgubiona piłka), a nagrywanie trwa dalej.
+- Kilka meczów: Rozpocznij nowy mecz z menu pauzy (Mecze) bez zatrzymywania nagrywania. Tryb Zwycięzca zostaje (od 3 do 6 drużyn) z kolejką i zwycięstwami.
+- Narzędzia sędziego (opcja): Wykluczenia czasowe z odliczaniem, licznik fauli na okres z alertem po osiągnięciu limitu oraz limit goli (gra do N goli).
+- Podsumowanie meczu: Minuta każdego gola (Gole) i podsumowanie przed zapisaniem: wynik, czas gry, gole w każdej połowie.
+- Garmin Connect: Aktywność piłkarska z GPS (na zewnątrz) i tętnem. Wynik końcowy jest zapisywany, a każdy mecz to osobne okrążenie (po jednym na połowę, gdy są dwie). Opcjonalna rozgrzewka jako osobne okrążenie.
+- Wyświetlacz: Kolory drużyn, jasny lub ciemny motyw, duży wynik lub duży czas, godzina, ekran zawsze włączony w zegarkach AMOLED.
+- Ekran dotykowy lub przyciski: Dotknij ekranu lub użyj przycisków fizycznych (ekran dotykowy można wyłączyć w ustawieniach aplikacji). Działa też na zegarkach Instinct 3 i Instinct E, które mają tylko przyciski.
 
-## Sterowanie
+PRZYGOTOWANIE I USTAWIENIA
 
-### Przyciski fizyczne
+Przed rozpoczęciem meczu zegarek pyta o: Typ (Na zewnątrz / W hali), Stoper meczu, Stoper bramkarza i Rozgrzewka?; BACK na ekranie przed startem pozwala wrócić i zmienić odpowiedź.
 
-| Przycisk | Akcja | Co robi |
-|---|---|---|
-| **START/STOP** (top-right) | Nacisnij | Rozpocznij lub wstrzymaj nagrywanie |
-| **START/STOP** (top-right) | Nacisnij (w menu pauzy) | Potwierdz wybrana opcje (Wznow/Zapisz/Odrzuc) |
-| **UP/MENU** (top-left) | Nacisnij | +1 lewy wynik |
-| **UP/MENU** (top-left) | Dlugie nacisniecie | Wejdz w tryb korekty wyniku (wybrana lewa strona) |
-| **UP/MENU** (top-left) | Nacisnij (w korekcie wyniku) | Przelacz miedzy lewa/prawa strona |
-| **DOWN** (bottom-left) | Nacisnij | +1 prawy wynik |
-| **DOWN** (bottom-left) | Nacisnij (w korekcie wyniku) | −1 po wybranej stronie |
-| **DOWN** (bottom-left) | Nacisnij (na ekranie potwierdzenia) | Wroc do menu pauzy |
-| **BACK/LAP** (bottom-right) | Nacisnij | Resetuj timer bramkarza |
-| **BACK/LAP** (bottom-right) | Dlugie nacisniecie | Otworz konfiguracje timera bramkarza |
-| **BACK/LAP** (bottom-right) | Nacisnij (w korekcie wyniku) | Wyjdz z trybu korekty wyniku |
-| **BACK/LAP** (bottom-right) | Nacisnij (na ekranie potwierdzenia) | Wroc do menu pauzy |
+Menu pauzy → Ustawienia: Kolory, Stoper bramkarza, Układ, Limit goli, Faule, Zwycięzca zostaje. Pozostałe opcje są w ustawieniach aplikacji. Monochromatyczne Instinct: Ustawienia otwierają stoper bramkarza; brak kolorów drużyn i trybu Zwycięzca zostaje.
 
-### Strefy ekranu dotykowego
+STEROWANIE
 
-| Strefa | Akcja | Co robi |
-|---|---|---|
-| Lewa polowa ekranu | Dotknij | +1 lewy wynik |
-| Prawa polowa ekranu | Dotknij | +1 prawy wynik |
-| Dolne ~30% ekranu | Dotknij | Resetuj timer bramkarza |
-| Podswietlona strona (podczas 3s okna cofania) | Dotknij | Cofnij ostatni punkt |
+Przyciski fizyczne:
+- START: naciśnięcie = start / pauza, zatwierdzenie; przytrzymanie = zatrzymanie / wznowienie czasu meczu (w trakcie połowy)
+- UP: naciśnięcie = +1 dla lewego wyniku; przytrzymanie = tryb korekty wyniku
+- DOWN: naciśnięcie = +1 dla prawego wyniku
+- BACK: naciśnięcie = reset stopera bramkarza (rozgrzewka: rozpoczęcie meczu)
 
-## Wsparcie
+Tryb korekty wyniku: UP zmienia stronę, DOWN −1, START — wykluczenie / faul, jeśli włączone (potem UP lub DOWN dla drużyny), BACK — wyjście. Przytrzymanie BACK i DOWN nie jest używane.
 
-Aby zglosic blad lub zapisac sie do newslettera z aktualizacjami, odwiedz: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+Strefy ekranu dotykowego:
+- Lewa / prawa połowa (dotknięcie): +1 dla lewego / prawego wyniku
+- Dolne ~30% (dotknięcie): reset stopera bramkarza
+- Dowolne miejsce (przesunięcie w prawo): jak BACK (bez rozpoczęcia meczu)
+- Dowolne miejsce (przytrzymanie): wykluczenie / faul (jeśli włączone), potem dotknięcie połowy
+
+Na zegarkach bez przycisków UP / DOWN (Venu, vívoactive…) nie można zatrzymać czasu meczu.
+
+WSPARCIE
+
+Aby zgłosić błąd lub zapisać się do newslettera z aktualizacjami, odwiedź: https://linktr.ee/erdou42
+
+Pełna instrukcja obsługi (po angielsku): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+v1.1.0
+
+- Stoper meczu: dwie połowy z przerwą albo jeden okres, z alertami wibracyjnymi. Przytrzymaj START, aby zatrzymać czas, a nagrywanie trwa dalej.
+- Kilka meczów w jednej aktywności: rozpocznij nowy mecz z menu pauzy (Mecze), wynik każdego meczu zostaje zapisany.
+- Tryb Zwycięzca zostaje dla 3–6 drużyn, z kolejką i zwycięstwami każdej drużyny.
+- Narzędzia sędziego: wykluczenia czasowe, licznik fauli na okres i limit goli.
+- Cofanie działa teraz także dla wykluczeń, fauli i resetu stopera bramkarza: powtórz ten sam ruch w ciągu 3 s.
+- Stoper bramkarza: wcześniejsze ostrzeżenie i automatyczny reset, gdy twoja drużyna straci gola.
+- Ustawienia stopera bramkarza przeniesiono do menu pauzy (Ustawienia): przytrzymanie BACK już ich nie otwiera.
+- Minuta każdego gola (Gole) i podsumowanie meczu przed zapisaniem.
+- Wynik końcowy zapisywany w Garmin Connect, każdy mecz to osobne okrążenie (po jednym na połowę, gdy są dwie).
+- Opcjonalna rozgrzewka przed rozpoczęciem meczu jako osobne okrążenie.
+- Kolory drużyn, ciemny motyw, układ z dużym czasem i godzina.
+- Uproszczony ekran zawsze włączony w zegarkach AMOLED.
+- BACK na ekranie przed startem wraca do pytań konfiguracji.
+- Nowe zegarki: seria fēnix 9, Enduro 4, Forerunner 70 i 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

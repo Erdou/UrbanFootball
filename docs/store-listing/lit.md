@@ -1,42 +1,64 @@
-# Futbolo rezultatu skaitiklis
+===== DESCRIPTION =====
 
-Geriausia prietaisu skydelis tavo draugiskoms ir 5-a-side rungtyneems.
+Geriausias skydelis jūsų kiemo futbolui ir 5 prieš 5 rungtynėms: rezultatas, žaidimo laikas, vartininko laikmatis ir teisėjo įrankiai, išsaugomi kaip futbolo veikla.
 
-## Funkcijos
+FUNKCIJOS
 
-- **Rezultatu lenta:** Bakstelekite kaire (Komanda A) arba desine (Komanda B), kad prideetumete ivarti.
-- **Vartininko laikmatis:** Bakstelekite apatine zona, kad atstatytumete vartininko laikmati (su vibracija).
-- **Veiklos irasymas:** Seka GPS, sirdies ritma ir issaugo rungtynes kaip futbolo veikla.
-- **Jutiklinis ekranas arba mygtukai:** Bakstelėkite ekraną arba naudokite fizinius mygtukus (jutiklinį ekraną galima išjungti programėlės nustatymuose). Veikia ir su tik mygtukais valdomais Instinct 3 bei Instinct E laikrodžiais.
+- Rezultatų lenta: Bakstelėkite ekrano pusę arba paspauskite UP / DOWN, kad pridėtumėte įvartį. Pakartokite tą patį veiksmą per 3 s, kad atšauktumėte paskutinį įvartį, pašalinimą, pražangą ar vartininko laikmačio atstatymą.
+- Vartininko laikmatis: Atgalinis skaičiavimas (1–99 min) su vibracija viršijus laiką, atstatomas BACK arba bakstelėjimu ekrano apačioje. Pasirinktinai: išankstinis įspėjimas ir automatinis atstatymas, kai jūsų komanda praleidžia įvartį.
+- Rungtynių laikmatis (pasirinktinai): Du kėliniai su pertrauka arba vienas periodas, su vibracijos signalais. Laikykite START, kad sustabdytumėte laikrodį (trauma, dingęs kamuolys), o įrašymas tęsiasi.
+- Kelios rungtynės: Pradėkite naujas rungtynes iš pauzės meniu (Rungtynės) nestabdydami įrašymo. Režimas Laimėtojas lieka (3–6 komandos) su eile ir pergalėmis.
+- Teisėjo įrankiai (pasirinktinai): Laikini pašalinimai su atgaliniu skaičiavimu, pražangų skaitiklis kiekvienam periodui su įspėjimu pasiekus ribą ir įvarčių riba (kas pirmas įmuša N įvarčių).
+- Rungtynių apžvalga: Kiekvieno įvarčio minutė (Įvarčiai) ir suvestinė prieš išsaugant: rezultatas, sužaistas laikas, įvarčiai kiekviename kėlinyje.
+- Garmin Connect: Futbolo veikla su GPS (lauke) ir pulsu. Galutinis rezultatas išsaugomas, o kiekvienos rungtynės yra atskiras ratas (po vieną kėliniui, jei jų du). Pasirinktinis apšilimo ratas.
+- Ekranas: Komandų spalvos, šviesi arba tamsi tema, didelis rezultatas arba didelis laikas, paros laikas, visada įjungtas ekranas AMOLED laikrodžiams.
+- Jutiklinis ekranas arba mygtukai: Bakstelėkite ekraną arba naudokite fizinius mygtukus (jutiklinį ekraną galima išjungti programėlės nustatymuose). Veikia ir su tik mygtukais valdomais Instinct 3 bei Instinct E laikrodžiais.
 
-## Valdymas
+PARUOŠIMAS IR NUSTATYMAI
 
-### Fiziniai mygtukai
+Prieš pradinį smūgį laikrodis klausia: Tipas (Lauke / Viduje), Rungtynių laikmatis, Vartininko laikmatis ir Apšilimas?; BACK pradžios ekrane grąžina atgal, kad galėtumėte pakeisti atsakymą.
 
-| Mygtukas | Veiksmas | Ka tai daro |
-|---|---|---|
-| **START/STOP** (top-right) | Paspauskite | Pradeti arba pristabdyti irasyma |
-| **START/STOP** (top-right) | Paspauskite (pauzes meniu) | Patvirtinti pasirinkta varianta (Testi/Issaugoti/Atmesti) |
-| **UP/MENU** (top-left) | Paspauskite | +1 kairysis rezultatas |
-| **UP/MENU** (top-left) | Ilgas paspaudimas | Ieiti i rezultatu koregavimo rezima (kaire puse pasirinkta) |
-| **UP/MENU** (top-left) | Paspauskite (rezultatu koregavime) | Perjungti tarp kaires/desines puses |
-| **DOWN** (bottom-left) | Paspauskite | +1 desinysis rezultatas |
-| **DOWN** (bottom-left) | Paspauskite (rezultatu koregavime) | −1 pasirinktoje puseje |
-| **DOWN** (bottom-left) | Paspauskite (patvirtinimo ekrane) | Grizti i pauzes meniu |
-| **BACK/LAP** (bottom-right) | Paspauskite | Atstatyti vartininko laikmati |
-| **BACK/LAP** (bottom-right) | Ilgas paspaudimas | Atidaryti vartininko laikmacio nustatymus |
-| **BACK/LAP** (bottom-right) | Paspauskite (rezultatu koregavime) | Iseiti is rezultatu koregavimo rezimo |
-| **BACK/LAP** (bottom-right) | Paspauskite (patvirtinimo ekrane) | Grizti i pauzes meniu |
+Pauzės meniu → Nustatymai: Spalvos, Vartininko laikmatis, Išdėstymas, Įvarčių riba, Pražangos, Laimėtojas lieka. Kitos parinktys yra programėlės nustatymuose. Nespalvoti Instinct: Nustatymai atveria vartininko laikmatį; nėra komandų spalvų ir režimo Laimėtojas lieka.
 
-### Jutiklinio ekrano zonos
+VALDYMAS
 
-| Zona | Veiksmas | Ka tai daro |
-|---|---|---|
-| Kaire ekrano puse | Bakstelekite | +1 kairysis rezultatas |
-| Desine ekrano puse | Bakstelekite | +1 desinysis rezultatas |
-| Apatiniai ~30% ekrano | Bakstelekite | Atstatyti vartininko laikmati |
-| Pazymeta puse (3s atsaukimo lango metu) | Bakstelekite | Atsaukti paskutini rezultata |
+Fiziniai mygtukai:
+- START: paspaudimas = pradėti / pauzė, patvirtinti; laikymas = sustabdyti / vėl paleisti rungtynių laikrodį (kėlinio metu)
+- UP: paspaudimas = +1 kairiajai pusei; laikymas = rezultato taisymo režimas
+- DOWN: paspaudimas = +1 dešiniajai pusei
+- BACK: paspaudimas = atstatyti vartininko laikmatį (apšilimas: pradinis smūgis)
 
-## Pagalba
+Rezultato taisymo režimas: UP keičia pusę, DOWN −1, START pašalinimas / pražanga, jei įjungta (tada UP arba DOWN komandai), BACK išeina. BACK ir DOWN laikymas nenaudojamas.
 
-Del klaidu pranessimu ir naujienlaiskio prenumeratos apsilankykite: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+Jutiklinės zonos:
+- Kairė / dešinė pusė (bakstelėjimas): +1 kairiajai / dešiniajai pusei
+- Apatiniai ~30 % (bakstelėjimas): atstatyti vartininko laikmatį
+- Bet kur (braukimas į dešinę): kaip BACK (be pradinio smūgio)
+- Bet kur (laikymas): pašalinimas / pražanga (jei įjungta), tada bakstelėkite pusę
+
+Laikrodžiuose be UP / DOWN mygtukų (Venu, vívoactive…) rungtynių laikrodžio sustabdyti negalima.
+
+PAGALBA
+
+Norėdami pranešti apie klaidas ir užsiprenumeruoti naujienlaiškį, apsilankykite: https://linktr.ee/erdou42
+
+Išsamus naudojimo vadovas (anglų kalba): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+v1.1.0
+
+- Rungtynių laikmatis: du kėliniai su pertrauka arba vienas periodas, su vibracijos signalais. Laikykite START, kad sustabdytumėte laikrodį, o įrašymas tęsiasi.
+- Kelios rungtynės vienoje veikloje: pradėkite naujas rungtynes iš pauzės meniu (Rungtynės), o kiekvienų rungtynių rezultatas išlieka.
+- Režimas Laimėtojas lieka 3–6 komandoms, su eile ir kiekvienos komandos pergalėmis.
+- Teisėjo įrankiai: laikini pašalinimai, pražangų skaitiklis kiekvienam periodui ir įvarčių riba.
+- Atšaukimas dabar veikia ir pašalinimams, pražangoms bei vartininko laikmačio atstatymams: pakartokite tą patį veiksmą per 3 s.
+- Vartininko laikmatis: išankstinis įspėjimas ir automatinis atstatymas, kai jūsų komanda praleidžia įvartį.
+- Vartininko laikmačio nustatymai dabar yra pauzės meniu (Nustatymai): laikant BACK jie nebeatsidaro.
+- Kiekvieno įvarčio minutė (Įvarčiai) ir rungtynių suvestinė prieš išsaugant.
+- Galutinis rezultatas išsaugomas Garmin Connect, o kiekvienos rungtynės yra atskiras ratas (po vieną kėliniui, jei jų du).
+- Pasirinktinis apšilimas prieš pradinį smūgį, kaip atskiras ratas.
+- Komandų spalvos, tamsi tema, didelio laiko išdėstymas ir paros laikas.
+- Supaprastintas visada įjungtas ekranas AMOLED laikrodžiams.
+- BACK pradžios ekrane grąžina prie paruošimo klausimų.
+- Nauji laikrodžiai: fēnix 9 serija, Enduro 4, Forerunner 70 ir 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

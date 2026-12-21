@@ -1,42 +1,64 @@
-# Foci eredmenykoveto
+===== DESCRIPTION =====
 
-A legjobb muszerfalaz alkalmi es 5-a-side meccseidhez.
+A legjobb műszerfal a grundfocihoz és a kispályás meccsekhez: eredmény, játékidő, kapus időzítő és játékvezetői eszközök, labdarúgás tevékenységként mentve.
 
-## Funkciok
+FUNKCIÓK
 
-- **Eredmenytabla:** Erintsd meg a bal oldalt (A csapat) vagy a jobb oldalt (B csapat) a golok hozzaadasahoz.
-- **Kapus idozito:** Erintsd meg az also teruletet a kapus idozito visszaallitasahoz (rezgessel).
-- **Tevekenyesg rogzitese:** Koveti a GPS-t, a pulzust, es elmenti a meccset focitevekenyegkent.
-- **Érintőképernyő vagy gombok:** Érintsd meg a képernyőt, vagy használd a fizikai gombokat (az érintőképernyő letiltható az alkalmazás beállításaiban). A csak gombokkal vezérelhető Instinct 3 és Instinct E órákon is működik.
+- Eredményjelző: Gól hozzáadásához koppints a képernyő egyik felére, vagy nyomd meg az UP / DOWN gombot. Ugyanazt a mozdulatot 3 mp-en belül megismételve visszavonod az utolsó gólt, kiállítást, szabálytalanságot vagy kapusnullázást.
+- Kapus időzítő: Visszaszámlálás (1–99 perc) rezgéssel az idő lejártakor, nullázás a BACK gombbal vagy a képernyő aljára koppintva. Opcionális előjelzés a lejárat előtt és automatikus nullázás, ha a csapatod gólt kap.
+- Mérkőzés időzítő (opcionális): Két félidő szünettel vagy egyetlen játékrész, rezgéses jelzésekkel. Tartsd lenyomva a START gombot a játékidő megállításához (sérülés, elgurult labda); a rögzítés közben folytatódik.
+- Több meccs: Új meccset indíthatsz a szünet menüből (Meccsek) a rögzítés leállítása nélkül. A győztes marad mód (3–6 csapat) a várakozási sorral és a győzelmekkel.
+- Játékvezetői eszközök (opcionális): Ideiglenes kiállítások visszaszámlálással, játékrészenkénti szabálytalanságszámláló jelzéssel a határnál, és gólhatár (aki elsőként ér el N gólt).
+- Meccsösszegzés: Minden gól perce (Gólok) és összegzés mentés előtt: eredmény, játszott idő, gólok félidőnként.
+- Garmin Connect: Labdarúgás tevékenység GPS-szel (kültér) és pulzussal. A végeredmény mentésre kerül, és minden meccs egy kör (két félidő esetén félidőnként egy). Opcionális bemelegítő kör.
+- Kijelző: Csapatszínek, világos vagy sötét téma, nagy eredmény vagy nagy idő, pontos idő, mindig bekapcsolt kijelző AMOLED órákon.
+- Érintőképernyő vagy gombok: Érintsd meg a képernyőt, vagy használd a fizikai gombokat (az érintőképernyő letiltható az alkalmazás beállításaiban). A csak gombokkal vezérelhető Instinct 3 és Instinct E órákon is működik.
 
-## Vezerles
+ELŐKÉSZÍTÉS ÉS BEÁLLÍTÁSOK
 
-### Fizikai gombok
+Kezdőrúgás előtt az óra megkérdezi: Típus (Kültér / Beltér), Mérkőzés időzítő, Kapus időzítő és Bemelegítés? A kezdés előtti képernyőn a BACK visszalép, hogy módosíthass egy választ.
 
-| Gomb | Muvelet | Mit csinal |
-|---|---|---|
-| **START/STOP** (top-right) | Nyomd meg | Rogzites inditasa vagy szuneteltetese |
-| **START/STOP** (top-right) | Nyomd meg (szunet menuben) | Kivalasztott lehetoseg jovahagyasa (Folytatas/Mentes/Eldobas) |
-| **UP/MENU** (top-left) | Nyomd meg | +1 bal oldali eredmeny |
-| **UP/MENU** (top-left) | Hosszu nyomas | Eredmenyszerkeszto mod megnyitasa (bal oldal kivalasztva) |
-| **UP/MENU** (top-left) | Nyomd meg (eredmenyszerkesztoben) | Valtas a bal/jobb oldal kozott |
-| **DOWN** (bottom-left) | Nyomd meg | +1 jobb oldali eredmeny |
-| **DOWN** (bottom-left) | Nyomd meg (eredmenyszerkesztoben) | −1 a kivalasztott oldalon |
-| **DOWN** (bottom-left) | Nyomd meg (megerosito kepernyoen) | Vissza a szunet menube |
-| **BACK/LAP** (bottom-right) | Nyomd meg | Kapus idozito visszaallitasa |
-| **BACK/LAP** (bottom-right) | Hosszu nyomas | Kapus idozito beallitasainak megnyitasa |
-| **BACK/LAP** (bottom-right) | Nyomd meg (eredmenyszerkesztoben) | Kilepes az eredmenyszerkeszto modbol |
-| **BACK/LAP** (bottom-right) | Nyomd meg (megerosito kepernyoen) | Vissza a szunet menube |
+Szünet menü → Beállítások: Színek, Kapus időzítő, Elrendezés, Gólhatár, Szabálytalanságok, A győztes marad. A többi opció az alkalmazás beállításaiban van. Monokróm Instinct: a Beállítások a kapus időzítőt nyitja meg; nincs csapatszín és A győztes marad mód.
 
-### Erintokepernyo zonai
+VEZÉRLÉS
 
-| Zona | Muvelet | Mit csinal |
-|---|---|---|
-| Kepernyo bal fele | Erintsd meg | +1 bal oldali eredmeny |
-| Kepernyo jobb fele | Erintsd meg | +1 jobb oldali eredmeny |
-| Kepernyo also ~30%-a | Erintsd meg | Kapus idozito visszaallitasa |
-| Kiemelt oldal (3s visszavonas ablak alatt) | Erintsd meg | Utolso eredmeny visszavonasa |
+Fizikai gombok:
+- START: megnyomás = indítás / szünet, megerősítés; nyomva tartás = A játékidő megállítása / újraindítása (félidő közben)
+- UP: megnyomás = +1 a bal oldali eredményhez; nyomva tartás = eredményjavító mód
+- DOWN: megnyomás = +1 a jobb oldali eredményhez
+- BACK: megnyomás = kapus időzítő nullázása (bemelegítés: kezdőrúgás)
 
-## Tamogatas
+Eredményjavító mód: UP oldalt vált, DOWN −1, START kiállítás / szabálytalanság, ha be van kapcsolva (majd UP vagy DOWN a csapathoz), BACK kilép. A BACK és a DOWN nyomva tartása nincs használatban.
 
-Hibajelentesekert es a hirlevelre valo feliratkozasert latogass el ide: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+Érintési zónák:
+- Bal / jobb fél (koppintás): +1 a bal / jobb oldali eredményhez
+- Alsó ~30% (koppintás): kapus időzítő nullázása
+- Bárhol (húzás jobbra): mint a BACK (kezdőrúgás nélkül)
+- Bárhol (nyomva tartás): kiállítás / szabálytalanság (ha be van kapcsolva), majd koppints egy félre
+
+UP / DOWN gomb nélküli órákon (Venu, vívoactive…) a játékidő nem állítható meg.
+
+TÁMOGATÁS
+
+Hibajelentésekért és a hírlevélre való feliratkozásért látogass el ide: https://linktr.ee/erdou42
+
+Teljes használati útmutató (angolul): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+v1.1.0
+
+- Mérkőzés időzítő: két félidő szünettel vagy egyetlen játékrész, rezgéses jelzésekkel. Tartsd lenyomva a START gombot a játékidő megállításához; a rögzítés közben folytatódik.
+- Több meccs egy tevékenységben: új meccset indíthatsz a szünet menüből (Meccsek), és minden eredmény megmarad.
+- A győztes marad mód 3–6 csapatnak, a várakozási sorral és minden csapat győzelmeivel.
+- Játékvezetői eszközök: ideiglenes kiállítások, játékrészenkénti szabálytalanságszámláló és gólhatár.
+- A visszavonás most már a kiállításokra, a szabálytalanságokra és a kapusnullázásra is működik: ismételd meg ugyanazt a mozdulatot 3 mp-en belül.
+- Kapus időzítő: előjelzés a lejárat előtt és automatikus nullázás, ha a csapatod gólt kap.
+- A kapus időzítő beállításai a szünet menübe kerültek (Beállítások): a BACK nyomva tartása már nem nyitja meg őket.
+- Minden gól perce (Gólok) és meccsösszegzés mentés előtt.
+- A végeredmény mentésre kerül a Garmin Connectben, meccsenként egy körrel (két félidő esetén félidőnként egy).
+- Opcionális bemelegítés a kezdőrúgás előtt, saját körrel.
+- Csapatszínek, sötét téma, Nagy idő elrendezés és pontos idő.
+- Egyszerűsített, mindig bekapcsolt kijelző AMOLED órákon.
+- A kezdés előtti képernyőn a BACK visszavisz a beállítási kérdésekhez.
+- Új órák: fēnix 9 sorozat, Enduro 4, Forerunner 70 és 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).

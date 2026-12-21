@@ -1,42 +1,64 @@
-# Tablou de Scor Fotbal
+===== DESCRIPTION =====
 
-Panoul suprem pentru meciurile tale amicale și partidele de 5-a-side.
+Panoul suprem pentru meciurile tale amicale și partidele de minifotbal: scor, timp de joc, cronometru pentru portar și instrumente de arbitraj, salvate ca activitate Fotbal.
 
-## Caracteristici
+CARACTERISTICI
 
-- **Tablou de scor:** Atinge stânga (Echipa A) sau dreapta (Echipa B) pentru a adăuga goluri.
-- **Cronometru Portar:** Atinge zona inferioară pentru a reseta cronometrul portarului (cu vibrație).
-- **Înregistrare Activitate:** Urmărește GPS, frecvența cardiacă și salvează meciul ca activitate de Fotbal.
-- **Ecran tactil sau butoane:** Atinge ecranul sau folosește butoanele fizice (ecranul tactil poate fi dezactivat din setările aplicației). Funcționează și pe Instinct 3 și Instinct E, care au doar butoane.
+- Tabelă de scor: Atinge o jumătate a ecranului sau apasă UP / DOWN pentru a adăuga un gol. Repetă aceeași apăsare în 3 s pentru a anula ultimul gol, eliminare, fault sau resetare a portarului.
+- Cronometru portar: Numărătoare inversă (1–99 min) cu vibrație la depășire, resetată cu BACK sau o atingere în partea de jos. Opțional: avertizare înainte de final și resetare automată când echipa ta primește gol.
+- Cronometru meci (opțional): Două reprize cu pauză sau o singură perioadă, cu alerte prin vibrație. Ține apăsat START pentru a opri cronometrul (accidentare, minge pierdută) fără a opri înregistrarea.
+- Mai multe meciuri: Începe un meci nou din meniul de pauză (Meciuri) fără a opri înregistrarea. Modul Câștigătorul rămâne (3–6 echipe) cu coada de așteptare și victoriile.
+- Arbitraj (opțional): Eliminări temporare cu numărătoare inversă, contor de faulturi pe repriză cu alertă la limită și limită de goluri (primul la N goluri).
+- Rezumatul meciului: Minutul fiecărui gol (Goluri) și un rezumat înainte de salvare: scor, timp jucat, goluri pe repriză.
+- Garmin Connect: Activitate Fotbal cu GPS (exterior) și puls. Scorul final se salvează, iar fiecare meci este un tur (câte unul pe repriză, dacă sunt două reprize). Tur de încălzire opțional.
+- Afișaj: Culori de echipă, temă deschisă sau întunecată, scor mare sau timp mare, ora curentă, ecran mereu activ pentru ceasurile AMOLED.
+- Ecran tactil sau butoane: Atinge ecranul sau folosește butoanele fizice (ecranul tactil poate fi dezactivat din setările aplicației). Funcționează și pe Instinct 3 și Instinct E, care au doar butoane.
 
-## Comenzi
+CONFIGURARE ȘI SETĂRI
 
-### Butoane fizice
+Înainte de lovitura de începere, ceasul întreabă Tip (Exterior / Interior), Cronometru meci, Cronometru portar și Încălzire?; BACK pe ecranul dinainte de start te întoarce ca să schimbi un răspuns.
 
-| Buton | Acțiune | Funcție |
-|---|---|---|
-| **START/STOP** (top-right) | Apăsare | Pornește sau pune pe pauză înregistrarea |
-| **START/STOP** (top-right) | Apăsare (în meniul de pauză) | Confirmă opțiunea selectată (Reia/Salvează/Renunță) |
-| **UP/MENU** (top-left) | Apăsare | +1 scor stânga |
-| **UP/MENU** (top-left) | Apăsare lungă | Intră în modul Ajustare Scor (partea stângă selectată) |
-| **UP/MENU** (top-left) | Apăsare (în Ajustare Scor) | Comută între partea stângă/dreaptă |
-| **DOWN** (bottom-left) | Apăsare | +1 scor dreapta |
-| **DOWN** (bottom-left) | Apăsare (în Ajustare Scor) | −1 pe partea selectată |
-| **DOWN** (bottom-left) | Apăsare (pe ecranul de confirmare) | Înapoi la meniul de pauză |
-| **BACK/LAP** (bottom-right) | Apăsare | Resetează cronometrul portarului |
-| **BACK/LAP** (bottom-right) | Apăsare lungă | Deschide configurarea cronometrului portarului |
-| **BACK/LAP** (bottom-right) | Apăsare (în Ajustare Scor) | Iese din modul Ajustare Scor |
-| **BACK/LAP** (bottom-right) | Apăsare (pe ecranul de confirmare) | Înapoi la meniul de pauză |
+Meniu de pauză → Setări: Culori, Cronometru portar, Aspect, Limită de goluri, Faulturi, Câștigătorul rămâne. Celelalte opțiuni sunt în setările aplicației. Instinct monocrom: Setări deschide cronometrul portarului; fără culori de echipă și fără Câștigătorul rămâne.
 
-### Zone tactile
+COMENZI
 
-| Zonă | Acțiune | Funcție |
-|---|---|---|
-| Jumătatea stângă a ecranului | Atingere | +1 scor stânga |
-| Jumătatea dreaptă a ecranului | Atingere | +1 scor dreapta |
-| ~30% inferioară a ecranului | Atingere | Resetează cronometrul portarului |
-| Partea evidențiată (în fereastra de anulare de 3s) | Atingere | Anulează ultimul scor |
+Butoane fizice:
+- START: apăsare = pornire / pauză, confirmare; apăsare lungă = oprește / repornește cronometrul meciului (în timpul unei reprize)
+- UP: apăsare = +1 scor stânga; apăsare lungă = mod de corectare a scorului
+- DOWN: apăsare = +1 scor dreapta
+- BACK: apăsare = resetează cronometrul portarului (încălzire: lovitura de începere)
 
-## Asistență
+Mod de corectare a scorului: UP schimbă partea, DOWN −1, START eliminare / fault dacă sunt activate (apoi UP sau DOWN pentru echipă), BACK iese. Apăsarea lungă pe BACK și DOWN nu este folosită.
 
-Pentru raportarea erorilor și abonarea la newsletter pentru actualizări, vizitează: [linktr.ee/erdou42](https://linktr.ee/erdou42)
+Zone tactile:
+- Jumătatea stângă / dreaptă (atingere): +1 scor stânga / dreapta
+- ~30% de jos (atingere): resetează cronometrul portarului
+- Oriunde (glisare la dreapta): ca BACK (fără lovitura de începere)
+- Oriunde (atingere lungă): eliminare / fault (dacă sunt activate), apoi atinge o jumătate
+
+Pe ceasurile fără butoane UP / DOWN (Venu, vívoactive…), cronometrul meciului nu poate fi oprit.
+
+ASISTENȚĂ
+
+Pentru raportarea erorilor și abonarea la newsletter pentru actualizări, vizitează: https://linktr.ee/erdou42
+
+Ghid complet de utilizare (în engleză): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
+
+===== WHAT'S NEW =====
+
+v1.1.0
+
+- Cronometru meci: două reprize cu pauză sau o singură perioadă, cu alerte prin vibrație. Ține apăsat START pentru a opri cronometrul fără a opri înregistrarea.
+- Mai multe meciuri într-o activitate: începe un meci nou din meniul de pauză (Meciuri) și păstrează toate scorurile.
+- Modul Câștigătorul rămâne pentru 3–6 echipe, cu coada de așteptare și victoriile fiecărei echipe.
+- Instrumente de arbitraj: eliminări temporare, contor de faulturi pe repriză și limită de goluri.
+- Anularea funcționează acum și pentru eliminări, faulturi și resetări ale portarului: repetă aceeași apăsare în 3 s.
+- Cronometru portar: avertizare înainte de final și resetare automată când echipa ta primește gol.
+- Setările cronometrului portarului s-au mutat în meniul de pauză (Setări): apăsarea lungă pe BACK nu le mai deschide.
+- Minutul fiecărui gol (Goluri) și un rezumat al meciului înainte de salvare.
+- Scorul final salvat în Garmin Connect, cu un tur pentru fiecare meci (câte unul pe repriză, dacă sunt două reprize).
+- Încălzire opțională înainte de lovitura de începere, într-un tur separat.
+- Culori de echipă, temă întunecată, aspect cu timp mare și ora curentă.
+- Ecran mereu activ redus pentru ceasurile AMOLED.
+- BACK pe ecranul dinainte de start te întoarce la întrebările de configurare.
+- Ceasuri noi: seria fēnix 9, Enduro 4, Forerunner 70 și 170, D2 Mach 2 Pro, Approach S72, MARQ (Gen 3), MARQ Aviator (Gen 2).
