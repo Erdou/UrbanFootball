@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Motív obrazovky zápasu</string>
     <string id="settingMatchThemeLight">Svetlý</string>
     <string id="settingMatchThemeDark">Tmavý</string>
+    <string id="settingMatchLayoutTitle">Rozloženie obrazovky zápasu</string>
+    <string id="settingMatchLayoutScore">Veľké skóre</string>
+    <string id="settingMatchLayoutTimer">Veľký čas</string>
+    <string id="matchLayoutTitle">Rozloženie</string>
     <string id="settingGoalieResetOnConcedeTitle">Vynulovať časovač brankára, keď môj tím inkasuje gól</string>
     <string id="settingGoalieResetOnConcedeOff">Vypnuté</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Môj tím: skóre vľavo</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Časť</string>
     <string id="matchBreakLabel">Prestávka</string>
     <string id="matchFullTimeLabel">Koniec zápasu</string>
+    <string id="matchStoppedLabel">Zastavené</string>
     <string id="matchModeTitle">Časovač zápasu</string>
     <string id="matchDurationTitle">Dĺžka zápasu</string>
     <string id="matchHalfTimeTitle">Dva polčasy</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Farby</string>
     <string id="teamColorsLeft">Vľavo</string>
     <string id="teamColorsRight">Vpravo</string>
+    <string id="goalLimitTitle">Limit gólov</string>
+    <string id="settingGoalLimitTitle">Limit gólov (0 = vyp.)</string>
 </strings>

@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Тема екрана матчу</string>
     <string id="settingMatchThemeLight">Світла</string>
     <string id="settingMatchThemeDark">Темна</string>
+    <string id="settingMatchLayoutTitle">Макет екрана матчу</string>
+    <string id="settingMatchLayoutScore">Великий рахунок</string>
+    <string id="settingMatchLayoutTimer">Великий час</string>
+    <string id="matchLayoutTitle">Макет</string>
     <string id="settingGoalieResetOnConcedeTitle">Скидати таймер воротаря, коли моя команда пропускає гол</string>
     <string id="settingGoalieResetOnConcedeOff">Вимкнено</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Моя команда: рахунок ліворуч</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Період</string>
     <string id="matchBreakLabel">Перерва</string>
     <string id="matchFullTimeLabel">Кінець матчу</string>
+    <string id="matchStoppedLabel">Зупинено</string>
     <string id="matchModeTitle">Таймер матчу</string>
     <string id="matchDurationTitle">Тривалість матчу</string>
     <string id="matchHalfTimeTitle">Два тайми</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Кольори</string>
     <string id="teamColorsLeft">Ліворуч</string>
     <string id="teamColorsRight">Праворуч</string>
+    <string id="goalLimitTitle">Ліміт голів</string>
+    <string id="settingGoalLimitTitle">Ліміт голів (0 = вимк.)</string>
 </strings>

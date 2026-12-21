@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">경기 화면 테마</string>
     <string id="settingMatchThemeLight">라이트</string>
     <string id="settingMatchThemeDark">다크</string>
+    <string id="settingMatchLayoutTitle">경기 화면 레이아웃</string>
+    <string id="settingMatchLayoutScore">큰 점수</string>
+    <string id="settingMatchLayoutTimer">큰 시간</string>
+    <string id="matchLayoutTitle">레이아웃</string>
     <string id="settingGoalieResetOnConcedeTitle">우리 팀 실점 시 골키퍼 타이머 초기화</string>
     <string id="settingGoalieResetOnConcedeOff">끔</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">우리 팀: 왼쪽 점수</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">피리어드</string>
     <string id="matchBreakLabel">휴식</string>
     <string id="matchFullTimeLabel">경기 종료</string>
+    <string id="matchStoppedLabel">정지</string>
     <string id="matchModeTitle">경기 타이머</string>
     <string id="matchDurationTitle">경기 시간</string>
     <string id="matchHalfTimeTitle">하프타임</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">색상</string>
     <string id="teamColorsLeft">왼쪽</string>
     <string id="teamColorsRight">오른쪽</string>
+    <string id="goalLimitTitle">골 제한</string>
+    <string id="settingGoalLimitTitle">골 제한(0 = 끄기)</string>
 </strings>

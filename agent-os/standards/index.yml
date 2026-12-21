@@ -13,6 +13,8 @@ app-lifecycle:
 game-logic:
   activity-session-lifecycle:
     description: Session persists across settings trips; first-start vs resume behaviors
+  goal-limit:
+    description: First to N goals ends the match like full time, once the goal cannot be undone; a correction under N takes it back
   goalie-pre-alert:
     description: One-shot double vibration before goalie time runs out, re-armed per cycle
   goalie-timer-state-machine:
@@ -22,7 +24,7 @@ game-logic:
   match-summary:
     description: End-of-match summary snapshot (score, time played, goals per period) on the Save and New match confirmations
   match-timer-state-machine:
-    description: Period-based match clock with phases, ordered events and per-period hooks
+    description: Period-based match clock with phases, ordered events, per-period hooks and clock stoppages
   overtime-pulse-alert:
     description: Interval-deduped vibration pulses during goalie overtime
   save-discard-deferred-exit:
@@ -44,7 +46,9 @@ ui:
   custom-icon-drawing:
     description: Draw icons with primitives for scalability across devices
   input-state-machine:
-    description: Long-press detection, ESC/onBack consume flags, one action per short BACK press (no BACK hold), dedupe patterns
+    description: Long-press detection, ESC/onBack consume flags, one action per short BACK press (no BACK hold), START on release during a timed period (hold = clock stoppage), dedupe patterns
+  match-screen-layouts:
+    description: Score or timer layout of the match screen, one clock formatter, timer layout stacked from font metrics
   renderer-pattern:
     description: Stateless renderer classes for non-trivial drawing logic
   responsive-layout:

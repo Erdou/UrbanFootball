@@ -16,8 +16,12 @@ class UrbanFootballSettingsDelegate extends WatchUi.BehaviorDelegate {
     function openSelectedRow() as Void {
         if (_view.isColorsSelected()) {
             _app.openTeamColorsView();
-        } else {
+        } else if (_view.isGoalieSelected()) {
             _app.openGoalieSettingsFromPause();
+        } else if (_view.isLayoutSelected()) {
+            _app.openMatchLayoutView();
+        } else {
+            _app.openGoalLimitView();
         }
     }
 
@@ -31,8 +35,11 @@ class UrbanFootballSettingsDelegate extends WatchUi.BehaviorDelegate {
         }
 
         var key = keyEvent.getKey();
-        if (key == WatchUi.KEY_UP || key == WatchUi.KEY_DOWN) {
-            _view.toggleSelection();
+        if (key == WatchUi.KEY_UP) {
+            _view.moveSelection(-1);
+            return true;
+        } else if (key == WatchUi.KEY_DOWN) {
+            _view.moveSelection(1);
             return true;
         } else if (key == WatchUi.KEY_ESC) {
             _consumeNextOnBack = true;
@@ -46,13 +53,13 @@ class UrbanFootballSettingsDelegate extends WatchUi.BehaviorDelegate {
         return false;
     }
 
-    // Vertical swipes move to the other row on watches without UP/DOWN buttons (ignored when the
-    // touchscreen is disabled).
+    // Vertical swipes move between rows on watches without UP/DOWN buttons (ignored when the
+    // touchscreen is disabled): swipe up for the next row, swipe down for the previous one.
     function onSwipe(swipeEvent) {
         var direction = swipeEvent.getDirection();
         if (direction == WatchUi.SWIPE_UP || direction == WatchUi.SWIPE_DOWN) {
             if (!_app.isTouchscreenDisabled()) {
-                _view.toggleSelection();
+                _view.moveSelection(direction == WatchUi.SWIPE_UP ? 1 : -1);
             }
             return true;
         }
@@ -75,8 +82,10 @@ class UrbanFootballSettingsDelegate extends WatchUi.BehaviorDelegate {
         if (_app.isTouchscreenDisabled()) {
             return true;
         }
-        _view.selectFromTap(clickEvent.getCoordinates()[1]);
-        openSelectedRow();
+        // A tap on the "the list continues" arrow only scrolls to the next row.
+        if (_view.selectFromTap(clickEvent.getCoordinates()[1])) {
+            openSelectedRow();
+        }
         return true;
     }
 }

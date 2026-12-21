@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Žaidimo ekrano tema</string>
     <string id="settingMatchThemeLight">Šviesi</string>
     <string id="settingMatchThemeDark">Tamsi</string>
+    <string id="settingMatchLayoutTitle">Žaidimo ekrano išdėstymas</string>
+    <string id="settingMatchLayoutScore">Didelis rezultatas</string>
+    <string id="settingMatchLayoutTimer">Didelis laikas</string>
+    <string id="matchLayoutTitle">Išdėstymas</string>
     <string id="settingGoalieResetOnConcedeTitle">Iš naujo paleisti vartininko laikmatį, kai mano komanda praleidžia įvartį</string>
     <string id="settingGoalieResetOnConcedeOff">Išjungta</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mano komanda: kairysis rezultatas</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Kėlinys</string>
     <string id="matchBreakLabel">Pertrauka</string>
     <string id="matchFullTimeLabel">Rungtynių pabaiga</string>
+    <string id="matchStoppedLabel">Sustabdyta</string>
     <string id="matchModeTitle">Rungtynių laikmatis</string>
     <string id="matchDurationTitle">Rungtynių trukmė</string>
     <string id="matchHalfTimeTitle">Du kėliniai</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Spalvos</string>
     <string id="teamColorsLeft">Kairė</string>
     <string id="teamColorsRight">Dešinė</string>
+    <string id="goalLimitTitle">Įvarčių riba</string>
+    <string id="settingGoalLimitTitle">Įvarčių riba (0 = išjungta)</string>
 </strings>

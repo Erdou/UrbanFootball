@@ -72,6 +72,9 @@ class UrbanFootballMatchPalette {
     var exclusionCountdown;
     // Foul pips of a team at its foul limit, and its foul count past the limit.
     var foulLimit;
+    // Band behind the match clock line during a stoppage, and the text drawn on it.
+    var clockStoppedFill;
+    var clockStoppedText;
     // Heart rate gauge arcs; zones 2 to 5 also color the heart glyph.
     var heartRateZone1;
     var heartRateZone2;
@@ -131,7 +134,22 @@ class UrbanFootballMatchPalette {
             timeOfDay = Graphics.COLOR_BLACK;
         }
 
+        initClockStoppedColors();
         initTeamStyles();
+    }
+
+    // Stopped match clock: the Score Adjust orange with black text (9:1) in both themes.
+    (:colorDisplay)
+    function initClockStoppedColors() as Void {
+        clockStoppedFill = SCORE_ADJUST_ORANGE;
+        clockStoppedText = Graphics.COLOR_BLACK;
+    }
+
+    // Monochrome screens cannot show orange: the band is the text color and the text the background.
+    (:monochromeDisplay)
+    function initClockStoppedColors() as Void {
+        clockStoppedFill = primaryText;
+        clockStoppedText = background;
     }
 
     // Score text and panel edge color of every team color, for this theme.

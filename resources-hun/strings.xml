@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Mérkőzésképernyő témája</string>
     <string id="settingMatchThemeLight">Világos</string>
     <string id="settingMatchThemeDark">Sötét</string>
+    <string id="settingMatchLayoutTitle">Mérkőzésképernyő elrendezése</string>
+    <string id="settingMatchLayoutScore">Nagy eredmény</string>
+    <string id="settingMatchLayoutTimer">Nagy idő</string>
+    <string id="matchLayoutTitle">Elrendezés</string>
     <string id="settingGoalieResetOnConcedeTitle">Kapus időzítő nullázása, ha a csapatom gólt kap</string>
     <string id="settingGoalieResetOnConcedeOff">Ki</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Csapatom: bal oldali eredmény</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Játékrész</string>
     <string id="matchBreakLabel">Szünet</string>
     <string id="matchFullTimeLabel">Mérkőzés vége</string>
+    <string id="matchStoppedLabel">Megállítva</string>
     <string id="matchModeTitle">Mérkőzés időzítő</string>
     <string id="matchDurationTitle">Mérkőzés hossza</string>
     <string id="matchHalfTimeTitle">Félidő</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Színek</string>
     <string id="teamColorsLeft">Bal</string>
     <string id="teamColorsRight">Jobb</string>
+    <string id="goalLimitTitle">Gólhatár</string>
+    <string id="settingGoalLimitTitle">Gólhatár (0 = ki)</string>
 </strings>

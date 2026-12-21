@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Giao diện màn hình trận đấu</string>
     <string id="settingMatchThemeLight">Sáng</string>
     <string id="settingMatchThemeDark">Tối</string>
+    <string id="settingMatchLayoutTitle">Bố cục màn hình trận đấu</string>
+    <string id="settingMatchLayoutScore">Tỷ số lớn</string>
+    <string id="settingMatchLayoutTimer">Thời gian lớn</string>
+    <string id="matchLayoutTitle">Bố cục</string>
     <string id="settingGoalieResetOnConcedeTitle">Đặt lại hẹn giờ thủ môn khi đội tôi bị thủng lưới</string>
     <string id="settingGoalieResetOnConcedeOff">Tắt</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Đội tôi: tỉ số bên trái</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Hiệp</string>
     <string id="matchBreakLabel">Nghỉ</string>
     <string id="matchFullTimeLabel">Hết giờ</string>
+    <string id="matchStoppedLabel">Dừng giờ</string>
     <string id="matchModeTitle">Hẹn giờ trận đấu</string>
     <string id="matchDurationTitle">Thời lượng trận đấu</string>
     <string id="matchHalfTimeTitle">Hai hiệp</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Màu sắc</string>
     <string id="teamColorsLeft">Bên trái</string>
     <string id="teamColorsRight">Bên phải</string>
+    <string id="goalLimitTitle">Giới hạn bàn thắng</string>
+    <string id="settingGoalLimitTitle">Giới hạn bàn thắng (0 = tắt)</string>
 </strings>

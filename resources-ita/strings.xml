@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Tema della schermata partita</string>
     <string id="settingMatchThemeLight">Chiaro</string>
     <string id="settingMatchThemeDark">Scuro</string>
+    <string id="settingMatchLayoutTitle">Layout della schermata partita</string>
+    <string id="settingMatchLayoutScore">Punteggio grande</string>
+    <string id="settingMatchLayoutTimer">Tempo grande</string>
+    <string id="matchLayoutTitle">Layout</string>
     <string id="settingGoalieResetOnConcedeTitle">Azzera il timer portiere quando la mia squadra subisce gol</string>
     <string id="settingGoalieResetOnConcedeOff">Disattivato</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">La mia squadra: punteggio a sinistra</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Tempo</string>
     <string id="matchBreakLabel">Intervallo</string>
     <string id="matchFullTimeLabel">Fine partita</string>
+    <string id="matchStoppedLabel">Fermo</string>
     <string id="matchModeTitle">Timer partita</string>
     <string id="matchDurationTitle">Durata partita</string>
     <string id="matchHalfTimeTitle">Due tempi</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Colori</string>
     <string id="teamColorsLeft">Sinistra</string>
     <string id="teamColorsRight">Destra</string>
+    <string id="goalLimitTitle">Limite di gol</string>
+    <string id="settingGoalLimitTitle">Limite di gol (0 = disattivato)</string>
 </strings>

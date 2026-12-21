@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">比赛界面主题</string>
     <string id="settingMatchThemeLight">浅色</string>
     <string id="settingMatchThemeDark">深色</string>
+    <string id="settingMatchLayoutTitle">比赛界面布局</string>
+    <string id="settingMatchLayoutScore">大比分</string>
+    <string id="settingMatchLayoutTimer">大计时</string>
+    <string id="matchLayoutTitle">布局</string>
     <string id="settingGoalieResetOnConcedeTitle">我方失球时重置守门员计时器</string>
     <string id="settingGoalieResetOnConcedeOff">关闭</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">我方: 左侧比分</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">时段</string>
     <string id="matchBreakLabel">休息</string>
     <string id="matchFullTimeLabel">比赛结束</string>
+    <string id="matchStoppedLabel">停表</string>
     <string id="matchModeTitle">比赛计时器</string>
     <string id="matchDurationTitle">比赛时长</string>
     <string id="matchHalfTimeTitle">分上下半场</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">颜色</string>
     <string id="teamColorsLeft">左侧</string>
     <string id="teamColorsRight">右侧</string>
+    <string id="goalLimitTitle">进球上限</string>
+    <string id="settingGoalLimitTitle">进球上限(0 = 关闭)</string>
 </strings>

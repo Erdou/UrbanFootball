@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Θέμα οθόνης αγώνα</string>
     <string id="settingMatchThemeLight">Φωτεινό</string>
     <string id="settingMatchThemeDark">Σκούρο</string>
+    <string id="settingMatchLayoutTitle">Διάταξη οθόνης αγώνα</string>
+    <string id="settingMatchLayoutScore">Μεγάλο σκορ</string>
+    <string id="settingMatchLayoutTimer">Μεγάλος χρόνος</string>
+    <string id="matchLayoutTitle">Διάταξη</string>
     <string id="settingGoalieResetOnConcedeTitle">Μηδενισμός χρονομέτρου τερματοφύλακα όταν η ομάδα μου δέχεται γκολ</string>
     <string id="settingGoalieResetOnConcedeOff">Ανενεργό</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Η ομάδα μου: σκορ αριστερά</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Περίοδος</string>
     <string id="matchBreakLabel">Διάλειμμα</string>
     <string id="matchFullTimeLabel">Τέλος αγώνα</string>
+    <string id="matchStoppedLabel">Διακοπή</string>
     <string id="matchModeTitle">Χρονόμετρο αγώνα</string>
     <string id="matchDurationTitle">Διάρκεια αγώνα</string>
     <string id="matchHalfTimeTitle">Ημίχρονο</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Χρώματα</string>
     <string id="teamColorsLeft">Αριστερά</string>
     <string id="teamColorsRight">Δεξιά</string>
+    <string id="goalLimitTitle">Όριο γκολ</string>
+    <string id="settingGoalLimitTitle">Όριο γκολ (0 = ανενεργό)</string>
 </strings>

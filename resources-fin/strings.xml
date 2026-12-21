@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Ottelunäytön teema</string>
     <string id="settingMatchThemeLight">Vaalea</string>
     <string id="settingMatchThemeDark">Tumma</string>
+    <string id="settingMatchLayoutTitle">Ottelunäytön asettelu</string>
+    <string id="settingMatchLayoutScore">Iso tulos</string>
+    <string id="settingMatchLayoutTimer">Iso aika</string>
+    <string id="matchLayoutTitle">Asettelu</string>
     <string id="settingGoalieResetOnConcedeTitle">Nollaa maalivahtiajastin, kun joukkueeni päästää maalin</string>
     <string id="settingGoalieResetOnConcedeOff">Pois</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Oma joukkue: vasen tulos</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Erä</string>
     <string id="matchBreakLabel">Tauko</string>
     <string id="matchFullTimeLabel">Ottelu päättyi</string>
+    <string id="matchStoppedLabel">Pysäytetty</string>
     <string id="matchModeTitle">Otteluajastin</string>
     <string id="matchDurationTitle">Ottelun kesto</string>
     <string id="matchHalfTimeTitle">Puoliaika</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Värit</string>
     <string id="teamColorsLeft">Vasen</string>
     <string id="teamColorsRight">Oikea</string>
+    <string id="goalLimitTitle">Maaliraja</string>
+    <string id="settingGoalLimitTitle">Maaliraja (0 = pois)</string>
 </strings>

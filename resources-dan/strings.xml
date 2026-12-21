@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Tema for kampskærm</string>
     <string id="settingMatchThemeLight">Lys</string>
     <string id="settingMatchThemeDark">Mørk</string>
+    <string id="settingMatchLayoutTitle">Layout for kampskærm</string>
+    <string id="settingMatchLayoutScore">Stor score</string>
+    <string id="settingMatchLayoutTimer">Stort ur</string>
+    <string id="matchLayoutTitle">Layout</string>
     <string id="settingGoalieResetOnConcedeTitle">Nulstil målmandstimer, når mit hold får et mål imod</string>
     <string id="settingGoalieResetOnConcedeOff">Fra</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mit hold: venstre score</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Periode</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Slutfløjt</string>
+    <string id="matchStoppedLabel">Stoppet</string>
     <string id="matchModeTitle">Kamptimer</string>
     <string id="matchDurationTitle">Kampens længde</string>
     <string id="matchHalfTimeTitle">Halvleg</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Farver</string>
     <string id="teamColorsLeft">Venstre</string>
     <string id="teamColorsRight">Højre</string>
+    <string id="goalLimitTitle">Målgrænse</string>
+    <string id="settingGoalLimitTitle">Målgrænse (0 = fra)</string>
 </strings>

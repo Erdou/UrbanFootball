@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Maç ekranı teması</string>
     <string id="settingMatchThemeLight">Açık</string>
     <string id="settingMatchThemeDark">Koyu</string>
+    <string id="settingMatchLayoutTitle">Maç ekranı düzeni</string>
+    <string id="settingMatchLayoutScore">Büyük skor</string>
+    <string id="settingMatchLayoutTimer">Büyük süre</string>
+    <string id="matchLayoutTitle">Düzen</string>
     <string id="settingGoalieResetOnConcedeTitle">Takımım gol yediğinde kaleci zamanlayıcısını sıfırla</string>
     <string id="settingGoalieResetOnConcedeOff">Kapalı</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Takımım: soldaki skor</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Devre</string>
     <string id="matchBreakLabel">Ara</string>
     <string id="matchFullTimeLabel">Maç sonu</string>
+    <string id="matchStoppedLabel">Durduruldu</string>
     <string id="matchModeTitle">Maç zamanlayıcısı</string>
     <string id="matchDurationTitle">Maç süresi</string>
     <string id="matchHalfTimeTitle">İki devre</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Renkler</string>
     <string id="teamColorsLeft">Sol</string>
     <string id="teamColorsRight">Sağ</string>
+    <string id="goalLimitTitle">Gol sınırı</string>
+    <string id="settingGoalLimitTitle">Gol sınırı (0 = kapalı)</string>
 </strings>

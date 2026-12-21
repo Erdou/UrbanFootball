@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Tema zaslona utakmice</string>
     <string id="settingMatchThemeLight">Svijetla</string>
     <string id="settingMatchThemeDark">Tamna</string>
+    <string id="settingMatchLayoutTitle">Raspored zaslona utakmice</string>
+    <string id="settingMatchLayoutScore">Veliki rezultat</string>
+    <string id="settingMatchLayoutTimer">Veliko vrijeme</string>
+    <string id="matchLayoutTitle">Raspored</string>
     <string id="settingGoalieResetOnConcedeTitle">Resetiraj mjerač golmana kad moja momčad primi gol</string>
     <string id="settingGoalieResetOnConcedeOff">Isključeno</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Moja momčad: rezultat lijevo</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Dio</string>
     <string id="matchBreakLabel">Odmor</string>
     <string id="matchFullTimeLabel">Kraj utakmice</string>
+    <string id="matchStoppedLabel">Zaustavljeno</string>
     <string id="matchModeTitle">Mjerač utakmice</string>
     <string id="matchDurationTitle">Trajanje utakmice</string>
     <string id="matchHalfTimeTitle">Poluvrijeme</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Boje</string>
     <string id="teamColorsLeft">Lijevo</string>
     <string id="teamColorsRight">Desno</string>
+    <string id="goalLimitTitle">Ograničenje golova</string>
+    <string id="settingGoalLimitTitle">Ograničenje golova (0 = isključeno)</string>
 </strings>

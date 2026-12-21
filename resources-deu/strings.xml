@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Design des Spielbildschirms</string>
     <string id="settingMatchThemeLight">Hell</string>
     <string id="settingMatchThemeDark">Dunkel</string>
+    <string id="settingMatchLayoutTitle">Layout des Spielbildschirms</string>
+    <string id="settingMatchLayoutScore">Großer Spielstand</string>
+    <string id="settingMatchLayoutTimer">Große Spielzeit</string>
+    <string id="matchLayoutTitle">Layout</string>
     <string id="settingGoalieResetOnConcedeTitle">Torwart-Timer zurücksetzen, wenn mein Team ein Tor kassiert</string>
     <string id="settingGoalieResetOnConcedeOff">Aus</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mein Team: Tore links</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Abschnitt</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Spielende</string>
+    <string id="matchStoppedLabel">Gestoppt</string>
     <string id="matchModeTitle">Spiel-Timer</string>
     <string id="matchDurationTitle">Spieldauer</string>
     <string id="matchHalfTimeTitle">Halbzeit</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Farben</string>
     <string id="teamColorsLeft">Links</string>
     <string id="teamColorsRight">Rechts</string>
+    <string id="goalLimitTitle">Torlimit</string>
+    <string id="settingGoalLimitTitle">Torlimit (0 = aus)</string>
 </strings>

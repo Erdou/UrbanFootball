@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Tema for kampskjerm</string>
     <string id="settingMatchThemeLight">Lys</string>
     <string id="settingMatchThemeDark">Mørk</string>
+    <string id="settingMatchLayoutTitle">Oppsett for kampskjerm</string>
+    <string id="settingMatchLayoutScore">Stor stilling</string>
+    <string id="settingMatchLayoutTimer">Stor tid</string>
+    <string id="matchLayoutTitle">Oppsett</string>
     <string id="settingGoalieResetOnConcedeTitle">Nullstill keeper-timer når laget mitt slipper inn mål</string>
     <string id="settingGoalieResetOnConcedeOff">Av</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: venstre poengsum</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Periode</string>
     <string id="matchBreakLabel">Pause</string>
     <string id="matchFullTimeLabel">Kampslutt</string>
+    <string id="matchStoppedLabel">Stoppet</string>
     <string id="matchModeTitle">Kamp-timer</string>
     <string id="matchDurationTitle">Kamplengde</string>
     <string id="matchHalfTimeTitle">To omganger</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Farger</string>
     <string id="teamColorsLeft">Venstre</string>
     <string id="teamColorsRight">Høyre</string>
+    <string id="goalLimitTitle">Målgrense</string>
+    <string id="settingGoalLimitTitle">Målgrense (0 = av)</string>
 </strings>

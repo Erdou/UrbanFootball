@@ -62,6 +62,10 @@
     <string id="settingMatchThemeTitle">Match screen theme</string>
     <string id="settingMatchThemeLight">Light</string>
     <string id="settingMatchThemeDark">Dark</string>
+    <string id="settingMatchLayoutTitle">Match screen layout</string>
+    <string id="settingMatchLayoutScore">Large score</string>
+    <string id="settingMatchLayoutTimer">Large timer</string>
+    <string id="matchLayoutTitle">Layout</string>
     <string id="settingGoalieResetOnConcedeTitle">Reset goalie timer when my team concedes</string>
     <string id="settingGoalieResetOnConcedeOff">Off</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">My team: left score</string>
@@ -87,6 +91,7 @@
     <string id="matchPeriodLabel">Period</string>
     <string id="matchBreakLabel">Break</string>
     <string id="matchFullTimeLabel">Full time</string>
+    <string id="matchStoppedLabel">Stopped</string>
     <string id="matchModeTitle">Match timer</string>
     <string id="matchDurationTitle">Match duration</string>
     <string id="matchHalfTimeTitle">Half-time</string>
@@ -97,4 +102,6 @@
     <string id="teamColorsTitle">Colors</string>
     <string id="teamColorsLeft">Left</string>
     <string id="teamColorsRight">Right</string>
+    <string id="goalLimitTitle">Goal limit</string>
+    <string id="settingGoalLimitTitle">Goal limit (0 = off)</string>
 </strings>

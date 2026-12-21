@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Tema ecranului de meci</string>
     <string id="settingMatchThemeLight">Luminoasă</string>
     <string id="settingMatchThemeDark">Întunecată</string>
+    <string id="settingMatchLayoutTitle">Aspectul ecranului de meci</string>
+    <string id="settingMatchLayoutScore">Scor mare</string>
+    <string id="settingMatchLayoutTimer">Timp mare</string>
+    <string id="matchLayoutTitle">Aspect</string>
     <string id="settingGoalieResetOnConcedeTitle">Resetează cronometrul portarului când echipa mea primește gol</string>
     <string id="settingGoalieResetOnConcedeOff">Dezactivat</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Echipa mea: scorul din stânga</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Repriză</string>
     <string id="matchBreakLabel">Pauză</string>
     <string id="matchFullTimeLabel">Final de meci</string>
+    <string id="matchStoppedLabel">Oprit</string>
     <string id="matchModeTitle">Cronometru meci</string>
     <string id="matchDurationTitle">Durata meciului</string>
     <string id="matchHalfTimeTitle">Două reprize</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Culori</string>
     <string id="teamColorsLeft">Stânga</string>
     <string id="teamColorsRight">Dreapta</string>
+    <string id="goalLimitTitle">Limită de goluri</string>
+    <string id="settingGoalLimitTitle">Limită de goluri (0 = oprită)</string>
 </strings>

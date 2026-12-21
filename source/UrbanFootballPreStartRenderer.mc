@@ -20,7 +20,8 @@ class UrbanFootballPreStartRenderer {
 
     // clockTop is null when the time of day is hidden. matchTimeText is null in count-up mode;
     // otherwise the match line takes the goalie line's slot and the goalie line moves below it.
-    function drawScreen(dc, width, height, footIcon, title, goalieTimerEnabled, goalieTimeText, matchTimeText, showReadyIndicator, clockTop) as Void {
+    // goalLimitText is null while the goal limit is off; otherwise it comes next, in the same way.
+    function drawScreen(dc, width, height, footIcon, title, goalieTimerEnabled, goalieTimeText, matchTimeText, goalLimitText, showReadyIndicator, clockTop) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
         var titleY = centerY + TITLE_OFFSET;
@@ -49,30 +50,59 @@ class UrbanFootballPreStartRenderer {
             matchY = goalieY;
             goalieY = matchY + lineHeight;
         }
+        var goalLimitY = null;
+        if (goalLimitText != null) {
+            goalLimitY = goalieY;
+            goalieY = goalLimitY + lineHeight;
+        }
+        var hasExtraLine = (matchY != null) || (goalLimitY != null);
 
         var lowest = titleY + dc.getFontHeight(Graphics.FONT_MEDIUM);
         if (goalieTimerEnabled) {
             lowest = goalieY + lineHeight;
+        } else if (goalLimitY != null) {
+            lowest = goalLimitY + lineHeight;
         } else if (matchY != null) {
             lowest = matchY + lineHeight;
         }
 
-        // Count-up mode keeps the fixed layout on small screens; the extra match line may need room everywhere.
+        // Count-up mode keeps the fixed layout on small screens; the extra match and goal limit lines
+        // may need room everywhere.
         var lift = 0;
-        if (clockTop != null && (matchY != null || UrbanFootballLayout.isScaled(height))) {
+        if (clockTop != null && (hasExtraLine || UrbanFootballLayout.isScaled(height))) {
             lift = lowest + CLOCK_CLEARANCE - clockTop;
-        } else if (matchY != null) {
+        } else if (hasExtraLine) {
             lift = lowest - (height - UrbanFootballLayout.scaleY(MATCH_LINE_BOTTOM_MARGIN, height));
         }
+        // The icon stops at the top of the screen. When the goal limit line still leaves the lines
+        // running into the clock or the bottom edge (smallest screens: Instinct with the time of day),
+        // the title gives its place to them; without that line the layout stays as it always was.
+        var linesLift = lift;
+        var showTitle = true;
         if (lift > iconY) {
+            if (goalLimitY != null) {
+                var firstLineY = (matchY != null) ? matchY : goalLimitY;
+                var maxLinesLift = iconY + (firstLineY - titleY);
+                if (linesLift > maxLinesLift) {
+                    linesLift = maxLinesLift;
+                }
+                showTitle = false;
+            } else {
+                linesLift = iconY;
+            }
             lift = iconY;
         }
         if (lift > 0) {
             iconY -= lift;
             titleY -= lift;
-            goalieY -= lift;
+        }
+        if (linesLift > 0) {
+            goalieY -= linesLift;
             if (matchY != null) {
-                matchY -= lift;
+                matchY -= linesLift;
+            }
+            if (goalLimitY != null) {
+                goalLimitY -= linesLift;
             }
         }
 
@@ -85,10 +115,16 @@ class UrbanFootballPreStartRenderer {
             dc.drawBitmap(iconX, iconY, footIcon);
         }
 
-        UrbanFootballLayout.drawFittedText(dc, centerX, titleY, Graphics.FONT_MEDIUM, title, width, height);
+        if (showTitle) {
+            UrbanFootballLayout.drawFittedText(dc, centerX, titleY, Graphics.FONT_MEDIUM, title, width, height);
+        }
 
         if (matchY != null) {
             UrbanFootballLayout.drawFittedText(dc, centerX, matchY, Graphics.FONT_SMALL, matchTimeText, width, height);
+        }
+
+        if (goalLimitY != null) {
+            UrbanFootballLayout.drawFittedText(dc, centerX, goalLimitY, Graphics.FONT_SMALL, goalLimitText, width, height);
         }
 
         if (goalieTimerEnabled) {

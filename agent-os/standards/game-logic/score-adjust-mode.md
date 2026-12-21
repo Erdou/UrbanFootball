@@ -17,6 +17,7 @@ A modal decrement mode activated by long-press, designed so score corrections wo
 - Entering adjust mode clears every undo record: goal, exclusion and goalie reset (mutually exclusive)
 - Back button or timeout exits adjust mode; a BACK press that exits it never also resets the goalie timer (see ui/input-state-machine)
 - With temporary exclusions or the foul counter enabled, START opens the referee picker instead of decrementing (DOWN still decrements); the game line shows `Foul: START` when the foul counter is on, otherwise `Exclusion: START`
+- Goal limit (see goal-limit): the match never ends while the mode is open (the check runs again when it closes), and a decrement that leaves both scores under the limit takes a goal-limit end back
 
 ## State transitions
 

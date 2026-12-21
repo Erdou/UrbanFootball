@@ -7,9 +7,10 @@ using Toybox.FitContributor;
 // Session fields hold the score of the whole activity: in a single match, that match's score;
 // after "New match", the goals of all its matches added up per side. They are written once,
 // when the recording ends, using the last value passed to setData().
-// Lap fields hold the score of the match played in each lap. The SDK writes a value "at the next
-// opportunity" and a later setData() replaces a value not yet written, so a lap's score is set
-// before Session.addLap() closes it and kept for a moment afterwards (see the activity view).
+// Lap fields hold the score of the match played in each lap, as it stands when the lap closes (a match
+// in halves has a lap per period and per break). The SDK writes a value "at the next opportunity" and
+// a later setData() replaces a value not yet written, so a lap's score is set before Session.addLap()
+// closes it and kept for a moment afterwards (see closeScoredLap in the activity view).
 // Foul fields (foul counter) are created only when the counter is on as the recording is created:
 // otherwise the activity carries no foul field at all and Garmin Connect shows it as before.
 // Session foul fields hold the fouls of the whole activity, lap foul fields those counted during the lap.

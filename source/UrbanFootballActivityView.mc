@@ -46,7 +46,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     const FOUL_LIMIT_SHORT_BUZZ_MS = 120;
     const FOUL_LIMIT_BUZZ_GAP_MS = 120;
     const FOUL_LIMIT_ALERT_MS = 1080;
-    // How long the lap fields keep a closed match's score after its lap is closed (see startNewMatch).
+    // How long the lap fields keep a closed lap's score after the lap is closed (see closeScoredLap).
     const LAP_FIELDS_HOLD_MS = 2000;
     // Match alerts are a run of pulses, one per refresh tick, so they read the same on every device
     // (some Forerunners ignore vibration patterns) and pre-empt goalie overtime pulses while they run.
@@ -83,7 +83,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Session timer value at the current match's kick-off; the game clock counts from here
     // (0 for the first match when there is no warm-up).
     var _kickOffTimerMs = 0;
-    // While set, the lap fields keep the score of the match whose lap was just closed.
+    // While set, the lap fields keep the score of the lap just closed (see closeScoredLap).
     var _lapFieldsHeldUntil = null;
     // Warm-up: the session records but the match (game clock, goalie timer, scoring) waits for kick-off.
     var _warmUpActive = false;
@@ -99,7 +99,11 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _matchPeriodLabel = null;
     var _matchBreakLabel = null;
     var _matchFullTimeLabel = null;
+    var _goalLimitLabel = null;
+    var _matchStoppedLabel = null;
     var _startAnimationUntil = null;
+    // True from triggerStartAnimation() until its timer has fired (30 ms after the overlay ends).
+    var _startAnimationTimerPending = false;
     var _pauseAnimationUntil = null;
     var _lastGoalieAlertAt = null;
     var _goaliePreAlertArmed = false;
@@ -131,8 +135,18 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _matchAlertPulsesLeft = 0;
     var _matchAlertPulseMs = 0;
     var _requestedMatchAlert = MATCH_ALERT_NONE;
+    // Set by the match hooks when the current batch of transitions closes a period lap.
+    var _periodLapRequested = false;
+    // A period lap that could not close because the activity was paused (a goal-limit end during a
+    // pause): it closes at the resume, which gives the lap the same timer time.
+    var _periodLapPending = false;
     // Latest format requested by the App, kept for the next match of the activity.
     var _matchFormat = null;
+    // "First to N goals" (off by default): ends the match before its time when a team reaches N.
+    var _goalLimit as UrbanFootballGoalLimitModel;
+    // Count-up mode only: game time at which the goal limit ended the match. Goals entered after
+    // that are stamped with it, as goals after full time get the last minute of a timed match.
+    var _countUpEndGameTimeMs = null;
 
     var _refreshTimer;
     var _startAnimationTimer;
@@ -177,7 +191,10 @@ class UrbanFootballActivityView extends WatchUi.View {
         _matchPeriodLabel = WatchUi.loadResource(Rez.Strings.matchPeriodLabel);
         _matchBreakLabel = WatchUi.loadResource(Rez.Strings.matchBreakLabel);
         _matchFullTimeLabel = WatchUi.loadResource(Rez.Strings.matchFullTimeLabel);
+        _goalLimitLabel = WatchUi.loadResource(Rez.Strings.goalLimitTitle);
+        _matchStoppedLabel = WatchUi.loadResource(Rez.Strings.matchStoppedLabel);
         _matchTimer = new UrbanFootballMatchTimer();
+        _goalLimit = new UrbanFootballGoalLimitModel();
 
         _heartRateRenderer = new UrbanFootballHeartRateRenderer();
         _preStartRenderer = new UrbanFootballPreStartRenderer();
@@ -206,6 +223,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         maybeExpireScoreAdjustMode();
         maybeExpireExclusionPicker();
         dispatchMatchEvents(_matchTimer.update(System.getTimer()));
+        maybeEndMatchAtGoalLimit();
         syncExclusionClock();
         // Exclusion alerts go first; match pulses wait for them, and goalie pre-alerts and
         // overtime pulses wait for both.
@@ -233,6 +251,82 @@ class UrbanFootballActivityView extends WatchUi.View {
         return _matchTimer.isPeriodMode();
     }
 
+    function isMatchFinished() {
+        return _matchTimer.isFinished();
+    }
+
+    // UrbanFootballMatch.END_REASON_*: time, goal limit, or none while the match is not over.
+    function getMatchEndReason() {
+        return _matchTimer.getEndReason();
+    }
+
+    // The match line (period, break, full time) replaces the game time with the match timer on, and
+    // also once the goal limit has ended a count-up match ("Full time").
+    function showsMatchLine() {
+        return _matchTimer.isPeriodMode() || _matchTimer.isFinished();
+    }
+
+    // Goals a team needs to end the match (0 = off). Applies to the match being played at once: a
+    // limit already reached ends it at the next check (same rule as a goal), and a limit raised above
+    // the score or turned off after a goal-limit end puts the match back on, like a score correction.
+    function configureGoalLimit(goals) as Void {
+        _goalLimit.setGoals(goals);
+        maybeReopenMatchAfterCorrection();
+    }
+
+    function getGoalLimit() {
+        return _goalLimit.getGoals();
+    }
+
+    // Pre-start reminder ("Goal limit: 2"): a limit kept from an earlier session must not end a
+    // match by surprise. Null while the limit is off.
+    function formatGoalLimitLine() {
+        if (!_goalLimit.isEnabled()) {
+            return null;
+        }
+        return formatTimeLine(_goalLimitLabel, _goalLimit.getGoals().toString());
+    }
+
+    // Side of the goal that can still be undone (true = left), or null. The goal limit does not
+    // count that goal yet.
+    function getUndoableGoalSide() {
+        if (!isScoreUndoWindowActive()) {
+            return null;
+        }
+        return _undo.isTeamLeft();
+    }
+
+    // Ends the match once a team has reached the goal limit with goals that can no longer be undone,
+    // and not while Score Adjust Mode is correcting the score. Checked on every refresh and when the
+    // undo window or Score Adjust Mode closes. Same end as a full time on the clock: hooks, alert,
+    // goalie timer and exclusions frozen; the activity keeps recording.
+    function maybeEndMatchAtGoalLimit() as Void {
+        if (!_goalLimit.shouldEnd(_matchTimer.getPhase(), scoreA, scoreB, getUndoableGoalSide(), isScoreAdjustModeActive())) {
+            return;
+        }
+
+        var countUpEndGameTimeMs = null;
+        if (!_matchTimer.isPeriodMode()) {
+            countUpEndGameTimeMs = getCurrentGameTimeMs(Activity.getActivityInfo());
+        }
+        dispatchMatchEvents(_matchTimer.finishEarly(System.getTimer()));
+        if (_matchTimer.getEndReason() == UrbanFootballMatch.END_REASON_GOAL_LIMIT) {
+            _countUpEndGameTimeMs = countUpEndGameTimeMs;
+        }
+        syncExclusionClock();
+    }
+
+    // After a score goes down or the limit changes: a match the goal limit had ended goes on if no
+    // team has reached the limit any more (goal disallowed, limit raised or off), from where it stopped.
+    function maybeReopenMatchAfterCorrection() as Void {
+        if (!_goalLimit.shouldReopen(_matchTimer.getEndReason(), scoreA, scoreB)) {
+            return;
+        }
+
+        dispatchMatchEvents(_matchTimer.reopen(System.getTimer()));
+        syncExclusionClock();
+    }
+
     function kickOffMatch() as Void {
         dispatchMatchEvents(_matchTimer.kickOff(System.getTimer()));
     }
@@ -245,13 +339,53 @@ class UrbanFootballActivityView extends WatchUi.View {
         _matchTimer.pause(now);
     }
 
+    // Call once the session records again: a period lap left pending by a pause closes now.
     function resumeMatchTimer() as Void {
         _matchTimer.resume(System.getTimer());
+        if (_periodLapPending) {
+            _periodLapPending = false;
+            closeScoredLap();
+        }
+    }
+
+    // True during a stoppage: the match clock is stopped while the activity keeps recording.
+    function isMatchClockStopped() {
+        return _matchTimer.isClockStopped();
+    }
+
+    // True when the match clock can be stopped now: recording, and a period being played.
+    function canStopMatchClock() {
+        return activityStarted && isRecording && _matchTimer.canStopClock(System.getTimer());
+    }
+
+    // Starts a stoppage. A transition already due is settled first, so a period that has just ended
+    // is not stopped; then the match clock, the goalie timer and the exclusions stop at the same instant.
+    // Returns false (nothing stopped) when no period is being played.
+    function stopMatchClock() {
+        var now = System.getTimer();
+        dispatchMatchEvents(_matchTimer.update(now));
+        if (!activityStarted || !isRecording || !_matchTimer.stopClock(now)) {
+            return false;
+        }
+        onMatchClockStopped(now);
+        return true;
+    }
+
+    // Ends the stoppage: everything it stopped goes on from the same instant. Returns false when none is on.
+    function restartMatchClock() {
+        var now = System.getTimer();
+        if (!isRecording || !_matchTimer.restartClock(now)) {
+            return false;
+        }
+        onMatchClockRestarted(now);
+        return true;
     }
 
     function resetMatchTimer() as Void {
         _matchTimer.reset();
         _matchAlertPulsesLeft = 0;
+        _countUpEndGameTimeMs = null;
+        _periodLapPending = false;
     }
 
     // "New match" in the same activity: the latest format starts again from its first period.
@@ -270,6 +404,7 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function dispatchMatchEvents(events as Lang.Array<Lang.Array<Lang.Number> >) as Void {
         _requestedMatchAlert = MATCH_ALERT_NONE;
+        _periodLapRequested = false;
         for (var i = 0; i < events.size(); i += 1) {
             var event = events[i];
             var eventType = event[0];
@@ -279,10 +414,23 @@ class UrbanFootballActivityView extends WatchUi.View {
             } else if (eventType == UrbanFootballMatch.EVENT_PRE_ALERT) {
                 onMatchPreAlert(periodIndex);
             } else if (eventType == UrbanFootballMatch.EVENT_PERIOD_END) {
-                onMatchPeriodEnded(periodIndex, periodIndex >= _matchTimer.getPeriodCount());
+                // The last period, or the one the goal limit ended the match in (the match end follows it).
+                var endsMatch = periodIndex >= _matchTimer.getPeriodCount()
+                    || ((i + 1) < events.size() && events[i + 1][0] == UrbanFootballMatch.EVENT_MATCH_END);
+                onMatchPeriodEnded(periodIndex, endsMatch);
             } else if (eventType == UrbanFootballMatch.EVENT_MATCH_END) {
                 onMatchFinished();
+            } else if (eventType == UrbanFootballMatch.EVENT_MATCH_REOPEN) {
+                onMatchReopened(periodIndex);
             }
+        }
+
+        // One lap per batch: when a period end and the next kick-off land on the same tick (0-minute
+        // break, or a whole break between two refreshes), no empty lap is recorded for the break.
+        if (_periodLapRequested && !closeScoredLap() && activityStarted && !isRecording) {
+            // Only a goal-limit end can come while paused (the match clock is paused): its lap
+            // closes at the resume.
+            _periodLapPending = true;
         }
 
         // One alert per batch: the most important transition wins (a 0-minute break ends one period
@@ -300,6 +448,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (periodIndex > 1) {
             releaseGoalieTimerForMatch();
             requestMatchAlert(MATCH_ALERT_PERIOD_START);
+            // The break keeps its own lap.
+            requestPeriodLap();
         }
     }
 
@@ -309,13 +459,57 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function onMatchPeriodEnded(periodIndex, isFinalPeriod) as Void {
         freezeGoalieTimerForMatch();
+        // Every period keeps its own lap; after the last one, the time until Save or New match does too.
+        requestPeriodLap();
         if (!isFinalPeriod) {
             requestMatchAlert(MATCH_ALERT_PERIOD_END);
         }
     }
 
+    // Full time, on the clock or at the goal limit (getMatchEndReason() tells which).
     function onMatchFinished() as Void {
         requestMatchAlert(MATCH_ALERT_FULL_TIME);
+        // The time after the match gets its own lap: the period end already asked for it in the same
+        // batch, except after a goal-limit end during the half-time break, where it closes the break lap.
+        requestPeriodLap();
+    }
+
+    // A match the goal limit had ended goes on (score corrected under the limit): back in the period
+    // or the break where it stopped, with the period-start pulse. No lap: the one opened at the end
+    // goes on until the period really ends, so the period is split in two laps at the moment of the
+    // end rather than leaving a lap of a few seconds. A lap still pending from an end during the same
+    // pause is dropped.
+    function onMatchReopened(periodIndex) as Void {
+        _countUpEndGameTimeMs = null;
+        _periodLapPending = false;
+        if (_matchTimer.getPhase() == UrbanFootballMatch.PHASE_PLAYING) {
+            resumeGoalieTimerAfterReopen();
+        }
+        requestMatchAlert(MATCH_ALERT_PERIOD_START);
+    }
+
+    // Stoppage hooks: the ball is out of play, like during the half-time break. The goalie timer and
+    // the exclusions stop and restart at the exact instant of the command.
+    function onMatchClockStopped(nowMs) as Void {
+        if (_goaliePausedRemainingSeconds == null) {
+            freezeGoalieTimerAt(nowMs);
+        }
+        syncExclusionClockAt(nowMs);
+    }
+
+    function onMatchClockRestarted(nowMs) as Void {
+        releaseGoalieTimerAt(nowMs);
+        syncExclusionClockAt(nowMs);
+    }
+
+    // A match played in halves gets one FIT lap per period and one per break, so heart rate and
+    // distance read per period in Garmin Connect; the lap fields keep the match score at the end of
+    // each lap. A match in one period, or without the match timer, records no extra lap.
+    // The lap closes on the refresh tick that sees the transition, up to a second after it.
+    function requestPeriodLap() as Void {
+        if (_matchTimer.getPeriodCount() > 1) {
+            _periodLapRequested = true;
+        }
     }
 
     function requestMatchAlert(level) as Void {
@@ -358,15 +552,26 @@ class UrbanFootballActivityView extends WatchUi.View {
         return true;
     }
 
+    // The match timer's line, as on the pre-start screen ("Period 1/2: 22:30").
     function formatMatchLine(nowMs) {
+        var parts = getMatchLineParts(nowMs);
+        return formatTimeLine(parts[0], parts[1]);
+    }
+
+    // The match timer's clock as [label, time or null]: "Period 1/2" or "Game" with the period countdown,
+    // "Break" with the break countdown, or "Full time" with no time.
+    function getMatchLineParts(nowMs) as Array<String or Null> {
         var phase = _matchTimer.getPhase();
         if (phase == UrbanFootballMatch.PHASE_FINISHED) {
-            return _matchFullTimeLabel;
+            return [_matchFullTimeLabel, null] as Array<String or Null>;
         }
 
         var label = _gameTimeLabel;
         if (phase == UrbanFootballMatch.PHASE_BREAK) {
             label = _matchBreakLabel;
+        } else if (_matchTimer.isClockStopped()) {
+            // Stoppage: the label says the time is stopped, the time stays where it stopped.
+            label = _matchStoppedLabel;
         } else if (_matchTimer.getPeriodCount() > 1) {
             var periodIndex = _matchTimer.getPeriodIndex();
             if (periodIndex < 1) {
@@ -375,7 +580,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             label = _matchPeriodLabel + " " + periodIndex.toString() + "/" + _matchTimer.getPeriodCount().toString();
         }
 
-        return formatTimeLine(label, formatGoalieTime(_matchTimer.getRemainingSeconds(nowMs)));
+        return [label, formatGoalieTime(_matchTimer.getRemainingSeconds(nowMs))] as Array<String or Null>;
     }
 
     function configureGoalieTimer(enabled, durationMinutes, resetTimer) as Void {
@@ -444,8 +649,18 @@ class UrbanFootballActivityView extends WatchUi.View {
             // the goalie timer keeps running.
             return;
         }
+        if (_goaliePausedRemainingSeconds != null) {
+            // Already frozen at the instant of a stoppage that the goal limit has just ended.
+            _lastGoalieAlertAt = null;
+            return;
+        }
 
-        var endedAt = getMatchPhaseStartedAt(System.getTimer());
+        freezeGoalieTimerAt(getMatchPhaseStartedAt(System.getTimer()));
+    }
+
+    // Snapshots the goalie time the clock reached at endedAt, to the millisecond (end of a period,
+    // or the instant of a stoppage).
+    function freezeGoalieTimerAt(endedAt) as Void {
         if (endedAt < goalieTimerStart) {
             // Goalie timer restarted after the end of the period, before the refresh noticed it.
             endedAt = goalieTimerStart;
@@ -468,6 +683,12 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (_matchTimer.getPhase() == UrbanFootballMatch.PHASE_PLAYING) {
             startedAt = getMatchPhaseStartedAt(now);
         }
+        releaseGoalieTimerAt(startedAt);
+    }
+
+    // Restarts a frozen goalie timer as if it had run since startedAt (kick-off of a period, or the
+    // end of a stoppage), keeping its millisecond phase.
+    function releaseGoalieTimerAt(startedAt) as Void {
         if (_goalieFrozenElapsedMs != null && _goaliePausedRemainingSeconds != null) {
             goalieTimerStart = startedAt - _goalieFrozenElapsedMs;
             _goaliePausedRemainingSeconds = null;
@@ -476,12 +697,35 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
         if (_goaliePausedRemainingSeconds != null) {
-            // A whole-second snapshot: the goalie timer was reset or reconfigured during the break.
+            // A whole-second snapshot: the goalie timer was reset or reconfigured during the break or the stoppage.
             var elapsedSeconds = goalieTimerDurationSeconds - _goaliePausedRemainingSeconds;
             goalieTimerStart = startedAt - (elapsedSeconds * 1000);
             _goaliePausedRemainingSeconds = null;
             _lastGoalieAlertAt = null;
         }
+    }
+
+    // Match hook side: the goal limit's end is taken back and play goes on. The goalie countdown runs
+    // again from the time it was frozen at, starting now: like the match clock, it does not count the
+    // time the match was over. While the activity is paused, the snapshot simply waits for the resume.
+    function resumeGoalieTimerAfterReopen() as Void {
+        if (!activityStarted || _goaliePausedRemainingSeconds == null) {
+            return;
+        }
+        if (!isRecording) {
+            _goalieFrozenElapsedMs = null;
+            return;
+        }
+
+        var elapsedMs = _goalieFrozenElapsedMs;
+        if (elapsedMs == null) {
+            // A whole-second snapshot: paused at the end, or reset or reconfigured while the match was over.
+            elapsedMs = (goalieTimerDurationSeconds - _goaliePausedRemainingSeconds) * 1000;
+        }
+        goalieTimerStart = System.getTimer() - elapsedMs;
+        _goaliePausedRemainingSeconds = null;
+        _goalieFrozenElapsedMs = null;
+        _lastGoalieAlertAt = null;
     }
 
     function pauseGoalieTimer() as Void {
@@ -733,6 +977,16 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
     }
 
+    // The start overlay's timer has not fired yet (it runs a little past the overlay itself).
+    function isStartAnimationTimerPending() {
+        return _startAnimationTimerPending;
+    }
+
+    // Score Adjust Mode is on, or has just timed out and its timer has not fired yet.
+    function isScoreAdjustModePending() {
+        return _scoreAdjustModeExpiresAt != null;
+    }
+
     function isScoreAdjustModeActive() {
         return (_scoreAdjustModeExpiresAt != null) && (System.getTimer() < _scoreAdjustModeExpiresAt);
     }
@@ -782,6 +1036,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         restoreGoalieTimerBeforeUndoneGoal();
         _undo.finishGoalUndo();
         scheduleUndoTimer();
+        maybeReopenMatchAfterCorrection();
         return true;
     }
 
@@ -797,6 +1052,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             for (var i = 0; i < -change; i += 1) {
                 goalTimeline.removeLatestGoal(isLeft);
             }
+            maybeReopenMatchAfterCorrection();
         }
     }
 
@@ -804,8 +1060,19 @@ class UrbanFootballActivityView extends WatchUi.View {
     // half-time break excluded, so a goal 1:30 into the second half of 2 x 45 reads 47'.
     // A goal entered during the break or after full time takes the last minute of that period.
     function getGoalGameTimeMs(activityInfo) {
+        return getPlayedGameTimeMs(activityInfo);
+    }
+
+    // Time played in the match being played, frozen once it is over: with the match timer, the
+    // periods played (breaks excluded, 1 ms short of the end of a period that ran out, or the exact
+    // time of a goal-limit end); without it, the game time, which stops at a goal-limit end.
+    function getPlayedGameTimeMs(activityInfo) {
         if (_matchTimer.isPeriodMode()) {
             return _matchTimer.getPlayedMs(System.getTimer());
+        }
+        if (_countUpEndGameTimeMs != null) {
+            // Count-up match ended by the goal limit: later goals take its last minute.
+            return _countUpEndGameTimeMs;
         }
         return getCurrentGameTimeMs(activityInfo);
     }
@@ -868,6 +1135,9 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (activityStarted) {
             if (_matchTimer.isPeriodMode()) {
                 playedMs = _matchTimer.getPlayedDurationMs(System.getTimer());
+            } else if (_countUpEndGameTimeMs != null) {
+                // Count-up match ended by the goal limit: the game time of the end.
+                playedMs = _countUpEndGameTimeMs;
             } else {
                 playedMs = getCurrentGameTimeMs(Activity.getActivityInfo());
             }
@@ -896,13 +1166,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             return false;
         }
 
-        // The closed lap must carry this match's score. The SDK writes field data "at the next
-        // opportunity" and a later setData() replaces a value not yet written, so the lap fields
-        // keep this score for a moment after addLap() before following the new match.
-        releaseLapFields();
-        if (addSessionLap()) {
-            _lapFieldsHeldUntil = System.getTimer() + LAP_FIELDS_HOLD_MS;
-        }
+        // The closed lap carries this match's score.
+        closeScoredLap();
         matchHistory.finishMatch(scoreA, scoreB);
         // Fouls belong to the match too; the activity keeps their total for its FIT field.
         _fouls.finishMatch();
@@ -931,6 +1196,19 @@ class UrbanFootballActivityView extends WatchUi.View {
         return true;
     }
 
+    // Closes the FIT lap with the score on screen in its lap fields. The SDK writes field data "at the
+    // next opportunity" and a later setData() replaces a value not yet written, so the lap fields keep
+    // that score for a moment after addLap() before following the score again (a new match starts at
+    // 0-0 right away). Returns true when a lap was closed.
+    function closeScoredLap() {
+        releaseLapFields();
+        if (addSessionLap()) {
+            _lapFieldsHeldUntil = System.getTimer() + LAP_FIELDS_HOLD_MS;
+            return true;
+        }
+        return false;
+    }
+
     // Lets the lap fields follow the match being played again, and writes its score into them.
     // Saving calls it too, so the last lap always gets the score on screen.
     function releaseLapFields() as Void {
@@ -945,7 +1223,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     // Single entry point for FIT laps: closes the current lap at the session's current time and opens
-    // a new one. Kick-off after the warm-up and match boundaries use it; period boundaries should too.
+    // a new one. Kick-off after the warm-up, period and break boundaries and match boundaries use it.
     function addSessionLap() {
         if (session == null || !isRecording) {
             return false;
@@ -1250,21 +1528,28 @@ class UrbanFootballActivityView extends WatchUi.View {
         ];
     }
 
-    // Single place deciding whether exclusion countdowns run (match clock stoppages can join here).
+    // Single place deciding whether exclusion countdowns run.
     // Exclusions only run while the ball is in play: like temporary dismissals in the laws of the game,
-    // the rest is served after half-time, and nothing counts after full time.
+    // the rest is served after half-time or after a stoppage, and nothing counts after full time.
     function shouldExclusionClockRun() {
         return activityStarted && isRecording && isMatchInPlay();
     }
 
-    // False during the half-time break and after full time; always true in count-up mode once started.
+    // False during the half-time break, a stoppage and after full time; always true in count-up mode
+    // once started (a stoppage needs the match timer).
     function isMatchInPlay() {
         var phase = _matchTimer.getPhase();
-        return phase != UrbanFootballMatch.PHASE_BREAK && phase != UrbanFootballMatch.PHASE_FINISHED;
+        return phase != UrbanFootballMatch.PHASE_BREAK
+            && phase != UrbanFootballMatch.PHASE_FINISHED
+            && !_matchTimer.isClockStopped();
     }
 
     function syncExclusionClock() as Void {
-        var now = System.getTimer();
+        syncExclusionClockAt(System.getTimer());
+    }
+
+    // Starts or stops every exclusion countdown at the given instant.
+    function syncExclusionClockAt(now) as Void {
         if (shouldExclusionClockRun()) {
             _exclusions.resumeAll(now);
         } else {
@@ -1373,14 +1658,14 @@ class UrbanFootballActivityView extends WatchUi.View {
         return minutes.format("%02d") + ":" + seconds.format("%02d");
     }
 
-    function formatGameLine(gameTimeText) {
-        return formatTimeLine(_gameTimeLabel, gameTimeText);
-    }
-
+    // One line "label: time" (the label alone when there is no time), with the locale's separator.
     function formatTimeLine(label, timeText) {
         var lineLabel = "Game";
         if (label != null) {
             lineLabel = label;
+        }
+        if (timeText == null) {
+            return lineLabel;
         }
 
         var separator = ": ";
@@ -1389,6 +1674,16 @@ class UrbanFootballActivityView extends WatchUi.View {
         }
 
         return lineLabel + separator + timeText;
+    }
+
+    // The match clock as [label, time or null]: the single source of the clock text. The match timer's
+    // period, break or full time when it is on, the count-up game time otherwise. The score layout joins
+    // both into the game line ("Game: 12:34"); the timer layout draws the time large under the label.
+    function getMatchClockParts(activityInfo) as Array<String or Null> {
+        if (showsMatchLine()) {
+            return getMatchLineParts(System.getTimer());
+        }
+        return [_gameTimeLabel, formatGameTime(activityInfo)] as Array<String or Null>;
     }
 
     function formatGoalieLine(goalieTimeText) {
@@ -1428,6 +1723,7 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     function triggerStartAnimation() as Void {
         _startAnimationUntil = System.getTimer() + START_ANIMATION_DURATION_MS;
+        _startAnimationTimerPending = true;
         _startAnimationTimer.start(method(:onStartAnimationEndTick), START_ANIMATION_DURATION_MS + 30, false);
         WatchUi.requestUpdate();
     }
@@ -1477,11 +1773,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             return;
         }
 
-        // The warm-up lap closes with 0-0 in its lap fields, held like a finished match's (see startNewMatch).
-        releaseLapFields();
-        if (addSessionLap()) {
-            _lapFieldsHeldUntil = System.getTimer() + LAP_FIELDS_HOLD_MS;
-        }
+        // The warm-up lap closes with 0-0 in its lap fields.
+        closeScoredLap();
         _kickOffTimerMs = getSessionTimerMs(Activity.getActivityInfo());
         _warmUpActive = false;
         markActivityStarted();
@@ -1496,6 +1789,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function onStartAnimationEndTick() as Void {
+        _startAnimationTimerPending = false;
         WatchUi.requestUpdate();
     }
 
@@ -1506,11 +1800,14 @@ class UrbanFootballActivityView extends WatchUi.View {
     function onUndoTimerTick() as Void {
         maybeExpireUndoRecords();
         scheduleUndoTimer();
+        // The goal that just left its undo window may be the one that reaches the goal limit.
+        maybeEndMatchAtGoalLimit();
         WatchUi.requestUpdate();
     }
 
     function onScoreAdjustModeEndTick() as Void {
         maybeExpireScoreAdjustMode();
+        maybeEndMatchAtGoalLimit();
         WatchUi.requestUpdate();
     }
 
@@ -1585,15 +1882,20 @@ class UrbanFootballActivityView extends WatchUi.View {
         return line;
     }
 
-    function drawLowPowerScreen(dc, width, height, showTimeOfDay, exclusionsEnabled, foulMarks) as Void {
+    function drawLowPowerScreen(dc, width, height, showTimeOfDay, exclusionsEnabled, timerLayout, foulMarks) as Void {
         var clockTime = System.getClockTime();
         var remainingSeconds = getGoalieRemainingSeconds();
         var gameTimeText = null;
-        if (isMatchPeriodMode()) {
-            // The match countdown takes the game time's place, before kick-off too, as on the bright screens.
-            gameTimeText = formatMatchLine(System.getTimer());
-        } else if (activityStarted) {
-            gameTimeText = formatGameLine(formatGameTime(Activity.getActivityInfo()));
+        // Timer layout, once the match is on: the clock label in gameTimeText, the time drawn large.
+        var bigTimeText = null;
+        // The match countdown takes the game time's place, before kick-off too, as on the bright screens.
+        if (showsMatchLine() || activityStarted) {
+            var clockParts = getMatchClockParts(Activity.getActivityInfo());
+            gameTimeText = formatTimeLine(clockParts[0], clockParts[1]);
+            if (timerLayout && activityStarted && clockParts[1] != null) {
+                gameTimeText = clockParts[0];
+                bigTimeText = clockParts[1];
+            }
         }
         // Only running countdowns are kept: the exclusion picker and its highlighted scores
         // last a few seconds while the user is pressing buttons, so the screen is already bright.
@@ -1616,6 +1918,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         if (_warmUpActive) {
             titleText = _warmUpTitle;
             gameTimeText = formatDuration(getSessionTimerMs(Activity.getActivityInfo()) / 1000);
+            bigTimeText = null;
             showGoalieLine = false;
         }
 
@@ -1635,6 +1938,8 @@ class UrbanFootballActivityView extends WatchUi.View {
             formatGoalieLine(formatGoalieTime(remainingSeconds)),
             remainingSeconds < 0,
             clockText,
+            gameTimeText != null && !_warmUpActive && isMatchClockStopped(),
+            bigTimeText,
             foulMarks
         );
     }
@@ -1648,7 +1953,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         var app = Application.getApp() as UrbanFootballApp;
         var showTimeOfDay = app.isTimeOfDayVisible();
         if (isLowPowerDisplay()) {
-            drawLowPowerScreen(dc, width, height, showTimeOfDay, app.areExclusionsEnabled(), app.areFoulsEnabled() ? getFoulMarks(app) : null);
+            drawLowPowerScreen(dc, width, height, showTimeOfDay, app.areExclusionsEnabled(), app.getMatchLayout() == MATCH_LAYOUT_TIMER, app.areFoulsEnabled() ? getFoulMarks(app) : null);
             return;
         }
         var palette = getMatchPalette(app.getMatchTheme());
@@ -1656,13 +1961,13 @@ class UrbanFootballActivityView extends WatchUi.View {
         var remainingSeconds = getGoalieRemainingSeconds();
         var goalieTimeText = formatGoalieTime(remainingSeconds);
         var formattedGoalieTimeText = formatGoalieLine(goalieTimeText);
-        var matchLineText = isMatchPeriodMode() ? formatMatchLine(System.getTimer()) : null;
+        var matchLineText = showsMatchLine() ? formatMatchLine(System.getTimer()) : null;
         // Pre-start layout stays visible during the start overlay to mimic Garmin flow.
         var showPreStartScreen = (!activityStarted && !_warmUpActive) || isStartAnimationActive();
         var showWarmUpScreen = !showPreStartScreen && _warmUpActive;
 
         if (showPreStartScreen) {
-            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, matchLineText, !activityStarted && !_warmUpActive, clockTop);
+            _preStartRenderer.drawScreen(dc, width, height, _footIcon, _preStartTitle, goalieTimerEnabled, formattedGoalieTimeText, matchLineText, formatGoalLimitLine(), !activityStarted && !_warmUpActive, clockTop);
         } else if (showWarmUpScreen) {
             var warmUpInfo = Activity.getActivityInfo();
             _warmUpRenderer.drawScreen(
@@ -1681,10 +1986,13 @@ class UrbanFootballActivityView extends WatchUi.View {
             var activityInfo = Activity.getActivityInfo();
             var hrValue = _heartRateRenderer.getHeartRateValue(activityInfo);
             // Period mode replaces the count-up game time with the match countdown, in the same slot.
-            var gameTimeText = matchLineText;
-            if (gameTimeText == null) {
-                gameTimeText = formatGameLine(formatGameTime(activityInfo));
-            }
+            var clockParts = getMatchClockParts(activityInfo);
+            var gameTimeText = formatTimeLine(clockParts[0], clockParts[1]);
+            // Prompt shown instead of the clock label in the timer layout (exclusion picker, Score Adjust).
+            var clockPrompt = null;
+            // A stopped match clock is drawn on a band (the game line, or the timer layout's label); a
+            // prompt in its place (exclusions) is not.
+            var gameLineStopped = isMatchClockStopped();
             var toggleLeftScore = isScoreAdjustModeLeftSide();
             var toggleRightScore = isScoreAdjustModeRightSide();
             var exclusionRows = null;
@@ -1716,14 +2024,23 @@ class UrbanFootballActivityView extends WatchUi.View {
                         toggleLeftScore = _exclusions.canAdd(true);
                         toggleRightScore = _exclusions.canAdd(false);
                     }
+                    clockPrompt = gameTimeText;
+                    gameLineStopped = false;
                 } else if (isScoreAdjustModeActive()) {
                     // Reminder: in Score Adjust Mode, START opens the referee picker, on a foul when the
                     // foul counter is on.
                     var hint = foulsEnabled ? _foulScoreAdjustHint : _exclusionScoreAdjustHint;
                     if (hint != null) {
                         gameTimeText = hint;
+                        clockPrompt = gameTimeText;
+                        gameLineStopped = false;
                     }
                 }
+            }
+            // Timer layout: the clock stays on screen, large; a prompt only replaces its label.
+            var timerClock = null;
+            if (app.getMatchLayout() == MATCH_LAYOUT_TIMER) {
+                timerClock = [(clockPrompt != null) ? clockPrompt : clockParts[0], clockParts[1]] as Array<String or Null>;
             }
             _mainScreenRenderer.drawScreen(
                 dc,
@@ -1750,6 +2067,8 @@ class UrbanFootballActivityView extends WatchUi.View {
                 getSideTeamColors(app),
                 goalieTimerEnabled && isGoalieResetUndoActive() && UrbanFootballMatchPalette.showsUndoMarks(),
                 exclusionUndoMark,
+                gameLineStopped,
+                timerClock,
                 foulsEnabled ? getFoulMarks(app) : null
             );
         }

@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Motyw ekranu meczu</string>
     <string id="settingMatchThemeLight">Jasny</string>
     <string id="settingMatchThemeDark">Ciemny</string>
+    <string id="settingMatchLayoutTitle">Układ ekranu meczu</string>
+    <string id="settingMatchLayoutScore">Duży wynik</string>
+    <string id="settingMatchLayoutTimer">Duży czas</string>
+    <string id="matchLayoutTitle">Układ</string>
     <string id="settingGoalieResetOnConcedeTitle">Resetuj stoper bramkarza, gdy moja drużyna straci gola</string>
     <string id="settingGoalieResetOnConcedeOff">Wyłączone</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Moja drużyna: wynik po lewej</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Część</string>
     <string id="matchBreakLabel">Przerwa</string>
     <string id="matchFullTimeLabel">Koniec meczu</string>
+    <string id="matchStoppedLabel">Zatrzymany</string>
     <string id="matchModeTitle">Stoper meczu</string>
     <string id="matchDurationTitle">Czas meczu</string>
     <string id="matchHalfTimeTitle">Dwie połowy</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Kolory</string>
     <string id="teamColorsLeft">Lewa</string>
     <string id="teamColorsRight">Prawa</string>
+    <string id="goalLimitTitle">Limit goli</string>
+    <string id="settingGoalLimitTitle">Limit goli (0 = wył.)</string>
 </strings>

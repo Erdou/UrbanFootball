@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Tema skrin perlawanan</string>
     <string id="settingMatchThemeLight">Cerah</string>
     <string id="settingMatchThemeDark">Gelap</string>
+    <string id="settingMatchLayoutTitle">Susun atur skrin perlawanan</string>
+    <string id="settingMatchLayoutScore">Skor besar</string>
+    <string id="settingMatchLayoutTimer">Masa besar</string>
+    <string id="matchLayoutTitle">Susun atur</string>
     <string id="settingGoalieResetOnConcedeTitle">Set semula pemasa penjaga gol apabila pasukan saya dibolosi</string>
     <string id="settingGoalieResetOnConcedeOff">Mati</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Pasukan saya: skor kiri</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Babak</string>
     <string id="matchBreakLabel">Rehat</string>
     <string id="matchFullTimeLabel">Perlawanan tamat</string>
+    <string id="matchStoppedLabel">Dihentikan</string>
     <string id="matchModeTitle">Pemasa perlawanan</string>
     <string id="matchDurationTitle">Tempoh perlawanan</string>
     <string id="matchHalfTimeTitle">Dua separuh masa</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Warna</string>
     <string id="teamColorsLeft">Kiri</string>
     <string id="teamColorsRight">Kanan</string>
+    <string id="goalLimitTitle">Had gol</string>
+    <string id="settingGoalLimitTitle">Had gol (0 = mati)</string>
 </strings>

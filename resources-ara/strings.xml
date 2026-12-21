@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">مظهر شاشة المباراة</string>
     <string id="settingMatchThemeLight">فاتح</string>
     <string id="settingMatchThemeDark">داكن</string>
+    <string id="settingMatchLayoutTitle">تخطيط شاشة المباراة</string>
+    <string id="settingMatchLayoutScore">نتيجة كبيرة</string>
+    <string id="settingMatchLayoutTimer">مؤقت كبير</string>
+    <string id="matchLayoutTitle">التخطيط</string>
     <string id="settingGoalieResetOnConcedeTitle">إعادة ضبط مؤقت الحارس عندما يستقبل فريقي هدفًا</string>
     <string id="settingGoalieResetOnConcedeOff">إيقاف</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">فريقي: النتيجة اليسرى</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">الفترة</string>
     <string id="matchBreakLabel">استراحة</string>
     <string id="matchFullTimeLabel">نهاية المباراة</string>
+    <string id="matchStoppedLabel">توقف</string>
     <string id="matchModeTitle">مؤقت المباراة</string>
     <string id="matchDurationTitle">مدة المباراة</string>
     <string id="matchHalfTimeTitle">شوطان</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">الألوان</string>
     <string id="teamColorsLeft">اليسار</string>
     <string id="teamColorsRight">اليمين</string>
+    <string id="goalLimitTitle">حد الأهداف</string>
+    <string id="settingGoalLimitTitle">حد الأهداف (0 = إيقاف)</string>
 </strings>

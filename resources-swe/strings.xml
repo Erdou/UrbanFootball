@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Tema för matchskärm</string>
     <string id="settingMatchThemeLight">Ljust</string>
     <string id="settingMatchThemeDark">Mörkt</string>
+    <string id="settingMatchLayoutTitle">Layout för matchskärm</string>
+    <string id="settingMatchLayoutScore">Stort resultat</string>
+    <string id="settingMatchLayoutTimer">Stor tid</string>
+    <string id="matchLayoutTitle">Layout</string>
     <string id="settingGoalieResetOnConcedeTitle">Nollställ målvaktstimer när mitt lag släpper in ett mål</string>
     <string id="settingGoalieResetOnConcedeOff">Av</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: resultat till vänster</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Period</string>
     <string id="matchBreakLabel">Paus</string>
     <string id="matchFullTimeLabel">Slutsignal</string>
+    <string id="matchStoppedLabel">Stoppad</string>
     <string id="matchModeTitle">Matchtimer</string>
     <string id="matchDurationTitle">Matchlängd</string>
     <string id="matchHalfTimeTitle">Två halvlekar</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Färger</string>
     <string id="teamColorsLeft">Vänster</string>
     <string id="teamColorsRight">Höger</string>
+    <string id="goalLimitTitle">Målgräns</string>
+    <string id="settingGoalLimitTitle">Målgräns (0 = av)</string>
 </strings>

@@ -59,6 +59,10 @@
     <string id="settingMatchThemeTitle">Тема на екрана на мача</string>
     <string id="settingMatchThemeLight">Светла</string>
     <string id="settingMatchThemeDark">Тъмна</string>
+    <string id="settingMatchLayoutTitle">Оформление на екрана на мача</string>
+    <string id="settingMatchLayoutScore">Голям резултат</string>
+    <string id="settingMatchLayoutTimer">Голям хронометър</string>
+    <string id="matchLayoutTitle">Оформление</string>
     <string id="settingGoalieResetOnConcedeTitle">Нулиране на таймера за вратар, когато отборът ми допусне гол</string>
     <string id="settingGoalieResetOnConcedeOff">Изключено</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Моят отбор: резултат вляво</string>
@@ -84,6 +88,7 @@
     <string id="matchPeriodLabel">Период</string>
     <string id="matchBreakLabel">Почивка</string>
     <string id="matchFullTimeLabel">Край на мача</string>
+    <string id="matchStoppedLabel">Спиране</string>
     <string id="matchModeTitle">Таймер за мача</string>
     <string id="matchDurationTitle">Продължителност на мача</string>
     <string id="matchHalfTimeTitle">Полувреме</string>
@@ -94,4 +99,6 @@
     <string id="teamColorsTitle">Цветове</string>
     <string id="teamColorsLeft">Вляво</string>
     <string id="teamColorsRight">Вдясно</string>
+    <string id="goalLimitTitle">Лимит голове</string>
+    <string id="settingGoalLimitTitle">Лимит голове (0 = изкл.)</string>
 </strings>
