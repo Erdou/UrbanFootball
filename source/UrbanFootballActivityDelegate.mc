@@ -21,6 +21,14 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     const BACK_PRESS_MAX_MS = 5000;
     // A touch hold may be followed by a tap from the same contact; ignore it.
     const HOLD_RELEASE_TAP_GUARD_MS = 400;
+    // A START press held this long or more is a hold (match clock stoppage); a shorter one is the usual START.
+    const START_SHORT_PRESS_MAX_MS = 700;
+    // Clock stoppage cues, VibeProfile(duty cycle %, length ms): one long buzz when the clock stops
+    // (like a whistle), a shorter one when it restarts.
+    const CLOCK_STOP_BUZZ_MS = 500;
+    const CLOCK_RESTART_BUZZ_MS = 250;
+    // The onKey action of a START press that follows its key release comes right after it, or not at all.
+    const START_ACTION_AFTER_RELEASE_MS = 500;
 
     var _view;
     var _leftButtonDownAt = null;
@@ -38,6 +46,24 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     var _consumeNextUpRelease = false;
     var _lastBackResetAt = -BACK_RESET_DEDUPE_MS;
     var _pauseMenuTimer = null;
+    // While a period of the match timer is played or stopped, one START press acts once, on its release,
+    // which knows how long it was held (as BACK does): a hold stops or restarts the match clock. Everywhere
+    // else START acts on its onKey action, as it always has.
+    var _startButtonDownAt = null;
+    var _startActionSeen = false;
+    var _startReleasedAt = null;
+    var _replayingStartAction = false;
+    // A hold acts as soon as it reaches START_SHORT_PRESS_MAX_MS, while START is still down: no key event
+    // comes during a hold, so a one-shot timer marks the threshold (the release still acts if it does not
+    // fire). Timer budget: with the refresh tick and the view's undo timer, at most 3 run at once
+    // (Score Adjust Mode and the start and pause overlays, until their timers have fired, keep START on
+    // its usual path; entering Score Adjust Mode while START is held closes the undo window first).
+    var _startHoldTimer = null;
+    var _startHoldActed = false;
+    // Watches without UP and DOWN buttons (Venu, vivoactive, Approach S50/S7x, D2 Air X10) keep START
+    // exactly as before: their top-button hold is the system's controls menu. Their clock stoppage
+    // will come with the referee picker of the fouls card.
+    var _startHoldAvailable = false;
     var _sessionNameGeneric = null;
     var _sessionNameIndoor = null;
     var _sessionNameOutdoor = null;
@@ -46,6 +72,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         BehaviorDelegate.initialize();
         _view = view;
         _pauseMenuTimer = new Timer.Timer();
+        _startHoldTimer = new Timer.Timer();
+        var buttons = System.getDeviceSettings().inputButtons;
+        _startHoldAvailable = ((buttons & System.BUTTON_INPUT_UP) != 0) && ((buttons & System.BUTTON_INPUT_DOWN) != 0);
         _sessionNameGeneric = WatchUi.loadResource(Rez.Strings.sessionNameGeneric);
         _sessionNameIndoor = WatchUi.loadResource(Rez.Strings.sessionNameIndoor);
         _sessionNameOutdoor = WatchUi.loadResource(Rez.Strings.sessionNameOutdoor);
@@ -197,6 +226,12 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         if (_view.isScoreAdjustModeActive()) {
             _view.clearScoreAdjustMode();
         } else {
+            // A START press still down gives way to Score Adjust Mode: its hold timer stops (timer
+            // budget) and its release does nothing.
+            if (_startButtonDownAt != null) {
+                _startHoldTimer.stop();
+                _startHoldActed = true;
+            }
             _view.enterScoreAdjustMode(true);
         }
         WatchUi.requestUpdate();
@@ -280,6 +315,62 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
     }
 
+    // True when a START press now waits for its release: a period of the match timer is being played
+    // or stopped, so a hold can stop or restart its clock.
+    // Too Many Timers is a fatal error that cannot be caught: the hold timer may only start when at most
+    // the refresh tick and the undo timer run. Hence the pending checks, which also cover the few
+    // milliseconds between the end of Score Adjust Mode or of the start overlay and their timer firing.
+    function shouldStartActOnRelease() {
+        return _startHoldAvailable
+            && (_view.canStopMatchClock() || (_view.isMatchClockStopped() && _view.isRecording))
+            && !_view.isScoreAdjustModePending()
+            && !_view.isExclusionPickerActive()
+            && !_view.isPauseAnimationActive()
+            && !_view.isStartAnimationTimerPending();
+    }
+
+    // Same rule as a BACK press: a START press is lost when the match screen was hidden since it went
+    // down, or when it is older than any deliberate press.
+    function isStartPressLost(now) {
+        if (_startButtonDownAt == null) {
+            return false;
+        }
+        var hiddenAt = _view.lastHiddenAt;
+        return ((now - _startButtonDownAt) > BACK_PRESS_MAX_MS)
+            || ((hiddenAt != null) && (hiddenAt >= _startButtonDownAt));
+    }
+
+    // START still down at the threshold: the hold acts now, so the vibration tells when to let go.
+    function onStartHoldThreshold() as Void {
+        if (_startButtonDownAt == null || _startHoldActed || isStartPressLost(System.getTimer())) {
+            return;
+        }
+        _startHoldActed = true;
+        handleStartHold();
+    }
+
+    // The usual START command, run on the release of a short press.
+    function runStartAction() as Void {
+        _replayingStartAction = true;
+        onKey(new WatchUi.KeyEvent(WatchUi.KEY_ENTER, WatchUi.PRESS_TYPE_ACTION));
+        _replayingStartAction = false;
+    }
+
+    // A START hold during a period: stops the match clock, or restarts it during a stoppage. The activity
+    // keeps recording either way. If the period ended while START was held, nothing happens.
+    function handleStartHold() as Void {
+        if (_view.isMatchClockStopped()) {
+            if (_view.restartMatchClock()) {
+                vibrateProfiles([new Attention.VibeProfile(100, CLOCK_RESTART_BUZZ_MS)]);
+            }
+        } else if (_view.stopMatchClock()) {
+            vibrateProfiles([new Attention.VibeProfile(100, CLOCK_STOP_BUZZ_MS)]);
+        } else {
+            playCommandRefusedFeedback();
+        }
+        WatchUi.requestUpdate();
+    }
+
     // Pre-start screen: back to the last setup question to change an answer. Nothing is recorded yet,
     // so nothing else changes (no kick-off, no goalie reset, no vibration).
     function returnToSetup() as Void {
@@ -321,6 +412,11 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             new Attention.VibeProfile(0, 90),
             new Attention.VibeProfile(60, 70)
         ]);
+    }
+
+    // Same double short buzz for any command that cannot act now.
+    function playCommandRefusedFeedback() as Void {
+        playExclusionRefusedFeedback();
     }
 
     function openExclusionPicker() as Void {
@@ -487,6 +583,25 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
 
+        if (key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) {
+            if (_startButtonDownAt != null && !isStartPressLost(now)) {
+                // Key repeat of a press already held: it keeps its start time.
+                return true;
+            }
+            _startButtonDownAt = null;
+            // A new press: the onKey action of the previous one has come by now.
+            _startReleasedAt = null;
+            if (!shouldStartActOnRelease()) {
+                return false;
+            }
+            _startButtonDownAt = now;
+            _startActionSeen = false;
+            _startHoldActed = false;
+            _startHoldTimer.stop();
+            _startHoldTimer.start(method(:onStartHoldThreshold), START_SHORT_PRESS_MAX_MS, false);
+            return true;
+        }
+
         if (key == WatchUi.KEY_ESC) {
             _backButtonDownAt = now;
             _backPressOnBackSeen = false;
@@ -531,6 +646,31 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
                 startExclusionFromPicker(false);
             } else {
                 adjustScore(false, 1, false);
+            }
+            return true;
+        }
+
+        if (key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) {
+            if (_startButtonDownAt == null) {
+                // START acted on its onKey action (no period being played when it went down).
+                return false;
+            }
+            _startHoldTimer.stop();
+            if (isStartPressLost(now)) {
+                _startButtonDownAt = null;
+                return true;
+            }
+            var startShortPress = (now - _startButtonDownAt) < START_SHORT_PRESS_MAX_MS;
+            _startButtonDownAt = null;
+            // If this press's onKey action has not come yet, it must not act again.
+            _startReleasedAt = _startActionSeen ? null : now;
+            if (_startHoldActed) {
+                // The hold already acted when it reached the threshold.
+                _startHoldActed = false;
+            } else if (startShortPress) {
+                runStartAction();
+            } else {
+                handleStartHold();
             }
             return true;
         }
@@ -609,6 +749,27 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             return onMenu();
         }
 
+        if ((key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) && keyType == WatchUi.PRESS_TYPE_ACTION
+            && !_replayingStartAction) {
+            var now = System.getTimer();
+            if (isStartPressLost(now)) {
+                _startButtonDownAt = null;
+            }
+            if (_startButtonDownAt != null) {
+                // The release of this press decides for the whole press.
+                _startActionSeen = true;
+                return true;
+            }
+            if (_startReleasedAt != null) {
+                var sameStartPress = (now - _startReleasedAt) < START_ACTION_AFTER_RELEASE_MS;
+                _startReleasedAt = null;
+                if (sameStartPress) {
+                    // The release of this press has already acted.
+                    return true;
+                }
+            }
+        }
+
         if ((key == WatchUi.KEY_ENTER || key == WatchUi.KEY_START) && keyType == WatchUi.PRESS_TYPE_ACTION) {
             if (_view.isScoreAdjustModeActive()) {
                 if (canStartExclusionCommand()) {
@@ -635,9 +796,12 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             }
 
             if (_view.isRecording) {
+                // A period or break that ended since the last refresh is settled while the session
+                // still records, so its lap closes before the recording stops and the goalie timer
+                // is paused in the phase that follows.
+                _view.pauseMatchTimer();
                 _view.session.stop();
                 _view.pauseGoalieTimer();
-                _view.pauseMatchTimer();
                 _view.isRecording = false;
                 _view.clearScoreUndoWindow();
                 _view.clearScoreAdjustMode();

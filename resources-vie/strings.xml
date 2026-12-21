@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Hiệp</string>
     <string id="matchBreakLabel">Nghỉ</string>
     <string id="matchFullTimeLabel">Hết giờ</string>
+    <string id="matchStoppedLabel">Dừng giờ</string>
     <string id="matchModeTitle">Hẹn giờ trận đấu</string>
     <string id="matchDurationTitle">Thời lượng trận đấu</string>
     <string id="matchHalfTimeTitle">Hai hiệp</string>

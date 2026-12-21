@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Babak</string>
     <string id="matchBreakLabel">Rehat</string>
     <string id="matchFullTimeLabel">Perlawanan tamat</string>
+    <string id="matchStoppedLabel">Dihentikan</string>
     <string id="matchModeTitle">Pemasa perlawanan</string>
     <string id="matchDurationTitle">Tempoh perlawanan</string>
     <string id="matchHalfTimeTitle">Dua separuh masa</string>

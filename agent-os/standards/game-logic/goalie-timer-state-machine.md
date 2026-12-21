@@ -46,6 +46,7 @@ function resetGoalieTimer() {
 - `_goaliePausedRemainingSeconds` is only a snapshot used during pause
 - On resume, reconstruct `goalieTimerStart` from the snapshot, don't use the snapshot as a new countdown base
 - Clear alert state (`_lastGoalieAlertAt`) on pause, resume, and reset
+- With the match timer, the goalie clock also freezes during the half-time break, a clock stoppage and after full time, at the exact instant (`freezeGoalieTimerAt` / `releaseGoalieTimerAt`, see match-timer-state-machine)
 - Re-arm the pre-alert (`rearmGoaliePreAlert()`) wherever the goalie countdown restarts (activity start, reset, conceded-goal reset, new match), not on pause or resume (see goalie-pre-alert)
 - Every restart goes through `restartGoalieCycle()`; callers then say what the undo records keep (see below and score-undo-window)
 

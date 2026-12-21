@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Period</string>
     <string id="matchBreakLabel">Paus</string>
     <string id="matchFullTimeLabel">Slutsignal</string>
+    <string id="matchStoppedLabel">Stoppad</string>
     <string id="matchModeTitle">Matchtimer</string>
     <string id="matchDurationTitle">Matchlängd</string>
     <string id="matchHalfTimeTitle">Två halvlekar</string>

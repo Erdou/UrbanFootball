@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Periods</string>
     <string id="matchBreakLabel">Pārtraukums</string>
     <string id="matchFullTimeLabel">Spēles beigas</string>
+    <string id="matchStoppedLabel">Apturēts</string>
     <string id="matchModeTitle">Spēles taimeris</string>
     <string id="matchDurationTitle">Spēles ilgums</string>
     <string id="matchHalfTimeTitle">Puslaiks</string>

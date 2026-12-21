@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Periood</string>
     <string id="matchBreakLabel">Vaheaeg</string>
     <string id="matchFullTimeLabel">Mängu lõpp</string>
+    <string id="matchStoppedLabel">Peatatud</string>
     <string id="matchModeTitle">Mängu taimer</string>
     <string id="matchDurationTitle">Mängu kestus</string>
     <string id="matchHalfTimeTitle">Poolaeg</string>

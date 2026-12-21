@@ -30,6 +30,10 @@ module UrbanFootballMatch {
 //
 // kickOff() and update() return the events that happened, in order, as [eventType, periodIndex] pairs.
 // The caller dispatches them; this class never calls back into views.
+//
+// Two independent reasons hold the clock: the activity is paused (pause() / resume()), or the
+// referee stopped the clock while the activity keeps recording (stopClock() / restartClock(), a
+// stoppage, during a period only). It runs when neither holds it.
 class UrbanFootballMatchTimer {
 
     // Guards the transition loop; a long-delayed update may cross several phases at once.
@@ -44,7 +48,7 @@ class UrbanFootballMatchTimer {
     var _periodIndex = 0;
     // Time spent in the current phase before _runningSince.
     var _phaseElapsedMs = 0;
-    // Clock reference while running; null while stopped (activity paused).
+    // Clock reference while running; null while held (activity paused or stoppage).
     var _runningSince = null;
     var _preAlertDone = false;
     var _endReason = UrbanFootballMatch.END_REASON_NONE;
@@ -53,6 +57,15 @@ class UrbanFootballMatchTimer {
     var _earlyEndPhase = null;
     var _earlyEndElapsedMs = 0;
     var _earlyEndPreAlertDone = false;
+    // The activity is paused (between pause() and resume()).
+    var _activityPaused = false;
+    // A stoppage holds the clock (between stopClock() and restartClock()).
+    var _stopped = false;
+    // Stoppage time of this match, counted while the activity records: an activity pause during a
+    // stoppage holds the clock anyway, so it is not counted as stoppage time.
+    var _stoppageMs = 0;
+    // Clock reference of the stoppage time while it counts; null otherwise.
+    var _stoppageSince = null;
 
     function initialize() {
     }
@@ -102,6 +115,28 @@ class UrbanFootballMatchTimer {
     // END_REASON_NONE while the match is not over.
     function getEndReason() {
         return _endReason;
+    }
+
+    // True during a stoppage, whether the activity records or is paused.
+    function isClockStopped() {
+        return _stopped;
+    }
+
+    // True when a stoppage may start at nowMs: a period is being played and is not already over.
+    // A period whose end is due but not yet processed by update() cannot be stopped.
+    function canStopClock(nowMs) {
+        return isPeriodMode()
+            && _phase == UrbanFootballMatch.PHASE_PLAYING
+            && !_stopped
+            && getPhaseElapsedMs(nowMs) < _periodMs;
+    }
+
+    // Total stoppage time of the match, to the millisecond, the stoppage in progress included.
+    function getStoppageMs(nowMs) {
+        if (_stoppageSince == null) {
+            return _stoppageMs;
+        }
+        return _stoppageMs + (nowMs - _stoppageSince);
     }
 
     function isFinalPeriod() {
@@ -204,25 +239,66 @@ class UrbanFootballMatchTimer {
 
         _periodIndex = 1;
         _runningSince = nowMs;
+        _activityPaused = false;
         enterPhase(UrbanFootballMatch.PHASE_PLAYING, 0, nowMs);
         events.add([UrbanFootballMatch.EVENT_PERIOD_START, _periodIndex]);
         return events;
     }
 
-    // Stops the clock. Call update() first so a transition that is already due is not lost.
+    // Activity paused: holds the clock. Call update() first so a transition that is already due is
+    // not lost. A stoppage in progress stays on, and its time stops counting.
     function pause(nowMs) as Void {
-        if (_runningSince == null) {
+        if (_phase == UrbanFootballMatch.PHASE_PRE_MATCH) {
             return;
         }
-        _phaseElapsedMs = getPhaseElapsedMs(nowMs);
-        _runningSince = null;
+        _activityPaused = true;
+        holdClock(nowMs);
+        foldStoppageTime(nowMs);
     }
 
+    // Activity resumed: the clock runs again, unless a stoppage still holds it.
     function resume(nowMs) as Void {
-        if (_phase == UrbanFootballMatch.PHASE_PRE_MATCH || _runningSince != null) {
+        if (_phase == UrbanFootballMatch.PHASE_PRE_MATCH) {
             return;
         }
-        _runningSince = nowMs;
+        _activityPaused = false;
+        if (_stopped) {
+            if (_stoppageSince == null) {
+                _stoppageSince = nowMs;
+            }
+            return;
+        }
+        if (_runningSince == null) {
+            _runningSince = nowMs;
+        }
+    }
+
+    // Starts a stoppage at nowMs: the period clock holds its exact value until restartClock().
+    // Returns false (nothing changed) when canStopClock(nowMs) is false.
+    function stopClock(nowMs) {
+        if (!canStopClock(nowMs)) {
+            return false;
+        }
+        holdClock(nowMs);
+        _stopped = true;
+        if (!_activityPaused) {
+            _stoppageSince = nowMs;
+        }
+        return true;
+    }
+
+    // Ends the stoppage at nowMs: the period clock goes on from the value it held. While the activity
+    // is paused it stays held until resume(). Returns false when no stoppage is on.
+    function restartClock(nowMs) {
+        if (!_stopped) {
+            return false;
+        }
+        foldStoppageTime(nowMs);
+        _stopped = false;
+        if (!_activityPaused && _runningSince == null) {
+            _runningSince = nowMs;
+        }
+        return true;
     }
 
     function reset() as Void {
@@ -235,6 +311,10 @@ class UrbanFootballMatchTimer {
         _earlyEndPhase = null;
         _earlyEndElapsedMs = 0;
         _earlyEndPreAlertDone = false;
+        _activityPaused = false;
+        _stopped = false;
+        _stoppageMs = 0;
+        _stoppageSince = null;
     }
 
     // Ends the match now, before its time (goal limit), from a period or a half-time break.
@@ -289,6 +369,24 @@ class UrbanFootballMatchTimer {
         _earlyEndPreAlertDone = false;
         events.add([UrbanFootballMatch.EVENT_MATCH_REOPEN, _periodIndex]);
         return events;
+    }
+
+    // Folds the running time into the phase: the clock then holds its exact value.
+    function holdClock(nowMs) as Void {
+        if (_runningSince == null) {
+            return;
+        }
+        _phaseElapsedMs = getPhaseElapsedMs(nowMs);
+        _runningSince = null;
+    }
+
+    // Adds the stoppage time counted since _stoppageSince to the total and stops counting it.
+    function foldStoppageTime(nowMs) as Void {
+        if (_stoppageSince == null) {
+            return;
+        }
+        _stoppageMs += nowMs - _stoppageSince;
+        _stoppageSince = null;
     }
 
     // Advances through every transition that is due at nowMs. Time past a boundary carries over

@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Kėlinys</string>
     <string id="matchBreakLabel">Pertrauka</string>
     <string id="matchFullTimeLabel">Rungtynių pabaiga</string>
+    <string id="matchStoppedLabel">Sustabdyta</string>
     <string id="matchModeTitle">Rungtynių laikmatis</string>
     <string id="matchDurationTitle">Rungtynių trukmė</string>
     <string id="matchHalfTimeTitle">Du kėliniai</string>

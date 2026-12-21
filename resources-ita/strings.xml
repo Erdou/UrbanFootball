@@ -77,6 +77,7 @@
     <string id="matchPeriodLabel">Tempo</string>
     <string id="matchBreakLabel">Intervallo</string>
     <string id="matchFullTimeLabel">Fine partita</string>
+    <string id="matchStoppedLabel">Fermo</string>
     <string id="matchModeTitle">Timer partita</string>
     <string id="matchDurationTitle">Durata partita</string>
     <string id="matchHalfTimeTitle">Due tempi</string>
