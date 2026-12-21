@@ -24,7 +24,7 @@ CONTROLS
 
 Physical Buttons:
 - START: press = start / pause, confirm; hold = stop / restart the match clock (during a half)
-- UP: press = +1 left score; hold = score Adjust Mode
+- UP: press = +1 left score; hold = Score Adjust Mode
 - DOWN: press = +1 right score
 - BACK: press = reset goalie timer (warm-up: kick off)
 
