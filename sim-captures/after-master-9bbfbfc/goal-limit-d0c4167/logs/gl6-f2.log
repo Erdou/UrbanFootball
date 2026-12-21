@@ -1,0 +1,111 @@
+GL LOAD 0
+GL CONFIG 0
+EV ms=32082 type=0 per=1
+T ms=33071 ph=1 per=1 rem=60 played=989 sc=0-0 undo=null adj=false stop=false gk=420 rec=true end=0 N=0 lapPending=false
+T ms=34071 ph=1 per=1 rem=59 played=1989 sc=0-0 undo=null adj=false stop=false gk=419 rec=true end=0 N=0 lapPending=false
+T ms=35071 ph=1 per=1 rem=58 played=2989 sc=0-0 undo=null adj=false stop=false gk=418 rec=true end=0 N=0 lapPending=false
+T ms=36070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+T ms=37070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+T ms=38070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+T ms=39070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+T ms=40071 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+T ms=41070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+T ms=42070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+T ms=43070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+T ms=44070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+T ms=45070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+T ms=46070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=0 lapPending=false
+GL SET 2
+GL CONFIG 2
+T ms=47070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=2 lapPending=false
+T ms=48070 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=2 lapPending=false
+T ms=49071 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=2 lapPending=false
+T ms=50071 ph=1 per=1 rem=57 played=3013 sc=0-0 undo=null adj=false stop=false gk=417 rec=false end=0 N=2 lapPending=false
+T ms=51070 ph=1 per=1 rem=57 played=3908 sc=0-0 undo=null adj=false stop=false gk=417 rec=true end=0 N=2 lapPending=false
+T ms=52070 ph=1 per=1 rem=56 played=4908 sc=0-0 undo=null adj=false stop=false gk=416 rec=true end=0 N=2 lapPending=false
+T ms=53070 ph=1 per=1 rem=55 played=5907 sc=0-0 undo=null adj=false stop=false gk=415 rec=true end=0 N=2 lapPending=false
+T ms=54070 ph=1 per=1 rem=54 played=6907 sc=1-0 undo=true adj=false stop=false gk=414 rec=true end=0 N=2 lapPending=false
+T ms=55070 ph=1 per=1 rem=53 played=7907 sc=1-0 undo=true adj=false stop=false gk=413 rec=true end=0 N=2 lapPending=false
+T ms=56071 ph=1 per=1 rem=52 played=8908 sc=1-0 undo=true adj=false stop=false gk=412 rec=true end=0 N=2 lapPending=false
+T ms=57070 ph=1 per=1 rem=51 played=9907 sc=1-0 undo=null adj=false stop=false gk=411 rec=true end=0 N=2 lapPending=false
+T ms=58070 ph=1 per=1 rem=50 played=10907 sc=1-0 undo=null adj=false stop=false gk=410 rec=true end=0 N=2 lapPending=false
+T ms=59070 ph=1 per=1 rem=49 played=11907 sc=1-0 undo=null adj=false stop=false gk=409 rec=true end=0 N=2 lapPending=false
+T ms=60071 ph=1 per=1 rem=48 played=12908 sc=1-0 undo=null adj=false stop=false gk=408 rec=true end=0 N=2 lapPending=false
+T ms=61071 ph=1 per=1 rem=47 played=13908 sc=1-0 undo=null adj=false stop=false gk=407 rec=true end=0 N=2 lapPending=false
+T ms=62070 ph=1 per=1 rem=46 played=14907 sc=1-0 undo=null adj=false stop=false gk=406 rec=true end=0 N=2 lapPending=false
+T ms=63070 ph=1 per=1 rem=45 played=15907 sc=1-0 undo=null adj=false stop=false gk=405 rec=true end=0 N=2 lapPending=false
+T ms=64070 ph=1 per=1 rem=44 played=16907 sc=1-0 undo=null adj=false stop=false gk=404 rec=true end=0 N=2 lapPending=false
+T ms=65070 ph=1 per=1 rem=43 played=17907 sc=1-0 undo=null adj=false stop=false gk=403 rec=true end=0 N=2 lapPending=false
+T ms=66071 ph=1 per=1 rem=42 played=18908 sc=1-0 undo=null adj=false stop=false gk=402 rec=true end=0 N=2 lapPending=false
+T ms=67071 ph=1 per=1 rem=41 played=19908 sc=1-0 undo=null adj=false stop=false gk=401 rec=true end=0 N=2 lapPending=false
+T ms=68071 ph=1 per=1 rem=40 played=20908 sc=1-0 undo=null adj=false stop=false gk=400 rec=true end=0 N=2 lapPending=false
+T ms=69070 ph=1 per=1 rem=39 played=21907 sc=1-0 undo=null adj=false stop=false gk=399 rec=true end=0 N=2 lapPending=false
+T ms=70070 ph=1 per=1 rem=38 played=22907 sc=1-0 undo=null adj=false stop=false gk=398 rec=true end=0 N=2 lapPending=false
+T ms=71070 ph=1 per=1 rem=37 played=23907 sc=1-0 undo=null adj=false stop=false gk=397 rec=true end=0 N=2 lapPending=false
+T ms=72070 ph=1 per=1 rem=36 played=24907 sc=1-0 undo=null adj=false stop=false gk=396 rec=true end=0 N=2 lapPending=false
+T ms=73072 ph=1 per=1 rem=35 played=25909 sc=1-0 undo=null adj=false stop=false gk=395 rec=true end=0 N=2 lapPending=false
+T ms=74071 ph=1 per=1 rem=34 played=26908 sc=1-0 undo=null adj=false stop=false gk=394 rec=true end=0 N=2 lapPending=false
+T ms=75071 ph=1 per=1 rem=33 played=27908 sc=1-0 undo=null adj=false stop=false gk=393 rec=true end=0 N=2 lapPending=false
+T ms=76070 ph=1 per=1 rem=32 played=28907 sc=1-0 undo=null adj=false stop=false gk=392 rec=true end=0 N=2 lapPending=false
+T ms=77071 ph=1 per=1 rem=31 played=29908 sc=1-0 undo=null adj=false stop=false gk=391 rec=true end=0 N=2 lapPending=false
+T ms=78070 ph=1 per=1 rem=30 played=30907 sc=1-0 undo=null adj=false stop=false gk=390 rec=true end=0 N=2 lapPending=false
+T ms=79071 ph=1 per=1 rem=29 played=31908 sc=1-0 undo=null adj=false stop=false gk=389 rec=true end=0 N=2 lapPending=false
+T ms=80070 ph=1 per=1 rem=28 played=32907 sc=1-0 undo=null adj=false stop=false gk=388 rec=true end=0 N=2 lapPending=false
+T ms=81070 ph=1 per=1 rem=27 played=33907 sc=1-0 undo=null adj=false stop=false gk=387 rec=true end=0 N=2 lapPending=false
+T ms=82070 ph=1 per=1 rem=26 played=34907 sc=1-0 undo=null adj=false stop=false gk=386 rec=true end=0 N=2 lapPending=false
+T ms=83071 ph=1 per=1 rem=25 played=35908 sc=1-0 undo=null adj=false stop=false gk=385 rec=true end=0 N=2 lapPending=false
+T ms=84071 ph=1 per=1 rem=24 played=36908 sc=1-0 undo=null adj=false stop=false gk=384 rec=true end=0 N=2 lapPending=false
+T ms=85070 ph=1 per=1 rem=23 played=37907 sc=1-0 undo=null adj=false stop=false gk=383 rec=true end=0 N=2 lapPending=false
+T ms=86070 ph=1 per=1 rem=22 played=38907 sc=1-0 undo=null adj=false stop=false gk=382 rec=true end=0 N=2 lapPending=false
+T ms=87070 ph=1 per=1 rem=21 played=39907 sc=1-0 undo=null adj=false stop=false gk=381 rec=true end=0 N=2 lapPending=false
+T ms=88070 ph=1 per=1 rem=20 played=40907 sc=1-0 undo=null adj=false stop=false gk=380 rec=true end=0 N=2 lapPending=false
+T ms=89070 ph=1 per=1 rem=19 played=41907 sc=1-0 undo=null adj=false stop=false gk=379 rec=true end=0 N=2 lapPending=false
+T ms=90074 ph=1 per=1 rem=18 played=42911 sc=1-0 undo=null adj=false stop=false gk=378 rec=true end=0 N=2 lapPending=false
+T ms=91070 ph=1 per=1 rem=17 played=43907 sc=1-0 undo=null adj=false stop=false gk=377 rec=true end=0 N=2 lapPending=false
+T ms=92071 ph=1 per=1 rem=16 played=44909 sc=1-0 undo=null adj=false stop=false gk=376 rec=true end=0 N=2 lapPending=false
+T ms=93070 ph=1 per=1 rem=15 played=45907 sc=1-0 undo=null adj=false stop=false gk=375 rec=true end=0 N=2 lapPending=false
+T ms=94070 ph=1 per=1 rem=14 played=46907 sc=1-0 undo=null adj=false stop=false gk=374 rec=true end=0 N=2 lapPending=false
+T ms=95070 ph=1 per=1 rem=13 played=47907 sc=1-0 undo=null adj=false stop=false gk=373 rec=true end=0 N=2 lapPending=false
+T ms=96070 ph=1 per=1 rem=12 played=48907 sc=1-0 undo=null adj=false stop=false gk=372 rec=true end=0 N=2 lapPending=false
+T ms=97071 ph=1 per=1 rem=11 played=49908 sc=1-0 undo=null adj=false stop=false gk=371 rec=true end=0 N=2 lapPending=false
+T ms=98070 ph=1 per=1 rem=10 played=50907 sc=1-0 undo=null adj=false stop=false gk=370 rec=true end=0 N=2 lapPending=false
+T ms=99070 ph=1 per=1 rem=9 played=51907 sc=1-0 undo=null adj=false stop=false gk=369 rec=true end=0 N=2 lapPending=false
+T ms=100070 ph=1 per=1 rem=8 played=52907 sc=1-0 undo=null adj=false stop=false gk=368 rec=true end=0 N=2 lapPending=false
+T ms=101070 ph=1 per=1 rem=7 played=53907 sc=1-0 undo=null adj=false stop=false gk=367 rec=true end=0 N=2 lapPending=false
+T ms=102074 ph=1 per=1 rem=6 played=54911 sc=1-0 undo=null adj=false stop=false gk=366 rec=true end=0 N=2 lapPending=false
+T ms=103070 ph=1 per=1 rem=5 played=55907 sc=1-0 undo=null adj=false stop=false gk=365 rec=true end=0 N=2 lapPending=false
+T ms=104071 ph=1 per=1 rem=4 played=56908 sc=1-0 undo=null adj=false stop=false gk=364 rec=true end=0 N=2 lapPending=false
+T ms=105070 ph=1 per=1 rem=3 played=57907 sc=1-0 undo=null adj=false stop=false gk=363 rec=true end=0 N=2 lapPending=false
+T ms=106071 ph=1 per=1 rem=2 played=58908 sc=1-0 undo=null adj=false stop=false gk=362 rec=true end=0 N=2 lapPending=false
+T ms=107070 ph=1 per=1 rem=1 played=59907 sc=1-0 undo=null adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+EV ms=108071 type=2 per=1
+LAP ms=108071 rec=true sc=1-0 ph=2
+T ms=108071 ph=2 per=1 rem=60 played=59999 sc=1-0 undo=null adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=109071 ph=2 per=1 rem=59 played=59999 sc=1-0 undo=null adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=110070 ph=2 per=1 rem=58 played=59999 sc=1-0 undo=null adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=111071 ph=2 per=1 rem=57 played=59999 sc=1-0 undo=null adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=112071 ph=2 per=1 rem=56 played=59999 sc=1-0 undo=null adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=113070 ph=2 per=1 rem=55 played=59999 sc=1-0 undo=null adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=114070 ph=2 per=1 rem=54 played=59999 sc=1-0 undo=null adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=115070 ph=2 per=1 rem=53 played=59999 sc=1-0 undo=null adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=116070 ph=2 per=1 rem=52 played=59999 sc=1-0 undo=null adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=117070 ph=2 per=1 rem=51 played=59999 sc=2-0 undo=true adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=118070 ph=2 per=1 rem=50 played=59999 sc=2-0 undo=true adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+T ms=119071 ph=2 per=1 rem=49 played=59999 sc=2-0 undo=true adj=false stop=false gk=361 rec=true end=0 N=2 lapPending=false
+EV ms=119240 type=3 per=1
+LAP ms=119241 rec=true sc=2-0 ph=3
+GL END ms=119241 reason=2 sc=2-0 played=59999 gk=361 rec=true stop=false lapPending=false
+T ms=120070 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=true end=2 N=2 lapPending=false
+T ms=121070 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=true end=2 N=2 lapPending=false
+T ms=122070 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=true end=2 N=2 lapPending=false
+T ms=123071 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=true end=2 N=2 lapPending=false
+T ms=124071 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=true end=2 N=2 lapPending=false
+T ms=125070 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=true end=2 N=2 lapPending=false
+T ms=126071 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=true end=2 N=2 lapPending=false
+T ms=127070 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=true end=2 N=2 lapPending=false
+T ms=128070 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=false end=2 N=2 lapPending=false
+T ms=129074 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=false end=2 N=2 lapPending=false
+T ms=130070 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=false end=2 N=2 lapPending=false
+T ms=131071 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=false end=2 N=2 lapPending=false
+T ms=132070 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=false end=2 N=2 lapPending=false
+T ms=133071 ph=3 per=1 rem=0 played=59999 sc=2-0 undo=null adj=false stop=false gk=361 rec=false end=2 N=2 lapPending=false
