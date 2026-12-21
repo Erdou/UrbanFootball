@@ -7,7 +7,7 @@ FUNKCIJAS
 - Spēles taimeris (pēc izvēles): Divi puslaiki ar pārtraukumu vai viens periods, ar vibrācijas signāliem. Turi START, lai apturētu pulksteni (trauma, pazudusi bumba), kamēr ieraksts turpinās.
 - Vairākas spēles: Sāc jaunu spēli pauzes izvēlnē (Spēles), neapturot ierakstu. Režīms Uzvarētājs paliek (3–6 komandas) ar rindu un uzvarām.
 - Tiesneša rīki (pēc izvēles): Pagaidu noraidīšana ar atpakaļskaitīšanu, pārkāpumu skaitītājs katram periodam ar brīdinājumu pie limita un vārtu limits (kurš pirmais gūst N vārtus).
-- Spēles pārskats: Katru vārtu minūte (Vārti) un kopsavilkums pirms saglabāšanas: rezultāts, nospēlētais laiks, vārti katrā puslaikā.
+- Spēles pārskats: Katra vārtu guvuma minūte (Vārti) un kopsavilkums pirms saglabāšanas: rezultāts, nospēlētais laiks, vārti katrā puslaikā.
 - Garmin Connect: Futbola aktivitāte ar GPS (ārā) un sirdsdarbības ritmu. Gala rezultāts tiek saglabāts, un katra spēle ir atsevišķs aplis (viens katram puslaikam, ja tie ir divi). Iesildīšanās aplis pēc izvēles.
 - Displejs: Komandu krāsas, gaišs vai tumšs motīvs, liels rezultāts vai liels laiks, diennakts laiks, vienmēr ieslēgts ekrāns AMOLED pulksteņiem.
 - Skārienekrāns vai pogas: Pieskaries ekrānam vai izmanto fiziskās pogas (skārienekrānu var atspējot lietotnes iestatījumos). Darbojas arī pulksteņos Instinct 3 un Instinct E, kuriem ir tikai pogas.
