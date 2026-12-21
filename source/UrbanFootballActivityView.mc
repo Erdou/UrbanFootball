@@ -1113,8 +1113,8 @@ class UrbanFootballActivityView extends WatchUi.View {
         // first "New match"). Foul fields (when they exist) follow the same rule: the lap holds the
         // fouls counted since it opened, the session those of the whole activity.
         if (_fitContributor != null) {
-            var leftTeam = getTeamOnSide(true);
-            var rightTeam = getTeamOnSide(false);
+            var leftTeam = getMatchTeamOnSide(true);
+            var rightTeam = getMatchTeamOnSide(false);
             if (_lapFieldsHeldUntil == null) {
                 _fitContributor.setMatchScore(scoreA, scoreB);
                 _fitContributor.setLapFouls(_fouls.getLapCount(leftTeam), _fouls.getLapCount(rightTeam));
@@ -1444,14 +1444,14 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     function getFoulCount(isLeft) {
-        return _fouls.getCount(getTeamOnSide(isLeft));
+        return _fouls.getCount(getMatchTeamOnSide(isLeft));
     }
 
     // Counts a foul for the team on that side and closes the picker. Returns null when nothing was
     // counted (99 already), otherwise whether this foul gives the limit alert.
     function addFoul(isLeft, limit) {
         clearExclusionPicker();
-        var team = getTeamOnSide(isLeft);
+        var team = getMatchTeamOnSide(isLeft);
         var before = _fouls.getCount(team);
         if (_fouls.add(team) == before) {
             return null;
@@ -1467,7 +1467,7 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Late correction ("Foul -1" in the picker): one foul less for that side in the current period.
     function removeFoul(isLeft) {
         clearExclusionPicker();
-        if (!_fouls.remove(getTeamOnSide(isLeft))) {
+        if (!_fouls.remove(getMatchTeamOnSide(isLeft))) {
             return false;
         }
         syncScoreToFit();
@@ -1486,7 +1486,7 @@ class UrbanFootballActivityView extends WatchUi.View {
             return false;
         }
 
-        var undone = _fouls.undoLast(getTeamOnSide(_undo.isTeamLeft()));
+        var undone = _fouls.undoLast(getMatchTeamOnSide(_undo.isTeamLeft()));
         _undo.clearTeam();
         scheduleUndoTimer();
         if (undone) {
@@ -1843,6 +1843,13 @@ class UrbanFootballActivityView extends WatchUi.View {
 
     (:monochromeDisplay)
     function getTeamOnSide(isLeft) {
+        return isLeft ? 0 : 1;
+    }
+
+    // Team of the match being played on a side, for counts that belong to the match (fouls): 0 is the
+    // team that kicked off on the left. Same as getTeamOnSide() without winner stays; with it,
+    // getTeamOnSide() gives the rotating team (A to F), which those counts do not know.
+    function getMatchTeamOnSide(isLeft) {
         return isLeft ? 0 : 1;
     }
 
