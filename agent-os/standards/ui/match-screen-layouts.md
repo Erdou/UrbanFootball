@@ -64,9 +64,11 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
   first when space is short, so the team panels keep their padding under the digits.
 - Prompts that replace the game line in the score layout (exclusion picker, Score Adjust reminder)
   replace only the clock label: the time stays on screen.
-- Team panels, exclusion countdowns, score states (undo, Score Adjust, picker) and the gray undo marks
-  of the goalie line and of a new exclusion's countdown (#21) are drawn by the score layout's code with
-  the timer layout's positions and fonts; the status dot and the pause overlay
+- Team panels, exclusion countdowns, foul pips, score states (undo, Score Adjust, picker) and the gray
+  undo marks of the goalie line and of a new exclusion's countdown (#21) are drawn by the score layout's
+  code with the timer layout's positions and fonts (the pips' digit band uses `getDigitHeight`, and
+  sit between each score and the ball icon or dash, which the 62 / 80 offsets leave room for with the
+  smaller score fonts); the status dot and the pause overlay
   do not move. The ball icon is centred on the score digits.
 
 ## Always-on (`UrbanFootballLowPowerRenderer`)
@@ -89,7 +91,7 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
 ## On-watch setting
 
 - `matchLayout` is a plain property read in `UrbanFootballApp.loadSettings()` (`getMatchLayout()`).
-  Pause menu → Settings → Layout, the third of four rows (Colors, Goalie timer, Layout, Goal limit;
+  Pause menu → Settings → Layout, the third of five rows (Colors, Goalie timer, Layout, Goal limit, Fouls;
   the menu scrolls when they do not all fit, see team-colors), on color builds, opens `UrbanFootballMatchLayoutView`, the goalie
   timer question's screen (`UrbanFootballGoalieModeView`) with its own title and options, on the
   current layout; its names step down a font until they fit between the markers. START goes through

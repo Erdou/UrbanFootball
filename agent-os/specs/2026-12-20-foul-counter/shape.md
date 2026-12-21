@@ -49,8 +49,26 @@ invisible by default. Internal idea, no user request.
   counted during the break or after full time belong to the period that ended. Without half-time
   or without the match timer, counts cover the match. New match: zero. Save / discard: cleared.
 - **Settings:** Garmin Connect `enableFoulCounter` (default false) and `foulLimit` (1–10, default 5).
-  On the watch: a "Fouls" row in the pause menu's Settings (PR #18) once it is merged. No setup
-  question (it would add a press for everyone).
+  On the watch (color watches): "Fouls", the fifth row of the pause menu's Settings menu (after
+  Colors, Goalie timer, Layout and Goal limit; the N-row scrolling list of #19), with a whistle icon
+  and its value ("Limit: 5", or No). START opens the foul counter's Yes / No screen (the goalie
+  question's screen, titled "Foul counter"), then after Yes the limit (the goalie duration screen,
+  1–10, bare number); confirming writes both Garmin Connect properties
+  (`Application.Properties.setValue`) and returns to Settings on the Fouls row. No turns the counter
+  off at once (same effect as in Garmin Connect, counts kept). BACK changes nothing. Turned on during
+  a recording (always the case from the pause menu), the counter works at once but the activity has
+  no foul field: FIT fields are created before `Session.start()` and are not added afterwards
+  (accepted by the orchestration). Monochrome Instinct watches keep Settings → goalie timer directly
+  (no extra press for goalie users); their foul counter is set in Garmin Connect, like the layout and
+  the goal limit. No setup question (it would add a press for everyone).
+- **Timer layout (#19):** the pips stay between each score and the ball icon (or dash): with the
+  timer layout's smaller score fonts, the 62 / 80 offsets leave more room there than in the score
+  layout (measured on #19's renders: about 35 px on fenix 7 Pro with a two-digit score, 38 on
+  fenix 7S, 50 on Venu Sq 2, 70 on Forerunner 965). The digit band comes from
+  `getDigitHeight(scoreFont)`. Always-on timer layout: pips outside each score, sized on its score font.
+- **Period laps (#22):** a lap per period and per break; the lap foul fields hold the fouls counted
+  during each of them (a foul during the break shows with the first period but is recorded in the
+  break's lap).
 - **FIT:** four uint8 developer fields, created only when the counter is on as the session is
   created: activity totals (session) and fouls counted during each lap (lap). Turned off, the
   activity has no foul field and Garmin Connect is unchanged.

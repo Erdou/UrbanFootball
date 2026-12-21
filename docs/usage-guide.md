@@ -95,7 +95,7 @@ Give each team a color to see at a glance which team plays on which side: on the
 4. Back on the **Colors** screen, the right side is selected, so setting both teams reads left then right. Press **BACK** (or swipe right) to return to the **Settings** menu, and **BACK** again for the pause menu.
 
 - **BACK** in the list of colors keeps the team's color as it was.
-- The **Settings** menu has four rows: **Colors**, **Goalie timer**, **Layout** and **Goal limit**. When they do not all fit (smaller round screens), it shows three at a time and scrolls as you move, with a small arrow under the last row while more rows follow, as in the pause menu; tapping the arrow scrolls without opening anything.
+- The **Settings** menu has five rows: **Colors**, **Goalie timer**, **Layout**, **Goal limit** and **Fouls**. When they do not all fit (smaller round screens), it shows three at a time and scrolls as you move, with a small arrow under the last row while more rows follow, as in the pause menu; tapping the arrow scrolls without opening anything.
 - The new colors show on the match screen as soon as you resume, in the light or dark theme.
 - **Left** and **Right** are the sides of the match screen: the color belongs to the team playing on that side.
 - On watches without UP/DOWN buttons (Venu, vívoactive, Approach S70/S72…), tap the side, then tap the color, or swipe to it and press the top button.
@@ -142,6 +142,7 @@ With the [match timer](#match-timer) on, its countdown starts at this kick-off, 
 | Change goalie timer settings | Pause menu → **Settings** → **Goalie timer** (the new duration applies from kick-off) |
 | Team colors | Pause menu → **Settings** → **Colors** (they show from kick-off) |
 | Large score or large timer | Pause menu → **Settings** → **Layout** (applies as soon as you resume) |
+| Foul counter | Pause menu → **Settings** → **Fouls** (fouls are counted from kick-off) |
 | Matches (pause menu) | Shows match 1 at 0 – 0; a new match can only be started after kick-off |
 
 Only a short BACK press made on the **Warm-up** screen itself kicks off. Holding BACK does not, and neither does coming back to the warm-up with BACK from the pause menu or its settings.
@@ -240,7 +241,7 @@ Optional referee tool to time sin-bin style exclusions. Enable **Temporary exclu
 
 ## Foul Counter
 
-Optional referee tool to count each team's accumulated fouls, as on a futsal scoreboard. Enable **Foul counter** in Urban Football's app settings in Connect IQ and set **Foul limit per period** (1–10, default 5, the futsal value). It is **off by default**; while off, the app behaves and looks exactly as before.
+Optional referee tool to count each team's accumulated fouls, as on a futsal scoreboard. Turn it on from the watch's pause menu (**Settings** → **Fouls**, see [below](#turning-the-counter-on-from-the-watch)), or enable **Foul counter** in Urban Football's app settings in Connect IQ and set **Foul limit per period** (1–10, default 5, the futsal value). Both places share the same settings. It is **off by default**; while off, the app behaves and looks exactly as before.
 
 | Action | How |
 |---|---|
@@ -251,6 +252,18 @@ Optional referee tool to count each team's accumulated fouls, as on a futsal sco
 | Close the picker | **BACK**, or wait 5 seconds |
 
 Count the foul for the team that **committed** it.
+
+### Turning the Counter On from the Watch
+
+1. Pause the activity (**START**), select **Settings** (the last row of the pause menu) and press **START**.
+2. Select **Fouls**, the last row (one **UP** press from **Colors**): it shows the current limit (`Limit: 5`), or **No**. Press **START**, or tap it.
+3. Answer **Yes** or **No**. After **Yes**, set the limit with **UP**/**DOWN** (or tap **+** / **−**), 1 to 10, and press **START**, or tap the value or the check mark.
+
+- The counter works as soon as you resume, and the choice is saved at once to the same settings as Garmin Connect, so it is kept for the next sessions.
+- **No** turns the counter off; the counts are kept and show again if you turn it back on during the activity.
+- **BACK** goes back one screen and changes nothing; the **Settings** menu comes back on **Fouls**.
+- Turned on from the pause menu, during an activity, the counter works on the watch at once, but that activity records no foul field in Garmin Connect (see [In Garmin Connect](#in-garmin-connect)): fouls are recorded from the next activity on.
+- Monochrome Instinct watches (Instinct E, Instinct 3 Solar) have no **Settings** menu (their **Settings** row opens the goalie timer directly): turn the counter on in Garmin Connect there.
 
 ### The Referee Picker
 
@@ -425,7 +438,7 @@ A common rule when teams rotate: the match stops as soon as one team has scored 
 ### Setting the Goal Limit on the Watch
 
 1. Pause the activity (**START**), select **Settings** (the last row of the pause menu) and press **START**.
-2. Select **Goal limit**, the last row (three **DOWN** presses, or one **UP** press from **Colors**): it shows the current limit, or **No**. Press **START**, or tap it.
+2. Select **Goal limit**, the fourth row (three **DOWN** presses, or two **UP** presses from **Colors**): it shows the current limit, or **No**. Press **START**, or tap it.
 3. Set the number of goals with **UP**/**DOWN** (or tap **+** / **−**): **No**, then 1 to 20. Press **START**, or tap the value or the check mark, to confirm.
 
 - **BACK** leaves the limit unchanged; in both cases the **Settings** menu comes back on **Goal limit**.
@@ -533,7 +546,7 @@ All five physical buttons on the watch:
 | **START** in the referee picker | Next action (foul, exclusion, foul taken back), or close it when there is only one | — |
 | **UP/DOWN** in goal timeline | Scroll one page | — |
 | **BACK/START** in goal timeline | Back to pause menu | — |
-| **UP/DOWN** in Settings | Move between Colors, Goalie timer, Layout and Goal limit | — |
+| **UP/DOWN** in Settings | Move between Colors, Goalie timer, Layout, Goal limit and Fouls | — |
 | **START** in Settings | Open the selected entry | — |
 | **BACK** in Settings | Back to the pause menu | — |
 | **UP/DOWN** in Colors | Choose the left or right side | — |

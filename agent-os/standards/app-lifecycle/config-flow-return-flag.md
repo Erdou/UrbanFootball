@@ -33,6 +33,12 @@ Pause menu settings (match or warm-up), openGoalieSettingsFromPause():
   (confirm applies configureGoalieTimer(..., reset) like the in-activity flow, then returns;
    back changes nothing and goes up one screen; with the match timer in its break or after full
    time, the reset leaves the goalie timer frozen at the new duration until the next period)
+
+Pause menu foul counter (color watches), openFoulModeView():
+  Pause Menu → Settings → Foul Mode → [Foul Limit] → Settings (Fouls row)
+  (no flag: the foul screens have their own delegates, which call setFoulCounterFromWatch() on
+   confirm and returnToSettingsFromFouls() on back; back from Foul Limit reopens Foul Mode on Yes;
+   nothing is stored before the confirm)
 ```
 
 ## Implementation
