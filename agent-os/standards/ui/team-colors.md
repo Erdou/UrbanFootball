@@ -12,6 +12,9 @@ like every other match screen color; renderers never hard-code them.
 
 ## Colors
 
+- Colors belong to team ids (`getTeamColor(team)`, `getTeamOnSide(isLeft)`): 0 and 1 use the
+  `leftTeamColor` / `rightTeamColor` settings; with winner stays, teams 2–5 (C–F) use the hidden
+  properties `teamCColor` … `teamFColor`, set on the watch only (see winner-stays).
 - `TEAM_COLOR_*` values are stored by the `leftTeamColor` / `rightTeamColor` settings: append new
   colors at the end, never renumber, and keep `TEAM_COLOR_COUNT`, `TEAM_COLOR_FILLS`,
   `settings.xml` and the `settingTeamColor*` strings (all locales) in step.

@@ -65,7 +65,7 @@ Give each team a color to see at a glance which team plays on which side: on the
 
 - **BACK** in the list of colors keeps the team's color as it was.
 - The new colors show on the match screen as soon as you resume, in the light or dark theme.
-- **Left** and **Right** are the sides of the match screen: the color belongs to the team playing on that side.
+- **Left** and **Right** are the sides of the match screen: the color belongs to the team playing on that side. With [winner stays](#winner-stays), each side also shows its team's letter, and the color goes with that team.
 - On watches without UP/DOWN buttons (Venu, vívoactive, Approach S70/S72…), tap the side, then tap the color, or swipe to it and press the top button.
 - During the optional [warm-up](#warm-up-phase-optional), **START** opens the same pause menu: colors chosen there show on the match screen from kick-off.
 - On AMOLED watches, if the screen dims into its always-on mode while the **Settings**, **Colors** or color list screen is open, the screen turns dim gray with thin color rings, like the reduced match screen.
@@ -444,6 +444,9 @@ All five physical buttons on the watch:
 | **BACK** in Colors / list of colors | Back to Settings / to Colors (no change) | — |
 | **UP/DOWN** in Goal limit | One goal more / less (No below 1) | — |
 | **START** / **BACK** in Goal limit | Confirm / leave unchanged, back to Settings | — |
+| **UP/DOWN** in Winner stays | One team more / less (No below 3) | — |
+| **START** / **BACK** in Winner stays | Confirm / leave unchanged, back to Settings | — |
+| **UP** on **New match?** (winner stays) | The other team goes off (Next line changes) | — |
 
 ---
 
@@ -456,7 +459,7 @@ After pausing, the pause menu offers:
 - **Discard** — Throw away the session. A confirmation screen appears; press START to confirm.
 - **Goals** — Review the [goal timeline](#goal-timeline), then return to the pause menu.
 - **Matches** — See the scores of the matches played in this activity, and start a new match (see [Several Matches in One Activity](#several-matches-in-one-activity)).
-- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches), change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)) and set the goal limit (see [Setting the Goal Limit on the Watch](#setting-the-goal-limit-on-the-watch); not on monochrome Instinct watches).
+- **Settings** — Choose each team's color (see [Choosing Colors on the Watch](#choosing-colors-on-the-watch); not on monochrome Instinct watches), change the goalie timer (see [Changing the Goalie Timer from the Pause Menu](#changing-the-goalie-timer-from-the-pause-menu)) set the goal limit (see [Setting the Goal Limit on the Watch](#setting-the-goal-limit-on-the-watch); not on monochrome Instinct watches) and turn on [winner stays](#winner-stays) (not on monochrome Instinct watches).
 
 In both confirmation screens, press **DOWN** or **BACK** to go back to the pause menu instead.
 
@@ -495,7 +498,7 @@ If you played several matches (see below), each match is a lap of the activity, 
 
 ## Several Matches in One Activity
 
-Play several matches in a row without stopping the recording: each match keeps its own score and its own lap in Garmin Connect.
+Play several matches in a row without stopping the recording: each match keeps its own score and its own lap in Garmin Connect. With three teams or more taking turns, see [Winner Stays](#winner-stays).
 
 ### Starting a New Match
 
@@ -527,6 +530,59 @@ The list shows the latest 99 finished matches; every match, however many, keeps 
 If you save right after starting a new match, the last lap is that new match, at 0 – 0.
 
 If you never start a new match, the activity has a single lap (or one per half, break and after-match time with half-time), with the match score in the summary as before (and in its last lap).
+
+## Winner Stays
+
+For sessions with three teams or more sharing one pitch: the winner of each match stays on, the loser goes off to the back of the queue and the next team comes on. The watch keeps track of the teams, the order they come on in and their wins. It is **off by default**; while off, every screen looks exactly as before.
+
+It is available on color watches only: monochrome Instinct watches (Instinct E, Instinct 3 Solar) leave it out and ignore the setting.
+
+### Turning It On
+
+- On the watch: pause menu → **Settings** → **Winner stays**, the last row of the menu. Choose **No**, or the number of teams: **3** to **6**. **START** (or a tap) confirms; **BACK** leaves it unchanged.
+- Or with **Winner stays (number of teams)** in Urban Football's app settings in Connect IQ (**Off**, 3, 4, 5, 6).
+
+Both places share the same setting, and it is remembered between sessions, so the next session starts with the same number of teams: set it back to **No** for a session with two teams.
+
+The mode applies at once, even in the middle of an activity: the match being played becomes the first match of the rotation, team **A** on the left against team **B** on the right; the other teams (**C**, **D**…) wait in that order, and every team starts with no win.
+
+### Teams and Sides
+
+- Teams are named by letters, **A** to **F**. On the match screen, each team's letter sits beside the outer edge of its score (on its color, with [team colors](#team-colors)). With a two-digit score on a small screen there is no room left for it: the letter is then left out.
+- [Team colors](#team-colors) belong to the teams, not to the sides: the **Colors** screen names the team playing on each side (**Left · C**), and a color chosen there is the color of that team, kept when it moves side or goes off. Colors of **A** and **B** are the **Left team color** and **Right team color** settings; colors of **C** to **F** are chosen on the watch, while the team plays, and remembered too.
+- The winner keeps its side of the screen; the team that comes on takes the side of the team that goes off, as on the pitch.
+
+### Starting the Next Match
+
+The rotation happens when you start a new match (see [Starting a New Match](#starting-a-new-match)), whatever ended the match: full time, the [goal limit](#goal-limit), or simply your decision to start the next one. The score on the watch at that moment decides.
+
+- Once the match is over (**Full time** on the clock or at the goal limit), **START** opens the pause menu on **Matches**: press **START** to open the list, **START** again for the **New match?** confirmation, and **START** to confirm. During play, the pause menu still opens on **Resume**.
+- **New match?** shows, under the summary of the match it closes, the next match: **Next: A - C** (left team first).
+- The loser goes off. After a draw, the team that has been on the pitch the longest (the one that stayed from the match before) goes off; at the first match, **A** goes off.
+- To make the other team go off (penalties, another house rule), press **UP** on **New match?**, or tap the **Next** line: it changes to the other pairing. Press it again to come back.
+- Starting a new match cannot be undone: its confirmation is there for that.
+
+### Wins and Queue
+
+**Matches** in the pause menu starts with the teams, under a **Wins** header: first the two teams on the pitch (marked ▶, left team first), then the waiting teams, numbered in the order they will come on, each with its number of wins. The matches follow, each with its two letters around the score (**3  A 2 - 1 B**). Scroll with **UP**/**DOWN** (or a swipe).
+
+- A match is won by the score. A draw gives no win, even to the team that stays on.
+- A win counts when the next match starts: the match being played is not counted yet.
+- Matches played before the mode was turned on have no letters.
+
+### Changing the Number of Teams
+
+- **More teams**: the new letters join the back of the queue, with no win.
+- **Fewer teams**: the highest letters leave the queue. A team that is playing finishes its match, then goes off and does not come back, whatever the result; its letter disappears from the list.
+- **No**: the rotation stops and **New match** works as without the mode. Turning it on again starts a new rotation, **A** against **B**, with no wins.
+
+### What Garmin Connect Shows
+
+When the mode is on as the recording starts (the first **START**), each lap also records its teams: **Left team** and **Right team**, as numbers (**1** = A, **2** = B, … **6** = F), next to the lap's **Left team score** and **Right team score**. Turned on later, the activity keeps the score fields only. The activity summary still adds up the goals of each side of the screen, whatever team played there.
+
+### Goalie Timer Reset on Conceded Goal
+
+[Reset goalie timer when my team concedes](#reset-on-conceded-goal) stays tied to a side of the screen (**My team: left score** / **right score**). When your team changes side from one match to the next, change that setting, or reset the goalie timer by hand.
 
 ---
 
