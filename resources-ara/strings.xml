@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">مدة الإيقاف (د)</string>
     <string id="exclusionPickerLabel">إيقاف</string>
     <string id="exclusionScoreAdjustHint">إيقاف: START</string>
+    <string id="settingEnableFoulsTitle">عداد الأخطاء</string>
+    <string id="settingFoulLimitTitle">حد الأخطاء لكل فترة</string>
+    <string id="foulsSettingsLabel">الأخطاء</string>
+    <string id="foulLimitSettingsValue">الحد: $1$</string>
+    <string id="foulAddPickerLabel">خطأ +1</string>
+    <string id="foulRemovePickerLabel">خطأ -1</string>
+    <string id="foulScoreAdjustHint">خطأ: START</string>
+    <string id="fitFoulsLeftLabel">أخطاء الفريق الأيسر</string>
+    <string id="fitFoulsRightLabel">أخطاء الفريق الأيمن</string>
     <string id="matchListTitle">المباريات</string>
     <string id="newMatchConfirmTitle">مباراة جديدة؟</string>
     <string id="matchSummaryMatchFormat">المباراة %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">مظهر شاشة المباراة</string>
     <string id="settingMatchThemeLight">فاتح</string>
     <string id="settingMatchThemeDark">داكن</string>
+    <string id="settingMatchLayoutTitle">تخطيط شاشة المباراة</string>
+    <string id="settingMatchLayoutScore">نتيجة كبيرة</string>
+    <string id="settingMatchLayoutTimer">مؤقت كبير</string>
+    <string id="matchLayoutTitle">التخطيط</string>
     <string id="settingGoalieResetOnConcedeTitle">إعادة ضبط مؤقت الحارس عندما يستقبل فريقي هدفًا</string>
     <string id="settingGoalieResetOnConcedeOff">إيقاف</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">فريقي: النتيجة اليسرى</string>

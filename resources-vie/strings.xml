@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Thời gian truất quyền (phút)</string>
     <string id="exclusionPickerLabel">Truất quyền</string>
     <string id="exclusionScoreAdjustHint">Truất quyền: START</string>
+    <string id="settingEnableFoulsTitle">Bộ đếm lỗi</string>
+    <string id="settingFoulLimitTitle">Giới hạn lỗi mỗi hiệp</string>
+    <string id="foulsSettingsLabel">Lỗi</string>
+    <string id="foulLimitSettingsValue">Giới hạn: $1$</string>
+    <string id="foulAddPickerLabel">Lỗi +1</string>
+    <string id="foulRemovePickerLabel">Lỗi -1</string>
+    <string id="foulScoreAdjustHint">Lỗi: START</string>
+    <string id="fitFoulsLeftLabel">Lỗi của đội bên trái</string>
+    <string id="fitFoulsRightLabel">Lỗi của đội bên phải</string>
     <string id="matchListTitle">Các trận đấu</string>
     <string id="newMatchConfirmTitle">Trận đấu mới?</string>
     <string id="matchSummaryMatchFormat">Trận %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Giao diện màn hình trận đấu</string>
     <string id="settingMatchThemeLight">Sáng</string>
     <string id="settingMatchThemeDark">Tối</string>
+    <string id="settingMatchLayoutTitle">Bố cục màn hình trận đấu</string>
+    <string id="settingMatchLayoutScore">Tỷ số lớn</string>
+    <string id="settingMatchLayoutTimer">Thời gian lớn</string>
+    <string id="matchLayoutTitle">Bố cục</string>
     <string id="settingGoalieResetOnConcedeTitle">Đặt lại hẹn giờ thủ môn khi đội tôi bị thủng lưới</string>
     <string id="settingGoalieResetOnConcedeOff">Tắt</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Đội tôi: tỉ số bên trái</string>

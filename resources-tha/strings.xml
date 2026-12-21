@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">ระยะเวลาพักการเล่น (นาที)</string>
     <string id="exclusionPickerLabel">พักการเล่น</string>
     <string id="exclusionScoreAdjustHint">พักการเล่น: START</string>
+    <string id="settingEnableFoulsTitle">ตัวนับฟาวล์</string>
+    <string id="settingFoulLimitTitle">ขีดจำกัดฟาวล์ต่อช่วง</string>
+    <string id="foulsSettingsLabel">ฟาวล์</string>
+    <string id="foulLimitSettingsValue">ขีดจำกัด: $1$</string>
+    <string id="foulAddPickerLabel">ฟาวล์ +1</string>
+    <string id="foulRemovePickerLabel">ฟาวล์ -1</string>
+    <string id="foulScoreAdjustHint">ฟาวล์: START</string>
+    <string id="fitFoulsLeftLabel">ฟาวล์ทีมซ้าย</string>
+    <string id="fitFoulsRightLabel">ฟาวล์ทีมขวา</string>
     <string id="matchListTitle">รายการแมตช์</string>
     <string id="newMatchConfirmTitle">แมตช์ใหม่?</string>
     <string id="matchSummaryMatchFormat">แมตช์ที่ %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">ธีมหน้าจอการแข่งขัน</string>
     <string id="settingMatchThemeLight">สว่าง</string>
     <string id="settingMatchThemeDark">มืด</string>
+    <string id="settingMatchLayoutTitle">เค้าโครงหน้าจอการแข่งขัน</string>
+    <string id="settingMatchLayoutScore">คะแนนขนาดใหญ่</string>
+    <string id="settingMatchLayoutTimer">เวลาขนาดใหญ่</string>
+    <string id="matchLayoutTitle">เค้าโครง</string>
     <string id="settingGoalieResetOnConcedeTitle">รีเซ็ตตัวจับเวลาผู้รักษาประตูเมื่อทีมของฉันเสียประตู</string>
     <string id="settingGoalieResetOnConcedeOff">ปิด</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">ทีมของฉัน: คะแนนฝั่งซ้าย</string>

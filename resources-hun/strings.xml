@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Kiállítás hossza (perc)</string>
     <string id="exclusionPickerLabel">Kiállítás</string>
     <string id="exclusionScoreAdjustHint">Kiállítás: START</string>
+    <string id="settingEnableFoulsTitle">Szabálytalanság-számláló</string>
+    <string id="settingFoulLimitTitle">Szabálytalanság-határ játékrészenként</string>
+    <string id="foulsSettingsLabel">Szabálytalanságok</string>
+    <string id="foulLimitSettingsValue">Határ: $1$</string>
+    <string id="foulAddPickerLabel">Szabálytalanság +1</string>
+    <string id="foulRemovePickerLabel">Szabálytalanság -1</string>
+    <string id="foulScoreAdjustHint">Szabálytalanság: START</string>
+    <string id="fitFoulsLeftLabel">Bal csapat szabálytalanságai</string>
+    <string id="fitFoulsRightLabel">Jobb csapat szabálytalanságai</string>
     <string id="matchListTitle">Meccsek</string>
     <string id="newMatchConfirmTitle">Új meccs?</string>
     <string id="matchSummaryMatchFormat">%1$s. meccs</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Mérkőzésképernyő témája</string>
     <string id="settingMatchThemeLight">Világos</string>
     <string id="settingMatchThemeDark">Sötét</string>
+    <string id="settingMatchLayoutTitle">Mérkőzésképernyő elrendezése</string>
+    <string id="settingMatchLayoutScore">Nagy eredmény</string>
+    <string id="settingMatchLayoutTimer">Nagy idő</string>
+    <string id="matchLayoutTitle">Elrendezés</string>
     <string id="settingGoalieResetOnConcedeTitle">Kapus időzítő nullázása, ha a csapatom gólt kap</string>
     <string id="settingGoalieResetOnConcedeOff">Ki</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Csapatom: bal oldali eredmény</string>

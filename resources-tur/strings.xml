@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">İhraç süresi (dk)</string>
     <string id="exclusionPickerLabel">İhraç</string>
     <string id="exclusionScoreAdjustHint">İhraç: START</string>
+    <string id="settingEnableFoulsTitle">Faul sayacı</string>
+    <string id="settingFoulLimitTitle">Devre başına faul sınırı</string>
+    <string id="foulsSettingsLabel">Fauller</string>
+    <string id="foulLimitSettingsValue">Sınır: $1$</string>
+    <string id="foulAddPickerLabel">Faul +1</string>
+    <string id="foulRemovePickerLabel">Faul -1</string>
+    <string id="foulScoreAdjustHint">Faul: START</string>
+    <string id="fitFoulsLeftLabel">Sol takımın faulleri</string>
+    <string id="fitFoulsRightLabel">Sağ takımın faulleri</string>
     <string id="matchListTitle">Maçlar</string>
     <string id="newMatchConfirmTitle">Yeni maç?</string>
     <string id="matchSummaryMatchFormat">%1$s. maç</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Maç ekranı teması</string>
     <string id="settingMatchThemeLight">Açık</string>
     <string id="settingMatchThemeDark">Koyu</string>
+    <string id="settingMatchLayoutTitle">Maç ekranı düzeni</string>
+    <string id="settingMatchLayoutScore">Büyük skor</string>
+    <string id="settingMatchLayoutTimer">Büyük süre</string>
+    <string id="matchLayoutTitle">Düzen</string>
     <string id="settingGoalieResetOnConcedeTitle">Takımım gol yediğinde kaleci zamanlayıcısını sıfırla</string>
     <string id="settingGoalieResetOnConcedeOff">Kapalı</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Takımım: soldaki skor</string>

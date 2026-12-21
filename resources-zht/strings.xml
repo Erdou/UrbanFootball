@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">罰下時長（分鐘）</string>
     <string id="exclusionPickerLabel">罰下</string>
     <string id="exclusionScoreAdjustHint">罰下: START</string>
+    <string id="settingEnableFoulsTitle">犯規計數</string>
+    <string id="settingFoulLimitTitle">每時段犯規上限</string>
+    <string id="foulsSettingsLabel">犯規</string>
+    <string id="foulLimitSettingsValue">上限：$1$</string>
+    <string id="foulAddPickerLabel">犯規 +1</string>
+    <string id="foulRemovePickerLabel">犯規 -1</string>
+    <string id="foulScoreAdjustHint">犯規: START</string>
+    <string id="fitFoulsLeftLabel">左側球隊犯規</string>
+    <string id="fitFoulsRightLabel">右側球隊犯規</string>
     <string id="matchListTitle">比賽列表</string>
     <string id="newMatchConfirmTitle">新比賽？</string>
     <string id="matchSummaryMatchFormat">第%1$s場</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">比賽畫面主題</string>
     <string id="settingMatchThemeLight">淺色</string>
     <string id="settingMatchThemeDark">深色</string>
+    <string id="settingMatchLayoutTitle">比賽畫面版面</string>
+    <string id="settingMatchLayoutScore">大比分</string>
+    <string id="settingMatchLayoutTimer">大計時</string>
+    <string id="matchLayoutTitle">版面</string>
     <string id="settingGoalieResetOnConcedeTitle">我方失球時重設守門員計時器</string>
     <string id="settingGoalieResetOnConcedeOff">關閉</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">我方: 左側比分</string>

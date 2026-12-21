@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Διάρκεια αποβολής (λ)</string>
     <string id="exclusionPickerLabel">Αποβολή</string>
     <string id="exclusionScoreAdjustHint">Αποβολή: START</string>
+    <string id="settingEnableFoulsTitle">Μετρητής φάουλ</string>
+    <string id="settingFoulLimitTitle">Όριο φάουλ ανά περίοδο</string>
+    <string id="foulsSettingsLabel">Φάουλ</string>
+    <string id="foulLimitSettingsValue">Όριο: $1$</string>
+    <string id="foulAddPickerLabel">Φάουλ +1</string>
+    <string id="foulRemovePickerLabel">Φάουλ -1</string>
+    <string id="foulScoreAdjustHint">Φάουλ: START</string>
+    <string id="fitFoulsLeftLabel">Φάουλ αριστερής ομάδας</string>
+    <string id="fitFoulsRightLabel">Φάουλ δεξιάς ομάδας</string>
     <string id="matchListTitle">Αγώνες</string>
     <string id="newMatchConfirmTitle">Νέος αγώνας;</string>
     <string id="matchSummaryMatchFormat">Αγώνας %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Θέμα οθόνης αγώνα</string>
     <string id="settingMatchThemeLight">Φωτεινό</string>
     <string id="settingMatchThemeDark">Σκούρο</string>
+    <string id="settingMatchLayoutTitle">Διάταξη οθόνης αγώνα</string>
+    <string id="settingMatchLayoutScore">Μεγάλο σκορ</string>
+    <string id="settingMatchLayoutTimer">Μεγάλος χρόνος</string>
+    <string id="matchLayoutTitle">Διάταξη</string>
     <string id="settingGoalieResetOnConcedeTitle">Μηδενισμός χρονομέτρου τερματοφύλακα όταν η ομάδα μου δέχεται γκολ</string>
     <string id="settingGoalieResetOnConcedeOff">Ανενεργό</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Η ομάδα μου: σκορ αριστερά</string>

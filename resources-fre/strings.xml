@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Durée d’exclusion (min)</string>
     <string id="exclusionPickerLabel">Exclusion</string>
     <string id="exclusionScoreAdjustHint">Exclusion : START</string>
+    <string id="settingEnableFoulsTitle">Compteur de fautes</string>
+    <string id="settingFoulLimitTitle">Seuil de fautes par période</string>
+    <string id="foulsSettingsLabel">Fautes</string>
+    <string id="foulLimitSettingsValue">Seuil : $1$</string>
+    <string id="foulAddPickerLabel">Faute +1</string>
+    <string id="foulRemovePickerLabel">Faute -1</string>
+    <string id="foulScoreAdjustHint">Faute : START</string>
+    <string id="fitFoulsLeftLabel">Fautes de l’équipe de gauche</string>
+    <string id="fitFoulsRightLabel">Fautes de l’équipe de droite</string>
     <string id="matchListTitle">Matchs</string>
     <string id="newMatchConfirmTitle">Nouveau match ?</string>
     <string id="matchSummaryMatchFormat">Match %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Thème de l’écran de match</string>
     <string id="settingMatchThemeLight">Clair</string>
     <string id="settingMatchThemeDark">Sombre</string>
+    <string id="settingMatchLayoutTitle">Disposition de l’écran de match</string>
+    <string id="settingMatchLayoutScore">Score en grand</string>
+    <string id="settingMatchLayoutTimer">Chrono en grand</string>
+    <string id="matchLayoutTitle">Disposition</string>
     <string id="settingGoalieResetOnConcedeTitle">Relancer le chrono gardien quand mon équipe encaisse un but</string>
     <string id="settingGoalieResetOnConcedeOff">Désactivé</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mon équipe : score de gauche</string>

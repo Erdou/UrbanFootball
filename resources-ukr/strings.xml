@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Тривалість вилучення (хв)</string>
     <string id="exclusionPickerLabel">Вилучення</string>
     <string id="exclusionScoreAdjustHint">Вилучення: START</string>
+    <string id="settingEnableFoulsTitle">Лічильник фолів</string>
+    <string id="settingFoulLimitTitle">Ліміт фолів за період</string>
+    <string id="foulsSettingsLabel">Фоли</string>
+    <string id="foulLimitSettingsValue">Ліміт: $1$</string>
+    <string id="foulAddPickerLabel">Фол +1</string>
+    <string id="foulRemovePickerLabel">Фол -1</string>
+    <string id="foulScoreAdjustHint">Фол: START</string>
+    <string id="fitFoulsLeftLabel">Фоли лівої команди</string>
+    <string id="fitFoulsRightLabel">Фоли правої команди</string>
     <string id="matchListTitle">Матчі</string>
     <string id="newMatchConfirmTitle">Новий матч?</string>
     <string id="matchSummaryMatchFormat">Матч %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Тема екрана матчу</string>
     <string id="settingMatchThemeLight">Світла</string>
     <string id="settingMatchThemeDark">Темна</string>
+    <string id="settingMatchLayoutTitle">Макет екрана матчу</string>
+    <string id="settingMatchLayoutScore">Великий рахунок</string>
+    <string id="settingMatchLayoutTimer">Великий час</string>
+    <string id="matchLayoutTitle">Макет</string>
     <string id="settingGoalieResetOnConcedeTitle">Скидати таймер воротаря, коли моя команда пропускає гол</string>
     <string id="settingGoalieResetOnConcedeOff">Вимкнено</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Моя команда: рахунок ліворуч</string>

@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Dauer der Zeitstrafe (min)</string>
     <string id="exclusionPickerLabel">Zeitstrafe</string>
     <string id="exclusionScoreAdjustHint">Zeitstrafe: START</string>
+    <string id="settingEnableFoulsTitle">Foulzähler</string>
+    <string id="settingFoulLimitTitle">Foul-Limit pro Abschnitt</string>
+    <string id="foulsSettingsLabel">Fouls</string>
+    <string id="foulLimitSettingsValue">Limit: $1$</string>
+    <string id="foulAddPickerLabel">Foul +1</string>
+    <string id="foulRemovePickerLabel">Foul -1</string>
+    <string id="foulScoreAdjustHint">Foul: START</string>
+    <string id="fitFoulsLeftLabel">Fouls linkes Team</string>
+    <string id="fitFoulsRightLabel">Fouls rechtes Team</string>
     <string id="matchListTitle">Spiele</string>
     <string id="newMatchConfirmTitle">Neues Spiel?</string>
     <string id="matchSummaryMatchFormat">Spiel %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Design des Spielbildschirms</string>
     <string id="settingMatchThemeLight">Hell</string>
     <string id="settingMatchThemeDark">Dunkel</string>
+    <string id="settingMatchLayoutTitle">Layout des Spielbildschirms</string>
+    <string id="settingMatchLayoutScore">Großer Spielstand</string>
+    <string id="settingMatchLayoutTimer">Große Spielzeit</string>
+    <string id="matchLayoutTitle">Layout</string>
     <string id="settingGoalieResetOnConcedeTitle">Torwart-Timer zurücksetzen, wenn mein Team ein Tor kassiert</string>
     <string id="settingGoalieResetOnConcedeOff">Aus</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mein Team: Tore links</string>

@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Durata eliminării (min)</string>
     <string id="exclusionPickerLabel">Eliminare</string>
     <string id="exclusionScoreAdjustHint">Eliminare: START</string>
+    <string id="settingEnableFoulsTitle">Contor de faulturi</string>
+    <string id="settingFoulLimitTitle">Limită de faulturi pe repriză</string>
+    <string id="foulsSettingsLabel">Faulturi</string>
+    <string id="foulLimitSettingsValue">Limită: $1$</string>
+    <string id="foulAddPickerLabel">Fault +1</string>
+    <string id="foulRemovePickerLabel">Fault -1</string>
+    <string id="foulScoreAdjustHint">Fault: START</string>
+    <string id="fitFoulsLeftLabel">Faulturile echipei din stânga</string>
+    <string id="fitFoulsRightLabel">Faulturile echipei din dreapta</string>
     <string id="matchListTitle">Meciuri</string>
     <string id="newMatchConfirmTitle">Meci nou?</string>
     <string id="matchSummaryMatchFormat">Meciul %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Tema ecranului de meci</string>
     <string id="settingMatchThemeLight">Luminoasă</string>
     <string id="settingMatchThemeDark">Întunecată</string>
+    <string id="settingMatchLayoutTitle">Aspectul ecranului de meci</string>
+    <string id="settingMatchLayoutScore">Scor mare</string>
+    <string id="settingMatchLayoutTimer">Timp mare</string>
+    <string id="matchLayoutTitle">Aspect</string>
     <string id="settingGoalieResetOnConcedeTitle">Resetează cronometrul portarului când echipa mea primește gol</string>
     <string id="settingGoalieResetOnConcedeOff">Dezactivat</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Echipa mea: scorul din stânga</string>

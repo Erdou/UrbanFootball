@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Duur tijdstraf (min)</string>
     <string id="exclusionPickerLabel">Tijdstraf</string>
     <string id="exclusionScoreAdjustHint">Tijdstraf: START</string>
+    <string id="settingEnableFoulsTitle">Foutenteller</string>
+    <string id="settingFoulLimitTitle">Foutenlimiet per periode</string>
+    <string id="foulsSettingsLabel">Fouten</string>
+    <string id="foulLimitSettingsValue">Limiet: $1$</string>
+    <string id="foulAddPickerLabel">Fout +1</string>
+    <string id="foulRemovePickerLabel">Fout -1</string>
+    <string id="foulScoreAdjustHint">Fout: START</string>
+    <string id="fitFoulsLeftLabel">Fouten linkerteam</string>
+    <string id="fitFoulsRightLabel">Fouten rechterteam</string>
     <string id="matchListTitle">Wedstrijden</string>
     <string id="newMatchConfirmTitle">Nieuwe wedstrijd?</string>
     <string id="matchSummaryMatchFormat">Wedstrijd %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Thema van wedstrijdscherm</string>
     <string id="settingMatchThemeLight">Licht</string>
     <string id="settingMatchThemeDark">Donker</string>
+    <string id="settingMatchLayoutTitle">Indeling van wedstrijdscherm</string>
+    <string id="settingMatchLayoutScore">Grote score</string>
+    <string id="settingMatchLayoutTimer">Grote tijd</string>
+    <string id="matchLayoutTitle">Indeling</string>
     <string id="settingGoalieResetOnConcedeTitle">Keepertimer resetten als mijn team een doelpunt tegenkrijgt</string>
     <string id="settingGoalieResetOnConcedeOff">Uit</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mijn team: linkerscore</string>

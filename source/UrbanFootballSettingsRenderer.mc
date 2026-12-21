@@ -3,9 +3,9 @@ using Toybox.Graphics;
 using Toybox.WatchUi;
 
 // Draws the screens behind the pause menu's Settings row: the Settings menu itself (team colors,
-// goalie timer and goal limit, with their current values), the two sides with their color ("Colors"), and the list
-// of colors to pick from for one side. Holds no state: the views own the selection and keep the rows
-// drawn last for taps.
+// goalie timer, match screen layout, goal limit and foul counter, with their current values), the two
+// sides with their color ("Colors"), and the list of colors to pick from for one side. Holds no state:
+// the views own the selection and keep the rows drawn last for taps.
 //
 // Like the other pause screens these are always dark. Swatches use the team fills of
 // UrbanFootballMatchPalette (dark theme edges, so Black and Blue get a light gray ring). In the AMOLED
@@ -28,8 +28,11 @@ class UrbanFootballSettingsRenderer {
     const SWATCH_EDGE = 3;
     const SIDE_ROW_GAP = 14;
     // Settings menu rows: the Colors screen's rows, closer together, then with smaller names, until
-    // every row fits inside the screen (same approach as the Layout row of PR #19).
+    // every row fits inside the screen; then fewer rows at a time, the list scrolling under them.
     const MENU_TIGHT_ROW_GAP = 6;
+    const MENU_MIN_VISIBLE_ROWS = 2;
+    // Space between the last row shown and the pause menu's "the list continues" arrow under it.
+    const MORE_ARROW_GAP = 4;
     const ICON_SIZE = 18;
     const VALUE_SWATCH_SIZE = 12;
     const VALUE_SWATCH_GAP = 4;
@@ -230,6 +233,42 @@ class UrbanFootballSettingsRenderer {
         dc.fillRectangle(x - (stroke / 2), y - (9 * u).toNumber(), stroke, (3 * u).toNumber());
     }
 
+    // Layout glyph (18 px reference): a watch face with a large block above a small one, for what
+    // the match screen shows large.
+    function drawLayoutIcon(dc, x, y, size) as Void {
+        var u = size / 18.0;
+        var stroke = (2 * u).toNumber();
+        if (stroke < 2) {
+            stroke = 2;
+        }
+        dc.setPenWidth(stroke);
+        dc.drawCircle(x, y, (9 * u).toNumber() - (stroke / 2));
+        dc.setPenWidth(1);
+        dc.fillRectangle(x - (4 * u).toNumber(), y - (4 * u).toNumber(), (8 * u).toNumber(), (5 * u).toNumber());
+        dc.fillRectangle(x - (3 * u).toNumber(), y + (3 * u).toNumber(), (6 * u).toNumber(), stroke);
+    }
+
+    // Height of the "the list continues" arrow under names in this font (the pause menu's arrow, sized
+    // from its row font).
+    function getMoreArrowHeight(nameFont) {
+        var arrowHeight = Graphics.getFontHeight(nameFont) / 4;
+        if (arrowHeight < 4) {
+            arrowHeight = 4;
+        }
+        return arrowHeight;
+    }
+
+    // The pause menu's "the list continues" arrow, pointing down, its top at `top`.
+    function drawMoreArrow(dc, centerX, top, nameFont, color) as Void {
+        var arrowHeight = getMoreArrowHeight(nameFont);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon([
+            [centerX - arrowHeight, top],
+            [centerX + arrowHeight, top],
+            [centerX, top + arrowHeight]
+        ]);
+    }
+
     // Ball glyph (18 px reference) for the goal limit: a ring with a filled pentagon in the middle.
     function drawBallIcon(dc, x, y, size) as Void {
         var u = size / 18.0;
@@ -249,15 +288,33 @@ class UrbanFootballSettingsRenderer {
         ]);
     }
 
+    // Whistle glyph (18 px reference) for the foul counter, seen from the side: round body with a hole in
+    // holeColor (the background), mouthpiece to the right.
+    function drawWhistleIcon(dc, x, y, size, holeColor) as Void {
+        var u = size / 18.0;
+        var bodyX = x - (3 * u).toNumber();
+        dc.fillCircle(bodyX, y, (6 * u).toNumber());
+        dc.fillRectangle(bodyX, y - (6 * u).toNumber(), (12 * u).toNumber(), (5 * u).toNumber());
+        var holeRadius = (2 * u).toNumber();
+        if (holeRadius < 1) {
+            holeRadius = 1;
+        }
+        dc.setColor(holeColor, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(bodyX, y, holeRadius);
+    }
+
     // Point (px, py) of an 18-unit icon grid centred on (x, y).
     function iconPoint(x, y, unit, px, py) {
         return [x + (px * unit).toNumber(), y + (py * unit).toNumber()];
     }
 
     // Settings menu: "Colors" (the two team colors as small swatches under it), "Goalie timer" (its
-    // duration, or No) and "Goal limit" (its number, or No). Rows are drawn like the Colors screen
-    // rows, label first; values[i] is the text under row i (unused for Colors).
-    // Returns [firstRowTop, rowSpacing, rowHeight] for taps.
+    // duration, or No), "Layout" (Large score or Large timer), "Goal limit" (its number, or No) and
+    // "Fouls" (the foul limit, or No).
+    // Rows are drawn like the Colors screen rows, label first; values[i] is the text under row i
+    // (unused for Colors). When not every row fits, the rows around the selection are shown, as in the
+    // pause menu, with its arrow under the last one while more rows follow.
+    // Returns [firstRowTop, rowSpacing, rowHeight, firstShownRow, shownRowCount, arrow (1 or 0)] for taps.
     function drawSettingsScreen(
         dc,
         width,
@@ -276,17 +333,19 @@ class UrbanFootballSettingsRenderer {
         var contentTop = drawTitle(dc, width, height, title, lowPower, shiftX, shiftY);
         var rowCount = labels.size();
         var menuLayout = getMenuLayout(dc, width, height, contentTop, rowCount);
-        var layout = [menuLayout[0], menuLayout[1], menuLayout[2]] as Array<Number>;
         var nameFont = menuLayout[3];
+        var shownCount = menuLayout[4];
+        var firstRow = getMenuScrollOffset(selectedIndex, shownCount, rowCount);
+        var rowHeight = menuLayout[2];
         var valueHeight = dc.getFontHeight(LABEL_FONT);
         var iconX = UrbanFootballLayout.scaleX(SWATCH_X, width, height) + shiftX;
         var iconSize = UrbanFootballLayout.scaleX(ICON_SIZE, width, height);
         var textX = UrbanFootballLayout.scaleX(TEXT_X, width, height) + shiftX;
 
-        for (var i = 0; i < rowCount; i += 1) {
-            var top = layout[0] + (i * layout[1]);
-            var rowHeight = layout[2];
-            var isSelected = (i == selectedIndex);
+        for (var i = 0; i < shownCount; i += 1) {
+            var row = firstRow + i;
+            var top = menuLayout[0] + (i * menuLayout[1]);
+            var isSelected = (row == selectedIndex);
             var maxWidth = getTextMaxWidth(width, height, top, top + rowHeight);
             var drawTop = top + shiftY;
             var color = isSelected ? getPrimaryColor(lowPower) : getSecondaryColor(lowPower);
@@ -295,42 +354,79 @@ class UrbanFootballSettingsRenderer {
                 drawMarker(dc, width, height, drawTop, rowHeight, lowPower, shiftX);
             }
             dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-            if (i == 0) {
-                drawJerseyIcon(dc, iconX, drawTop + (rowHeight / 2), iconSize);
-            } else if (i == 1) {
-                drawStopwatchIcon(dc, iconX, drawTop + (rowHeight / 2), iconSize);
+            var iconY = drawTop + (rowHeight / 2);
+            if (row == 0) {
+                drawJerseyIcon(dc, iconX, iconY, iconSize);
+            } else if (row == 1) {
+                drawStopwatchIcon(dc, iconX, iconY, iconSize);
+            } else if (row == 2) {
+                drawLayoutIcon(dc, iconX, iconY, iconSize);
+            } else if (row == 3) {
+                drawBallIcon(dc, iconX, iconY, iconSize);
             } else {
-                drawBallIcon(dc, iconX, drawTop + (rowHeight / 2), iconSize);
+                drawWhistleIcon(dc, iconX, iconY, iconSize, Graphics.COLOR_BLACK);
             }
 
             var labelSlotHeight = rowHeight - valueHeight;
-            drawRowText(dc, width, height, labels[i], nameFont, maxWidth, drawTop + (labelSlotHeight / 2), color, shiftX);
+            drawRowText(dc, width, height, labels[row], nameFont, maxWidth, drawTop + (labelSlotHeight / 2), color, shiftX);
             var valueCenterY = drawTop + labelSlotHeight + (valueHeight / 2);
-            if (i == 0) {
+            if (row == 0) {
                 var swatchSize = UrbanFootballLayout.scaleX(VALUE_SWATCH_SIZE, width, height);
                 var swatchStep = swatchSize + UrbanFootballLayout.scaleX(VALUE_SWATCH_GAP, width, height);
                 for (var side = 0; side < 2; side += 1) {
                     drawSwatch(dc, width, height, palette, sideColors[side], textX + (swatchSize / 2) + (side * swatchStep), valueCenterY, swatchSize, lowPower);
                 }
-            } else if (values[i] != null) {
-                drawRowText(dc, width, height, values[i], LABEL_FONT, maxWidth, valueCenterY, getSecondaryColor(lowPower), shiftX);
+            } else if (values[row] != null) {
+                // Values are in the smallest font already: a long one ("Großer Spielstand") is drawn
+                // even if it runs into the round edge, rather than left out.
+                drawRowTextWithFont(dc, width, height, values[row], LABEL_FONT, valueCenterY, getSecondaryColor(lowPower), shiftX);
             }
         }
-        return layout;
+
+        var arrow = 0;
+        if (firstRow + shownCount < rowCount) {
+            arrow = 1;
+            var lastBottom = menuLayout[0] + ((shownCount - 1) * menuLayout[1]) + rowHeight;
+            var arrowTop = lastBottom + UrbanFootballLayout.scaleY(MARKER_OVERHANG, height) + UrbanFootballLayout.scaleY(MORE_ARROW_GAP, height) + shiftY;
+            drawMoreArrow(dc, (width / 2) + shiftX, arrowTop, nameFont, getSecondaryColor(lowPower));
+        }
+        return [menuLayout[0], menuLayout[1], rowHeight, firstRow, shownCount, arrow] as Array<Number>;
     }
 
-    // [firstRowTop, rowSpacing, rowHeight, nameFont] of the Settings menu's rows, centred on the screen
-    // below the title: the Colors screen's row and gap, then a tighter gap, then smaller names, until
-    // the selection marker of every row lies inside the screen. Falls back to the smallest try.
+    // First row shown when shownCount of rowCount rows fit: as in the pause menu, the selected row is
+    // the last one shown, unless it is near the top.
+    function getMenuScrollOffset(selectedIndex, shownCount, rowCount) {
+        var offset = selectedIndex - (shownCount - 1);
+        if (offset < 0) {
+            return 0;
+        }
+        if (offset > rowCount - shownCount) {
+            return rowCount - shownCount;
+        }
+        return offset;
+    }
+
+    // [firstRowTop, rowSpacing, rowHeight, nameFont, shownRowCount] of the Settings menu, centred on the
+    // screen below the title: every row with the Colors screen's row and gap, then a tighter gap, then
+    // smaller names, until the selection marker of every row lies inside the screen. When no font fits
+    // them all, one row fewer with room for the arrow under them, touching rows last (tall rectangular
+    // screens need them for three rows), and so on. Falls back to the smallest try.
     function getMenuLayout(dc, width, height, contentTop, rowCount) as Array {
         var nameFonts = [NAME_FONT, Graphics.FONT_SMALL, Graphics.FONT_TINY];
-        var gaps = [SIDE_ROW_GAP, MENU_TIGHT_ROW_GAP];
         var layout = [] as Array;
-        for (var f = 0; f < nameFonts.size(); f += 1) {
-            for (var g = 0; g < gaps.size(); g += 1) {
-                layout = getMenuRows(dc, width, height, contentTop, rowCount, nameFonts[f], UrbanFootballLayout.scaleY(gaps[g], height));
-                if (areMenuRowsInside(width, height, layout, rowCount)) {
-                    return layout;
+        var minShown = (rowCount < MENU_MIN_VISIBLE_ROWS) ? rowCount : MENU_MIN_VISIBLE_ROWS;
+        for (var shown = rowCount; shown >= minShown; shown -= 1) {
+            // Touching rows come last, after every font with a gap.
+            var passes = (shown < rowCount) ? 2 : 1;
+            for (var pass = 0; pass < passes; pass += 1) {
+                var gaps = (pass == 0) ? [SIDE_ROW_GAP, MENU_TIGHT_ROW_GAP] : [0];
+                for (var f = 0; f < nameFonts.size(); f += 1) {
+                    for (var g = 0; g < gaps.size(); g += 1) {
+                        layout = getMenuRows(dc, width, height, contentTop, shown, nameFonts[f], UrbanFootballLayout.scaleY(gaps[g], height));
+                        if (areMenuRowsInside(width, height, layout, shown, shown < rowCount)) {
+                            return layout;
+                        }
+                    }
                 }
             }
         }
@@ -348,16 +444,20 @@ class UrbanFootballSettingsRenderer {
         if (firstTop < contentTop) {
             firstTop = contentTop;
         }
-        return [firstTop, rowHeight + gap, rowHeight, nameFont];
+        return [firstTop, rowHeight + gap, rowHeight, nameFont, rowCount];
     }
 
-    // True when the marker of the last row ends above the bottom margin and, on round screens, the
-    // markers of the first and last rows stay inside the edge.
-    function areMenuRowsInside(width, height, layout as Array, rowCount) {
+    // True when the marker of the last row (and the arrow under it, when more rows follow) ends above
+    // the bottom margin and, on round screens, the markers of the first and last rows stay inside the edge.
+    function areMenuRowsInside(width, height, layout as Array, rowCount, withArrow) {
         var overhang = UrbanFootballLayout.scaleY(MARKER_OVERHANG, height);
         var firstTop = layout[0] - overhang;
         var lastBottom = layout[0] + ((rowCount - 1) * layout[1]) + layout[2] + overhang;
-        if (lastBottom > height - UrbanFootballLayout.scaleY(EDGE_MARGIN, height)) {
+        var bottom = lastBottom;
+        if (withArrow) {
+            bottom += UrbanFootballLayout.scaleY(MORE_ARROW_GAP, height) + getMoreArrowHeight(layout[3]);
+        }
+        if (bottom > height - UrbanFootballLayout.scaleY(EDGE_MARGIN, height)) {
             return false;
         }
         var markerLeft = UrbanFootballLayout.scaleX(MARKER_X, width, height);

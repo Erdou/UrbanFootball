@@ -35,7 +35,9 @@ like every other match screen color; renderers never hard-code them.
 - `teamColors == null` (both teams `None`) means no extra drawing call: the screen must stay
   pixel-identical to the screen without the feature. A side set to `None` is drawn as before.
 - Only the score digits sit on a team color. The heart rate header, centre icon, game and goalie
-  lines, exclusion countdowns, clock, status dot and pause overlay stay on the theme background.
+  lines, exclusion countdowns, foul pips (between the panel and the centre icon), clock, status dot
+  and pause overlay stay on the theme background. With the foul counter on, the panels end further
+  from the icon where the pips need the room (scaled screens), never closer than 5 px to the digits.
   Panels are drawn before the header, stay inside the gauge ring above `getGaugeBottom()`, and end
   above the exclusion countdown line (or the game line when exclusions are off).
 - A score in a state (undo window, Score Adjust Mode, team highlighted in the exclusion picker) gets
@@ -60,15 +62,18 @@ like every other match screen color; renderers never hard-code them.
 - Signals drawn over the match screen (the red pause ring and square) get a background-colored
   border while team colors are on, so they never merge with a panel of the same hue.
 - Low-power (AMOLED always-on) layouts never draw team panels.
+- The panels follow the score in both match screen layouts (see match-screen-layouts): with the timer
+  layout the score is smaller and sits under the header, and the line under it is the clock label
+  (`FONT_XTINY`), passed to `drawTeamPanels` as `lineFont`.
 
 ## Choosing colors on the watch
 
 - **Settings** is the last row of the pause menu (index 5). On color builds it opens
   `UrbanFootballSettingsView` (Colors, with the two swatches under it, Goalie timer, with its
-  duration or No, and Goal limit, with its number or No; UP/DOWN and vertical swipes move through the
-  three rows in a loop, a tap picks the nearest row; see game-logic/goal-limit). The rows fit the
-  screen through `getMenuLayout(..., rowCount)`: the Colors screen's gap, then a tighter one, then
-  smaller names, until every row's marker lies inside the screen and its round edge. Colors opens `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
+  duration or No, Layout, with Large score or Large timer, see match-screen-layouts, Goal limit,
+  with its number or No, see game-logic/goal-limit, and Fouls, with "Limit: N" or No, see the
+  foul-counter spec; UP/DOWN and vertical swipes move through the five rows in a loop, a tap
+  picks the nearest row shown). Colors opens `UrbanFootballTeamColorsView`: one row per side (Left / Right of the match screen) with the swatch
   and color name; UP/DOWN or a vertical swipe moves to the other side. START or a tap opens
   `UrbanFootballTeamColorPickerView` for that side: the eleven
   choices in `TEAM_COLOR_*` order, the current one in the middle, neighbors above and below as whole
@@ -89,6 +94,18 @@ like every other match screen color; renderers never hard-code them.
   palette (`getTeamFill`, `isTeamPanelOutlined`, `getTeamEdge`: Black and Blue get a light gray ring).
   None is a slashed gray ring. Color names are the `settingTeamColor*` strings, shared with the
   Garmin Connect list, so a new color adds one string used in both places.
+- The Settings menu's rows reuse the Colors screen's row (name over an XTINY value), centred on the
+  screen. `getMenuLayout(..., rowCount)` tries all rows with the Colors screen's gap, then a tighter
+  one, then smaller names (MEDIUM, SMALL, TINY), until the selection markers of the first and last
+  rows lie inside the screen and its round edge; when no font fits them all, it tries one row fewer
+  with room for the pause menu's "the list continues" arrow under them (sized from the name font, as
+  the pause menu sizes it from its row font), then the same rows touching (no gap), which Venu Sq 2
+  needs for three rows. The rows shown follow the
+  selection as in the pause menu (`getMenuScrollOffset`: the selected row is the last one shown unless
+  near the top), the arrow is drawn while rows follow, and a tap on it only selects the next row
+  (the list scrolls), as in the pause menu. The draw returns the rows shown for taps. The Colors
+  screen keeps `getSidesLayout()` (two rows). Values are always drawn in XTINY, even when a long one
+  runs into the edge.
 - Titles (`SETTINGS`, `COLORS`, `LEFT`, `RIGHT`) start at the 260 px reference height and move down
   until they fit `getVisibleLineWidth()` (they are XTINY already, so `drawFittedTitle` could not shrink
   them); row texts step down a font size on every screen size, never past the edge.
@@ -108,9 +125,11 @@ like every other match screen color; renderers never hard-code them.
   Every call into excluded code must itself sit in `(:colorDisplay)` code, with a `(:monochromeDisplay)`
   twin when the caller is shared (`drawTeamPanels`, `initTeamStyles`, `openPauseMenuSettings`,
   `returnFromPauseGoalieSettings`): the compiler rejects a method symbol that no longer exists in the
-  build, even on a branch that never runs. The Settings, Colors and color list views, their delegates
-  and `UrbanFootballSettingsRenderer` are `(:colorDisplay)` classes. Monochrome builds keep the
-  Settings row, which opens the goalie timer settings directly (their only setting).
+  build, even on a branch that never runs. The Settings, Colors, color list and Layout views, the foul counter's
+  Yes / No and limit screens, their delegates and `UrbanFootballSettingsRenderer` are `(:colorDisplay)`
+  classes. Monochrome builds keep the Settings row, which opens the goalie timer settings directly
+  (their only on-watch setting; the match screen layout, the goal limit and the foul counter are set in
+  Garmin Connect there).
 - Monochrome = `bitsPerPixel` 1 in the SDK's `compiler.json`. Today: instincte40mm, instincte45mm and
   instinct3solar45mm (complete for the 55 and 71-product manifests). Other 1 bpp devices to list if they
   join the manifest: descentg1, edge130, edge130plus, instinct2, instinct2s, instinct2x, instinctcrossover.

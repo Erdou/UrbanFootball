@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">일시 퇴장 시간(분)</string>
     <string id="exclusionPickerLabel">퇴장</string>
     <string id="exclusionScoreAdjustHint">퇴장: START</string>
+    <string id="settingEnableFoulsTitle">파울 카운터</string>
+    <string id="settingFoulLimitTitle">피리어드당 파울 한도</string>
+    <string id="foulsSettingsLabel">파울</string>
+    <string id="foulLimitSettingsValue">한도: $1$</string>
+    <string id="foulAddPickerLabel">파울 +1</string>
+    <string id="foulRemovePickerLabel">파울 -1</string>
+    <string id="foulScoreAdjustHint">파울: START</string>
+    <string id="fitFoulsLeftLabel">왼쪽 팀 파울</string>
+    <string id="fitFoulsRightLabel">오른쪽 팀 파울</string>
     <string id="matchListTitle">경기 목록</string>
     <string id="newMatchConfirmTitle">새 경기?</string>
     <string id="matchSummaryMatchFormat">%1$s경기</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">경기 화면 테마</string>
     <string id="settingMatchThemeLight">라이트</string>
     <string id="settingMatchThemeDark">다크</string>
+    <string id="settingMatchLayoutTitle">경기 화면 레이아웃</string>
+    <string id="settingMatchLayoutScore">큰 점수</string>
+    <string id="settingMatchLayoutTimer">큰 시간</string>
+    <string id="matchLayoutTitle">레이아웃</string>
     <string id="settingGoalieResetOnConcedeTitle">우리 팀 실점 시 골키퍼 타이머 초기화</string>
     <string id="settingGoalieResetOnConcedeOff">끔</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">우리 팀: 왼쪽 점수</string>

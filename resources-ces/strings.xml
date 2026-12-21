@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Délka vyloučení (min)</string>
     <string id="exclusionPickerLabel">Vyloučení</string>
     <string id="exclusionScoreAdjustHint">Vyloučení: START</string>
+    <string id="settingEnableFoulsTitle">Počítadlo faulů</string>
+    <string id="settingFoulLimitTitle">Limit faulů na periodu</string>
+    <string id="foulsSettingsLabel">Fauly</string>
+    <string id="foulLimitSettingsValue">Limit: $1$</string>
+    <string id="foulAddPickerLabel">Faul +1</string>
+    <string id="foulRemovePickerLabel">Faul -1</string>
+    <string id="foulScoreAdjustHint">Faul: START</string>
+    <string id="fitFoulsLeftLabel">Fauly levého týmu</string>
+    <string id="fitFoulsRightLabel">Fauly pravého týmu</string>
     <string id="matchListTitle">Zápasy</string>
     <string id="newMatchConfirmTitle">Nový zápas?</string>
     <string id="matchSummaryMatchFormat">Zápas %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Motiv obrazovky zápasu</string>
     <string id="settingMatchThemeLight">Světlý</string>
     <string id="settingMatchThemeDark">Tmavý</string>
+    <string id="settingMatchLayoutTitle">Rozvržení obrazovky zápasu</string>
+    <string id="settingMatchLayoutScore">Velké skóre</string>
+    <string id="settingMatchLayoutTimer">Velký čas</string>
+    <string id="matchLayoutTitle">Rozvržení</string>
     <string id="settingGoalieResetOnConcedeTitle">Vynulovat časovač brankáře, když můj tým inkasuje gól</string>
     <string id="settingGoalieResetOnConcedeOff">Vypnuto</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Můj tým: skóre vlevo</string>

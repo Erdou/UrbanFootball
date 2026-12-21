@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Jäähyn kesto (min)</string>
     <string id="exclusionPickerLabel">Jäähy</string>
     <string id="exclusionScoreAdjustHint">Jäähy: START</string>
+    <string id="settingEnableFoulsTitle">Virhelaskuri</string>
+    <string id="settingFoulLimitTitle">Virheraja erää kohden</string>
+    <string id="foulsSettingsLabel">Virheet</string>
+    <string id="foulLimitSettingsValue">Raja: $1$</string>
+    <string id="foulAddPickerLabel">Virhe +1</string>
+    <string id="foulRemovePickerLabel">Virhe -1</string>
+    <string id="foulScoreAdjustHint">Virhe: START</string>
+    <string id="fitFoulsLeftLabel">Vasemman joukkueen virheet</string>
+    <string id="fitFoulsRightLabel">Oikean joukkueen virheet</string>
     <string id="matchListTitle">Ottelut</string>
     <string id="newMatchConfirmTitle">Uusi ottelu?</string>
     <string id="matchSummaryMatchFormat">Ottelu %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Ottelunäytön teema</string>
     <string id="settingMatchThemeLight">Vaalea</string>
     <string id="settingMatchThemeDark">Tumma</string>
+    <string id="settingMatchLayoutTitle">Ottelunäytön asettelu</string>
+    <string id="settingMatchLayoutScore">Iso tulos</string>
+    <string id="settingMatchLayoutTimer">Iso aika</string>
+    <string id="matchLayoutTitle">Asettelu</string>
     <string id="settingGoalieResetOnConcedeTitle">Nollaa maalivahtiajastin, kun joukkueeni päästää maalin</string>
     <string id="settingGoalieResetOnConcedeOff">Pois</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Oma joukkue: vasen tulos</string>

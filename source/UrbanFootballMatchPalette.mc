@@ -70,6 +70,8 @@ class UrbanFootballMatchPalette {
     var goalieOvertime;
     // Running exclusion countdowns under each score.
     var exclusionCountdown;
+    // Foul pips of a team at its foul limit, and its foul count past the limit.
+    var foulLimit;
     // Band behind the match clock line during a stoppage, and the text drawn on it.
     var clockStoppedFill;
     var clockStoppedText;
@@ -101,6 +103,7 @@ class UrbanFootballMatchPalette {
         goalie = Graphics.COLOR_YELLOW;
         goalieOvertime = Graphics.COLOR_RED;
         exclusionCountdown = Graphics.COLOR_RED;
+        foulLimit = Graphics.COLOR_RED;
         recordingDot = Graphics.COLOR_GREEN;
         pausedDot = Graphics.COLOR_RED;
         pauseOverlay = Graphics.COLOR_RED;

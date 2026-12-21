@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Duración de la exclusión (min)</string>
     <string id="exclusionPickerLabel">Exclusión</string>
     <string id="exclusionScoreAdjustHint">Exclusión: START</string>
+    <string id="settingEnableFoulsTitle">Contador de faltas</string>
+    <string id="settingFoulLimitTitle">Límite de faltas por parte</string>
+    <string id="foulsSettingsLabel">Faltas</string>
+    <string id="foulLimitSettingsValue">Límite: $1$</string>
+    <string id="foulAddPickerLabel">Falta +1</string>
+    <string id="foulRemovePickerLabel">Falta -1</string>
+    <string id="foulScoreAdjustHint">Falta: START</string>
+    <string id="fitFoulsLeftLabel">Faltas del equipo izquierdo</string>
+    <string id="fitFoulsRightLabel">Faltas del equipo derecho</string>
     <string id="matchListTitle">Partidos</string>
     <string id="newMatchConfirmTitle">¿Nuevo partido?</string>
     <string id="matchSummaryMatchFormat">Partido %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Tema de la pantalla de partido</string>
     <string id="settingMatchThemeLight">Claro</string>
     <string id="settingMatchThemeDark">Oscuro</string>
+    <string id="settingMatchLayoutTitle">Diseño de la pantalla de partido</string>
+    <string id="settingMatchLayoutScore">Marcador grande</string>
+    <string id="settingMatchLayoutTimer">Tiempo grande</string>
+    <string id="matchLayoutTitle">Diseño</string>
     <string id="settingGoalieResetOnConcedeTitle">Reiniciar el temporizador del portero cuando mi equipo encaja un gol</string>
     <string id="settingGoalieResetOnConcedeOff">Desactivado</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mi equipo: marcador izquierdo</string>

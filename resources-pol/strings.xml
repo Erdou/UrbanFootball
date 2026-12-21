@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Czas wykluczenia (min)</string>
     <string id="exclusionPickerLabel">Wykluczenie</string>
     <string id="exclusionScoreAdjustHint">Wykluczenie: START</string>
+    <string id="settingEnableFoulsTitle">Licznik fauli</string>
+    <string id="settingFoulLimitTitle">Limit fauli na część</string>
+    <string id="foulsSettingsLabel">Faule</string>
+    <string id="foulLimitSettingsValue">Limit: $1$</string>
+    <string id="foulAddPickerLabel">Faul +1</string>
+    <string id="foulRemovePickerLabel">Faul -1</string>
+    <string id="foulScoreAdjustHint">Faul: START</string>
+    <string id="fitFoulsLeftLabel">Faule lewej drużyny</string>
+    <string id="fitFoulsRightLabel">Faule prawej drużyny</string>
     <string id="matchListTitle">Mecze</string>
     <string id="newMatchConfirmTitle">Nowy mecz?</string>
     <string id="matchSummaryMatchFormat">Mecz %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Motyw ekranu meczu</string>
     <string id="settingMatchThemeLight">Jasny</string>
     <string id="settingMatchThemeDark">Ciemny</string>
+    <string id="settingMatchLayoutTitle">Układ ekranu meczu</string>
+    <string id="settingMatchLayoutScore">Duży wynik</string>
+    <string id="settingMatchLayoutTimer">Duży czas</string>
+    <string id="matchLayoutTitle">Układ</string>
     <string id="settingGoalieResetOnConcedeTitle">Resetuj stoper bramkarza, gdy moja drużyna straci gola</string>
     <string id="settingGoalieResetOnConcedeOff">Wyłączone</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Moja drużyna: wynik po lewej</string>

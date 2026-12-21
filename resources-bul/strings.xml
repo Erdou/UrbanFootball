@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Продължителност на изгонването (мин)</string>
     <string id="exclusionPickerLabel">Изгонване</string>
     <string id="exclusionScoreAdjustHint">Изгонване: START</string>
+    <string id="settingEnableFoulsTitle">Брояч на фаулове</string>
+    <string id="settingFoulLimitTitle">Лимит фаулове за период</string>
+    <string id="foulsSettingsLabel">Фаулове</string>
+    <string id="foulLimitSettingsValue">Лимит: $1$</string>
+    <string id="foulAddPickerLabel">Фаул +1</string>
+    <string id="foulRemovePickerLabel">Фаул -1</string>
+    <string id="foulScoreAdjustHint">Фаул: START</string>
+    <string id="fitFoulsLeftLabel">Фаулове на левия отбор</string>
+    <string id="fitFoulsRightLabel">Фаулове на десния отбор</string>
     <string id="matchListTitle">Мачове</string>
     <string id="newMatchConfirmTitle">Нов мач?</string>
     <string id="matchSummaryMatchFormat">Мач %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Тема на екрана на мача</string>
     <string id="settingMatchThemeLight">Светла</string>
     <string id="settingMatchThemeDark">Тъмна</string>
+    <string id="settingMatchLayoutTitle">Оформление на екрана на мача</string>
+    <string id="settingMatchLayoutScore">Голям резултат</string>
+    <string id="settingMatchLayoutTimer">Голям хронометър</string>
+    <string id="matchLayoutTitle">Оформление</string>
     <string id="settingGoalieResetOnConcedeTitle">Нулиране на таймера за вратар, когато отборът ми допусне гол</string>
     <string id="settingGoalieResetOnConcedeOff">Изключено</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Моят отбор: резултат вляво</string>

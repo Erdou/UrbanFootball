@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Tempoh penyingkiran (min)</string>
     <string id="exclusionPickerLabel">Penyingkiran</string>
     <string id="exclusionScoreAdjustHint">Penyingkiran: START</string>
+    <string id="settingEnableFoulsTitle">Pembilang kekasaran</string>
+    <string id="settingFoulLimitTitle">Had kekasaran setiap babak</string>
+    <string id="foulsSettingsLabel">Kekasaran</string>
+    <string id="foulLimitSettingsValue">Had: $1$</string>
+    <string id="foulAddPickerLabel">Kekasaran +1</string>
+    <string id="foulRemovePickerLabel">Kekasaran -1</string>
+    <string id="foulScoreAdjustHint">Kekasaran: START</string>
+    <string id="fitFoulsLeftLabel">Kekasaran pasukan kiri</string>
+    <string id="fitFoulsRightLabel">Kekasaran pasukan kanan</string>
     <string id="matchListTitle">Perlawanan</string>
     <string id="newMatchConfirmTitle">Perlawanan baharu?</string>
     <string id="matchSummaryMatchFormat">Perlawanan %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Tema skrin perlawanan</string>
     <string id="settingMatchThemeLight">Cerah</string>
     <string id="settingMatchThemeDark">Gelap</string>
+    <string id="settingMatchLayoutTitle">Susun atur skrin perlawanan</string>
+    <string id="settingMatchLayoutScore">Skor besar</string>
+    <string id="settingMatchLayoutTimer">Masa besar</string>
+    <string id="matchLayoutTitle">Susun atur</string>
     <string id="settingGoalieResetOnConcedeTitle">Set semula pemasa penjaga gol apabila pasukan saya dibolosi</string>
     <string id="settingGoalieResetOnConcedeOff">Mati</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Pasukan saya: skor kiri</string>

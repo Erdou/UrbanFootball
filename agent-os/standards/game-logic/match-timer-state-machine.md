@@ -85,6 +85,8 @@ Features that act per period (laps, foul counters, side switch, end-of-match sum
 
 Period laps: `onMatchPeriodEnded` (every period, the last one included) and `onMatchPeriodStarted` for periods after the first call `requestPeriodLap()`, which only flags a lap when the match has more than one period. `dispatchMatchEvents()` closes at most one lap per batch, after the hooks (`closeScoredLap()`), so a period end and the next kick-off on the same tick (0-minute break) never leave an empty break lap. The lap closes on the tick that sees the transition, up to one refresh (1 s) after the exact end; the overflow carried into the next phase keeps that delay from adding up.
 
+The foul counter does: `onMatchPeriodStarted(periodIndex)` calls `UrbanFootballFoulModel.startPeriod(periodIndex)`, which clears the counts for periods after the first. Fouls counted during the break or after full time therefore still belong to the period that ended. Without periods (count-up or a single period) the counts cover the whole match. Since every period has its own lap, the lap foul fields hold the fouls counted during each period and each break; a foul counted during the break is shown with the first period's fouls but recorded in the break's lap.
+
 A half-time side switch changes `getTeamOnSide()` in the view, the only side ↔ team mapping (team colors follow it), from `onMatchPeriodStarted(periodIndex)` for the period that starts, and moves the scores with it.
 
 ## Integration points

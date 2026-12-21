@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Durata esclusione (min)</string>
     <string id="exclusionPickerLabel">Esclusione</string>
     <string id="exclusionScoreAdjustHint">Esclusione: START</string>
+    <string id="settingEnableFoulsTitle">Contafalli</string>
+    <string id="settingFoulLimitTitle">Limite falli per tempo</string>
+    <string id="foulsSettingsLabel">Falli</string>
+    <string id="foulLimitSettingsValue">Limite: $1$</string>
+    <string id="foulAddPickerLabel">Fallo +1</string>
+    <string id="foulRemovePickerLabel">Fallo -1</string>
+    <string id="foulScoreAdjustHint">Fallo: START</string>
+    <string id="fitFoulsLeftLabel">Falli squadra di sinistra</string>
+    <string id="fitFoulsRightLabel">Falli squadra di destra</string>
     <string id="matchListTitle">Partite</string>
     <string id="newMatchConfirmTitle">Nuova partita?</string>
     <string id="matchSummaryMatchFormat">Partita %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Tema della schermata partita</string>
     <string id="settingMatchThemeLight">Chiaro</string>
     <string id="settingMatchThemeDark">Scuro</string>
+    <string id="settingMatchLayoutTitle">Layout della schermata partita</string>
+    <string id="settingMatchLayoutScore">Punteggio grande</string>
+    <string id="settingMatchLayoutTimer">Tempo grande</string>
+    <string id="matchLayoutTitle">Layout</string>
     <string id="settingGoalieResetOnConcedeTitle">Azzera il timer portiere quando la mia squadra subisce gol</string>
     <string id="settingGoalieResetOnConcedeOff">Disattivato</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">La mia squadra: punteggio a sinistra</string>

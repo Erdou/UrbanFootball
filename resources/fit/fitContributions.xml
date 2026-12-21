@@ -31,6 +31,36 @@
             precision="0"
             dataLabel="@Strings.fitScoreRightLabel"
             unitLabel="@Strings.fitScoreUnitLabel" />
+        <!-- Foul counter (fields created only when it is on): fouls of the whole activity. -->
+        <fitField id="4"
+            displayInChart="false"
+            displayInActivitySummary="true"
+            sortOrder="4"
+            precision="0"
+            dataLabel="@Strings.fitFoulsLeftLabel"
+            unitLabel="@Strings.fitScoreUnitLabel" />
+        <fitField id="5"
+            displayInChart="false"
+            displayInActivitySummary="true"
+            sortOrder="5"
+            precision="0"
+            dataLabel="@Strings.fitFoulsRightLabel"
+            unitLabel="@Strings.fitScoreUnitLabel" />
+        <!-- Lap: fouls counted during each lap. -->
+        <fitField id="6"
+            displayInChart="false"
+            displayInActivityLaps="true"
+            sortOrder="6"
+            precision="0"
+            dataLabel="@Strings.fitFoulsLeftLabel"
+            unitLabel="@Strings.fitScoreUnitLabel" />
+        <fitField id="7"
+            displayInChart="false"
+            displayInActivityLaps="true"
+            sortOrder="7"
+            precision="0"
+            dataLabel="@Strings.fitFoulsRightLabel"
+            unitLabel="@Strings.fitScoreUnitLabel" />
         <!-- Winner stays (fields created only when it is on): teams of the match played in each lap, 1 = A. -->
         <fitField id="8"
             displayInChart="false"

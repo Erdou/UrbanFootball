@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Utvisningstid (min)</string>
     <string id="exclusionPickerLabel">Utvisning</string>
     <string id="exclusionScoreAdjustHint">Utvisning: START</string>
+    <string id="settingEnableFoulsTitle">Räknare för regelbrott</string>
+    <string id="settingFoulLimitTitle">Gräns för regelbrott per period</string>
+    <string id="foulsSettingsLabel">Regelbrott</string>
+    <string id="foulLimitSettingsValue">Gräns: $1$</string>
+    <string id="foulAddPickerLabel">Regelbrott +1</string>
+    <string id="foulRemovePickerLabel">Regelbrott -1</string>
+    <string id="foulScoreAdjustHint">Regelbrott: START</string>
+    <string id="fitFoulsLeftLabel">Vänster lags regelbrott</string>
+    <string id="fitFoulsRightLabel">Höger lags regelbrott</string>
     <string id="matchListTitle">Matcher</string>
     <string id="newMatchConfirmTitle">Ny match?</string>
     <string id="matchSummaryMatchFormat">Match %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Tema för matchskärm</string>
     <string id="settingMatchThemeLight">Ljust</string>
     <string id="settingMatchThemeDark">Mörkt</string>
+    <string id="settingMatchLayoutTitle">Layout för matchskärm</string>
+    <string id="settingMatchLayoutScore">Stort resultat</string>
+    <string id="settingMatchLayoutTimer">Stor tid</string>
+    <string id="matchLayoutTitle">Layout</string>
     <string id="settingGoalieResetOnConcedeTitle">Nollställ målvaktstimer när mitt lag släpper in ett mål</string>
     <string id="settingGoalieResetOnConcedeOff">Av</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: resultat till vänster</string>

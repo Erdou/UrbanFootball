@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Noraidīšanas ilgums (min)</string>
     <string id="exclusionPickerLabel">Noraidīšana</string>
     <string id="exclusionScoreAdjustHint">Noraidīšana: START</string>
+    <string id="settingEnableFoulsTitle">Pārkāpumu skaitītājs</string>
+    <string id="settingFoulLimitTitle">Pārkāpumu limits periodā</string>
+    <string id="foulsSettingsLabel">Pārkāpumi</string>
+    <string id="foulLimitSettingsValue">Limits: $1$</string>
+    <string id="foulAddPickerLabel">Pārkāpums +1</string>
+    <string id="foulRemovePickerLabel">Pārkāpums -1</string>
+    <string id="foulScoreAdjustHint">Pārkāpums: START</string>
+    <string id="fitFoulsLeftLabel">Kreisās komandas pārkāpumi</string>
+    <string id="fitFoulsRightLabel">Labās komandas pārkāpumi</string>
     <string id="matchListTitle">Spēles</string>
     <string id="newMatchConfirmTitle">Jauna spēle?</string>
     <string id="matchSummaryMatchFormat">%1$s. spēle</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Spēles ekrāna motīvs</string>
     <string id="settingMatchThemeLight">Gaišs</string>
     <string id="settingMatchThemeDark">Tumšs</string>
+    <string id="settingMatchLayoutTitle">Spēles ekrāna izkārtojums</string>
+    <string id="settingMatchLayoutScore">Liels rezultāts</string>
+    <string id="settingMatchLayoutTimer">Liels laiks</string>
+    <string id="matchLayoutTitle">Izkārtojums</string>
     <string id="settingGoalieResetOnConcedeTitle">Atiestatīt vārtsarga taimeri, kad mana komanda ielaiž vārtus</string>
     <string id="settingGoalieResetOnConcedeOff">Izslēgts</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mana komanda: kreisais rezultāts</string>

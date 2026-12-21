@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Utvisningstid (min)</string>
     <string id="exclusionPickerLabel">Utvisning</string>
     <string id="exclusionScoreAdjustHint">Utvisning: START</string>
+    <string id="settingEnableFoulsTitle">Teller for forseelser</string>
+    <string id="settingFoulLimitTitle">Grense for forseelser per periode</string>
+    <string id="foulsSettingsLabel">Forseelser</string>
+    <string id="foulLimitSettingsValue">Grense: $1$</string>
+    <string id="foulAddPickerLabel">Forseelse +1</string>
+    <string id="foulRemovePickerLabel">Forseelse -1</string>
+    <string id="foulScoreAdjustHint">Forseelse: START</string>
+    <string id="fitFoulsLeftLabel">Forseelser for venstre lag</string>
+    <string id="fitFoulsRightLabel">Forseelser for høyre lag</string>
     <string id="matchListTitle">Kamper</string>
     <string id="newMatchConfirmTitle">Ny kamp?</string>
     <string id="matchSummaryMatchFormat">Kamp %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Tema for kampskjerm</string>
     <string id="settingMatchThemeLight">Lys</string>
     <string id="settingMatchThemeDark">Mørk</string>
+    <string id="settingMatchLayoutTitle">Oppsett for kampskjerm</string>
+    <string id="settingMatchLayoutScore">Stor stilling</string>
+    <string id="settingMatchLayoutTimer">Stor tid</string>
+    <string id="matchLayoutTitle">Oppsett</string>
     <string id="settingGoalieResetOnConcedeTitle">Nullstill keeper-timer når laget mitt slipper inn mål</string>
     <string id="settingGoalieResetOnConcedeOff">Av</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Mitt lag: venstre poengsum</string>

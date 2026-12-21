@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Eemaldamise kestus (min)</string>
     <string id="exclusionPickerLabel">Eemaldamine</string>
     <string id="exclusionScoreAdjustHint">Eemaldamine: START</string>
+    <string id="settingEnableFoulsTitle">Vigade loendur</string>
+    <string id="settingFoulLimitTitle">Vigade piir perioodi kohta</string>
+    <string id="foulsSettingsLabel">Vead</string>
+    <string id="foulLimitSettingsValue">Piir: $1$</string>
+    <string id="foulAddPickerLabel">Viga +1</string>
+    <string id="foulRemovePickerLabel">Viga -1</string>
+    <string id="foulScoreAdjustHint">Viga: START</string>
+    <string id="fitFoulsLeftLabel">Vasaku meeskonna vead</string>
+    <string id="fitFoulsRightLabel">Parema meeskonna vead</string>
     <string id="matchListTitle">Mängud</string>
     <string id="newMatchConfirmTitle">Uus mäng?</string>
     <string id="matchSummaryMatchFormat">Mäng %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Mänguekraani teema</string>
     <string id="settingMatchThemeLight">Hele</string>
     <string id="settingMatchThemeDark">Tume</string>
+    <string id="settingMatchLayoutTitle">Mänguekraani paigutus</string>
+    <string id="settingMatchLayoutScore">Suur skoor</string>
+    <string id="settingMatchLayoutTimer">Suur aeg</string>
+    <string id="matchLayoutTitle">Paigutus</string>
     <string id="settingGoalieResetOnConcedeTitle">Lähtesta väravavahi taimer, kui mu meeskond laseb värava sisse</string>
     <string id="settingGoalieResetOnConcedeOff">Väljas</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Minu meeskond: vasak skoor</string>

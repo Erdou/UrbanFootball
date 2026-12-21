@@ -40,6 +40,15 @@
     <string id="settingExclusionDurationTitle">Длительность удаления (мин)</string>
     <string id="exclusionPickerLabel">Удаление</string>
     <string id="exclusionScoreAdjustHint">Удаление: START</string>
+    <string id="settingEnableFoulsTitle">Счётчик фолов</string>
+    <string id="settingFoulLimitTitle">Лимит фолов за период</string>
+    <string id="foulsSettingsLabel">Фолы</string>
+    <string id="foulLimitSettingsValue">Лимит: $1$</string>
+    <string id="foulAddPickerLabel">Фол +1</string>
+    <string id="foulRemovePickerLabel">Фол -1</string>
+    <string id="foulScoreAdjustHint">Фол: START</string>
+    <string id="fitFoulsLeftLabel">Фолы левой команды</string>
+    <string id="fitFoulsRightLabel">Фолы правой команды</string>
     <string id="matchListTitle">Матчи</string>
     <string id="newMatchConfirmTitle">Новый матч?</string>
     <string id="matchSummaryMatchFormat">Матч %1$s</string>
@@ -52,6 +61,10 @@
     <string id="settingMatchThemeTitle">Тема экрана матча</string>
     <string id="settingMatchThemeLight">Светлая</string>
     <string id="settingMatchThemeDark">Тёмная</string>
+    <string id="settingMatchLayoutTitle">Макет экрана матча</string>
+    <string id="settingMatchLayoutScore">Крупный счёт</string>
+    <string id="settingMatchLayoutTimer">Крупное время</string>
+    <string id="matchLayoutTitle">Макет</string>
     <string id="settingGoalieResetOnConcedeTitle">Сбрасывать таймер вратаря, когда моя команда пропускает гол</string>
     <string id="settingGoalieResetOnConcedeOff">Выкл.</string>
     <string id="settingGoalieResetOnConcedeMyTeamLeft">Моя команда: счёт слева</string>

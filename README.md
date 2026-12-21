@@ -28,8 +28,10 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Optional time-of-day clock on the pre-start, live match, and pause screens (off by default; follows the watch's 12/24-hour format)
 - Final score saved with the activity (FIT developer fields shown in the Garmin Connect activity summary)
 - Optional temporary exclusions (off by default): timed sin-bin countdowns per team, up to 2 per team, with an end-of-exclusion vibration
+- Optional foul counter (off by default, on the watch from **Settings** → **Fouls** in the pause menu or in the settings): each team's accumulated fouls per period, shown as lamps beside its score, with a vibration and red lamps when the foul limit (5 by default) is reached; saved per lap and per activity in Garmin Connect
 - Several matches in one activity: **Matches** in the pause menu lists the scores of the session's matches and starts a new match (score back to 0 – 0, game time and goalie timer restarted, recording kept); each match is its own lap with its score in Garmin Connect
 - Light or dark theme for the live match screen (light by default)
+- Optional large-timer layout: the game time large in the middle of the match screen and the score smaller, on the watch from **Settings** → **Layout** in the pause menu or with the **Match screen layout** setting (large score by default, unchanged)
 - Goal timeline: every goal is stamped with the game time (undo and score corrections included) and listed by minute, with the running score, from the pause menu (**Goals**)
 - End-of-match summary on the **Save?** confirmation (and on **New match?** for the match it closes): score, time played and, with a two-half match timer, the goals of each half; same buttons, no extra press
 - AMOLED always-on support: when an AMOLED watch dims the screen into its low-power mode, the match screen switches to a reduced black layout that stays within Garmin's burn-in limits (MIP watches are unaffected)
@@ -69,7 +71,7 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - `UP` short press: +1 left score
 - `UP` long press: enter Score Adjust Mode
 - `DOWN` short press: +1 right score
-- `START` in Score Adjust Mode (exclusions enabled): open the exclusion picker, then `UP` = left team, `DOWN` = right team
+- `START` in Score Adjust Mode (exclusions or foul counter enabled): open the referee picker, then `UP` = left team, `DOWN` = right team; with both enabled the picker opens on a foul and `START` moves on to an exclusion, then to taking a foul back
 - `DOWN` in Score Adjust Mode: -1 selected score
 - `START` or `ENTER`: start/stop activity recording
 - `START` held about 1 s during a half (match timer on): stop / restart the match clock, recording continues
@@ -79,6 +81,8 @@ See the full [Usage Guide](docs/usage-guide.md) for detailed instructions includ
 - Pause menu → **Goals**: goal timeline (`UP`/`DOWN` or swipe to scroll, `BACK` to return)
 - Pause menu → **Settings** → **Colors**: `UP`/`DOWN` choose the left or right team, `START` opens its colors, `UP`/`DOWN` then `START` (or a tap) picks one, `BACK` returns without change
 - Pause menu → **Settings** → **Goalie timer**: turn the goalie timer on or off and change its duration during the match or the warm-up (monochrome Instinct: **Settings** opens it directly)
+- Pause menu → **Settings** → **Layout**: `UP`/`DOWN` choose **Large score** or **Large timer**, `START` keeps it (applies when you resume), `BACK` returns without change (color watches; monochrome Instinct: **Match screen layout** setting only)
+- Pause menu → **Settings** → **Fouls**: turn the foul counter on or off and set its limit (1–10); color watches only (monochrome Instinct: in the app settings)
 
 ## Project Structure
 - `source/`: app logic (`UrbanFootballApp`, views, delegates, renderers)

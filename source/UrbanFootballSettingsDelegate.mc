@@ -18,8 +18,12 @@ class UrbanFootballSettingsDelegate extends WatchUi.BehaviorDelegate {
             _app.openTeamColorsView();
         } else if (_view.isGoalieSelected()) {
             _app.openGoalieSettingsFromPause();
-        } else {
+        } else if (_view.isLayoutSelected()) {
+            _app.openMatchLayoutView();
+        } else if (_view.isGoalLimitSelected()) {
             _app.openGoalLimitView();
+        } else {
+            _app.openFoulModeView(false);
         }
     }
 
@@ -80,8 +84,10 @@ class UrbanFootballSettingsDelegate extends WatchUi.BehaviorDelegate {
         if (_app.isTouchscreenDisabled()) {
             return true;
         }
-        _view.selectFromTap(clickEvent.getCoordinates()[1]);
-        openSelectedRow();
+        // A tap on the "the list continues" arrow only scrolls to the next row.
+        if (_view.selectFromTap(clickEvent.getCoordinates()[1])) {
+            openSelectedRow();
+        }
         return true;
     }
 }

@@ -15,6 +15,14 @@
              title="@Strings.settingExclusionDurationTitle">
         <settingConfig type="numeric" min="1" max="20" />
     </setting>
+    <setting propertyKey="@Properties.enableFoulCounter"
+             title="@Strings.settingEnableFoulsTitle">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.foulLimit"
+             title="@Strings.settingFoulLimitTitle">
+        <settingConfig type="numeric" min="1" max="10" />
+    </setting>
     <setting propertyKey="@Properties.goaliePreAlertSeconds"
              title="@Strings.settingGoaliePreAlertTitle">
         <settingConfig type="list">
@@ -30,6 +38,13 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.settingMatchThemeLight</listEntry>
             <listEntry value="1">@Strings.settingMatchThemeDark</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.matchLayout"
+             title="@Strings.settingMatchLayoutTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.settingMatchLayoutScore</listEntry>
+            <listEntry value="1">@Strings.settingMatchLayoutTimer</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.goalieResetOnConcede"

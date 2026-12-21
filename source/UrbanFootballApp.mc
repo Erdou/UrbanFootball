@@ -10,6 +10,12 @@ class UrbanFootballApp extends Application.AppBase {
     const DISCARD_EXIT_DELAY_MS = 2000;
     const EXCLUSION_DEFAULT_MINUTES = 2;
     const EXCLUSION_MAX_MINUTES = 20;
+    // Foul counter: fouls per team and period before the limit alert (5 in futsal).
+    const FOUL_LIMIT_DEFAULT = 5;
+    const FOUL_LIMIT_MAX = 10;
+    // Settings of the foul counter, shared by Garmin Connect and the watch's Settings menu.
+    const FOUL_COUNTER_PROPERTY = "enableFoulCounter";
+    const FOUL_LIMIT_PROPERTY = "foulLimit";
     // Settings that store the color of team 0 (left at kick-off) and team 1 (right at kick-off).
     const TEAM0_COLOR_PROPERTY = "leftTeamColor";
     const TEAM1_COLOR_PROPERTY = "rightTeamColor";
@@ -19,7 +25,9 @@ class UrbanFootballApp extends Application.AppBase {
     // Rows of the Settings menu (color watches).
     const SETTINGS_ROW_COLORS = 0;
     const SETTINGS_ROW_GOALIE = 1;
-    const SETTINGS_ROW_GOAL_LIMIT = 2;
+    const SETTINGS_ROW_LAYOUT = 2;
+    const SETTINGS_ROW_GOAL_LIMIT = 3;
+    const SETTINGS_ROW_FOULS = 4;
     // Values of the goalieResetOnConcede setting: which score is the wearer's team.
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
@@ -51,8 +59,11 @@ class UrbanFootballApp extends Application.AppBase {
     var _timeOfDayVisible = false;
     var _exclusionsEnabled = false;
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
+    var _foulsEnabled = false;
+    var _foulLimit = FOUL_LIMIT_DEFAULT;
     var _goaliePreAlertSeconds = 0;
     var _matchTheme = MATCH_THEME_LIGHT;
+    var _matchLayout = MATCH_LAYOUT_SCORE;
     var _goalieResetOnConcede = GOALIE_RESET_ON_CONCEDE_OFF;
     // TEAM_COLOR_* of team 0 (left at kick-off) and team 1 (right at kick-off).
     var _team0Color = TEAM_COLOR_NONE;
@@ -129,6 +140,14 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         try {
+            var fouls = Application.Properties.getValue(FOUL_COUNTER_PROPERTY);
+            _foulsEnabled = (fouls instanceof Toybox.Lang.Boolean) && fouls;
+        } catch (ex) {
+            _foulsEnabled = false;
+        }
+        _foulLimit = readNumberSetting(FOUL_LIMIT_PROPERTY, FOUL_LIMIT_DEFAULT, 1, FOUL_LIMIT_MAX);
+
+        try {
             var preAlert = Application.Properties.getValue("goaliePreAlertSeconds");
             _goaliePreAlertSeconds = ((preAlert instanceof Toybox.Lang.Number) && preAlert > 0) ? preAlert : 0;
         } catch (ex) {
@@ -140,6 +159,13 @@ class UrbanFootballApp extends Application.AppBase {
             _matchTheme = (theme == MATCH_THEME_DARK) ? MATCH_THEME_DARK : MATCH_THEME_LIGHT;
         } catch (ex) {
             _matchTheme = MATCH_THEME_LIGHT;
+        }
+
+        try {
+            var layout = Application.Properties.getValue("matchLayout");
+            _matchLayout = (layout == MATCH_LAYOUT_TIMER) ? MATCH_LAYOUT_TIMER : MATCH_LAYOUT_SCORE;
+        } catch (ex) {
+            _matchLayout = MATCH_LAYOUT_SCORE;
         }
 
         try {
@@ -242,11 +268,25 @@ class UrbanFootballApp extends Application.AppBase {
             // Turning the feature off mid-match drops running exclusions and their alerts.
             _mainView.clearExclusions();
         }
+        if (!_foulsEnabled && _mainView != null) {
+            // The counts are kept (turning the feature back on shows them again); the picker and
+            // the undo of the latest foul end.
+            _mainView.onFoulCounterDisabled();
+        }
         WatchUi.requestUpdate();
     }
 
     function areExclusionsEnabled() {
         return _exclusionsEnabled;
+    }
+
+    function areFoulsEnabled() {
+        return _foulsEnabled;
+    }
+
+    // Fouls per team and period that trigger the limit alert.
+    function getFoulLimit() {
+        return _foulLimit;
     }
 
     function getExclusionDurationMs() {
@@ -354,6 +394,52 @@ class UrbanFootballApp extends Application.AppBase {
         openSettingsView(SETTINGS_ROW_GOAL_LIMIT);
     }
 
+    // Settings → Fouls (color watches; monochrome watches, whose Settings row opens the goalie timer
+    // directly, use Garmin Connect): the foul counter's Yes / No screen, then its limit (Yes only).
+    // Opens on the current choice, or on Yes when coming back from the limit screen.
+    (:colorDisplay)
+    function openFoulModeView(yesSelected) as Void {
+        var view = new UrbanFootballFoulModeView((yesSelected == true) || _foulsEnabled);
+        var delegate = new UrbanFootballFoulModeDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    (:colorDisplay)
+    function openFoulLimitView() as Void {
+        var view = new UrbanFootballFoulLimitView(_foulLimit, FOUL_LIMIT_MAX);
+        var delegate = new UrbanFootballFoulLimitDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // BACK from the Yes / No screen: nothing changes.
+    (:colorDisplay)
+    function returnToSettingsFromFouls() as Void {
+        openSettingsView(SETTINGS_ROW_FOULS);
+    }
+
+    // Foul counter set on the watch: applied at once and written to the same settings as Garmin
+    // Connect, so it is kept for the next sessions. The limit is left as it was when the counter is
+    // turned off (limit null). Turning it off has the same effect as in Garmin Connect (counts kept).
+    // Turned on during a recording, it counts fouls on the screen at once, but that activity has no
+    // foul field: FIT fields are created with the recording.
+    (:colorDisplay)
+    function setFoulCounterFromWatch(enabled, limit) as Void {
+        _foulsEnabled = enabled;
+        if (limit instanceof Toybox.Lang.Number) {
+            _foulLimit = (limit < 1) ? 1 : ((limit > FOUL_LIMIT_MAX) ? FOUL_LIMIT_MAX : limit);
+        }
+        try {
+            Application.Properties.setValue(FOUL_COUNTER_PROPERTY, _foulsEnabled);
+            Application.Properties.setValue(FOUL_LIMIT_PROPERTY, _foulLimit);
+        } catch (ex) {
+            // The choice still applies to this session if the settings cannot be stored.
+        }
+        if (!_foulsEnabled && _mainView != null) {
+            _mainView.onFoulCounterDisabled();
+        }
+        returnToSettingsFromFouls();
+    }
+
 
     function setMatchTimerEnabled(enabled) as Void {
         _matchTimerEnabled = enabled;
@@ -448,6 +534,23 @@ class UrbanFootballApp extends Application.AppBase {
 
     function getMatchTheme() {
         return _matchTheme;
+    }
+
+    // MATCH_LAYOUT_SCORE (default) or MATCH_LAYOUT_TIMER: what the live match screen shows large.
+    function getMatchLayout() {
+        return _matchLayout;
+    }
+
+    // Layout chosen on the watch (Settings → Layout): applied at once and written to the same setting
+    // as Garmin Connect, so it is kept for the next sessions and shown in the phone's settings.
+    (:colorDisplay)
+    function setMatchLayout(layout) as Void {
+        _matchLayout = (layout == MATCH_LAYOUT_TIMER) ? MATCH_LAYOUT_TIMER : MATCH_LAYOUT_SCORE;
+        try {
+            Application.Properties.setValue("matchLayout", _matchLayout);
+        } catch (ex) {
+            // The layout still applies to this session if the setting cannot be stored.
+        }
     }
 
     // Goalie rotation rule: the wearer's team changes goalie after each goal it concedes,
@@ -884,6 +987,19 @@ class UrbanFootballApp extends Application.AppBase {
     (:colorDisplay)
     function returnToSettingsFromTeamColors() as Void {
         openSettingsView(SETTINGS_ROW_COLORS);
+    }
+
+    // Settings → Layout: Large score / Large timer, opening on the current one.
+    (:colorDisplay)
+    function openMatchLayoutView() as Void {
+        var view = new UrbanFootballMatchLayoutView(_matchLayout == MATCH_LAYOUT_TIMER);
+        var delegate = new UrbanFootballMatchLayoutDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    (:colorDisplay)
+    function returnToSettingsFromMatchLayout() as Void {
+        openSettingsView(SETTINGS_ROW_LAYOUT);
     }
 
     // Color list of the team on one side, opening on its current color.
