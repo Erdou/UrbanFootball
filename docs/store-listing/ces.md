@@ -36,7 +36,7 @@ Dotykové zóny displeje:
 - Kdekoli (přejetí doprava): jako BACK (bez výkopu)
 - Kdekoli (podržení): vyloučení / faul (jsou-li zapnuté), pak klepnutí na polovinu
 
-U hodinek bez tlačítek UP / DOWN (Venu, vívoactive…) nelze čas zápasu zastavit.
+Hodinky bez tlačítek UP / DOWN (Venu, vívoactive…): během poločasu podržte dolní polovinu displeje pro zastavení / spuštění času zápasu, horní pro vyloučení / fauly.
 
 PODPORA
 
@@ -45,6 +45,12 @@ Pro hlášení chyb a přihlášení k odběru novinek navštivte: https://linkt
 Úplná uživatelská příručka (v angličtině): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Hodinky bez tlačítek UP / DOWN (Venu, vívoactive…): během poločasu podržte dolní polovinu displeje pro zastavení / spuštění času zápasu, horní pro vyloučení / fauly.
+- Vítěz zůstává: nyní se započítá i výhra v posledním zápase.
+- Časovač brankáře: potvrzení stejné délky už odpočet nespustí znovu.
 
 v1.1.1
 

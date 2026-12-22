@@ -36,7 +36,7 @@ Zonas táctiles:
 - Cualquier punto (deslizar a la derecha): igual que BACK (sin saque inicial)
 - Cualquier punto (mantener): exclusión / falta (si están activadas), luego toca una mitad
 
-En relojes sin botones UP / DOWN (Venu, vívoactive…) no se puede parar el cronómetro del partido.
+Relojes sin botones UP / DOWN (Venu, vívoactive…): durante una parte, mantén pulsada la mitad inferior de la pantalla para parar / reanudar el cronómetro del partido, y la superior para exclusiones / faltas.
 
 SOPORTE
 
@@ -45,6 +45,12 @@ Para reportar errores y suscribirte al boletín de actualizaciones, visita: http
 Guía de uso completa (en inglés): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Relojes sin botones UP / DOWN (Venu, vívoactive…): durante una parte, mantén pulsada la mitad inferior de la pantalla para parar / reanudar el cronómetro del partido, y la superior para exclusiones / faltas.
+- El ganador se queda: ahora también se cuenta la victoria del último partido.
+- Temporizador de portero: confirmar la misma duración ya no reinicia la cuenta atrás.
 
 v1.1.1
 

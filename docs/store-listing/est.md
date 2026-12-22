@@ -36,7 +36,7 @@ Puutealad:
 - Ükskõik kus (pühkimine paremale): nagu BACK (ilma avalöögita)
 - Ükskõik kus (pikk puudutus): eemaldamine / viga (kui lubatud), siis puuduta üht poolt
 
-Ilma UP / DOWN-nuppudeta kelladel (Venu, vívoactive…) ei saa mängukella peatada.
+Ilma UP / DOWN-nuppudeta kellad (Venu, vívoactive…): hoia poolaja ajal ekraani alumist poolt all, et mängukell peatada / taaskäivitada, ülemist poolt eemaldamiste / vigade jaoks.
 
 TUGI
 
@@ -45,6 +45,12 @@ Veateadete saatmiseks ja uudiskirjaga liitumiseks külasta: https://linktr.ee/er
 Täielik kasutusjuhend (inglise keeles): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Ilma UP / DOWN-nuppudeta kellad (Venu, vívoactive…): hoia poolaja ajal ekraani alumist poolt all, et mängukell peatada / taaskäivitada, ülemist poolt eemaldamiste / vigade jaoks.
+- Võitja jääb: nüüd läheb arvesse ka viimase mängu võit.
+- Väravavahi taimer: sama kestuse kinnitamine ei alusta enam loendust uuesti.
 
 v1.1.1
 

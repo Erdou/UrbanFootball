@@ -36,7 +36,7 @@ Touchscreenzones:
 - Overal (naar rechts vegen): zoals BACK (geen aftrap)
 - Overal (ingedrukt houden): tijdstraf / fout (indien ingeschakeld), tik dan op een helft
 
-Op horloges zonder UP- / DOWN-knoppen (Venu, vívoactive…) kan de wedstrijdklok niet worden stilgezet.
+Horloges zonder UP- / DOWN-knoppen (Venu, vívoactive…): houd tijdens een helft de onderste helft van het scherm ingedrukt om de wedstrijdklok stil te zetten / te herstarten, de bovenste helft voor tijdstraffen / fouten.
 
 SUPPORT
 
@@ -45,6 +45,12 @@ Voor bugrapporten en om je te abonneren op de nieuwsbrief voor updates, bezoek: 
 Volledige handleiding (in het Engels): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Horloges zonder UP- / DOWN-knoppen (Venu, vívoactive…): houd tijdens een helft de onderste helft van het scherm ingedrukt om de wedstrijdklok stil te zetten / te herstarten, de bovenste helft voor tijdstraffen / fouten.
+- Winnaar blijft: de overwinning in de laatste wedstrijd telt nu ook mee.
+- Keepertimer: dezelfde duur bevestigen start het aftellen niet meer opnieuw.
 
 v1.1.1
 

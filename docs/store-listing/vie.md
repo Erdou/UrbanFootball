@@ -36,7 +36,7 @@ Vùng cảm ứng:
 - Bất kỳ đâu (vuốt sang phải): như BACK (trừ giao bóng)
 - Bất kỳ đâu (giữ): truất quyền / lỗi (nếu đã bật), rồi chạm một nửa màn hình
 
-Trên đồng hồ không có nút UP / DOWN (Venu, vívoactive…), không thể dừng đồng hồ trận đấu.
+Đồng hồ không có nút UP / DOWN (Venu, vívoactive…): trong một hiệp, giữ nửa dưới màn hình để dừng / chạy lại đồng hồ trận đấu, giữ nửa trên để ghi truất quyền / lỗi.
 
 HỖ TRỢ
 
@@ -45,6 +45,12 @@ HỖ TRỢ
 Hướng dẫn sử dụng đầy đủ (bằng tiếng Anh): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Đồng hồ không có nút UP / DOWN (Venu, vívoactive…): trong một hiệp, giữ nửa dưới màn hình để dừng / chạy lại đồng hồ trận đấu, giữ nửa trên để ghi truất quyền / lỗi.
+- Đội thắng ở lại: trận thắng ở trận cuối cùng nay cũng được tính.
+- Hẹn giờ thủ môn: xác nhận cùng thời lượng không còn bắt đầu lại đếm ngược.
 
 v1.1.1
 

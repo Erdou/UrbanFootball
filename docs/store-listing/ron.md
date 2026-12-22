@@ -36,7 +36,7 @@ Zone tactile:
 - Oriunde (glisare la dreapta): ca BACK (fără lovitura de începere)
 - Oriunde (atingere lungă): eliminare / fault (dacă sunt activate), apoi atinge o jumătate
 
-Pe ceasurile fără butoane UP / DOWN (Venu, vívoactive…), cronometrul meciului nu poate fi oprit.
+Ceasuri fără butoane UP / DOWN (Venu, vívoactive…): în timpul unei reprize, ține apăsată jumătatea de jos a ecranului pentru a opri / reporni cronometrul meciului, iar cea de sus pentru eliminări / faulturi.
 
 ASISTENȚĂ
 
@@ -45,6 +45,12 @@ Pentru raportarea erorilor și abonarea la newsletter pentru actualizări, vizit
 Ghid complet de utilizare (în engleză): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Ceasuri fără butoane UP / DOWN (Venu, vívoactive…): în timpul unei reprize, ține apăsată jumătatea de jos a ecranului pentru a opri / reporni cronometrul meciului, iar cea de sus pentru eliminări / faulturi.
+- Câștigătorul rămâne: acum se numără și victoria din ultimul meci.
+- Cronometru portar: confirmarea aceleiași durate nu mai repornește numărătoarea.
 
 v1.1.1
 

@@ -36,7 +36,7 @@ Dokunmatik bölgeler:
 - Her yer (sağa kaydırma): BACK ile aynı (başlama vuruşu hariç)
 - Her yer (basılı tutma): ihraç / faul (etkinse), ardından bir yarıya dokunun
 
-UP / DOWN düğmesi olmayan saatlerde (Venu, vívoactive…) maç süresi durdurulamaz.
+UP / DOWN düğmesi olmayan saatler (Venu, vívoactive…): devre oynanırken maç süresini durdurmak / yeniden başlatmak için ekranın alt yarısını, ihraç / faul için üst yarısını basılı tutun.
 
 DESTEK
 
@@ -45,6 +45,12 @@ Hata bildirimleri ve güncellemeler için bültene abone olmak için şu adresi 
 Ayrıntılı kullanım kılavuzu (İngilizce): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- UP / DOWN düğmesi olmayan saatler (Venu, vívoactive…): devre oynanırken maç süresini durdurmak / yeniden başlatmak için ekranın alt yarısını, ihraç / faul için üst yarısını basılı tutun.
+- Kazanan kalır: son maçın galibiyeti artık sayılıyor.
+- Kaleci zamanlayıcısı: aynı süreyi onaylamak artık geri sayımı yeniden başlatmıyor.
 
 v1.1.1
 

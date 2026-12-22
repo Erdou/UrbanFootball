@@ -36,7 +36,7 @@ Berøringssoner:
 - Hvor som helst (sveip til høyre): som BACK (ikke avspark)
 - Hvor som helst (hold inne): utvisning / forseelse (hvis aktivert), trykk så på en halvdel
 
-På klokker uten UP / DOWN-knapper (Venu, vívoactive…) kan kampklokken ikke stoppes.
+Klokker uten UP / DOWN-knapper (Venu, vívoactive…): Hold inne nedre halvdel av skjermen under en omgang for å stoppe / starte kampklokken igjen, øvre halvdel for utvisninger / forseelser.
 
 STØTTE
 
@@ -45,6 +45,12 @@ For feilrapporter og for å abonnere på nyhetsbrevet med oppdateringer, besøk:
 Fullstendig brukerveiledning (på engelsk): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Klokker uten UP / DOWN-knapper (Venu, vívoactive…): Hold inne nedre halvdel av skjermen under en omgang for å stoppe / starte kampklokken igjen, øvre halvdel for utvisninger / forseelser.
+- Vinneren blir: Seieren i den siste kampen telles nå også med.
+- Keeper-timer: Nedtellingen starter ikke lenger på nytt når du bekrefter samme varighet.
 
 v1.1.1
 

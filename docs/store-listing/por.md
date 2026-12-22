@@ -36,7 +36,7 @@ Zonas de toque:
 - Qualquer lugar (deslizar para a direita): igual a BACK (sem pontapé inicial)
 - Qualquer lugar (toque longo): exclusão / falta (se ativadas), depois toque em uma metade
 
-Nos relógios sem botões UP / DOWN (Venu, vívoactive…), não é possível parar o cronômetro da partida.
+Relógios sem botões UP / DOWN (Venu, vívoactive…): durante um tempo, segure a metade inferior da tela para parar / retomar o cronômetro da partida, e a metade superior para exclusões / faltas.
 
 SUPORTE
 
@@ -45,6 +45,12 @@ Para relatar erros e assinar a newsletter de atualizações, visite: https://lin
 Guia de uso completo (em inglês): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Relógios sem botões UP / DOWN (Venu, vívoactive…): durante um tempo, segure a metade inferior da tela para parar / retomar o cronômetro da partida, e a metade superior para exclusões / faltas.
+- Quem ganha fica: a vitória da última partida agora também é contada.
+- Cronômetro do goleiro: confirmar a mesma duração não reinicia mais a contagem.
 
 v1.1.1
 

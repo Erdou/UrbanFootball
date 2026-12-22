@@ -36,7 +36,7 @@ Jutiklinės zonos:
 - Bet kur (braukimas į dešinę): kaip BACK (be pradinio smūgio)
 - Bet kur (laikymas): pašalinimas / pražanga (jei įjungta), tada bakstelėkite pusę
 
-Laikrodžiuose be UP / DOWN mygtukų (Venu, vívoactive…) rungtynių laikrodžio sustabdyti negalima.
+Laikrodžiai be UP / DOWN mygtukų (Venu, vívoactive…): kėlinio metu laikykite apatinę ekrano pusę, kad sustabdytumėte / vėl paleistumėte rungtynių laikrodį, viršutinę – pašalinimams / pražangoms.
 
 PAGALBA
 
@@ -45,6 +45,12 @@ Norėdami pranešti apie klaidas ir užsiprenumeruoti naujienlaiškį, apsilanky
 Išsamus naudojimo vadovas (anglų kalba): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Laikrodžiai be UP / DOWN mygtukų (Venu, vívoactive…): kėlinio metu laikykite apatinę ekrano pusę, kad sustabdytumėte / vėl paleistumėte rungtynių laikrodį, viršutinę – pašalinimams / pražangoms.
+- Laimėtojas lieka: dabar įskaičiuojama ir paskutinių rungtynių pergalė.
+- Vartininko laikmatis: patvirtinus tą pačią trukmę atskaita nebepradedama iš naujo.
 
 v1.1.1
 

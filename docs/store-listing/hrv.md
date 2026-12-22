@@ -36,7 +36,7 @@ Zone zaslona na dodir:
 - Bilo gdje (povlačenje udesno): kao BACK (bez početnog udarca)
 - Bilo gdje (držanje): isključenje / prekršaj (ako su uključeni), zatim dodir polovice
 
-Na satovima bez gumba UP / DOWN (Venu, vívoactive…) vrijeme utakmice ne može se zaustaviti.
+Satovi bez gumba UP / DOWN (Venu, vívoactive…): tijekom poluvremena držite donju polovicu zaslona za zaustavljanje / ponovno pokretanje vremena utakmice, a gornju za isključenja / prekršaje.
 
 PODRŠKA
 
@@ -45,6 +45,12 @@ Za prijavu grešaka i pretplatu na bilten s novostima posjetite: https://linktr.
 Potpuni korisnički priručnik (na engleskom): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Satovi bez gumba UP / DOWN (Venu, vívoactive…): tijekom poluvremena držite donju polovicu zaslona za zaustavljanje / ponovno pokretanje vremena utakmice, a gornju za isključenja / prekršaje.
+- Pobjednik ostaje: sada se broji i pobjeda u posljednjoj utakmici.
+- Mjerač golmana: potvrda istog trajanja više ne pokreće odbrojavanje ispočetka.
 
 v1.1.1
 

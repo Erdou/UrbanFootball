@@ -36,7 +36,7 @@ Zon Skrin Sentuh:
 - Di mana-mana (leret ke kanan): sama seperti BACK (tanpa sepak mula)
 - Di mana-mana (tahan): penyingkiran / kekasaran (jika didayakan), kemudian ketik satu separuh
 
-Pada jam tanpa butang UP / DOWN (Venu, vívoactive…), masa perlawanan tidak boleh dihentikan.
+Jam tanpa butang UP / DOWN (Venu, vívoactive…): semasa separuh masa dimainkan, tahan separuh bawah skrin untuk menghentikan / memulakan semula masa perlawanan, separuh atas untuk penyingkiran / kekasaran.
 
 SOKONGAN
 
@@ -45,6 +45,12 @@ Untuk laporan pepijat dan melanggan surat berita untuk kemas kini, layari: https
 Panduan pengguna penuh (dalam bahasa Inggeris): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Jam tanpa butang UP / DOWN (Venu, vívoactive…): semasa separuh masa dimainkan, tahan separuh bawah skrin untuk menghentikan / memulakan semula masa perlawanan, separuh atas untuk penyingkiran / kekasaran.
+- Pemenang kekal: kemenangan dalam perlawanan terakhir kini turut dikira.
+- Pemasa penjaga gol: mengesahkan tempoh yang sama tidak lagi memulakan semula kiraan detik.
 
 v1.1.1
 
