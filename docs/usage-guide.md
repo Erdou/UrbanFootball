@@ -64,7 +64,7 @@ On a five-button watch (fēnix, epix, Forerunner, Instinct…), Urban Football u
 
     ![The Save? confirmation with the summary of a two-half match: 2 – 1, Game: 02:00, the score of each period](images/guide/save-confirm.png)
 
-> **Never hold BACK or DOWN.** Many watches use those holds themselves (glances, music controls), so Urban Football gives them no job: press and release **BACK** briskly. The only holds the app uses are **UP** ([Score Adjust Mode](#score-adjust-mode)) and, with the match timer, **START** ([stopping the clock](#stopping-the-clock)).
+> **Never hold BACK or DOWN.** Many watches use those holds themselves (glances, music controls), so Urban Football gives them no job: press and release **BACK** briskly. The only button holds the app uses are **UP** ([Score Adjust Mode](#score-adjust-mode)) and, with the match timer, **START** ([stopping the clock](#stopping-the-clock)).
 
 ---
 
@@ -147,7 +147,6 @@ With **Yes**:
 - **Score**: the left team's score on the left, the right team's on the right, the ball icon between them. Left and right are the sides of the screen, and they never switch (see [Left and right](#left-and-right)).
 - **Game line**: the game time since kick-off, pauses excluded (**Game: 12:34**), or the [match timer](#match-timer) countdown.
 - **Goalie line** (if the goalie timer is on): the goalie countdown, red and negative in overtime.
-- **Dot** in the top right corner, on Venu Sq 2 and Venu Sq 2 Music only: green while recording, red for a moment when you pause, before the pause menu opens. On the other watches, the shape of the screen hides it.
 - **Time of day** at the bottom, unless you [turn it off](#time-of-day).
 - Optional: [team colors](#team-colors), [exclusion countdowns](#temporary-exclusions) and [foul lamps](#foul-counter). The [layout](#match-screen-layout) can show the time large instead of the score, and the [theme](#match-screen-theme) can be dark.
 
@@ -252,7 +251,7 @@ Match alerts take priority over goalie overtime pulses: the goalie pulses pause 
 
 ### Stopping the clock
 
-For an injury, a lost ball or a discussion, stop the match clock without pausing the activity (match timer on, five-button watches):
+For an injury, a lost ball or a discussion, stop the match clock without pausing the activity (match timer on). On watches without UP/DOWN buttons, hold the lower half of the screen instead of **START** (see the last point below):
 
 | Action | How |
 |---|---|
@@ -270,7 +269,7 @@ For an injury, a lost ball or a discussion, stop the match clock without pausing
 - Stopping or restarting the clock keeps the 3-second [undo](#undo) of the last goal, exclusion or goalie reset: undoing a reset made just before the stop puts back the countdown where it would have stopped, and undoing one made during the stoppage puts back the stopped value.
 - Pausing during a stoppage keeps it: after **Resume** the clock is still stopped until you hold **START** again. Starting a new match, saving or discarding ends it, and so does the [goal limit](#goal-limit) when it ends the match during the stoppage.
 - The clock can only be stopped during a half: not during the half-time break, after full time, before kick-off, or without the match timer (the count-up game time is the activity's own time). If the half ends while you are holding **START**, nothing happens (double short vibration).
-- Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10) use a hold of the top button themselves (controls menu): the clock stoppage is not available there for now, and **START** works as usual.
+- Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10) use a hold of the top button themselves (controls menu), so **START** works as usual there. To stop the clock, **keep a finger on the lower half of the screen**, on the match time for example, until the watch vibrates (about 1.5 s); do the same to restart it. That hold never resets the goalie timer, even when you let go too early or start on the goalie line: only a tap there resets it. It is not available when the touchscreen is disabled.
 
 ### Goal limit
 
@@ -408,7 +407,7 @@ Both tools use the same picker, which chooses the team after the action:
 - The teams that can take the action shown have their score highlighted in orange.
 - **START** never pauses while the picker is open; press it again once the picker is closed.
 - Holding **DOWN** is not used: on fēnix, epix and Forerunner watches it opens the watch's own music controls.
-- Watches without UP/DOWN buttons: hold the screen, then tap the team's half (see [Differences between watch models](#differences-between-watch-models)).
+- Watches without UP/DOWN buttons: hold the screen (the upper half during a half with the match timer: the lower half [stops the clock](#stopping-the-clock)), then tap the team's half (see [Differences between watch models](#differences-between-watch-models)).
 
 ### Temporary exclusions
 
@@ -861,6 +860,7 @@ Turn on **Disable touchscreen** if you prefer buttons only, for example in the r
 | Right half of the match screen | Tap | +1 right score (same rules); in the referee picker, the action for the right team |
 | Bottom 30 % of the match screen | Tap | Reset the goalie timer (within 3 s: undo the reset) |
 | Anywhere on the match screen | Hold | Open the referee picker (exclusions or foul counter on) |
+| Lower half of the match screen, watches without UP/DOWN buttons | Hold until it vibrates (about 1.5 s) | During a half with the match timer: [stop or restart the match clock](#stopping-the-clock), instead of opening the picker |
 | Anywhere on the match screen | Swipe right | Like a short **BACK**: goalie reset (back to the setup questions on the pre-start screen; nothing during the warm-up) |
 | Setup questions, menus, **Settings** rows | Tap | Select and open; swipe right goes back |
 | Duration and limit screens | Tap **+** / **−**, the value or the check mark | Change, or confirm |
@@ -927,7 +927,7 @@ Urban Football runs on 71 Garmin watches. The screens adapt to each size; these 
 |---|---|
 | **Five-button watches** (fēnix, epix, Enduro, Forerunner, MARQ, Descent, D2, Instinct…) | Everything in this guide works with the buttons; touchscreen models also take taps. |
 | **Monochrome Instinct** (Instinct E 40/45 mm, Instinct 3 Solar 45 mm) | Black and white screen with a round window in the top right corner, which can cover part of the right team's score. No team colors, no winner stays. The pause menu's **Settings** row opens the goalie timer directly: set the layout, the goal limit and the foul counter in Garmin Connect. No gray undo marks (the vibration is the only cue). Foul lamps at the limit are filled squares, and the right team's lamps move below the round window when it would hide them. A stopped clock shows on a black band. The end-of-match summary leaves out rows that do not fit next to the round window. |
-| **Touchscreen watches without UP/DOWN buttons** (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10) | Score by tapping the halves, reset the goalie timer by tapping the bottom of the screen or swiping right, undo by repeating the tap. Open the referee picker by holding the screen, then tap the team's half (not available when the touchscreen is disabled). No clock stoppage: the top button's hold is the watch's controls menu. Score Adjust Mode is reached only with the watch's own menu gesture where the watch passes it to the app (a hold of the bottom button on Venu 2), and there it lowers the left score only, with the top button: correct a goal within its 3-second undo window instead. Lists scroll with swipes. |
+| **Touchscreen watches without UP/DOWN buttons** (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10) | Score by tapping the halves, reset the goalie timer by tapping the bottom of the screen or swiping right, undo by repeating the tap. Open the referee picker by holding the screen, then tap the team's half. During a half with the match timer, hold the scores (upper half) for the picker, and the lower half until it vibrates to [stop or restart the clock](#stopping-the-clock): the top button's hold is the watch's controls menu. Neither hold is available when the touchscreen is disabled. Score Adjust Mode is reached only with the watch's own menu gesture where the watch passes it to the app (a hold of the bottom button on Venu 2), and there it lowers the left score only, with the top button: correct a goal within its 3-second undo window instead. Lists scroll with swipes. |
 | **AMOLED watches** (Forerunner 70, 165, 170, 265, 570, 965 and 970, epix, fēnix E, fēnix 8 and 9 except the Solar models, MARQ, Venu, vívoactive, Approach, D2, Descent, Instinct 3 AMOLED) | The [always-on screen](#always-on-screen-amoled-watches) when the watch dims; the dark theme saves battery. The MIP watches (fēnix 7 family, fēnix 8 Solar, fēnix 9 Pro Solar, Enduro 3 and 4, Forerunner 955, Instinct E, Instinct 3 Solar) keep the full screen. |
 | **Small round screens** (fēnix 7S, Instinct, 40-42 mm models) | Some lines step down a size; menus show fewer rows at a time and scroll with a small arrow; with **Large timer**, the ball icon may become a dash. |
 
@@ -941,7 +941,7 @@ Urban Football runs on 71 Garmin watches. The screens adapt to each size; these 
 
 **The goalie timer keeps vibrating.** It is in overtime: short-press **BACK** (or tap the bottom of the screen) for the next goalie. Pausing also stops the pulses.
 
-**Can I stop only the match clock?** Yes, with the match timer on and during a half: hold **START** until it vibrates. The activity keeps recording. A short **START** pauses everything.
+**Can I stop only the match clock?** Yes, with the match timer on and during a half: hold **START** until it vibrates (watches without UP/DOWN buttons: hold the lower half of the screen). The activity keeps recording. A short **START** pauses everything.
 
 **Do the teams switch sides at half-time on the watch?** No. Left and right stay the sides of the screen for the whole match (see [Left and right](#left-and-right)).
 
@@ -955,6 +955,6 @@ Urban Football runs on 71 Garmin watches. The screens adapt to each size; these 
 
 - Start a new match at its kick-off, not before: until then, stay on the pause menu or keep the previous match running.
 - With the match timer, a pause never ends a half: the countdown waits for you.
-- To stop only the match clock (injury, lost ball) and keep recording, hold **START** during a half instead of pressing it.
+- To stop only the match clock (injury, lost ball) and keep recording, hold **START** during a half instead of pressing it (watches without UP/DOWN buttons: hold the lower half of the screen).
 - A goal limit kept from an earlier session is recalled on the pre-start screen: set it to **No** if today's matches have no limit. The same goes for winner stays, which keeps its number of teams.
 - On AMOLED watches, the dark theme is easier on the battery.

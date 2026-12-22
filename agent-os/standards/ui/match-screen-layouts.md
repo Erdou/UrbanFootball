@@ -71,8 +71,8 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
   undo marks of the goalie line and of a new exclusion's countdown (#21) are drawn by the score layout's
   code with the timer layout's positions and fonts (the pips' digit band uses `getDigitHeight`, and
   sit between each score and the ball icon or dash, which the 62 / 80 offsets leave room for with the
-  smaller score fonts); the status dot and the pause overlay
-  do not move. The ball icon is centred on the score digits.
+  smaller score fonts); the pause overlay
+  does not move. The ball icon is centred on the score digits.
 
 ## Always-on (`UrbanFootballLowPowerRenderer`)
 
