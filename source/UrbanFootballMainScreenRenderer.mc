@@ -16,7 +16,6 @@ class UrbanFootballMainScreenRenderer {
     const SCORE_LINE_Y_OFFSET = -50;
     const OVERLAY_RING_PEN_WIDTH = 6;
     const OVERLAY_RING_EDGE_BLEED = 2;
-    const STATUS_DOT_RADIUS = 5;
     const CLOCK_CLEARANCE = 4;
     const PAUSE_SQUARE_HALF_SIZE = 34;
     // Background-colored border of the pause ring and square over team color panels.
@@ -520,8 +519,6 @@ class UrbanFootballMainScreenRenderer {
         goalieTimerEnabled,
         goalieTimeText,
         goalieTimerOvertime,
-        isRecording,
-        activityStarted,
         clockTop,
         exclusionRows as Array<Array<String>> or Null,
         teamColors as Array<Number> or Null,
@@ -842,20 +839,6 @@ class UrbanFootballMainScreenRenderer {
                 exclusionUndoMark,
                 palette.scoreUndo
             );
-        }
-
-        var statusDotRadius = UrbanFootballLayout.scaleX(STATUS_DOT_RADIUS, width, height);
-        if (isRecording) {
-            // Green: actively recording. Red: session exists but paused/stopped.
-            var statusDotX = width - statusDotRadius;
-            var statusDotY = statusDotRadius;
-            dc.setColor(palette.recordingDot, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(statusDotX, statusDotY, statusDotRadius);
-        } else if (activityStarted) {
-            var pausedDotX = width - statusDotRadius;
-            var pausedDotY = statusDotRadius;
-            dc.setColor(palette.pausedDot, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(pausedDotX, pausedDotY, statusDotRadius);
         }
     }
 

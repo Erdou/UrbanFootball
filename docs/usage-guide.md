@@ -147,7 +147,6 @@ With **Yes**:
 - **Score**: the left team's score on the left, the right team's on the right, the ball icon between them. Left and right are the sides of the screen, and they never switch (see [Left and right](#left-and-right)).
 - **Game line**: the game time since kick-off, pauses excluded (**Game: 12:34**), or the [match timer](#match-timer) countdown.
 - **Goalie line** (if the goalie timer is on): the goalie countdown, red and negative in overtime.
-- **Dot** in the top right corner, on Venu Sq 2 and Venu Sq 2 Music only: green while recording, red for a moment when you pause, before the pause menu opens. On the other watches, the shape of the screen hides it.
 - **Time of day** at the bottom, unless you [turn it off](#time-of-day).
 - Optional: [team colors](#team-colors), [exclusion countdowns](#temporary-exclusions) and [foul lamps](#foul-counter). The [layout](#match-screen-layout) can show the time large instead of the score, and the [theme](#match-screen-theme) can be dark.
 
@@ -340,7 +339,8 @@ When it reaches zero, it enters **overtime**: the line turns red and counts up w
 2. Select **Goalie timer**, the second row, which shows the current duration (or **No**), and press **START**. On monochrome Instinct watches, **Settings** opens it directly.
 3. Answer **Yes** or **No**, as in the setup. After **Yes**, set the duration with **UP**/**DOWN** and press **START**.
 
-- Confirming works like a reset: when you resume, the countdown restarts from the full duration, any overtime vibration stops and the early warning is re-armed. Pausing has already ended the [undo](#undo) windows, so no earlier goal or goalie reset can bring the previous countdown back, and nothing stays gray.
+- Confirming the setting already in use (same duration, or **No** when the timer is off) changes nothing: the countdown, or the overtime, continues where it was when you resume.
+- Confirming a change works like a reset: when you resume, the countdown restarts from the full duration, any overtime vibration stops and the early warning is re-armed. Pausing has already ended the [undo](#undo) windows, so no earlier goal or goalie reset can bring the previous countdown back, and nothing stays gray.
 - **No** turns the goalie timer off; **Yes** turns it back on.
 - **BACK** on these screens goes back one screen and changes nothing.
 - During the optional warm-up the same menu is available; the new setting applies from kick-off.
@@ -541,7 +541,7 @@ The rotation happens when you start a new match (see [Starting a new match](#sta
 ![Matches with winner stays: the Wins header, A (1 win) and C on the pitch, B first in the queue; the matches follow below the arrow](images/guide/winner-stays-matches.png)
 
 - A match is won by the score. A draw gives no win, even to the team that stays on.
-- A win counts when the next match starts: the match being played is not counted yet.
+- The match being played counts too, as its score stands: the team in the lead has its win right away, and loses it if the other team equalizes or the score is corrected. After the last match, the wins are therefore complete without starting another one.
 - Matches played before the mode was turned on have no letters.
 
 #### Changing the number of teams

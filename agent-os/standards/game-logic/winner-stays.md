@@ -54,7 +54,10 @@ rotate(left, right, leftLeaves, nextMatchNumber):
   itself.
 - The **New match?** confirmation shows the pairing `getNextTeams()` gives for the default leaver; UP or a
   tap on the line swaps the leaver. The choice is passed to `startNewMatch()`; null means the default.
-- Wins count at the rotation: the match being played is not in them yet.
+- Wins are stored at the rotation only. `getWins(team, left, right)` adds the match being played from its
+  current score (leader +1, draw nothing), so the last match of the session counts, corrections move the
+  win, and nothing is counted twice. It does not wait for `isMatchFinished()`: without the match timer or
+  a goal limit, no match is ever finished for the app.
 
 ## Team count changes
 
