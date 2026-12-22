@@ -340,7 +340,8 @@ When it reaches zero, it enters **overtime**: the line turns red and counts up w
 2. Select **Goalie timer**, the second row, which shows the current duration (or **No**), and press **START**. On monochrome Instinct watches, **Settings** opens it directly.
 3. Answer **Yes** or **No**, as in the setup. After **Yes**, set the duration with **UP**/**DOWN** and press **START**.
 
-- Confirming works like a reset: when you resume, the countdown restarts from the full duration, any overtime vibration stops and the early warning is re-armed. Pausing has already ended the [undo](#undo) windows, so no earlier goal or goalie reset can bring the previous countdown back, and nothing stays gray.
+- Confirming the setting already in use (same duration, or **No** when the timer is off) changes nothing: the countdown, or the overtime, continues where it was when you resume.
+- Confirming a change works like a reset: when you resume, the countdown restarts from the full duration, any overtime vibration stops and the early warning is re-armed. Pausing has already ended the [undo](#undo) windows, so no earlier goal or goalie reset can bring the previous countdown back, and nothing stays gray.
 - **No** turns the goalie timer off; **Yes** turns it back on.
 - **BACK** on these screens goes back one screen and changes nothing.
 - During the optional warm-up the same menu is available; the new setting applies from kick-off.
