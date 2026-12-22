@@ -57,7 +57,7 @@ The [user guide](docs/usage-guide.md) has the full [button](docs/usage-guide.md#
 
 - `UP` / `DOWN`: +1 for the left / right team (or tap the left / right half); the same press again within 3 s undoes it
 - `UP` held: Score Adjust Mode (`UP` selects a score, `DOWN` takes a goal off, `START` opens the referee picker when exclusions or fouls are on)
-- `START`: start, then pause (pause menu: Resume, Save, Discard, Goals, Matches, Settings); held during a half with the match timer: stop / restart the match clock
+- `START`: start, then pause (pause menu: Resume, Save, Discard, Goals, Matches, Settings); held during a half with the match timer: stop / restart the match clock (watches without UP/DOWN buttons: hold the lower half of the screen)
 - `ESC` (BACK) short press: reset the goalie timer (pre-start screen: back to the setup questions; warm-up: kick off); tap the bottom of the screen also resets it
 - `ESC` and `DOWN` holds are never used: many watches keep them for themselves
 

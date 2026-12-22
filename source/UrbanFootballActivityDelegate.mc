@@ -23,6 +23,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     const HOLD_RELEASE_TAP_GUARD_MS = 400;
     // A START press held this long or more is a hold (match clock stoppage); a shorter one is the usual START.
     const START_SHORT_PRESS_MAX_MS = 700;
+    // On watches without UP and DOWN buttons, a touch hold stops the match clock only when the finger stays
+    // this much longer than the system's own hold delay (about 1 s in the simulator).
+    const CLOCK_TOUCH_HOLD_EXTRA_MS = 500;
     // Clock stoppage cues, VibeProfile(duty cycle %, length ms): one long buzz when the clock stops
     // (like a whistle), a shorter one when it restarts.
     const CLOCK_STOP_BUZZ_MS = 500;
@@ -61,9 +64,13 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     var _startHoldTimer = null;
     var _startHoldActed = false;
     // Watches without UP and DOWN buttons (Venu, vivoactive, Approach S50/S7x, D2 Air X10) keep START
-    // exactly as before: their top-button hold is the system's controls menu. Their clock stoppage
-    // will come with the referee picker of the fouls card.
+    // exactly as before: their top-button hold is the system's controls menu. They stop the match clock
+    // by holding the lower half of the screen instead (see onHold).
     var _startHoldAvailable = false;
+    // A touch hold on the match clock is in progress: from onHold until the finger leaves the screen.
+    // Whether or not it lasted long enough to act, that contact never scores nor resets the goalie timer.
+    var _clockTouchHeld = false;
+    var _clockTouchHoldAt = null;
     var _sessionNameGeneric = null;
     var _sessionNameIndoor = null;
     var _sessionNameOutdoor = null;
@@ -232,6 +239,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
 
         _lastLeftLongPressAt = now;
+        cancelClockTouchHold();
         if (_view.isScoreAdjustModeActive()) {
             _view.clearScoreAdjustMode();
         } else {
@@ -330,8 +338,11 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     // the refresh tick and the undo timer run. Hence the pending checks, which also cover the few
     // milliseconds between the end of Score Adjust Mode or of the start overlay and their timer firing.
     function shouldStartActOnRelease() {
-        return _startHoldAvailable
-            && (_view.canStopMatchClock() || (_view.isMatchClockStopped() && _view.isRecording))
+        return _startHoldAvailable && canHoldMatchClock();
+    }
+
+    function canHoldMatchClock() {
+        return (_view.canStopMatchClock() || (_view.isMatchClockStopped() && _view.isRecording))
             && !_view.isScoreAdjustModePending()
             && !_view.isExclusionPickerActive()
             && !_view.isPauseAnimationActive()
@@ -356,6 +367,36 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         }
         _startHoldActed = true;
         handleStartHold();
+    }
+
+    // Same rule as a button press: a hold is lost when the match screen was hidden since it began.
+    function isClockTouchLost() {
+        var hiddenAt = _view.lastHiddenAt;
+        return (hiddenAt != null) && (_clockTouchHoldAt != null) && (hiddenAt >= _clockTouchHoldAt);
+    }
+
+    // The finger stayed on the match clock long enough: same action and vibrations as a START hold.
+    function onClockTouchHoldThreshold() as Void {
+        if (_clockTouchHeld && !isClockTouchLost() && canHoldMatchClock()) {
+            handleStartHold();
+        }
+    }
+
+    // A button pressed meanwhile takes over: the hold no longer acts, and its timer is freed (timer budget).
+    function cancelClockTouchHold() as Void {
+        if (_clockTouchHeld) {
+            _startHoldTimer.stop();
+        }
+    }
+
+    // True for a touch event that ends a hold of the match clock, which is then over.
+    function isClockTouchContact() {
+        if (_clockTouchHeld) {
+            _startHoldTimer.stop();
+            _clockTouchHeld = false;
+            return !isClockTouchLost();
+        }
+        return false;
     }
 
     // The usual START command, run on the release of a short press.
@@ -559,6 +600,10 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
 
+        if (isClockTouchContact()) {
+            return true;
+        }
+
         if (_ignoreTapsUntil != null) {
             var ignoreTap = System.getTimer() < _ignoreTapsUntil;
             _ignoreTapsUntil = null;
@@ -608,10 +653,21 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     // Touch alternative (the only one on two-button watches): hold the screen to open the exclusion picker.
+    // On those watches, while the match clock can be stopped or restarted, a hold on the lower half (the
+    // match time) does that instead, once it has lasted CLOCK_TOUCH_HOLD_EXTRA_MS more.
     function onHold(clickEvent) {
         var baseApp = Application.getApp();
         if (baseApp instanceof UrbanFootballApp && (baseApp as UrbanFootballApp).isTouchscreenDisabled()) {
             return false;
+        }
+        if (!_startHoldAvailable
+            && clickEvent.getCoordinates()[1] >= System.getDeviceSettings().screenHeight / 2
+            && canHoldMatchClock()) {
+            _clockTouchHeld = true;
+            _clockTouchHoldAt = System.getTimer();
+            _startHoldTimer.stop();
+            _startHoldTimer.start(method(:onClockTouchHoldThreshold), CLOCK_TOUCH_HOLD_EXTRA_MS, false);
+            return true;
         }
         if (!canOpenExclusionPicker()) {
             return false;
@@ -623,6 +679,10 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onRelease(clickEvent) {
+        if (isClockTouchContact()) {
+            _ignoreTapsUntil = System.getTimer() + HOLD_RELEASE_TAP_GUARD_MS;
+            return true;
+        }
         if (!_holdOpenedExclusionPicker) {
             return false;
         }
@@ -635,6 +695,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     function onKeyPressed(keyEvent) {
         var key = keyEvent.getKey();
         var now = System.getTimer();
+        cancelClockTouchHold();
 
         if (key == WatchUi.KEY_UP) {
             _consumeNextUpRelease = false;
@@ -790,6 +851,11 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
                 // The release of this press has already acted.
                 return true;
             }
+        }
+
+        // A finger that slides off the match clock after holding it is not a swipe.
+        if (isClockTouchContact()) {
+            return true;
         }
 
         // Swipe right on touch watches: no key events, so onBack is the command. During the warm-up
