@@ -48,6 +48,7 @@ class UrbanFootballWinnerStaysModel {
     var _rightSince as Number = 1;
     // Waiting teams, the next one first.
     var _queue as Array<Number> = [] as Array<Number>;
+    // Wins of the closed matches; getWins() adds the match being played.
     var _wins as Array<Number> = [0, 0, 0, 0, 0, 0] as Array<Number>;
 
     function initialize() {
@@ -136,8 +137,18 @@ class UrbanFootballWinnerStaysModel {
         return _queue[index];
     }
 
-    function getWins(team as Number) as Number {
-        return _wins[team];
+    // Wins of a team, the match being played included as its score stands. That win is worked out from
+    // the score and only stored by rotate(), so a correction moves it and it never counts twice.
+    function getWins(team as Number, leftScore as Number, rightScore as Number) as Number {
+        return _wins[team] + ((team == getLeadingTeam(leftScore, rightScore)) ? 1 : 0);
+    }
+
+    // Team on the pitch with more goals, or -1 on a draw.
+    function getLeadingTeam(leftScore as Number, rightScore as Number) as Number {
+        if (leftScore == rightScore) {
+            return -1;
+        }
+        return (leftScore > rightScore) ? _leftTeam : _rightTeam;
     }
 
     // Default team to go off after a match ending leftScore - rightScore: the loser; after a draw, the
@@ -177,10 +188,9 @@ class UrbanFootballWinnerStaysModel {
         if (!isEnabled()) {
             return;
         }
-        if (leftScore > rightScore) {
-            _wins[_leftTeam] += 1;
-        } else if (rightScore > leftScore) {
-            _wins[_rightTeam] += 1;
+        var winner = getLeadingTeam(leftScore, rightScore);
+        if (winner >= 0) {
+            _wins[winner] += 1;
         }
 
         var next = getNextTeams(leftLeaves);

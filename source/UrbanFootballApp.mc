@@ -778,13 +778,17 @@ class UrbanFootballApp extends Application.AppBase {
         showGoalieModeView(false);
     }
 
-    // Confirmed from the pause menu: same effect as the in-activity settings, which reopen the match
-    // view with configureGoalieTimer(..., reset): the countdown restarts from the full duration (kept
-    // frozen until Resume), the early warning is re-armed and a goal undone afterwards no longer brings
-    // the previous countdown back. During the warm-up the new duration simply applies from kick-off.
+    // Confirmed from the pause menu. A changed setting has the same effect as the in-activity settings,
+    // which reopen the match view with configureGoalieTimer(..., reset): the countdown restarts from the
+    // full duration (kept frozen until Resume), the early warning is re-armed and a goal undone afterwards
+    // no longer brings the previous countdown back. During the warm-up the new duration simply applies
+    // from kick-off. Confirming the values already in use leaves the countdown where it is.
     function applyGoalieSettingsFromPause() as Void {
         ensureMainActivityComponents();
-        _mainView.configureGoalieTimer(_goalieTimerEnabled, _goalieTimerDurationMinutes, true);
+        if (_goalieTimerEnabled != _mainView.goalieTimerEnabled
+            || _goalieTimerDurationMinutes * 60 != _mainView.goalieTimerDurationSeconds) {
+            _mainView.configureGoalieTimer(_goalieTimerEnabled, _goalieTimerDurationMinutes, true);
+        }
         _goalieSettingsFromPause = false;
         returnFromPauseGoalieSettings();
     }
