@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- **Goalie timer kept when its setting does not change** — confirming the same goalie duration again from the pause menu (**Settings** → **Goalie timer**) no longer restarts the countdown: it continues where it was. Changing the duration still restarts it.
+
 ## [1.1.1] - 2026-12-22
 
 ### Changed
