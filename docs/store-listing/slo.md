@@ -49,7 +49,7 @@ Pre hlásenie chýb a prihlásenie na odber noviniek navštívte: https://linktr
 v1.1.1
 
 - Denný čas sa teraz zobrazuje predvolene. Skryjete ho vypnutím voľby „Zobraziť aktuálny čas“ v nastaveniach aplikácie.
-- Instinct E a Instinct 3 Solar: časovač brankára už neprekrýva herný čas ani denný čas.
+- Instinct E a Instinct 3 Solar: časovač brankára už neprekrýva herný čas.
 
 v1.1.0
 

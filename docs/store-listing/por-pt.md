@@ -51,7 +51,7 @@ Guia de utilização completo (em inglês): https://github.com/Erdou/UrbanFootba
 v1.1.1
 
 - A hora do dia é agora apresentada por predefinição. Para a ocultar, desative "Mostrar hora atual" nas definições da aplicação.
-- Instinct E e Instinct 3 Solar: o cronómetro do guarda-redes já não tapa o tempo de jogo nem a hora do dia.
+- Instinct E e Instinct 3 Solar: o cronómetro do guarda-redes já não tapa o tempo de jogo.
 
 v1.1.0
 

@@ -49,7 +49,7 @@ Guida d'uso completa (in inglese): https://github.com/Erdou/UrbanFootball/blob/m
 v1.1.1
 
 - L'ora del giorno ora è visibile per impostazione predefinita. Per nasconderla, disattiva "Mostra l'ora" nelle impostazioni dell'app.
-- Instinct E e Instinct 3 Solar: il timer portiere non copre più il tempo di gioco né l'ora del giorno.
+- Instinct E e Instinct 3 Solar: il timer portiere non copre più il tempo di gioco.
 
 v1.1.0
 

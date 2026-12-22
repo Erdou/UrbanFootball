@@ -49,7 +49,7 @@ Fullständig användarguide (på engelska): https://github.com/Erdou/UrbanFootba
 v1.1.1
 
 - Klockslaget visas nu som standard. Stäng av "Visa klockslag" i appens inställningar för att dölja det.
-- Instinct E och Instinct 3 Solar: målvaktstimern täcker inte längre speltiden eller klockslaget.
+- Instinct E och Instinct 3 Solar: målvaktstimern täcker inte längre speltiden.
 
 v1.1.0
 

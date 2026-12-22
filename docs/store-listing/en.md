@@ -49,7 +49,7 @@ Full user guide: https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-g
 v1.1.1
 
 - The time of day is now shown by default. To hide it, turn off "Show time of day" in the app settings.
-- Instinct E and Instinct 3 Solar: the goalie timer no longer overlaps the game time or the time of day.
+- Instinct E and Instinct 3 Solar: the goalie timer no longer overlaps the game time.
 
 v1.1.0
 

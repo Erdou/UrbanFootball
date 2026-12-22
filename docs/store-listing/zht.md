@@ -49,7 +49,7 @@
 v1.1.1
 
 - 現在預設顯示目前時間。如需隱藏，請在應用程式設定中關閉「顯示目前時間」。
-- Instinct E 和 Instinct 3 Solar：守門員計時器不再遮擋比賽時間或目前時間。
+- Instinct E 和 Instinct 3 Solar：守門員計時器不再遮擋比賽時間。
 
 v1.1.0
 

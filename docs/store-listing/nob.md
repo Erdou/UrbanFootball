@@ -49,7 +49,7 @@ Fullstendig brukerveiledning (på engelsk): https://github.com/Erdou/UrbanFootba
 v1.1.1
 
 - Klokkeslettet vises nå som standard. Slå av «Vis klokkeslett» i appinnstillingene for å skjule det.
-- Instinct E og Instinct 3 Solar: keeper-timeren overlapper ikke lenger spilletiden eller klokkeslettet.
+- Instinct E og Instinct 3 Solar: keeper-timeren overlapper ikke lenger spilletiden.
 
 v1.1.0
 

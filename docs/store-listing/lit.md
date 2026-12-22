@@ -49,7 +49,7 @@ Išsamus naudojimo vadovas (anglų kalba): https://github.com/Erdou/UrbanFootbal
 v1.1.1
 
 - Paros laikas dabar rodomas pagal numatytuosius nustatymus. Norėdami jį paslėpti, programėlės nustatymuose išjunkite „Rodyti dabartinį laiką“.
-- Instinct E ir Instinct 3 Solar: vartininko laikmatis nebeuždengia žaidimo laiko ir paros laiko.
+- Instinct E ir Instinct 3 Solar: vartininko laikmatis nebeuždengia žaidimo laiko.
 
 v1.1.0
 

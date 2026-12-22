@@ -49,7 +49,7 @@ Guia de uso completo (em inglês): https://github.com/Erdou/UrbanFootball/blob/m
 v1.1.1
 
 - A hora do dia agora aparece por padrão. Para ocultá-la, desative "Mostrar hora atual" nas configurações do app.
-- Instinct E e Instinct 3 Solar: o cronômetro do goleiro não cobre mais o tempo de jogo nem a hora do dia.
+- Instinct E e Instinct 3 Solar: o cronômetro do goleiro não cobre mais o tempo de jogo.
 
 v1.1.0
 

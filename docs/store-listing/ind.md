@@ -49,7 +49,7 @@ Panduan pengguna lengkap (dalam bahasa Inggris): https://github.com/Erdou/UrbanF
 v1.1.1
 
 - Jam kini ditampilkan secara default. Untuk menyembunyikannya, nonaktifkan "Tampilkan waktu saat ini" di pengaturan aplikasi.
-- Instinct E dan Instinct 3 Solar: timer kiper tidak lagi menutupi waktu permainan atau jam.
+- Instinct E dan Instinct 3 Solar: timer kiper tidak lagi menutupi waktu permainan.
 
 v1.1.0
 

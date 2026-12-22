@@ -49,7 +49,7 @@ Potpuni korisnički priručnik (na engleskom): https://github.com/Erdou/UrbanFoo
 v1.1.1
 
 - Trenutno vrijeme sada se prikazuje prema zadanim postavkama. Za skrivanje isključite „Prikaži trenutno vrijeme” u postavkama aplikacije.
-- Instinct E i Instinct 3 Solar: mjerač golmana više ne prekriva vrijeme igre ni trenutno vrijeme.
+- Instinct E i Instinct 3 Solar: mjerač golmana više ne prekriva vrijeme igre.
 
 v1.1.0
 

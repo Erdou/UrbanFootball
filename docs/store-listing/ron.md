@@ -49,7 +49,7 @@ Ghid complet de utilizare (în engleză): https://github.com/Erdou/UrbanFootball
 v1.1.1
 
 - Ora curentă este afișată acum în mod implicit. Pentru a o ascunde, dezactivează „Afișează ora curentă” din setările aplicației.
-- Instinct E și Instinct 3 Solar: cronometrul portarului nu mai acoperă timpul de joc sau ora curentă.
+- Instinct E și Instinct 3 Solar: cronometrul portarului nu mai acoperă timpul de joc.
 
 v1.1.0
 

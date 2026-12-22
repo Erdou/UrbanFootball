@@ -49,7 +49,7 @@ Täielik kasutusjuhend (inglise keeles): https://github.com/Erdou/UrbanFootball/
 v1.1.1
 
 - Kellaaega näidatakse nüüd vaikimisi. Peitmiseks lülita rakenduse seadetes välja „Näita kellaaega“.
-- Instinct E ja Instinct 3 Solar: väravavahi taimer ei kata enam mänguaega ega kellaaega.
+- Instinct E ja Instinct 3 Solar: väravavahi taimer ei kata enam mänguaega.
 
 v1.1.0
 

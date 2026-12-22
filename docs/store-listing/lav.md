@@ -49,7 +49,7 @@ Pilna lietošanas pamācība (angļu valodā): https://github.com/Erdou/UrbanFoo
 v1.1.1
 
 - Diennakts laiks tagad tiek rādīts pēc noklusējuma. Lai to paslēptu, lietotnes iestatījumos izslēdz „Rādīt pašreizējo laiku”.
-- Instinct E un Instinct 3 Solar: vārtsarga taimeris vairs neaizsedz spēles laiku un diennakts laiku.
+- Instinct E un Instinct 3 Solar: vārtsarga taimeris vairs neaizsedz spēles laiku.
 
 v1.1.0
 

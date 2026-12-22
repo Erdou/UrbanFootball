@@ -49,7 +49,7 @@ Pro hlášení chyb a přihlášení k odběru novinek navštivte: https://linkt
 v1.1.1
 
 - Denní čas se nově zobrazuje ve výchozím nastavení. Skryjete ho vypnutím volby „Zobrazit aktuální čas“ v nastavení aplikace.
-- Instinct E a Instinct 3 Solar: časovač brankáře už nepřekrývá herní čas ani denní čas.
+- Instinct E a Instinct 3 Solar: časovač brankáře už nepřekrývá herní čas.
 
 v1.1.0
 

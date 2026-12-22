@@ -49,7 +49,7 @@ Hướng dẫn sử dụng đầy đủ (bằng tiếng Anh): https://github.com
 v1.1.1
 
 - Giờ hiện tại nay được hiển thị theo mặc định. Để ẩn, hãy tắt "Hiển thị giờ hiện tại" trong cài đặt ứng dụng.
-- Instinct E và Instinct 3 Solar: hẹn giờ thủ môn không còn che thời gian trận đấu hay giờ hiện tại.
+- Instinct E và Instinct 3 Solar: hẹn giờ thủ môn không còn che thời gian trận đấu.
 
 v1.1.0
 

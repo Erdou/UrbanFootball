@@ -49,7 +49,7 @@ UP / DOWN 버튼이 없는 워치(Venu, vívoactive…)에서는 경기 시계�
 v1.1.1
 
 - 이제 현재 시각이 기본으로 표시됩니다. 숨기려면 앱 설정에서 "현재 시간 표시"를 끄세요.
-- Instinct E, Instinct 3 Solar: 골키퍼 타이머가 더 이상 경기 시간이나 현재 시각과 겹치지 않습니다.
+- Instinct E, Instinct 3 Solar: 골키퍼 타이머가 더 이상 경기 시간과 겹치지 않습니다.
 
 v1.1.0
 

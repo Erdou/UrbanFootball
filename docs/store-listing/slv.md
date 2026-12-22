@@ -49,7 +49,7 @@ Celoten uporabniški priročnik (v angleščini): https://github.com/Erdou/Urban
 v1.1.1
 
 - Ura je zdaj privzeto prikazana. Če jo želite skriti, v nastavitvah aplikacije izklopite »Prikaži trenutni čas«.
-- Instinct E in Instinct 3 Solar: časovnik vratarja ne prekriva več igralnega časa in ure.
+- Instinct E in Instinct 3 Solar: časovnik vratarja ne prekriva več igralnega časa.
 
 v1.1.0
 

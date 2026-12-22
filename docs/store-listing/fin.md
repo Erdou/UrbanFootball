@@ -49,7 +49,7 @@ Täydellinen käyttöopas (englanniksi): https://github.com/Erdou/UrbanFootball/
 v1.1.1
 
 - Kellonaika näkyy nyt oletuksena. Piilota se poistamalla "Näytä kellonaika" käytöstä sovelluksen asetuksista.
-- Instinct E ja Instinct 3 Solar: maalivahtiajastin ei enää peitä peliaikaa eikä kellonaikaa.
+- Instinct E ja Instinct 3 Solar: maalivahtiajastin ei enää peitä peliaikaa.
 
 v1.1.0
 

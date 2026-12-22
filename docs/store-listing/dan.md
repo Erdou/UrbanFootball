@@ -49,7 +49,7 @@ Komplet brugervejledning (på engelsk): https://github.com/Erdou/UrbanFootball/b
 v1.1.1
 
 - Klokkeslættet vises nu som standard. Slå "Vis klokkeslæt" fra i appens indstillinger for at skjule det.
-- Instinct E og Instinct 3 Solar: målmandstimeren overlapper ikke længere spilletiden eller klokkeslættet.
+- Instinct E og Instinct 3 Solar: målmandstimeren overlapper ikke længere spilletiden.
 
 v1.1.0
 

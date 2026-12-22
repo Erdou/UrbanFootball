@@ -49,7 +49,7 @@ Guía de uso completa (en inglés): https://github.com/Erdou/UrbanFootball/blob/
 v1.1.1
 
 - La hora del día ahora se muestra por defecto. Para ocultarla, desactiva "Mostrar hora actual" en los ajustes de la aplicación.
-- Instinct E e Instinct 3 Solar: el temporizador de portero ya no tapa el tiempo de juego ni la hora del día.
+- Instinct E e Instinct 3 Solar: el temporizador de portero ya no tapa el tiempo de juego.
 
 v1.1.0
 

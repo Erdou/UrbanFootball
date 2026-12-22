@@ -49,7 +49,7 @@
 v1.1.1
 
 - 现在默认显示当前时间。如需隐藏，请在应用设置中关闭“显示当前时间”。
-- Instinct E 和 Instinct 3 Solar：守门员计时器不再遮挡比赛时间或当前时间。
+- Instinct E 和 Instinct 3 Solar：守门员计时器不再遮挡比赛时间。
 
 v1.1.0
 
