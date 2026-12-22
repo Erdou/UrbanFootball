@@ -46,6 +46,11 @@ Vollständige Anleitung (auf Englisch): https://github.com/Erdou/UrbanFootball/b
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Die Uhrzeit wird jetzt standardmäßig angezeigt. Zum Ausblenden „Uhrzeit anzeigen“ in den App-Einstellungen ausschalten.
+- Instinct E und Instinct 3 Solar: Der Torwart-Timer überdeckt nicht mehr die Spielzeit.
+
 v1.1.0
 
 - Spiel-Timer: zwei Halbzeiten mit Pause oder eine Spielzeit am Stück, mit Vibrationsalarmen. Halte START gedrückt, um die Uhr anzuhalten, während die Aufzeichnung weiterläuft.

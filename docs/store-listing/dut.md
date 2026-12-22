@@ -46,6 +46,11 @@ Volledige handleiding (in het Engels): https://github.com/Erdou/UrbanFootball/bl
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- De tijd van de dag wordt nu standaard getoond. Zet "Tijdstip weergeven" uit in de app-instellingen om die te verbergen.
+- Instinct E en Instinct 3 Solar: de keepertimer overlapt de speeltijd niet meer.
+
 v1.1.0
 
 - Wedstrijdtimer: twee helften met rust, of één periode, met trilalarmen. Houd START ingedrukt om de klok stil te zetten terwijl de opname doorloopt.

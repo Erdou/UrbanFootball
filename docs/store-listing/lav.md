@@ -46,6 +46,11 @@ Pilna lietošanas pamācība (angļu valodā): https://github.com/Erdou/UrbanFoo
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Diennakts laiks tagad tiek rādīts pēc noklusējuma. Lai to paslēptu, lietotnes iestatījumos izslēdz „Rādīt pašreizējo laiku”.
+- Instinct E un Instinct 3 Solar: vārtsarga taimeris vairs neaizsedz spēles laiku.
+
 v1.1.0
 
 - Spēles taimeris: divi puslaiki ar pārtraukumu vai viens periods, ar vibrācijas signāliem. Turi START, lai apturētu pulksteni, kamēr ieraksts turpinās.

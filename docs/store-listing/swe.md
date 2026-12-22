@@ -46,6 +46,11 @@ Fullständig användarguide (på engelska): https://github.com/Erdou/UrbanFootba
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Klockslaget visas nu som standard. Stäng av "Visa klockslag" i appens inställningar för att dölja det.
+- Instinct E och Instinct 3 Solar: målvaktstimern täcker inte längre speltiden.
+
 v1.1.0
 
 - Matchtimer: två halvlekar med paus, eller en period, med vibrationslarm. Håll in START för att stoppa klockan medan inspelningen fortsätter.

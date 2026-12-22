@@ -46,6 +46,11 @@ Panduan pengguna lengkap (dalam bahasa Inggris): https://github.com/Erdou/UrbanF
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Jam kini ditampilkan secara default. Untuk menyembunyikannya, nonaktifkan "Tampilkan waktu saat ini" di pengaturan aplikasi.
+- Instinct E dan Instinct 3 Solar: timer kiper tidak lagi menutupi waktu permainan.
+
 v1.1.0
 
 - Timer pertandingan: dua babak dengan jeda, atau satu periode, dengan peringatan getar. Tahan START untuk menghentikan waktu tanpa menghentikan perekaman.

@@ -46,6 +46,11 @@ Fullstendig brukerveiledning (på engelsk): https://github.com/Erdou/UrbanFootba
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Klokkeslettet vises nå som standard. Slå av «Vis klokkeslett» i appinnstillingene for å skjule det.
+- Instinct E og Instinct 3 Solar: keeper-timeren overlapper ikke lenger spilletiden.
+
 v1.1.0
 
 - Kamp-timer: to omganger med pause, eller én periode, med vibrasjonsvarsler. Hold START inne for å stoppe klokken mens opptaket fortsetter.

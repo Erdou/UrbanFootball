@@ -46,6 +46,11 @@ Pełna instrukcja obsługi (po angielsku): https://github.com/Erdou/UrbanFootbal
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Godzina jest teraz domyślnie wyświetlana. Aby ją ukryć, wyłącz „Pokaż aktualną godzinę” w ustawieniach aplikacji.
+- Instinct E i Instinct 3 Solar: stoper bramkarza nie zasłania już czasu gry.
+
 v1.1.0
 
 - Stoper meczu: dwie połowy z przerwą albo jeden okres, z alertami wibracyjnymi. Przytrzymaj START, aby zatrzymać czas, a nagrywanie trwa dalej.

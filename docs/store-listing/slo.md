@@ -46,6 +46,11 @@ Pre hlásenie chýb a prihlásenie na odber noviniek navštívte: https://linktr
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Denný čas sa teraz zobrazuje predvolene. Skryjete ho vypnutím voľby „Zobraziť aktuálny čas“ v nastaveniach aplikácie.
+- Instinct E a Instinct 3 Solar: časovač brankára už neprekrýva herný čas.
+
 v1.1.0
 
 - Časovač zápasu: dva polčasy s prestávkou alebo jedna časť, s vibračnými upozorneniami. Podržaním START zastavíte čas, záznam pritom pokračuje.

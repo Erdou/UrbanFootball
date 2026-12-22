@@ -46,6 +46,11 @@ Teljes használati útmutató (angolul): https://github.com/Erdou/UrbanFootball/
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- A pontos idő mostantól alapértelmezés szerint látható. Elrejtéséhez kapcsold ki a(z) „Pontos idő megjelenítése” beállítást az alkalmazás beállításaiban.
+- Instinct E és Instinct 3 Solar: a kapus időzítő már nem takarja el a játékidőt.
+
 v1.1.0
 
 - Mérkőzés időzítő: két félidő szünettel vagy egyetlen játékrész, rezgéses jelzésekkel. Tartsd lenyomva a START gombot a játékidő megállításához; a rögzítés közben folytatódik.

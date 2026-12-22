@@ -46,6 +46,11 @@ Ayrıntılı kullanım kılavuzu (İngilizce): https://github.com/Erdou/UrbanFoo
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Günün saati artık varsayılan olarak gösteriliyor. Gizlemek için uygulama ayarlarından "Günün saatini göster" seçeneğini kapatın.
+- Instinct E ve Instinct 3 Solar: kaleci zamanlayıcısı artık oyun süresinin üstüne binmiyor.
+
 v1.1.0
 
 - Maç zamanlayıcısı: devre arasıyla iki devre veya tek periyot, titreşimli uyarılarla. Kaydı durdurmadan süreyi durdurmak için START'ı basılı tutun.

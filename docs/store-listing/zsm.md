@@ -46,6 +46,11 @@ Panduan pengguna penuh (dalam bahasa Inggeris): https://github.com/Erdou/UrbanFo
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Waktu semasa kini dipaparkan secara lalai. Untuk menyembunyikannya, matikan "Paparkan waktu semasa" dalam tetapan aplikasi.
+- Instinct E dan Instinct 3 Solar: pemasa penjaga gol tidak lagi menutupi masa permainan.
+
 v1.1.0
 
 - Pemasa perlawanan: dua separuh masa dengan rehat, atau satu tempoh, dengan amaran getaran. Tahan START untuk menghentikan masa tanpa menghentikan rakaman.

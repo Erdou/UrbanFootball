@@ -46,6 +46,11 @@ Guida d'uso completa (in inglese): https://github.com/Erdou/UrbanFootball/blob/m
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- L'ora del giorno ora è visibile per impostazione predefinita. Per nasconderla, disattiva "Mostra l'ora" nelle impostazioni dell'app.
+- Instinct E e Instinct 3 Solar: il timer portiere non copre più il tempo di gioco.
+
 v1.1.0
 
 - Timer partita: due tempi con intervallo, o un tempo unico, con avvisi a vibrazione. Tieni premuto START per fermare il cronometro mentre la registrazione continua.

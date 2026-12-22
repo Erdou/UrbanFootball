@@ -46,6 +46,11 @@ Guide d'utilisation complet (en anglais) : https://github.com/Erdou/UrbanFootbal
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- L'heure du jour s'affiche désormais par défaut. Pour la masquer, désactivez « Afficher l'heure » dans les paramètres de l'application.
+- Instinct E et Instinct 3 Solar : le chrono gardien ne recouvre plus le temps de jeu.
+
 v1.1.0
 
 - Chrono de match : deux mi-temps et une pause, ou une seule période, avec alertes vibrantes. Maintenez START pour arrêter le chrono sans couper l'enregistrement.
