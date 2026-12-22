@@ -18,6 +18,18 @@ class UrbanFootballPreStartRenderer {
     function initialize() {
     }
 
+    // Whether the lines must make room for the time of day even on the smallest screens: true on
+    // monochrome Instinct watches (166-176 px), where the goalie line runs into it.
+    (:colorDisplay)
+    function clearsClockOnSmallScreens() {
+        return false;
+    }
+
+    (:monochromeDisplay)
+    function clearsClockOnSmallScreens() {
+        return true;
+    }
+
     // clockTop is null when the time of day is hidden. matchTimeText is null in count-up mode;
     // otherwise the match line takes the goalie line's slot and the goalie line moves below it.
     // goalLimitText is null while the goal limit is off; otherwise it comes next, in the same way.
@@ -68,19 +80,21 @@ class UrbanFootballPreStartRenderer {
 
         // Count-up mode keeps the fixed layout on small screens; the extra match and goal limit lines
         // may need room everywhere.
+        var clearsClock = clockTop != null && clearsClockOnSmallScreens();
         var lift = 0;
-        if (clockTop != null && (hasExtraLine || UrbanFootballLayout.isScaled(height))) {
+        if (clockTop != null && (hasExtraLine || clearsClock || UrbanFootballLayout.isScaled(height))) {
             lift = lowest + CLOCK_CLEARANCE - clockTop;
         } else if (hasExtraLine) {
             lift = lowest - (height - UrbanFootballLayout.scaleY(MATCH_LINE_BOTTOM_MARGIN, height));
         }
         // The icon stops at the top of the screen. When the goal limit line still leaves the lines
         // running into the clock or the bottom edge (smallest screens: Instinct with the time of day),
-        // the title gives its place to them; without that line the layout stays as it always was.
+        // the title gives its place to them; without that line the layout stays as it always was, except
+        // on monochrome Instinct watches with the time of day, where the match line needs it too.
         var linesLift = lift;
         var showTitle = true;
         if (lift > iconY) {
-            if (goalLimitY != null) {
+            if (goalLimitY != null || (clearsClock && matchY != null)) {
                 var firstLineY = (matchY != null) ? matchY : goalLimitY;
                 var maxLinesLift = iconY + (firstLineY - titleY);
                 if (linesLift > maxLinesLift) {
