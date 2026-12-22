@@ -46,6 +46,11 @@ Komplet brugervejledning (på engelsk): https://github.com/Erdou/UrbanFootball/b
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Klokkeslættet vises nu som standard. Slå "Vis klokkeslæt" fra i appens indstillinger for at skjule det.
+- Instinct E og Instinct 3 Solar: målmandstimeren overlapper ikke længere spilletiden eller klokkeslættet.
+
 v1.1.0
 
 - Kamptimer: to halvlege med pause eller én periode, med vibrationsalarmer. Hold START inde for at stoppe uret, mens optagelsen fortsætter.

@@ -46,6 +46,11 @@ Hướng dẫn sử dụng đầy đủ (bằng tiếng Anh): https://github.com
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Giờ hiện tại nay được hiển thị theo mặc định. Để ẩn, hãy tắt "Hiển thị giờ hiện tại" trong cài đặt ứng dụng.
+- Instinct E và Instinct 3 Solar: hẹn giờ thủ môn không còn che thời gian trận đấu hay giờ hiện tại.
+
 v1.1.0
 
 - Hẹn giờ trận đấu: Hai hiệp và giờ nghỉ, hoặc một hiệp duy nhất, kèm cảnh báo rung. Giữ START để dừng đồng hồ trong khi vẫn tiếp tục ghi.

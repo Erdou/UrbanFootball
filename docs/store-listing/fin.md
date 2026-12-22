@@ -46,6 +46,11 @@ Täydellinen käyttöopas (englanniksi): https://github.com/Erdou/UrbanFootball/
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Kellonaika näkyy nyt oletuksena. Piilota se poistamalla "Näytä kellonaika" käytöstä sovelluksen asetuksista.
+- Instinct E ja Instinct 3 Solar: maalivahtiajastin ei enää peitä peliaikaa eikä kellonaikaa.
+
 v1.1.0
 
 - Otteluajastin: kaksi puoliaikaa ja tauko tai yksi jakso, värinähälytyksin. Pidä START painettuna pysäyttääksesi kellon, tallennus jatkuu.

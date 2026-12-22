@@ -46,6 +46,11 @@ Ghid complet de utilizare (în engleză): https://github.com/Erdou/UrbanFootball
 
 ===== WHAT'S NEW =====
 
+v1.1.1
+
+- Ora curentă este afișată acum în mod implicit. Pentru a o ascunde, dezactivează „Afișează ora curentă” din setările aplicației.
+- Instinct E și Instinct 3 Solar: cronometrul portarului nu mai acoperă timpul de joc sau ora curentă.
+
 v1.1.0
 
 - Cronometru meci: două reprize cu pauză sau o singură perioadă, cu alerte prin vibrație. Ține apăsat START pentru a opri cronometrul fără a opri înregistrarea.
