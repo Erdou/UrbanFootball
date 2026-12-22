@@ -147,7 +147,7 @@ With **Yes**:
 - **Score**: the left team's score on the left, the right team's on the right, the ball icon between them. Left and right are the sides of the screen, and they never switch (see [Left and right](#left-and-right)).
 - **Game line**: the game time since kick-off, pauses excluded (**Game: 12:34**), or the [match timer](#match-timer) countdown.
 - **Goalie line** (if the goalie timer is on): the goalie countdown, red and negative in overtime.
-- **Dot** at the top right: green while recording, red when paused.
+- **Dot** in the top right corner, on Venu Sq 2 and Venu Sq 2 Music only: green while recording, red for a moment when you pause, before the pause menu opens. On the other watches, the shape of the screen hides it.
 - **Time of day** at the bottom, unless you [turn it off](#time-of-day).
 - Optional: [team colors](#team-colors), [exclusion countdowns](#temporary-exclusions) and [foul lamps](#foul-counter). The [layout](#match-screen-layout) can show the time large instead of the score, and the [theme](#match-screen-theme) can be dark.
 
