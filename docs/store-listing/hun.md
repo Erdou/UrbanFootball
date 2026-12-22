@@ -36,7 +36,7 @@ Eredményjavító mód: UP oldalt vált, DOWN −1, START kiállítás / szabál
 - Bárhol (húzás jobbra): mint a BACK (kezdőrúgás nélkül)
 - Bárhol (nyomva tartás): kiállítás / szabálytalanság (ha be van kapcsolva), majd koppints egy félre
 
-UP / DOWN gomb nélküli órákon (Venu, vívoactive…) a játékidő nem állítható meg.
+UP / DOWN gomb nélküli órák (Venu, vívoactive…): félidő közben tartsd nyomva a képernyő alsó felét a játékidő megállításához / újraindításához, a felsőt a kiállításokhoz / szabálytalanságokhoz.
 
 TÁMOGATÁS
 
@@ -45,6 +45,12 @@ Hibajelentésekért és a hírlevélre való feliratkozásért látogass el ide:
 Teljes használati útmutató (angolul): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- UP / DOWN gomb nélküli órák (Venu, vívoactive…): félidő közben tartsd nyomva a képernyő alsó felét a játékidő megállításához / újraindításához, a felsőt a kiállításokhoz / szabálytalanságokhoz.
+- A győztes marad: mostantól az utolsó mérkőzés győzelme is számít.
+- Kapus időzítő: ugyanannak az időtartamnak a megerősítése már nem indítja újra a visszaszámlálást.
 
 v1.1.1
 

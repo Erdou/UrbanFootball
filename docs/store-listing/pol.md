@@ -36,7 +36,7 @@ Strefy ekranu dotykowego:
 - Dowolne miejsce (przesunięcie w prawo): jak BACK (bez rozpoczęcia meczu)
 - Dowolne miejsce (przytrzymanie): wykluczenie / faul (jeśli włączone), potem dotknięcie połowy
 
-Na zegarkach bez przycisków UP / DOWN (Venu, vívoactive…) nie można zatrzymać czasu meczu.
+Zegarki bez przycisków UP / DOWN (Venu, vívoactive…): w trakcie połowy przytrzymaj dolną połowę ekranu, aby zatrzymać / wznowić czas meczu, a górną, aby dodać wykluczenie / faul.
 
 WSPARCIE
 
@@ -45,6 +45,12 @@ Aby zgłosić błąd lub zapisać się do newslettera z aktualizacjami, odwiedź
 Pełna instrukcja obsługi (po angielsku): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Zegarki bez przycisków UP / DOWN (Venu, vívoactive…): w trakcie połowy przytrzymaj dolną połowę ekranu, aby zatrzymać / wznowić czas meczu, a górną, aby dodać wykluczenie / faul.
+- Zwycięzca zostaje: zwycięstwo w ostatnim meczu jest teraz także liczone.
+- Stoper bramkarza: zatwierdzenie tego samego czasu nie uruchamia już odliczania od nowa.
 
 v1.1.1
 

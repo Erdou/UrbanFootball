@@ -36,7 +36,7 @@ Cone zaslona na dotik:
 - Kjer koli (poteg v desno): kot BACK (brez začetnega udarca)
 - Kjer koli (pridržanje): izključitev / prekršek (če sta vklopljena), nato tap na polovico
 
-Na urah brez gumbov UP / DOWN (Venu, vívoactive…) časa tekme ni mogoče ustaviti.
+Ure brez gumbov UP / DOWN (Venu, vívoactive…): med polčasom pridržite spodnjo polovico zaslona za ustavitev / ponovni zagon časa tekme, zgornjo pa za izključitve / prekrške.
 
 PODPORA
 
@@ -45,6 +45,12 @@ Za prijavo napak in prijavo na glasilo z novicami obiščite: https://linktr.ee/
 Celoten uporabniški priročnik (v angleščini): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Ure brez gumbov UP / DOWN (Venu, vívoactive…): med polčasom pridržite spodnjo polovico zaslona za ustavitev / ponovni zagon časa tekme, zgornjo pa za izključitve / prekrške.
+- Zmagovalec ostane: zdaj se šteje tudi zmaga na zadnji tekmi.
+- Časovnik vratarja: potrditev enakega trajanja ne zažene več odštevanja znova.
 
 v1.1.1
 

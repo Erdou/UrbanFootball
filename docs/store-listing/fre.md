@@ -36,7 +36,7 @@ Zones tactiles :
 - Partout (balayage vers la droite) : comme BACK (sauf coup d'envoi)
 - Partout (appui long) : exclusion / faute (si activées), puis appui sur une moitié
 
-Sur les montres sans boutons UP / DOWN (Venu, vívoactive…), le chrono de match ne peut pas être arrêté.
+Montres sans boutons UP / DOWN (Venu, vívoactive…) : pendant une mi-temps, maintenez le doigt sur la moitié basse de l'écran pour arrêter / relancer le chrono de match, sur la moitié haute pour les exclusions / fautes.
 
 ASSISTANCE
 
@@ -45,6 +45,12 @@ Pour signaler des bugs et vous abonner à la newsletter pour les mises à jour, 
 Guide d'utilisation complet (en anglais) : https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Montres sans boutons UP / DOWN (Venu, vívoactive…) : pendant une mi-temps, maintenez le doigt sur la moitié basse de l'écran pour arrêter / relancer le chrono de match, sur la moitié haute pour les exclusions / fautes.
+- Le gagnant reste : la victoire du dernier match est maintenant comptée aussi.
+- Chrono gardien : valider la même durée ne relance plus le compte à rebours.
 
 v1.1.1
 

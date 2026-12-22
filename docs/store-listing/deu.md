@@ -36,7 +36,7 @@ Touchscreen-Zonen:
 - Überall (Nach rechts wischen): Wie BACK (ohne Anstoß)
 - Überall (Gedrückt halten): Zeitstrafe / Foul (falls aktiviert), dann auf eine Hälfte tippen
 
-Auf Uhren ohne UP / DOWN-Tasten (Venu, vívoactive…) lässt sich die Spieluhr nicht anhalten.
+Uhren ohne UP / DOWN-Tasten (Venu, vívoactive…): Halte während einer Halbzeit die untere Bildschirmhälfte gedrückt, um die Spieluhr anzuhalten / wieder zu starten, die obere für Zeitstrafen / Fouls.
 
 SUPPORT
 
@@ -45,6 +45,12 @@ Für Fehlerberichte und um den Newsletter für Updates zu abonnieren, besuche: h
 Vollständige Anleitung (auf Englisch): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Uhren ohne UP / DOWN-Tasten (Venu, vívoactive…): Halte während einer Halbzeit die untere Bildschirmhälfte gedrückt, um die Spieluhr anzuhalten / wieder zu starten, die obere für Zeitstrafen / Fouls.
+- Sieger bleibt: Der Sieg im letzten Spiel wird jetzt auch gezählt.
+- Torwart-Timer: Dieselbe Dauer erneut zu bestätigen startet den Countdown nicht mehr neu.
 
 v1.1.1
 

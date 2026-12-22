@@ -36,7 +36,7 @@ Kosketusalueet:
 - Missä tahansa (pyyhkäisy oikealle): kuten BACK (ei aloituspotkua)
 - Missä tahansa (pitkä painallus): jäähy / virhe (jos käytössä), sitten napautus puoliskoon
 
-Kelloissa, joissa ei ole UP / DOWN-painikkeita (Venu, vívoactive…), ottelukelloa ei voi pysäyttää.
+Kellot ilman UP / DOWN-painikkeita (Venu, vívoactive…): pidä puoliajan aikana näytön alaosaa painettuna pysäyttääksesi / käynnistääksesi ottelukellon, yläosaa jäähyjä / virheitä varten.
 
 TUKI
 
@@ -45,6 +45,12 @@ Virheraportteja ja päivitysten uutiskirjeen tilaamista varten vieraile osoittee
 Täydellinen käyttöopas (englanniksi): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Kellot ilman UP / DOWN-painikkeita (Venu, vívoactive…): pidä puoliajan aikana näytön alaosaa painettuna pysäyttääksesi / käynnistääksesi ottelukellon, yläosaa jäähyjä / virheitä varten.
+- Voittaja jää: myös viimeisen ottelun voitto lasketaan nyt.
+- Maalivahtiajastin: saman keston vahvistaminen ei enää aloita laskentaa alusta.
 
 v1.1.1
 

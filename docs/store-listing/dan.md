@@ -36,7 +36,7 @@ Touchscreen-zoner:
 - Overalt (stryg til højre): som BACK (intet afspark)
 - Overalt (hold inde): udvisning / forseelse (hvis slået til), tryk derefter på en halvdel
 
-På ure uden UP / DOWN-knapper (Venu, vívoactive…) kan kampuret ikke stoppes.
+Ure uden UP / DOWN-knapper (Venu, vívoactive…): Hold den nederste halvdel af skærmen inde under en halvleg for at stoppe / genstarte kampuret, den øverste for udvisninger / forseelser.
 
 SUPPORT
 
@@ -45,6 +45,12 @@ For fejlrapporter og for at abonnere på nyhedsbrevet med opdateringer, besøg: 
 Komplet brugervejledning (på engelsk): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Ure uden UP / DOWN-knapper (Venu, vívoactive…): Hold den nederste halvdel af skærmen inde under en halvleg for at stoppe / genstarte kampuret, den øverste for udvisninger / forseelser.
+- Vinderen bliver: Sejren i den sidste kamp tælles nu også med.
+- Målmandstimer: Nedtællingen starter ikke længere forfra, når du bekræfter den samme varighed.
 
 v1.1.1
 

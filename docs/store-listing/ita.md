@@ -36,7 +36,7 @@ Zone touch:
 - Ovunque (scorrimento a destra): come BACK (senza calcio d'inizio)
 - Ovunque (tocco prolungato): esclusione / fallo (se attivi), poi tocca una metà
 
-Sugli orologi senza pulsanti UP / DOWN (Venu, vívoactive…) il cronometro della partita non si può fermare.
+Orologi senza pulsanti UP / DOWN (Venu, vívoactive…): durante un tempo, tieni premuta la metà inferiore dello schermo per fermare / riavviare il cronometro della partita, quella superiore per esclusioni / falli.
 
 SUPPORTO
 
@@ -45,6 +45,12 @@ Per segnalare bug e iscriverti alla newsletter per gli aggiornamenti, visita: ht
 Guida d'uso completa (in inglese): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Orologi senza pulsanti UP / DOWN (Venu, vívoactive…): durante un tempo, tieni premuta la metà inferiore dello schermo per fermare / riavviare il cronometro della partita, quella superiore per esclusioni / falli.
+- Chi vince resta: ora viene contata anche la vittoria dell'ultima partita.
+- Timer portiere: confermare la stessa durata non fa più ripartire il conto alla rovescia.
 
 v1.1.1
 

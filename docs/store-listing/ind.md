@@ -36,7 +36,7 @@ Zona Layar Sentuh:
 - Di mana saja (geser ke kanan): sama seperti BACK (tanpa kick-off)
 - Di mana saja (tahan): pengusiran / pelanggaran (jika aktif), lalu ketuk satu sisi
 
-Pada jam tanpa tombol UP / DOWN (Venu, vívoactive…), waktu pertandingan tidak dapat dihentikan.
+Jam tanpa tombol UP / DOWN (Venu, vívoactive…): saat babak berjalan, tahan separuh bawah layar untuk menghentikan / melanjutkan waktu pertandingan, separuh atas untuk pengusiran / pelanggaran.
 
 DUKUNGAN
 
@@ -45,6 +45,12 @@ Untuk laporan bug dan berlangganan buletin pembaruan, kunjungi: https://linktr.e
 Panduan pengguna lengkap (dalam bahasa Inggris): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Jam tanpa tombol UP / DOWN (Venu, vívoactive…): saat babak berjalan, tahan separuh bawah layar untuk menghentikan / melanjutkan waktu pertandingan, separuh atas untuk pengusiran / pelanggaran.
+- Pemenang tetap: kemenangan di pertandingan terakhir kini juga dihitung.
+- Timer kiper: mengonfirmasi durasi yang sama tidak lagi memulai ulang hitungan mundur.
 
 v1.1.1
 

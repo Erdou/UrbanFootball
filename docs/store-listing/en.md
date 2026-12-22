@@ -36,7 +36,7 @@ Touchscreen Zones:
 - Anywhere (swipe right): same as BACK (no kick-off)
 - Anywhere (hold): exclusion / foul (if enabled), then tap a half
 
-The clock cannot be stopped on watches without UP / DOWN buttons (Venu, vívoactive…).
+Watches without UP / DOWN buttons (Venu, vívoactive…): during a half, hold the bottom half of the screen to stop / restart the match clock, the top half for exclusions / fouls.
 
 SUPPORT
 
@@ -45,6 +45,12 @@ For bug reports and to subscribe to the newsletter for updates, visit: https://l
 Full user guide: https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Watches without UP / DOWN buttons (Venu, vívoactive…): during a half, hold the bottom half of the screen to stop / restart the match clock, the top half for exclusions / fouls.
+- Winner stays: the win of the last match is now counted too.
+- Goalie timer: confirming the same duration no longer restarts the countdown.
 
 v1.1.1
 

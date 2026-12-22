@@ -36,7 +36,7 @@ Pekskärmszoner:
 - Var som helst (svep åt höger): som BACK (ingen avspark)
 - Var som helst (håll in): utvisning / regelbrott (om aktiverat), tryck sedan på en halva
 
-På klockor utan UP / DOWN-knappar (Venu, vívoactive…) kan matchklockan inte stoppas.
+Klockor utan UP / DOWN-knappar (Venu, vívoactive…): håll in skärmens nedre halva under en halvlek för att stoppa / starta om matchklockan, den övre för utvisningar / regelbrott.
 
 SUPPORT
 
@@ -45,6 +45,12 @@ För felrapporter och för att prenumerera på nyhetsbrevet med uppdateringar, b
 Fullständig användarguide (på engelska): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Klockor utan UP / DOWN-knappar (Venu, vívoactive…): håll in skärmens nedre halva under en halvlek för att stoppa / starta om matchklockan, den övre för utvisningar / regelbrott.
+- Vinnaren stannar: vinsten i den sista matchen räknas nu också.
+- Målvaktstimer: nedräkningen startar inte längre om när du bekräftar samma tid.
 
 v1.1.1
 

@@ -36,7 +36,7 @@ Skārienzonas:
 - Jebkur (vilkšana pa labi): kā BACK (bez sākuma sitiena)
 - Jebkur (turēšana): noraidīšana / pārkāpums (ja ieslēgts), tad pieskaries pusei
 
-Pulksteņos bez UP / DOWN pogām (Venu, vívoactive…) spēles pulksteni nevar apturēt.
+Pulksteņi bez UP / DOWN pogām (Venu, vívoactive…): puslaika laikā turi ekrāna apakšējo pusi, lai apturētu / atsāktu spēles pulksteni, augšējo – noraidīšanai / pārkāpumiem.
 
 ATBALSTS
 
@@ -45,6 +45,12 @@ Lai ziņotu par kļūdām un abonētu jaunumu biļetenu, apmeklē: https://linkt
 Pilna lietošanas pamācība (angļu valodā): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.1.2
+
+- Pulksteņi bez UP / DOWN pogām (Venu, vívoactive…): puslaika laikā turi ekrāna apakšējo pusi, lai apturētu / atsāktu spēles pulksteni, augšējo – noraidīšanai / pārkāpumiem.
+- Uzvarētājs paliek: tagad tiek ieskaitīta arī uzvara pēdējā spēlē.
+- Vārtsarga taimeris: tā paša ilguma apstiprināšana vairs nesāk atskaiti no jauna.
 
 v1.1.1
 
