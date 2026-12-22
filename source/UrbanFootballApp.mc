@@ -111,7 +111,7 @@ class UrbanFootballApp extends Application.AppBase {
         }
 
         try {
-            var showTime = Application.Properties.getValue("showTimeOfDay");
+            var showTime = Application.Properties.getValue("timeOfDayVisible");
             _timeOfDayVisible = !(showTime instanceof Toybox.Lang.Boolean) || showTime;
         } catch (ex) {
             _timeOfDayVisible = true;

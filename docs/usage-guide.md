@@ -796,7 +796,7 @@ Only the live match screen changes: the setup, pre-start, warm-up and pause scre
 
 ### Time of day
 
-The current time shows at the bottom of the pre-start, warm-up, match and pause screens. It is **on by default**; turn off **Show time of day** to hide it. If you already had 1.1.0, the watch may keep the setting as it was, off unless you had turned it on. The clock follows the watch's 12/24-hour setting and keeps updating while the match is paused. It is separate from the game time and the goalie countdown.
+The current time shows at the bottom of the pre-start, warm-up, match and pause screens. It is **on by default**; turn off **Show time of day** to hide it. The clock follows the watch's 12/24-hour setting and keeps updating while the match is paused. It is separate from the game time and the goalie countdown.
 
 ### Disable touchscreen
 
