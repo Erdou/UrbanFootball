@@ -87,8 +87,6 @@ class UrbanFootballMatchPalette {
     // visible on bright arcs such as the green zone.
     var heartRateCursorBorder;
     var timeOfDay;
-    var recordingDot;
-    var pausedDot;
     var pauseOverlay;
     // Per TEAM_COLOR_*: score digits drawn on the team panel, and the panel edge color
     // (the fill itself, or secondaryText when the fill is too close to the background).
@@ -102,8 +100,6 @@ class UrbanFootballMatchPalette {
         scoreAdjust = SCORE_ADJUST_ORANGE;
         exclusionCountdown = Graphics.COLOR_RED;
         foulLimit = Graphics.COLOR_RED;
-        recordingDot = Graphics.COLOR_GREEN;
-        pausedDot = Graphics.COLOR_RED;
         pauseOverlay = Graphics.COLOR_RED;
         heartRateZone2 = Graphics.COLOR_BLUE;
         heartRateZone3 = Graphics.COLOR_GREEN;

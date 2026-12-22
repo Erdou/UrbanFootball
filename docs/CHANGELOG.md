@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Removed
+- **Recording dot on the match screen** — the small green dot in the top right corner only showed on Venu Sq 2 watches; the screen's shape hid it on the others. The match screen only stays open while the activity records, and the start and pause signs already mark each change.
+
 ## [1.1.1] - 2026-12-22
 
 ### Changed
