@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- **Time of day shown by default** — **Show time of day** is now on for new installations, so the watch's local time appears at the bottom of the pre-start, warm-up, match and pause screens without opening the app settings. Turn it off in app settings to hide it. A watch that already has 1.1.0 may keep its saved setting (off, unless it was turned on).
+
 ## [1.1.0] - 2026-12-21
 
 ### Added

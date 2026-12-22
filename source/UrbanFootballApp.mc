@@ -57,7 +57,7 @@ class UrbanFootballApp extends Application.AppBase {
     // Goalie settings opened from the pause menu (Settings): confirming or BACK returns there.
     var _goalieSettingsFromPause = false;
     var _touchscreenDisabled = false;
-    var _timeOfDayVisible = false;
+    var _timeOfDayVisible = true;
     var _exclusionsEnabled = false;
     var _exclusionDurationMinutes = EXCLUSION_DEFAULT_MINUTES;
     var _foulsEnabled = false;
@@ -112,9 +112,9 @@ class UrbanFootballApp extends Application.AppBase {
 
         try {
             var showTime = Application.Properties.getValue("showTimeOfDay");
-            _timeOfDayVisible = (showTime instanceof Toybox.Lang.Boolean) && showTime;
+            _timeOfDayVisible = !(showTime instanceof Toybox.Lang.Boolean) || showTime;
         } catch (ex) {
-            _timeOfDayVisible = false;
+            _timeOfDayVisible = true;
         }
 
         try {
