@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- **Goalie timer readable on Instinct E and Instinct 3 Solar** — on these black and white watches the goalie line was drawn in white over the game line, which hid the goalie time and cut the game time. The game line now sits just above the goalie line, and both are drawn in the text color. Other watches are unchanged.
+
 ## [1.1.0] - 2026-12-21
 
 ### Added
