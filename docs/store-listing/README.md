@@ -15,17 +15,19 @@ Garmin Connect IQ store description for Urban Football (named "Urban Football - 
 
 | File | Size | Store use |
 |---|---|---|
-| `images/watch-1-team-colors.png` | 500 x 500 | Screenshot 1: match screen with team colors |
-| `images/watch-2-large-timer.png` | 500 x 500 | Screenshot 2: match timer, large timer layout |
-| `images/watch-3-clock-stopped.png` | 500 x 500 | Screenshot 3: clock stopped (START hold) |
-| `images/watch-4-referee.png` | 500 x 500 | Screenshot 4: fouls and temporary exclusions |
-| `images/watch-5-match-summary.png` | 500 x 500 | Screenshot 5: summary on the Save? confirmation |
-| `images/watch-6-winner-stays.png` | 500 x 500 | Screenshot 6: winner stays, team letters |
-| `images/cheat-sheet-controls-en.png` | 1440 x 720 | Hero image: controls cheat sheet (English) |
+| `images/hero/hero-1440x720-<lang>.jpg` | 1440 x 720 | Hero image, one per language (same codes as the language files, `en` for English) |
+| `images/hero/hero-1440x720-no-text.jpg` | 1440 x 720 | Hero image without headline, the base of the translated ones |
+| `images/preview-1-large-timer.jpg` | 500 x 500 | Preview 1: match timer, large timer layout |
+| `images/preview-2-team-colors.jpg` | 500 x 500 | Preview 2: match screen with team colors |
+| `images/preview-3-referee.jpg` | 500 x 500 | Preview 3: referee tools, fouls and temporary exclusions |
+| `images/preview-4-clock-stopped.jpg` | 500 x 500 | Preview 4: clock stopped (START hold) |
+| `images/preview-5-warm-up.jpg` | 500 x 500 | Preview 5: warm-up before kick-off |
+| `images/cheat-sheet-controls-en.png` | 1440 x 720 | Controls cheat sheet (English), an optional extra image |
 
-- **Sizes:** the [Connect IQ brand guidelines](https://developer.garmin.com/brand-guidelines/connect-iq/) give 500 x 500 px (sRGB) for store assets and 1440 x 720 px for the hero image, with one hero image per language when it holds text. They state no maximum number or file size; forum reports mention about 150 KB per image, and every file here is under 110 KB.
-- **Screenshots:** simulator captures of master in English (fēnix 7 Pro, 260 x 260), placed in the fēnix 7 Pro case from the Connect IQ SDK (`Devices/fenix7pro/fenix7pro.png`, display at 91, 166, size 260). The heart rate shows `--` because no heart rate was injected in the simulator.
-- **Regenerating:** `tools/make_watch_shots.py --screen=91,166,260 fenix7pro.png images NAME=capture.png …` for the screenshots; `tools/make_cheat_sheet.py images/cheat-sheet-controls-en.png` for the cheat sheet (needs Pillow and the Inter fonts; set `INTER_DIR` if they are not in `/usr/share/fonts/opentype/inter`). Redraw the cheat sheet whenever the controls change.
+- **Sizes:** the [Connect IQ brand guidelines](https://developer.garmin.com/brand-guidelines/connect-iq/) give 500 x 500 px (sRGB) for store assets and 1440 x 720 px for the hero image, with one hero image per language when it holds text. They state no maximum number or file size; forum reports mention about 150 KB per image, and every file here is under 150 KB.
+- **Photos:** the hero and preview pictures were made with an AI image generator from the simulator captures of version 1.1.0 (the watch shown is generic and carries no brand). The screens match the app; the heart rate shows `--` as in the captures.
+- **Headlines:** the English hero keeps the generator's headline ("Score, timers & referee tools for 5-a-side"). The 35 other languages are drawn by `tools/make_hero_images.py` on the image without text, with the football terms of each language file; where the full sentence did not fit, the second line is shortened (for example "& arbitrage" in French). The translations have not been reviewed by native speakers.
+- **Regenerating:** `tools/make_hero_images.py images/hero/hero-1440x720-no-text.jpg FONT_DIR images/hero` for the translated heroes (needs Pillow with Raqm, fontTools and the Google Fonts listed at the top of the script); `tools/make_cheat_sheet.py images/cheat-sheet-controls-en.png` for the cheat sheet (needs Pillow and the Inter fonts; set `INTER_DIR` if they are not in `/usr/share/fonts/opentype/inter`). Redraw the cheat sheet whenever the controls change.
 
 ## Languages
 
