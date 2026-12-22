@@ -228,6 +228,18 @@ class UrbanFootballMainScreenRenderer {
         return palette.background;
     }
 
+    // Whether the timer layout is too tall for the exclusion countdowns, the goalie line and the time of
+    // day together: the goalie line would cover the time of day (monochrome Instinct watches, 166-176 px).
+    (:colorDisplay)
+    function lacksRoomForExclusionsAndClock() {
+        return false;
+    }
+
+    (:monochromeDisplay)
+    function lacksRoomForExclusionsAndClock() {
+        return true;
+    }
+
     // Score block on scaled screens, as [scoreY, gameTimeY, goalieY]. The time lines follow the
     // score baseline with the reference gaps. When they would reach the bottom edge or the clock,
     // the block first moves up (score digits leave about a fifth of the font ascent empty above

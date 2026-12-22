@@ -8,6 +8,7 @@
 ### Fixed
 - **Goalie timer readable on Instinct E and Instinct 3 Solar** — on these black and white watches the goalie line was drawn in white over the game line, which hid the goalie time and cut the game time. The game line now sits just above the goalie line, and both are drawn in the text color. Other watches are unchanged.
 - **Pre-start screen clear of the clock on Instinct E and Instinct 3 Solar** — with the time of day shown, the goalie line no longer runs into it before kick-off: the ball, the title and the lines move up, and with a match timer and a goalie timer the lines take the title's place. Other watches are unchanged.
+- **Timer layout clear of the clock on Instinct E and Instinct 3 Solar** — with exclusions, the goalie timer and the time of day all on, the goalie line no longer runs into the time of day. While an exclusion is counting down, the time of day is hidden to leave room for it, then comes back. Other watches are unchanged.
 
 ## [1.1.0] - 2026-12-21
 

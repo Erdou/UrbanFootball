@@ -43,6 +43,9 @@ layouts, never renumber, and keep `settings.xml` and the `settingMatchLayout*` s
 - From the top: heart rate header (unchanged); score with the ball icon and the team panels, reduced;
   exclusion countdowns (the same one-line band as in the score layout); clock label (`FONT_XTINY`,
   secondary text); time (primary text); goalie line (`FONT_SMALL`); time of day.
+- Monochrome Instinct screens (166-176 px) have no room for the exclusion countdowns, the goalie line
+  and the time of day together (`lacksRoomForExclusionsAndClock`): the countdown line is only reserved
+  while an exclusion runs, and the time of day is hidden during that time.
 - `getTimerLayout` computes every position from the font metrics, on fixed and scaled screens alike
   (this layout has no hand-tuned 260 px version to preserve). Each line's ink is estimated: digits and
   capitals cover 80 % of the ascent (`UrbanFootballExclusionRenderer.getDigitHeight`), text lines keep

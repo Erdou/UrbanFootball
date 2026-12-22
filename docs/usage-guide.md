@@ -669,7 +669,7 @@ To change it on the watch:
 
 With **Large timer**:
 
-- The goalie timer, the time of day, the exclusion countdowns (under each score), the team colors (behind each score) and the light or dark theme work as with **Large score**.
+- The goalie timer, the time of day, the exclusion countdowns (under each score), the team colors (behind each score) and the light or dark theme work as with **Large score**. One exception, on Instinct E and Instinct 3 Solar: with the goalie timer on, the time of day is hidden while an exclusion is counting down.
 - The undo window, Score Adjust Mode and the referee picker still color the score. Their reminders (**Exclusion: START**, **Exclusion 2:00**…) replace the small label only, so the game time stays on screen.
 - What can still be [undone](#undo) turns gray as with **Large score**: the score after a goal, the countdown of an exclusion just started, the **Goalie** line after a reset. The large time itself never turns gray.
 - The sizes adapt to the watch: on small screens (fēnix 7S, Instinct), or with the clock and exclusions on, the ball icon between the scores may become a short dash, then the time and the score step down a size; the time is never smaller than the score.
