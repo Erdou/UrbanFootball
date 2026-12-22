@@ -148,7 +148,8 @@ With **Yes**:
 - **Game line**: the game time since kick-off, pauses excluded (**Game: 12:34**), or the [match timer](#match-timer) countdown.
 - **Goalie line** (if the goalie timer is on): the goalie countdown, red and negative in overtime.
 - **Dot** at the top right: green while recording, red when paused.
-- Optional: the [time of day](#time-of-day) at the bottom, [team colors](#team-colors), [exclusion countdowns](#temporary-exclusions) and [foul lamps](#foul-counter). The [layout](#match-screen-layout) can show the time large instead of the score, and the [theme](#match-screen-theme) can be dark.
+- **Time of day** at the bottom, unless you [turn it off](#time-of-day).
+- Optional: [team colors](#team-colors), [exclusion countdowns](#temporary-exclusions) and [foul lamps](#foul-counter). The [layout](#match-screen-layout) can show the time large instead of the score, and the [theme](#match-screen-theme) can be dark.
 
 ### Scoring
 
@@ -795,7 +796,7 @@ Only the live match screen changes: the setup, pre-start, warm-up and pause scre
 
 ### Time of day
 
-Turn on **Show time of day** to display the current time at the bottom of the pre-start, warm-up, match and pause screens. It is **off by default**. The clock follows the watch's 12/24-hour setting and keeps updating while the match is paused. It is separate from the game time and the goalie countdown.
+The current time shows at the bottom of the pre-start, warm-up, match and pause screens. It is **on by default**; turn off **Show time of day** to hide it. The clock follows the watch's 12/24-hour setting and keeps updating while the match is paused. It is separate from the game time and the goalie countdown.
 
 ### Disable touchscreen
 
@@ -876,7 +877,7 @@ Turn on **Disable touchscreen** if you prefer buttons only, for example in the r
 | Setting | Values | Default | Also on the watch |
 |---|---|---|---|
 | **Disable touchscreen** | On / off | Off | |
-| **Show time of day** | On / off | Off | |
+| **Show time of day** | On / off | On | |
 | **Temporary exclusions** | On / off | Off | |
 | **Exclusion duration (min)** | 1–20 | 2 | |
 | **Foul counter** | On / off | Off | **Settings** → **Fouls** |
