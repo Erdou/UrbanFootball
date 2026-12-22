@@ -201,6 +201,20 @@ class UrbanFootballMainScreenRenderer {
         return lift;
     }
 
+    // Top of the game line in the score layout: color screens keep the given position.
+    (:colorDisplay)
+    function getGameLineY(gameTimeY, gameTimeFontHeight, goalieY) {
+        return gameTimeY;
+    }
+
+    // Monochrome Instinct screens (166-176 px) are too short for the fixed positions: the goalie line,
+    // held above the bottom edge or the clock, would land on the game line, which moves up just above it.
+    (:monochromeDisplay)
+    function getGameLineY(gameTimeY, gameTimeFontHeight, goalieY) {
+        var maxY = goalieY - gameTimeFontHeight;
+        return (gameTimeY > maxY) ? maxY : gameTimeY;
+    }
+
     // Score block on scaled screens, as [scoreY, gameTimeY, goalieY]. The time lines follow the
     // score baseline with the reference gaps. When they would reach the bottom edge or the clock,
     // the block first moves up (score digits leave about a fifth of the font ascent empty above
@@ -584,6 +598,10 @@ class UrbanFootballMainScreenRenderer {
                 if (goalieY > clockSafeMaxY) {
                     goalieY = clockSafeMaxY;
                 }
+            }
+
+            if (goalieTimerEnabled) {
+                gameTimeY = getGameLineY(gameTimeY, gameTimeFontHeight, goalieY);
             }
 
             // Exclusions enabled: [left countdown texts, right countdown texts]; null keeps the classic layout.

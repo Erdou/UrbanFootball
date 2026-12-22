@@ -45,3 +45,4 @@ if (dividerY < minDividerY) { dividerY = minDividerY; }
 ## Note
 
 Screens shorter than 240 px (Instinct, 166–176 px, monochrome) also fall in the fixed regime, which was not designed for them.
+On monochrome builds the match screen's score layout therefore moves the game line up to sit just above the goalie line (`UrbanFootballMainScreenRenderer.getGameLineY`, `(:monochromeDisplay)`), and the goalie line uses the text color, because yellow comes out white there (`UrbanFootballMatchPalette.initGoalieColors`). Color builds keep their positions and colors.
