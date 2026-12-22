@@ -2179,8 +2179,6 @@ class UrbanFootballActivityView extends WatchUi.View {
                 goalieTimerEnabled,
                 formattedGoalieTimeText,
                 remainingSeconds < 0,
-                isRecording,
-                activityStarted,
                 clockTop,
                 exclusionRows,
                 getSideTeamColors(app),

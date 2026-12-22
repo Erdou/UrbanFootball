@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Removed
+- **Recording dot on the match screen** — the small green dot in the top right corner only showed on Venu Sq 2 watches; the screen's shape hid it on the others. The match screen only stays open while the activity records, and the start and pause signs already mark each change.
+
 ### Fixed
 - **Goalie timer kept when its setting does not change** — confirming the same goalie duration again from the pause menu (**Settings** → **Goalie timer**) no longer restarts the countdown: it continues where it was. Changing the duration still restarts it.
 - **Winner stays counts the last match** — the wins in **Matches** now include the match being played, as its score stands. Before, a win was added only when the next match started, so the last match of the session never counted.

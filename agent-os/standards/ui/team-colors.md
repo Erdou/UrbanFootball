@@ -24,7 +24,7 @@ like every other match screen color; renderers never hard-code them.
 - A new fill must reach **4.5:1** (WCAG) with black or white, stay clearly distinct from the other
   fills (CIE76 ΔE ≥ 15 on the device colors) and not be a state color itself: amber `0xFFAA00` is the
   goalie color and the MIP rendering of Score Adjust orange, grays are the undo colors. Lime
-  (recording dot, 1.4:1 on white) and navy (1.6:1 on black, near black on MIP) are left out too.
+  (1.4:1 on white) and navy (1.6:1 on black, near black on MIP) are left out too.
 - Never pick the text or edge color by hand: the palette computes them from the WCAG contrast.
   Score digits are black or white, whichever contrasts more. The panel edge is the fill itself when
   the fill reaches **3:1** against the theme background, otherwise `secondaryText` (white, yellow,
@@ -35,7 +35,7 @@ like every other match screen color; renderers never hard-code them.
 - `teamColors == null` (both teams `None`) means no extra drawing call: the screen must stay
   pixel-identical to the screen without the feature. A side set to `None` is drawn as before.
 - Only the score digits sit on a team color. The heart rate header, centre icon, game and goalie
-  lines, exclusion countdowns, foul pips (between the panel and the centre icon), clock, status dot
+  lines, exclusion countdowns, foul pips (between the panel and the centre icon), clock
   and pause overlay stay on the theme background. With the foul counter on, the panels end further
   from the icon where the pips need the room (scaled screens), never closer than 5 px to the digits.
   Panels are drawn before the header, stay inside the gauge ring above `getGaugeBottom()`, and end
