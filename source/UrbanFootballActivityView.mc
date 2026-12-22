@@ -2151,6 +2151,16 @@ class UrbanFootballActivityView extends WatchUi.View {
             if (app.getMatchLayout() == MATCH_LAYOUT_TIMER) {
                 timerClock = [(clockPrompt != null) ? clockPrompt : clockParts[0], clockParts[1]] as Array<String or Null>;
             }
+            if (timerClock != null && exclusionRows != null && goalieTimerEnabled && showTimeOfDay && _mainScreenRenderer.lacksRoomForExclusionsAndClock()) {
+                if (exclusionRows[0].size() == 0 && exclusionRows[1].size() == 0) {
+                    // No countdown running: its line is not kept free.
+                    exclusionRows = null;
+                } else {
+                    // The time of day comes back when the last countdown ends.
+                    showTimeOfDay = false;
+                    clockTop = null;
+                }
+            }
             _mainScreenRenderer.drawScreen(
                 dc,
                 width,

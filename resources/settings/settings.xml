@@ -3,7 +3,7 @@
              title="@Strings.settingDisableTouchscreenTitle">
         <settingConfig type="boolean" />
     </setting>
-    <setting propertyKey="@Properties.showTimeOfDay"
+    <setting propertyKey="@Properties.timeOfDayVisible"
              title="@Strings.settingShowTimeOfDayTitle">
         <settingConfig type="boolean" />
     </setting>

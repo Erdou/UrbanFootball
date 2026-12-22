@@ -201,6 +201,45 @@ class UrbanFootballMainScreenRenderer {
         return lift;
     }
 
+    // Top of the game line in the score layout: color screens keep the given position.
+    (:colorDisplay)
+    function getGameLineY(gameTimeY, gameTimeFontHeight, goalieY) {
+        return gameTimeY;
+    }
+
+    // Monochrome Instinct screens (166-176 px) are too short for the fixed positions: the goalie line,
+    // held above the bottom edge or the clock, would land on the game line, which moves up just above it.
+    (:monochromeDisplay)
+    function getGameLineY(gameTimeY, gameTimeFontHeight, goalieY) {
+        var maxY = goalieY - gameTimeFontHeight;
+        return (gameTimeY > maxY) ? maxY : gameTimeY;
+    }
+
+    // Outline of the right team's exclusion countdowns when the foul counter is on: none on color screens.
+    (:colorDisplay)
+    function getFoulPipHalo(palette) {
+        return null;
+    }
+
+    // On monochrome Instinct screens, the right team's pips move down below the subscreen, where two
+    // countdowns side by side reach them: the outline keeps the digits readable.
+    (:monochromeDisplay)
+    function getFoulPipHalo(palette) {
+        return palette.background;
+    }
+
+    // Whether the timer layout is too tall for the exclusion countdowns, the goalie line and the time of
+    // day together: the goalie line would cover the time of day (monochrome Instinct watches, 166-176 px).
+    (:colorDisplay)
+    function lacksRoomForExclusionsAndClock() {
+        return false;
+    }
+
+    (:monochromeDisplay)
+    function lacksRoomForExclusionsAndClock() {
+        return true;
+    }
+
     // Score block on scaled screens, as [scoreY, gameTimeY, goalieY]. The time lines follow the
     // score baseline with the reference gaps. When they would reach the bottom edge or the clock,
     // the block first moves up (score digits leave about a fifth of the font ascent empty above
@@ -586,6 +625,10 @@ class UrbanFootballMainScreenRenderer {
                 }
             }
 
+            if (goalieTimerEnabled) {
+                gameTimeY = getGameLineY(gameTimeY, gameTimeFontHeight, goalieY);
+            }
+
             // Exclusions enabled: [left countdown texts, right countdown texts]; null keeps the classic layout.
             if (exclusionRows != null) {
                 var scoreAscent = Graphics.getFontAscent(scoreFont);
@@ -778,6 +821,9 @@ class UrbanFootballMainScreenRenderer {
                 if (rightTeamColor != TEAM_COLOR_NONE) {
                     rightHalo = palette.background;
                 }
+            }
+            if (rightHalo == null && foulMarks != null) {
+                rightHalo = getFoulPipHalo(palette);
             }
             _exclusionRenderer.drawRows(
                 dc,

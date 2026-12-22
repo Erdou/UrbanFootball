@@ -100,8 +100,6 @@ class UrbanFootballMatchPalette {
 
         // Colors shared by both themes.
         scoreAdjust = SCORE_ADJUST_ORANGE;
-        goalie = Graphics.COLOR_YELLOW;
-        goalieOvertime = Graphics.COLOR_RED;
         exclusionCountdown = Graphics.COLOR_RED;
         foulLimit = Graphics.COLOR_RED;
         recordingDot = Graphics.COLOR_GREEN;
@@ -134,8 +132,23 @@ class UrbanFootballMatchPalette {
             timeOfDay = Graphics.COLOR_BLACK;
         }
 
+        initGoalieColors();
         initClockStoppedColors();
         initTeamStyles();
+    }
+
+    (:colorDisplay)
+    function initGoalieColors() as Void {
+        goalie = Graphics.COLOR_YELLOW;
+        goalieOvertime = Graphics.COLOR_RED;
+    }
+
+    // Monochrome screens turn yellow into white, invisible on the light theme, and red into black: the
+    // goalie line takes the text color. The minus sign tells the overtime.
+    (:monochromeDisplay)
+    function initGoalieColors() as Void {
+        goalie = primaryText;
+        goalieOvertime = primaryText;
     }
 
     // Stopped match clock: the Score Adjust orange with black text (9:1) in both themes.
@@ -183,9 +196,8 @@ class UrbanFootballMatchPalette {
     }
 
     // Gray marks on what can still be undone (goalie line after a reset, countdown of a new
-    // exclusion). Monochrome screens have no gray: it comes out black like the red countdowns, and
-    // on Instinct the goalie line would then cover the game line. Those watches keep the screen as
-    // it was and rely on the vibration.
+    // exclusion). Monochrome screens have no gray: it comes out like the normal text, so it would
+    // mark nothing. Those watches rely on the vibration.
     (:colorDisplay)
     static function showsUndoMarks() {
         return true;
