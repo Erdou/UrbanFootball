@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **Clock stoppage on touchscreen watches with two buttons** — on Venu, vívoactive, Approach S50/S70/S72 and D2 Air X10, with the match timer on, keep a finger on the lower half of the screen for about 1.5 s during a half to stop the match clock, and again to restart it. This hold never resets the goalie timer. During a half, the referee picker (fouls, exclusions) opens by holding the upper half, on the scores. Other watches still use a **START** hold.
+
 ### Removed
 - **Recording dot on the match screen** — the small green dot in the top right corner only showed on Venu Sq 2 watches; the screen's shape hid it on the others. The match screen only stays open while the activity records, and the start and pause signs already mark each change.
 
