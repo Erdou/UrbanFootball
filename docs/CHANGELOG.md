@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- **Pre-start screen clear of the clock on Instinct E and Instinct 3 Solar** — with the time of day shown, the goalie line no longer runs into it before kick-off: the ball, the title and the lines move up, and with a match timer and a goalie timer the lines take the title's place. Other watches are unchanged.
+
 ## [1.1.0] - 2026-12-21
 
 ### Added
