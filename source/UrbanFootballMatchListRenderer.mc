@@ -208,7 +208,7 @@ class UrbanFootballMatchListRenderer {
 
             var rowY = rowsTop + (i * rowSpacing);
             if (row < leadRows) {
-                drawWinnerStaysRow(dc, row, rowY, rowHeight, centerX, markerX, markerSize, numberRightX, scoreCenterX, scoreWidth, winnerStays, winsTitle);
+                drawWinnerStaysRow(dc, row, rowY, rowHeight, centerX, markerX, markerSize, numberRightX, scoreCenterX, scoreWidth, currentLeft, currentRight, winnerStays, winsTitle);
                 continue;
             }
             row -= leadRows;
@@ -279,9 +279,10 @@ class UrbanFootballMatchListRenderer {
 
     // Winner stays: the "Wins" header (row 0), then one row per team in playing order: the two teams on
     // the pitch (left, then right) with the play marker, then the queue numbered from 1. The letter sits
-    // at the left edge of the score column and the wins at its right edge.
+    // at the left edge of the score column and the wins at its right edge, the match being played
+    // (currentLeft - currentRight) included.
     (:colorDisplay)
-    function drawWinnerStaysRow(dc, row, rowY, rowHeight, centerX, markerX, markerSize, numberRightX, scoreCenterX, scoreWidth, model as UrbanFootballWinnerStaysModel, winsTitle) as Void {
+    function drawWinnerStaysRow(dc, row, rowY, rowHeight, centerX, markerX, markerSize, numberRightX, scoreCenterX, scoreWidth, currentLeft, currentRight, model as UrbanFootballWinnerStaysModel, winsTitle) as Void {
         if (row == 0) {
             dc.setColor(WINS_TITLE_COLOR, Graphics.COLOR_TRANSPARENT);
             var titleY = rowY + ((rowHeight - dc.getFontHeight(TITLE_FONT)) / 2);
@@ -303,11 +304,11 @@ class UrbanFootballMatchListRenderer {
 
         dc.setColor(TEAM_COLOR, Graphics.COLOR_TRANSPARENT);
         dc.drawText(scoreCenterX - (scoreWidth / 2), rowY, ROW_FONT, UrbanFootballWinnerStays.getLetter(team), Graphics.TEXT_JUSTIFY_LEFT);
-        dc.drawText(scoreCenterX + (scoreWidth / 2), rowY, ROW_FONT, model.getWins(team).toString(), Graphics.TEXT_JUSTIFY_RIGHT);
+        dc.drawText(scoreCenterX + (scoreWidth / 2), rowY, ROW_FONT, model.getWins(team, currentLeft, currentRight).toString(), Graphics.TEXT_JUSTIFY_RIGHT);
     }
 
     (:monochromeDisplay)
-    function drawWinnerStaysRow(dc, row, rowY, rowHeight, centerX, markerX, markerSize, numberRightX, scoreCenterX, scoreWidth, model, winsTitle) as Void {
+    function drawWinnerStaysRow(dc, row, rowY, rowHeight, centerX, markerX, markerSize, numberRightX, scoreCenterX, scoreWidth, currentLeft, currentRight, model, winsTitle) as Void {
     }
 
     // Play triangle: this match is the one being played.

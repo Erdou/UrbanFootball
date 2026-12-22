@@ -542,7 +542,7 @@ The rotation happens when you start a new match (see [Starting a new match](#sta
 ![Matches with winner stays: the Wins header, A (1 win) and C on the pitch, B first in the queue; the matches follow below the arrow](images/guide/winner-stays-matches.png)
 
 - A match is won by the score. A draw gives no win, even to the team that stays on.
-- A win counts when the next match starts: the match being played is not counted yet.
+- The match being played counts too, as its score stands: the team in the lead has its win right away, and loses it if the other team equalizes or the score is corrected. After the last match, the wins are therefore complete without starting another one.
 - Matches played before the mode was turned on have no letters.
 
 #### Changing the number of teams

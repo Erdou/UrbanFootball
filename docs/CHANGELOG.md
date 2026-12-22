@@ -4,6 +4,7 @@
 
 ### Fixed
 - **Goalie timer kept when its setting does not change** — confirming the same goalie duration again from the pause menu (**Settings** → **Goalie timer**) no longer restarts the countdown: it continues where it was. Changing the duration still restarts it.
+- **Winner stays counts the last match** — the wins in **Matches** now include the match being played, as its score stands. Before, a win was added only when the next match started, so the last match of the session never counted.
 
 ## [1.1.1] - 2026-12-22
 
