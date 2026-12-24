@@ -6,7 +6,7 @@ FEATURES
 
 - Scoreboard: Tap a half of the screen or press UP / DOWN to add a goal. Repeat the same press within 3 s to undo the last goal, exclusion, foul or goalie reset.
 - Goalie Timer: Countdown (1–99 min) with an overtime vibration, reset with BACK or a tap at the bottom. Optional early warning and automatic reset when your team concedes.
-- Match Timer (optional): Two halves and a break, or one period, with vibration alerts. Hold START to stop the clock (injury, lost ball) while the recording goes on.
+- Match Timer (optional): Two halves and a break, or one period, with vibration alerts. Hold START to stop the clock (injury, lost ball) while the recording goes on. Optional added time: the clock runs on until you whistle (START or a tap on the whistle).
 - Several Matches: Start a new match from the pause menu (Matches) without stopping the recording. Winner stays mode (3 to 6 teams) with the queue and wins.
 - Referee Tools (optional): Temporary exclusions with countdowns, a foul counter per period with a limit alert, and a goal limit (first to N goals).
 - Match Review: The minute of every goal (Goals) and a summary before saving: score, time played, goals per half.
@@ -16,7 +16,7 @@ FEATURES
 
 SETUP AND SETTINGS
 
-Before kick-off the watch asks Type (Outdoor / Indoor), Match timer, Goalie timer and Warm-up?; BACK on the pre-start screen goes back to change an answer.
+Before kick-off the watch asks Type (Outdoor / Indoor), Match timer, Added time?, Goalie timer and Warm-up?; BACK on the pre-start screen goes back to change an answer.
 
 Pause menu → Settings: Colors, Goalie timer, Layout, Goal limit, Fouls, Winner stays. Other options are in the app settings. Monochrome Instinct: Settings opens the goalie timer; no team colors or Winner stays.
 
@@ -45,6 +45,12 @@ For bug reports and to subscribe to the newsletter for updates, visit: https://l
 Full user guide: https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Added time: with the match timer, a period no longer stops at zero. The clock runs on until you whistle: hold START for half-time, press START at the end of the match, or tap the whistle on the screen.
+- "Added time?" is asked before kick-off: Yes the first time, then your last answer. Choose No to end periods at zero, as before.
+- The ball turns into a whistle near the end of each period (5 min before in a 90-minute match). Goals in added time show as 45+2'.
 
 v1.1.2
 

@@ -6,7 +6,7 @@ FUNKCIJE
 
 - Semafor: Tapnite polovico zaslona ali pritisnite UP / DOWN, da dodate gol. Ponovite isto dejanje v 3 s, da razveljavite zadnji gol, izključitev, prekršek ali ponastavitev časovnika vratarja.
 - Časovnik vratarja: Odštevanje (1–99 min) z vibriranjem po izteku časa, ponastavitev z gumbom BACK ali tapom na dnu zaslona. Po želji: zgodnje opozorilo in samodejna ponastavitev, ko vaša ekipa prejme gol.
-- Časovnik tekme (izbirno): Dva polčasa z odmorom ali en del, z vibracijskimi opozorili. Pridržite START, da ustavite čas (poškodba, izgubljena žoga), snemanje pa teče naprej.
+- Časovnik tekme (izbirno): Dva polčasa z odmorom ali en del, z vibracijskimi opozorili. Pridržite START, da ustavite čas (poškodba, izgubljena žoga), snemanje pa teče naprej. Izbirni sodnikov dodatek: čas teče, dokler ne zapiskate (START ali dotik piščalke).
 - Več tekem: Novo tekmo začnete v meniju premora (Tekme), ne da bi ustavili snemanje. Način Zmagovalec ostane (3 do 6 ekip) z vrstnim redom in zmagami.
 - Sodniška orodja (izbirno): Začasne izključitve z odštevanjem, števec prekrškov na del igre z opozorilom ob omejitvi in omejitev golov (igra do N golov).
 - Pregled tekme: Minuta vsakega gola (Goli) in povzetek pred shranjevanjem: rezultat, odigrani čas, goli po polčasih.
@@ -16,7 +16,7 @@ FUNKCIJE
 
 PRIPRAVA IN NASTAVITVE
 
-Pred začetnim udarcem ura vpraša za Vrsta (Zunaj / Notri), Časovnik tekme, Časovnik vratarja in Ogrevanje?; BACK na zaslonu pred začetkom vas vrne k vprašanjem, da spremenite odgovor.
+Pred začetnim udarcem ura vpraša za Vrsta (Zunaj / Notri), Časovnik tekme, Sodnikov dodatek?, Časovnik vratarja in Ogrevanje?; BACK na zaslonu pred začetkom vas vrne k vprašanjem, da spremenite odgovor.
 
 Meni premora → Nastavitve: Barve, Časovnik vratarja, Postavitev, Omejitev golov, Prekrški, Zmagovalec ostane. Druge možnosti so v nastavitvah aplikacije. Enobarvne ure Instinct: Nastavitve odprejo časovnik vratarja; brez barv ekip in načina Zmagovalec ostane.
 
@@ -45,6 +45,12 @@ Za prijavo napak in prijavo na glasilo z novicami obiščite: https://linktr.ee/
 Celoten uporabniški priročnik (v angleščini): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Sodnikov dodatek: s časovnikom tekme se del igre ne ustavi več pri ničli. Čas teče, dokler ne zapiskate: pridržite START za odmor, pritisnite START ob koncu tekme ali tapnite piščalko na zaslonu.
+- Vprašanje »Sodnikov dodatek?« se pojavi pred začetnim udarcem: prvič Da, nato vaš zadnji odgovor. Izberite Ne, da se deli končajo pri ničli kot doslej.
+- Proti koncu vsakega dela se žoga spremeni v piščalko (5 min prej pri 90-minutni tekmi). Goli v sodnikovem dodatku so prikazani kot 45+2'.
 
 v1.1.2
 

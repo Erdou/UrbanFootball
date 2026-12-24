@@ -6,7 +6,7 @@ FUNKCIJOS
 
 - Rezultatų lenta: Bakstelėkite ekrano pusę arba paspauskite UP / DOWN, kad pridėtumėte įvartį. Pakartokite tą patį veiksmą per 3 s, kad atšauktumėte paskutinį įvartį, pašalinimą, pražangą ar vartininko laikmačio atstatymą.
 - Vartininko laikmatis: Atgalinis skaičiavimas (1–99 min) su vibracija viršijus laiką, atstatomas BACK arba bakstelėjimu ekrano apačioje. Pasirinktinai: išankstinis įspėjimas ir automatinis atstatymas, kai jūsų komanda praleidžia įvartį.
-- Rungtynių laikmatis (pasirinktinai): Du kėliniai su pertrauka arba vienas periodas, su vibracijos signalais. Laikykite START, kad sustabdytumėte laikrodį (trauma, dingęs kamuolys), o įrašymas tęsiasi.
+- Rungtynių laikmatis (pasirinktinai): Du kėliniai su pertrauka arba vienas periodas, su vibracijos signalais. Laikykite START, kad sustabdytumėte laikrodį (trauma, dingęs kamuolys), o įrašymas tęsiasi. Pasirenkamas pridėtas laikas: laikas eina, kol sušvilpsite (START arba švilpuko palietimas).
 - Kelios rungtynės: Pradėkite naujas rungtynes iš pauzės meniu (Rungtynės) nestabdydami įrašymo. Režimas Laimėtojas lieka (3–6 komandos) su eile ir pergalėmis.
 - Teisėjo įrankiai (pasirinktinai): Laikini pašalinimai su atgaliniu skaičiavimu, pražangų skaitiklis kiekvienam periodui su įspėjimu pasiekus ribą ir įvarčių riba (kas pirmas įmuša N įvarčių).
 - Rungtynių apžvalga: Kiekvieno įvarčio minutė (Įvarčiai) ir suvestinė prieš išsaugant: rezultatas, sužaistas laikas, įvarčiai kiekviename kėlinyje.
@@ -16,7 +16,7 @@ FUNKCIJOS
 
 PARUOŠIMAS IR NUSTATYMAI
 
-Prieš pradinį smūgį laikrodis klausia: Tipas (Lauke / Viduje), Rungtynių laikmatis, Vartininko laikmatis ir Apšilimas?; BACK pradžios ekrane grąžina atgal, kad galėtumėte pakeisti atsakymą.
+Prieš pradinį smūgį laikrodis klausia: Tipas (Lauke / Viduje), Rungtynių laikmatis, Pridėtas laikas?, Vartininko laikmatis ir Apšilimas?; BACK pradžios ekrane grąžina atgal, kad galėtumėte pakeisti atsakymą.
 
 Pauzės meniu → Nustatymai: Spalvos, Vartininko laikmatis, Išdėstymas, Įvarčių riba, Pražangos, Laimėtojas lieka. Kitos parinktys yra programėlės nustatymuose. Nespalvoti Instinct: Nustatymai atveria vartininko laikmatį; nėra komandų spalvų ir režimo Laimėtojas lieka.
 
@@ -45,6 +45,12 @@ Norėdami pranešti apie klaidas ir užsiprenumeruoti naujienlaiškį, apsilanky
 Išsamus naudojimo vadovas (anglų kalba): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Pridėtas laikas: su rungtynių laikmačiu periodas nebesustoja ties nuliu. Laikas eina, kol sušvilpsite: laikykite START pertraukai, paspauskite START rungtynių pabaigoje arba palieskite švilpuką ekrane.
+- „Pridėtas laikas?“ klausiama prieš pradinį smūgį: pirmą kartą Taip, vėliau jūsų paskutinis atsakymas. Pasirinkite Ne, kad periodai baigtųsi ties nuliu, kaip anksčiau.
+- Artėjant kiekvieno periodo pabaigai kamuolys virsta švilpuku (likus 5 min 90 minučių rungtynėse). Įvarčiai per pridėtą laiką rodomi kaip 45+2'.
 
 v1.1.2
 

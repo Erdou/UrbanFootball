@@ -6,7 +6,7 @@ FUNKTIONER
 
 - Resultattavle: Tryk på en halvdel af skærmen eller på UP / DOWN for at tilføje et mål. Gentag samme tryk inden for 3 s for at fortryde det seneste mål, udvisning, forseelse eller nulstilling af målmandstimeren.
 - Målmandstimer: Nedtælling (1–99 min) med vibration ved overskridelse, nulstilles med BACK eller et tryk nederst på skærmen. Valgfrit: forvarsel og automatisk nulstilling, når dit hold lukker et mål ind.
-- Kamptimer (valgfri): To halvlege med pause eller én periode, med vibrationsalarmer. Hold START inde for at stoppe uret (skade, bold væk), mens optagelsen fortsætter.
+- Kamptimer (valgfri): To halvlege med pause eller én periode, med vibrationsalarmer. Hold START inde for at stoppe uret (skade, bold væk), mens optagelsen fortsætter. Valgfri tillægstid: uret kører videre, til du fløjter (START eller et tryk på fløjten).
 - Flere kampe: Start en ny kamp fra pausemenuen (Kampe) uden at stoppe optagelsen. Tilstanden Vinderen bliver (3 til 6 hold) med kø og sejre.
 - Dommerværktøjer (valgfri): Midlertidige udvisninger med nedtælling, en tæller for forseelser pr. periode med alarm ved grænsen og en målgrænse (først til N mål).
 - Kampoversigt: Minuttet for hvert mål (Mål) og et resumé, før du gemmer: stilling, spilletid, mål pr. halvleg.
@@ -16,7 +16,7 @@ FUNKTIONER
 
 OPSÆTNING OG INDSTILLINGER
 
-Før afspark spørger uret om Type (Udendørs / Indendørs), Kamptimer, Målmandstimer og Opvarmning?; BACK på startskærmen går tilbage, så du kan ændre et svar.
+Før afspark spørger uret om Type (Udendørs / Indendørs), Kamptimer, Tillægstid?, Målmandstimer og Opvarmning?; BACK på startskærmen går tilbage, så du kan ændre et svar.
 
 Pausemenu → Indstillinger: Farver, Målmandstimer, Layout, Målgrænse, Forseelser, Vinderen bliver. Øvrige muligheder findes i appens indstillinger. Monokrom Instinct: Indstillinger åbner målmandstimeren; ingen holdfarver og ingen Vinderen bliver.
 
@@ -45,6 +45,12 @@ For fejlrapporter og for at abonnere på nyhedsbrevet med opdateringer, besøg: 
 Komplet brugervejledning (på engelsk): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Tillægstid: med kamptimeren stopper en periode ikke længere ved nul. Uret kører videre, til du fløjter: hold START inde for pausen, tryk på START ved kampens slutning, eller tryk på fløjten på skærmen.
+- "Tillægstid?" spørges der om før afspark: Ja første gang, derefter dit seneste svar. Vælg Nej for at lade perioder slutte ved nul som før.
+- Bolden bliver til en fløjte nær slutningen af hver periode (5 min før i en kamp på 90 minutter). Mål i tillægstiden vises som 45+2'.
 
 v1.1.2
 

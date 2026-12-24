@@ -6,7 +6,7 @@ FUNKCIJAS
 
 - Rezultātu tablo: Pieskaries ekrāna pusei vai nospied UP / DOWN, lai pievienotu vārtus. Atkārto to pašu darbību 3 s laikā, lai atsauktu pēdējos vārtus, noraidīšanu, pārkāpumu vai vārtsarga taimera atiestatīšanu.
 - Vārtsarga taimeris: Atpakaļskaitīšana (1–99 min) ar vibrāciju, kad laiks pārsniegts; atiestata ar BACK vai pieskārienu ekrāna apakšā. Pēc izvēles: iepriekšējs brīdinājums un automātiska atiestatīšana, kad tava komanda ielaiž vārtus.
-- Spēles taimeris (pēc izvēles): Divi puslaiki ar pārtraukumu vai viens periods, ar vibrācijas signāliem. Turi START, lai apturētu pulksteni (trauma, pazudusi bumba), kamēr ieraksts turpinās.
+- Spēles taimeris (pēc izvēles): Divi puslaiki ar pārtraukumu vai viens periods, ar vibrācijas signāliem. Turi START, lai apturētu pulksteni (trauma, pazudusi bumba), kamēr ieraksts turpinās. Kompensācijas laiks pēc izvēles: pulkstenis iet, līdz nosvilp (START vai pieskāriens svilpei).
 - Vairākas spēles: Sāc jaunu spēli pauzes izvēlnē (Spēles), neapturot ierakstu. Režīms Uzvarētājs paliek (3–6 komandas) ar rindu un uzvarām.
 - Tiesneša rīki (pēc izvēles): Pagaidu noraidīšana ar atpakaļskaitīšanu, pārkāpumu skaitītājs katram periodam ar brīdinājumu pie limita un vārtu limits (kurš pirmais gūst N vārtus).
 - Spēles pārskats: Katra vārtu guvuma minūte (Vārti) un kopsavilkums pirms saglabāšanas: rezultāts, nospēlētais laiks, vārti katrā puslaikā.
@@ -16,7 +16,7 @@ FUNKCIJAS
 
 SAGATAVOŠANA UN IESTATĪJUMI
 
-Pirms sākuma sitiena pulkstenis jautā: Tips (Ārā / Iekštelpās), Spēles taimeris, Vārtsarga taimeris un Iesildīšanās?; BACK sākuma ekrānā ļauj atgriezties un mainīt atbildi.
+Pirms sākuma sitiena pulkstenis jautā: Tips (Ārā / Iekštelpās), Spēles taimeris, Kompensācijas laiks?, Vārtsarga taimeris un Iesildīšanās?; BACK sākuma ekrānā ļauj atgriezties un mainīt atbildi.
 
 Pauzes izvēlne → Iestatījumi: Krāsas, Vārtsarga taimeris, Izkārtojums, Vārtu limits, Pārkāpumi, Uzvarētājs paliek. Citas opcijas ir lietotnes iestatījumos. Vienkrāsainie Instinct: Iestatījumi atver vārtsarga taimeri; nav komandu krāsu un režīma Uzvarētājs paliek.
 
@@ -45,6 +45,12 @@ Lai ziņotu par kļūdām un abonētu jaunumu biļetenu, apmeklē: https://linkt
 Pilna lietošanas pamācība (angļu valodā): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Kompensācijas laiks: ar spēles taimeri periods vairs neapstājas pie nulles. Pulkstenis iet, līdz nosvilp: turi START puslaika pārtraukumam, nospied START spēles beigās vai pieskaries svilpei ekrānā.
+- „Kompensācijas laiks?” tiek jautāts pirms sākuma sitiena: pirmajā reizē Jā, pēc tam tava pēdējā atbilde. Izvēlies Nē, lai periodi beigtos pie nulles kā iepriekš.
+- Tuvojoties katra perioda beigām, bumba pārvēršas par svilpi (5 min iepriekš 90 minūšu spēlē). Kompensācijas laikā gūtie vārti tiek rādīti kā 45+2'.
 
 v1.1.2
 
