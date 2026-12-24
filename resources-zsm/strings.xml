@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Perlawanan tamat</string>
     <string id="matchStoppedLabel">Dihentikan</string>
     <string id="matchModeTitle">Pemasa perlawanan</string>
+    <string id="addedTimeTitle">Masa tambahan?</string>
+    <string id="addedTimeHintStart">Tahan START: rehat</string>
+    <string id="addedTimeHintTouch">Ketik wisel: rehat</string>
     <string id="matchDurationTitle">Tempoh perlawanan</string>
     <string id="matchHalfTimeTitle">Dua separuh masa</string>
     <string id="matchBreakDurationTitle">Tempoh rehat</string>

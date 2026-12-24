@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Maç sonu</string>
     <string id="matchStoppedLabel">Durduruldu</string>
     <string id="matchModeTitle">Maç zamanlayıcısı</string>
+    <string id="addedTimeTitle">Uzatma dakikaları?</string>
+    <string id="addedTimeHintStart">START basılı tut: devre arası</string>
+    <string id="addedTimeHintTouch">Düdüğe dokun: devre arası</string>
     <string id="matchDurationTitle">Maç süresi</string>
     <string id="matchHalfTimeTitle">İki devre</string>
     <string id="matchBreakDurationTitle">Ara süresi</string>

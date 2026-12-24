@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Край на мача</string>
     <string id="matchStoppedLabel">Спиране</string>
     <string id="matchModeTitle">Таймер за мача</string>
+    <string id="addedTimeTitle">Добавено време?</string>
+    <string id="addedTimeHintStart">Задръж START: полувреме</string>
+    <string id="addedTimeHintTouch">Докосни свирката: полувреме</string>
     <string id="matchDurationTitle">Продължителност на мача</string>
     <string id="matchHalfTimeTitle">Полувреме</string>
     <string id="matchBreakDurationTitle">Продължителност на почивката</string>

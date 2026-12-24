@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Mängu lõpp</string>
     <string id="matchStoppedLabel">Peatatud</string>
     <string id="matchModeTitle">Mängu taimer</string>
+    <string id="addedTimeTitle">Lisaaeg?</string>
+    <string id="addedTimeHintStart">Hoia START: poolaeg</string>
+    <string id="addedTimeHintTouch">Puuduta vilet: poolaeg</string>
     <string id="matchDurationTitle">Mängu kestus</string>
     <string id="matchHalfTimeTitle">Poolaeg</string>
     <string id="matchBreakDurationTitle">Vaheaja kestus</string>

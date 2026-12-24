@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Final del partido</string>
     <string id="matchStoppedLabel">Detenido</string>
     <string id="matchModeTitle">Temporizador de partido</string>
+    <string id="addedTimeTitle">¿Tiempo añadido?</string>
+    <string id="addedTimeHintStart">Mantén START: descanso</string>
+    <string id="addedTimeHintTouch">Toca el silbato: descanso</string>
     <string id="matchDurationTitle">Duración del partido</string>
     <string id="matchHalfTimeTitle">Dos partes</string>
     <string id="matchBreakDurationTitle">Duración del descanso</string>

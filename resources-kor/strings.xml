@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">경기 종료</string>
     <string id="matchStoppedLabel">정지</string>
     <string id="matchModeTitle">경기 타이머</string>
+    <string id="addedTimeTitle">추가 시간?</string>
+    <string id="addedTimeHintStart">START 길게: 하프타임</string>
+    <string id="addedTimeHintTouch">호루라기 탭: 하프타임</string>
     <string id="matchDurationTitle">경기 시간</string>
     <string id="matchHalfTimeTitle">하프타임</string>
     <string id="matchBreakDurationTitle">휴식 시간</string>

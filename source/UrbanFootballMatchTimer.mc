@@ -13,6 +13,8 @@ module UrbanFootballMatch {
     const EVENT_MATCH_END = 3;
     // A match ended early by the goal limit starts again where it stopped (score corrected below the limit).
     const EVENT_MATCH_REOPEN = 4;
+    // Added time on: the period's time is up, but it goes on until the referee whistles its end.
+    const EVENT_PERIOD_TIME_UP = 5;
 
     // Why the match is over (PHASE_FINISHED).
     const END_REASON_NONE = 0;
@@ -27,6 +29,10 @@ module UrbanFootballMatch {
 // With periodCount == 0 (count-up mode) the match goes PRE_MATCH -> PLAYING and never ends on its own.
 // finishEarly() ends it from PLAYING or BREAK before its time (goal limit); reopen() takes such an
 // early end back, to the phase and time where it stopped.
+//
+// Added time (an option of the format): a period whose time is up stays in PLAYING, past its length
+// (EVENT_PERIOD_TIME_UP), until endPeriod() whistles its end; without it, the period ends on its own
+// at zero. The time played then counts the added time, while getPlayedMs() keeps the regulation time.
 //
 // kickOff() and update() return the events that happened, in order, as [eventType, periodIndex] pairs.
 // The caller dispatches them; this class never calls back into views.
@@ -43,6 +49,8 @@ class UrbanFootballMatchTimer {
     var _periodMs = 0;
     var _breakMs = 0;
     var _preAlertMs = 0;
+    // Added time: a period goes on past its length until endPeriod().
+    var _addedTime = false;
 
     var _phase = UrbanFootballMatch.PHASE_PRE_MATCH;
     var _periodIndex = 0;
@@ -51,12 +59,20 @@ class UrbanFootballMatchTimer {
     // Clock reference while running; null while held (activity paused or stoppage).
     var _runningSince = null;
     var _preAlertDone = false;
+    // Added time: the time-up event of the period being played has been given.
+    var _timeUpDone = false;
+    // Added time of the periods already whistled, to the millisecond (for the time played).
+    var _addedSumMs = 0;
+    // Added time stamped on a goal entered after the end of a period (break, full time): the last
+    // added minute played, or null when the period ended without added time.
+    var _endedAddedStampMs = null;
     var _endReason = UrbanFootballMatch.END_REASON_NONE;
     // Where an early end stopped the match (phase, time into it, pre-alert state), so that reopen()
     // can start it again from there. _earlyEndPhase is null unless the match ended early.
     var _earlyEndPhase = null;
     var _earlyEndElapsedMs = 0;
     var _earlyEndPreAlertDone = false;
+    var _earlyEndTimeUpDone = false;
     // The activity is paused (between pause() and resume()).
     var _activityPaused = false;
     // A stoppage holds the clock (between stopClock() and restartClock()).
@@ -71,7 +87,8 @@ class UrbanFootballMatchTimer {
     }
 
     // Applies a match format. Ignored once the match has kicked off so a running match keeps its format.
-    function configure(periodCount, periodSeconds, breakSeconds, preAlertSeconds) as Void {
+    // addedTime: true when a period goes on past its length until the referee whistles its end.
+    function configure(periodCount, periodSeconds, breakSeconds, preAlertSeconds, addedTime) as Void {
         if (_phase != UrbanFootballMatch.PHASE_PRE_MATCH) {
             return;
         }
@@ -80,6 +97,7 @@ class UrbanFootballMatchTimer {
         _periodMs = (periodSeconds != null && periodSeconds > 0) ? periodSeconds * 1000 : 0;
         _breakMs = (breakSeconds != null && breakSeconds > 0) ? breakSeconds * 1000 : 0;
         _preAlertMs = (preAlertSeconds != null && preAlertSeconds > 0) ? preAlertSeconds * 1000 : 0;
+        _addedTime = (addedTime == true);
         if (_periodMs <= 0) {
             _periodCount = 0;
         }
@@ -143,6 +161,56 @@ class UrbanFootballMatchTimer {
         return _periodCount > 0 && _periodIndex >= _periodCount;
     }
 
+    // True when the periods go on past their length until endPeriod() (the "Added time" answer).
+    function isAddedTimeEnabled() {
+        return isPeriodMode() && _addedTime;
+    }
+
+    // True while a period is played past its length (added time on): its time is up and it waits
+    // for endPeriod(). A stoppage cannot happen then (canStopClock is false past the length).
+    function isInAddedTime(nowMs) {
+        return isAddedTimeEnabled()
+            && _phase == UrbanFootballMatch.PHASE_PLAYING
+            && getPhaseElapsedMs(nowMs) >= _periodMs;
+    }
+
+    // Added time of the period being played, to the millisecond; 0 outside added time.
+    function getAddedTimeMs(nowMs) {
+        if (!isInAddedTime(nowMs)) {
+            return 0;
+        }
+        return getPhaseElapsedMs(nowMs) - _periodMs;
+    }
+
+    // True when the referee can whistle the end of the period now: it is in added time and the clock runs.
+    function canEndPeriod(nowMs) {
+        return isInAddedTime(nowMs) && !_stopped;
+    }
+
+    // True near the end of a period, and through its added time: the last share of the period equal to
+    // the match length / 18 (5 minutes of a 90-minute match, 33 s of a 10-minute one), halves or not.
+    function isPeriodEndNear(nowMs) {
+        if (!isPeriodMode() || _phase != UrbanFootballMatch.PHASE_PLAYING) {
+            return false;
+        }
+        var leadMs = (_periodMs * _periodCount) / 18;
+        return getPhaseElapsedMs(nowMs) >= _periodMs - leadMs;
+    }
+
+    // Added time to stamp on a goal entered now, to the millisecond, or null for a goal in the regulation
+    // time (getPlayedMs). Past the length of the period being played, the time into its added time;
+    // after a whistled end (break, full time), 1 ms short of the added time it had, so the goal reads
+    // as its last added minute; after a goal-limit end in added time, the added time it had then.
+    function getGoalAddedMs(nowMs) {
+        if (_phase == UrbanFootballMatch.PHASE_PLAYING) {
+            return isInAddedTime(nowMs) ? getAddedTimeMs(nowMs) : null;
+        }
+        if (_phase == UrbanFootballMatch.PHASE_BREAK || _phase == UrbanFootballMatch.PHASE_FINISHED) {
+            return _endedAddedStampMs;
+        }
+        return null;
+    }
+
     function getPhaseElapsedMs(nowMs) {
         if (_runningSince == null) {
             return _phaseElapsedMs;
@@ -203,8 +271,9 @@ class UrbanFootballMatchTimer {
 
     // Length of the match played so far, half-time breaks excluded, for a summary: like
     // getPlayedMs() but not held 1 ms short, so a finished 2 x 45 reads 90:00, and a period
-    // already over counts in full during the break. After a goal-limit end it stops at the time the
-    // match stopped. 0 before kick-off.
+    // already over counts in full during the break. With added time, the added time of every period
+    // counts too (2 x 45 with 2:10 and 4:05 of added time reads 96:15). After a goal-limit end it
+    // stops at the time the match stopped. 0 before kick-off.
     function getPlayedDurationMs(nowMs) {
         if (_phase == UrbanFootballMatch.PHASE_PRE_MATCH || _periodIndex < 1) {
             return 0;
@@ -212,17 +281,15 @@ class UrbanFootballMatchTimer {
 
         var playedInPeriod = _periodMs;
         if (_phase == UrbanFootballMatch.PHASE_PLAYING) {
-            var elapsedMs = getPhaseElapsedMs(nowMs);
-            if (elapsedMs < playedInPeriod) {
-                playedInPeriod = elapsedMs;
-            }
+            playedInPeriod = getPhaseElapsedMs(nowMs);
         } else if (_phase == UrbanFootballMatch.PHASE_FINISHED && _earlyEndPhase == UrbanFootballMatch.PHASE_PLAYING) {
             // Goal-limit end during a period: the time played stops where the match stopped.
-            if (_earlyEndElapsedMs < playedInPeriod) {
-                playedInPeriod = _earlyEndElapsedMs;
-            }
+            playedInPeriod = _earlyEndElapsedMs;
         }
-        return ((_periodIndex - 1) * _periodMs) + playedInPeriod;
+        if (playedInPeriod > _periodMs && !_addedTime) {
+            playedInPeriod = _periodMs;
+        }
+        return ((_periodIndex - 1) * _periodMs) + _addedSumMs + playedInPeriod;
     }
 
     // Length of one period in whole seconds (0 in count-up mode).
@@ -307,10 +374,14 @@ class UrbanFootballMatchTimer {
         _phaseElapsedMs = 0;
         _runningSince = null;
         _preAlertDone = false;
+        _timeUpDone = false;
+        _addedSumMs = 0;
+        _endedAddedStampMs = null;
         _endReason = UrbanFootballMatch.END_REASON_NONE;
         _earlyEndPhase = null;
         _earlyEndElapsedMs = 0;
         _earlyEndPreAlertDone = false;
+        _earlyEndTimeUpDone = false;
         _activityPaused = false;
         _stopped = false;
         _stoppageMs = 0;
@@ -332,6 +403,11 @@ class UrbanFootballMatchTimer {
         _earlyEndPhase = _phase;
         _earlyEndElapsedMs = getPhaseElapsedMs(nowMs);
         _earlyEndPreAlertDone = _preAlertDone;
+        _earlyEndTimeUpDone = _timeUpDone;
+        if (_phase == UrbanFootballMatch.PHASE_PLAYING) {
+            // A goal entered afterwards takes the minute in which the match ended, added time included.
+            _endedAddedStampMs = isInAddedTime(nowMs) ? getAddedTimeMs(nowMs) : null;
+        }
         if (_stopped) {
             foldStoppageTime(nowMs);
             _stopped = false;
@@ -355,7 +431,8 @@ class UrbanFootballMatchTimer {
 
     // Takes an early end back: the match goes on in the period or break where it stopped, with the
     // time it had then (the time spent over is not counted, as if the clock had been stopped) and
-    // the same pre-alert state. The clock runs unless the activity is paused; a stoppage that was on
+    // the same pre-alert and time-up state (a period in added time goes on in it, without a second
+    // time-up). The clock runs unless the activity is paused; a stoppage that was on
     // at the end is not restored (the match goes on in play).
     // Returns [EVENT_MATCH_REOPEN, periodIndex], or nothing when there is no early end to take back.
     function reopen(nowMs) as Lang.Array<Lang.Array<Lang.Number> > {
@@ -367,12 +444,41 @@ class UrbanFootballMatchTimer {
         _phase = _earlyEndPhase;
         _phaseElapsedMs = _earlyEndElapsedMs;
         _preAlertDone = _earlyEndPreAlertDone;
+        _timeUpDone = _earlyEndTimeUpDone;
         _runningSince = _activityPaused ? null : nowMs;
         _endReason = UrbanFootballMatch.END_REASON_NONE;
         _earlyEndPhase = null;
         _earlyEndElapsedMs = 0;
         _earlyEndPreAlertDone = false;
+        _earlyEndTimeUpDone = false;
         events.add([UrbanFootballMatch.EVENT_MATCH_REOPEN, _periodIndex]);
+        return events;
+    }
+
+    // The referee whistles the end of a period played in added time (canEndPeriod): the break starts
+    // now with its full length, or full time when it was the last period. Returns the events, like
+    // update(): the period end, then the next period's start (no break) or the match end. Nothing
+    // happens outside added time. Call update() first so a transition already due is not lost.
+    function endPeriod(nowMs) as Lang.Array<Lang.Array<Lang.Number> > {
+        var events = [] as Lang.Array<Lang.Array<Lang.Number> >;
+        if (!canEndPeriod(nowMs)) {
+            return events;
+        }
+
+        var addedMs = getAddedTimeMs(nowMs);
+        _addedSumMs += addedMs;
+        // A goal entered after the whistle reads as the last added minute played.
+        _endedAddedStampMs = (addedMs > 0) ? addedMs - 1 : null;
+        events.add([UrbanFootballMatch.EVENT_PERIOD_END, _periodIndex]);
+        if (isFinalPeriod()) {
+            enterPhase(UrbanFootballMatch.PHASE_FINISHED, 0, nowMs);
+            _endReason = UrbanFootballMatch.END_REASON_TIME;
+            events.add([UrbanFootballMatch.EVENT_MATCH_END, _periodIndex]);
+        } else if (_breakMs > 0) {
+            enterPhase(UrbanFootballMatch.PHASE_BREAK, 0, nowMs);
+        } else {
+            startNextPeriod(0, nowMs, events);
+        }
         return events;
     }
 
@@ -417,6 +523,15 @@ class UrbanFootballMatchTimer {
 
                 // A warning that was never shown is stale once the period is over.
                 _preAlertDone = true;
+                if (_addedTime) {
+                    // The period goes on in added time until endPeriod().
+                    if (!_timeUpDone) {
+                        _timeUpDone = true;
+                        events.add([UrbanFootballMatch.EVENT_PERIOD_TIME_UP, _periodIndex]);
+                    }
+                    break;
+                }
+                _endedAddedStampMs = null;
                 var periodOverflowMs = elapsedMs - _periodMs;
                 events.add([UrbanFootballMatch.EVENT_PERIOD_END, _periodIndex]);
                 if (isFinalPeriod()) {
@@ -459,6 +574,8 @@ class UrbanFootballMatchTimer {
         }
         if (phase == UrbanFootballMatch.PHASE_PLAYING) {
             _preAlertDone = false;
+            _timeUpDone = false;
+            _endedAddedStampMs = null;
         }
     }
 }

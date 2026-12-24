@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Τέλος αγώνα</string>
     <string id="matchStoppedLabel">Διακοπή</string>
     <string id="matchModeTitle">Χρονόμετρο αγώνα</string>
+    <string id="addedTimeTitle">Καθυστερήσεις;</string>
+    <string id="addedTimeHintStart">Κράτα START: ημίχρονο</string>
+    <string id="addedTimeHintTouch">Άγγιξε σφυρίχτρα: ημίχρονο</string>
     <string id="matchDurationTitle">Διάρκεια αγώνα</string>
     <string id="matchHalfTimeTitle">Ημίχρονο</string>
     <string id="matchBreakDurationTitle">Διάρκεια διαλείμματος</string>

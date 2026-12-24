@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Einde wedstrijd</string>
     <string id="matchStoppedLabel">Gestopt</string>
     <string id="matchModeTitle">Wedstrijdtimer</string>
+    <string id="addedTimeTitle">Blessuretijd?</string>
+    <string id="addedTimeHintStart">START vasthouden: rust</string>
+    <string id="addedTimeHintTouch">Tik op fluitje: rust</string>
     <string id="matchDurationTitle">Wedstrijdduur</string>
     <string id="matchHalfTimeTitle">Rust</string>
     <string id="matchBreakDurationTitle">Duur van de rust</string>

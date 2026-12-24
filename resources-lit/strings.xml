@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Rungtynių pabaiga</string>
     <string id="matchStoppedLabel">Sustabdyta</string>
     <string id="matchModeTitle">Rungtynių laikmatis</string>
+    <string id="addedTimeTitle">Pridėtas laikas?</string>
+    <string id="addedTimeHintStart">Laikyk START: pertrauka</string>
+    <string id="addedTimeHintTouch">Liesk švilpuką: pertrauka</string>
     <string id="matchDurationTitle">Rungtynių trukmė</string>
     <string id="matchHalfTimeTitle">Du kėliniai</string>
     <string id="matchBreakDurationTitle">Pertraukos trukmė</string>

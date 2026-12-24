@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Mérkőzés vége</string>
     <string id="matchStoppedLabel">Megállítva</string>
     <string id="matchModeTitle">Mérkőzés időzítő</string>
+    <string id="addedTimeTitle">Ráadásidő?</string>
+    <string id="addedTimeHintStart">START nyomva: félidő</string>
+    <string id="addedTimeHintTouch">Koppints a sípra: félidő</string>
     <string id="matchDurationTitle">Mérkőzés hossza</string>
     <string id="matchHalfTimeTitle">Félidő</string>
     <string id="matchBreakDurationTitle">Szünet hossza</string>

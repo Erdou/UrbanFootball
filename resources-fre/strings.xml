@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Fin du match</string>
     <string id="matchStoppedLabel">Arrêt</string>
     <string id="matchModeTitle">Chrono de match</string>
+    <string id="addedTimeTitle">Temps additionnel ?</string>
+    <string id="addedTimeHintStart">Maintenir START : mi-temps</string>
+    <string id="addedTimeHintTouch">Toucher le sifflet : mi-temps</string>
     <string id="matchDurationTitle">Durée du match</string>
     <string id="matchHalfTimeTitle">Mi-temps</string>
     <string id="matchBreakDurationTitle">Durée de la pause</string>

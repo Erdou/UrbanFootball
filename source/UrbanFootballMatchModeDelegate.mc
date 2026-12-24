@@ -8,7 +8,11 @@ class UrbanFootballMatchModeDelegate extends UrbanFootballGoalieModeDelegate {
     function confirmSelection() as Void {
         if (_view.isTimerEnabledSelection()) {
             _app.setMatchTimerEnabled(true);
-            _app.openMatchDurationView();
+            if (_app.canUseMatchAddedTime()) {
+                _app.openMatchAddedTimeView();
+            } else {
+                _app.openMatchDurationView();
+            }
         } else {
             _app.setMatchTimerEnabled(false);
             _app.openGoalieModeView(false);

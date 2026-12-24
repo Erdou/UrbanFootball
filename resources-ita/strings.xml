@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Fine partita</string>
     <string id="matchStoppedLabel">Fermo</string>
     <string id="matchModeTitle">Timer partita</string>
+    <string id="addedTimeTitle">Recupero?</string>
+    <string id="addedTimeHintStart">Tieni START: intervallo</string>
+    <string id="addedTimeHintTouch">Tocca il fischietto: intervallo</string>
     <string id="matchDurationTitle">Durata partita</string>
     <string id="matchHalfTimeTitle">Due tempi</string>
     <string id="matchBreakDurationTitle">Durata intervallo</string>

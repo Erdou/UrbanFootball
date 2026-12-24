@@ -1,4 +1,5 @@
 using Toybox.Graphics;
+using Toybox.Lang;
 using Toybox.Math;
 using Toybox.System;
 
@@ -17,6 +18,13 @@ module UrbanFootballLayout {
     const LIST_ROW_HEIGHT = 40;
     const LIST_MARKER_BELOW_ROW = 2;
     const LIST_BOTTOM_MARGIN = 40;
+
+    // Added time drawn large ("+01:12"): the number fonts lack "+" on some watches, so the sign is two
+    // bars sized on the digits (whose height is about 80 % of the font ascent).
+    const PLUS_DIGIT_HEIGHT_PERCENT = 80;
+    const PLUS_ARM_PERCENT = 60;
+    const PLUS_BAR_PERCENT = 14;
+    const PLUS_GAP_PERCENT = 12;
 
     function isScaled(height) {
         return height > FIXED_LAYOUT_MAX_HEIGHT;
@@ -220,5 +228,58 @@ module UrbanFootballLayout {
             }
         }
         return -1;
+    }
+
+    // True for an added time ("+01:12"), whose sign the large number fonts may not have.
+    function hasPlusSign(text) {
+        return (text != null) && (text.length() > 1) && text.substring(0, 1).equals("+");
+    }
+
+    // [arm length, bar thickness, gap before the digits] of the drawn "+" for a number font.
+    function getPlusMetrics(font) as Lang.Array<Lang.Number> {
+        var digitHeight = Graphics.getFontAscent(font) * PLUS_DIGIT_HEIGHT_PERCENT / 100;
+        var arm = digitHeight * PLUS_ARM_PERCENT / 100;
+        var bar = digitHeight * PLUS_BAR_PERCENT / 100;
+        if (bar < 2) {
+            bar = 2;
+        }
+        // Odd lengths keep the two bars centred on each other.
+        if ((arm - bar) % 2 != 0) {
+            arm += 1;
+        }
+        var gap = digitHeight * PLUS_GAP_PERCENT / 100;
+        if (gap < 1) {
+            gap = 1;
+        }
+        return [arm, bar, gap];
+    }
+
+    // Width of a time drawn with drawNumberText: as drawText, with the drawn "+" of an added time.
+    function getNumberTextWidth(dc, text, font) {
+        if (!hasPlusSign(text)) {
+            return dc.getTextWidthInPixels(text, font);
+        }
+        var metrics = getPlusMetrics(font);
+        return metrics[0] + metrics[2] + dc.getTextWidthInPixels(text.substring(1, text.length()), font);
+    }
+
+    // A time in a large number font, centred on centerX like drawText. An added time's "+" is drawn as
+    // two bars in the current color, centred on the digits; any other text is drawText itself.
+    function drawNumberText(dc, centerX, y, font, text) as Void {
+        if (!hasPlusSign(text)) {
+            dc.drawText(centerX, y, font, text, Graphics.TEXT_JUSTIFY_CENTER);
+            return;
+        }
+        var digits = text.substring(1, text.length());
+        var metrics = getPlusMetrics(font);
+        var arm = metrics[0];
+        var bar = metrics[1];
+        var left = centerX - (getNumberTextWidth(dc, text, font) / 2);
+        var ascent = Graphics.getFontAscent(font);
+        var digitHeight = ascent * PLUS_DIGIT_HEIGHT_PERCENT / 100;
+        var middleY = y + ascent - (digitHeight / 2);
+        dc.fillRectangle(left, middleY - (bar / 2), arm, bar);
+        dc.fillRectangle(left + ((arm - bar) / 2), middleY - (arm / 2), bar, arm);
+        dc.drawText(left + arm + metrics[2], y, font, digits, Graphics.TEXT_JUSTIFY_LEFT);
     }
 }

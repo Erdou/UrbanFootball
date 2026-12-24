@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Spēles beigas</string>
     <string id="matchStoppedLabel">Apturēts</string>
     <string id="matchModeTitle">Spēles taimeris</string>
+    <string id="addedTimeTitle">Kompensācijas laiks?</string>
+    <string id="addedTimeHintStart">Turi START: puslaiks</string>
+    <string id="addedTimeHintTouch">Pieskaries svilpei: puslaiks</string>
     <string id="matchDurationTitle">Spēles ilgums</string>
     <string id="matchHalfTimeTitle">Puslaiks</string>
     <string id="matchBreakDurationTitle">Pārtraukuma ilgums</string>

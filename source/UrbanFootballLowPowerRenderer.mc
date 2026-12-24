@@ -131,7 +131,12 @@ class UrbanFootballLowPowerRenderer {
         // Timer layout: the empty band above the time's digits (about a fifth of the font ascent) tucks
         // under its label, so the stack is shorter.
         var timeFont = SCORE_FONT;
-        if (timerLayout && dc.getTextWidthInPixels(bigTimeText, SCORE_FONT) > dc.getTextWidthInPixels(TIMER_TIME_SAMPLE, SCORE_FONT)) {
+        // An added time ("+01:12") keeps the size of the time it follows: only its digits are compared.
+        var bigTimeDigits = bigTimeText;
+        if (UrbanFootballLayout.hasPlusSign(bigTimeText)) {
+            bigTimeDigits = bigTimeText.substring(1, bigTimeText.length());
+        }
+        if (timerLayout && dc.getTextWidthInPixels(bigTimeDigits, SCORE_FONT) > dc.getTextWidthInPixels(TIMER_TIME_SAMPLE, SCORE_FONT)) {
             timeFont = TIMER_LONG_TIME_FONT;
         }
         var timeTuck = timerLayout ? (Graphics.getFontAscent(timeFont) / 5) : 0;
@@ -234,7 +239,7 @@ class UrbanFootballLowPowerRenderer {
 
         if (timerLayout) {
             dc.setColor(TEXT_COLOR, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(centerX, y - timeTuck, timeFont, bigTimeText, Graphics.TEXT_JUSTIFY_CENTER);
+            UrbanFootballLayout.drawNumberText(dc, centerX, y - timeTuck, timeFont, bigTimeText);
             y += dc.getFontHeight(timeFont) - timeTuck;
         }
 

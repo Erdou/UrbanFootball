@@ -33,6 +33,8 @@ class UrbanFootballApp extends Application.AppBase {
     const GOALIE_RESET_ON_CONCEDE_OFF = 0;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_LEFT = 1;
     const GOALIE_RESET_ON_CONCEDE_MY_TEAM_RIGHT = 2;
+    // Application.Storage key of the last confirmed answer to "Added time?" (no Garmin Connect setting).
+    const ADDED_TIME_STORAGE_KEY = "matchAddedTime";
 
     var _gpsEnabled = false;
     var _goalieTimerEnabled = true;
@@ -79,6 +81,10 @@ class UrbanFootballApp extends Application.AppBase {
     var _matchTimerEnabled = false;
     var _matchDurationMinutes = null;
     var _matchHalfTimeEnabled = true;
+    // Answer to "Added time?" (match timer on): a period goes on past its length until its end is
+    // whistled. Unlike the other setup answers, the last confirmed one is remembered between sessions;
+    // Yes until one is.
+    var _matchAddedTimeEnabled = true;
     // Null while the break follows the match length; set once the user picks another value.
     var _matchBreakMinutes = null;
     var _matchDefaultMinutes = 90;
@@ -96,6 +102,19 @@ class UrbanFootballApp extends Application.AppBase {
 
     function onStart(state) {
         loadSettings();
+        _matchAddedTimeEnabled = loadMatchAddedTimeEnabled();
+    }
+
+    function loadMatchAddedTimeEnabled() {
+        try {
+            var stored = Application.Storage.getValue(ADDED_TIME_STORAGE_KEY);
+            if (stored instanceof Toybox.Lang.Boolean) {
+                return stored;
+            }
+        } catch (ex) {
+            // Nothing readable stored: the default answer.
+        }
+        return true;
     }
 
     function loadSettings() as Void {
@@ -315,7 +334,7 @@ class UrbanFootballApp extends Application.AppBase {
                 breakMinutes = getMatchBreakMinutes();
             }
         }
-        _mainView.configureMatchTimer(periodCount, getMatchDurationMinutes(), breakMinutes, _matchPreAlertMinutes);
+        _mainView.configureMatchTimer(periodCount, getMatchDurationMinutes(), breakMinutes, _matchPreAlertMinutes, _matchTimerEnabled && _matchAddedTimeEnabled && canUseMatchAddedTime());
     }
 
     // Unlike the match format, the goal limit applies to the match being played at once.
@@ -459,6 +478,30 @@ class UrbanFootballApp extends Application.AppBase {
 
     function setMatchTimerEnabled(enabled) as Void {
         _matchTimerEnabled = enabled;
+    }
+
+    // Confirmed answer to "Added time?": used for this session's matches and remembered for the next sessions.
+    function setMatchAddedTimeEnabled(enabled) as Void {
+        _matchAddedTimeEnabled = enabled;
+        try {
+            Application.Storage.setValue(ADDED_TIME_STORAGE_KEY, enabled);
+        } catch (ex) {
+            // The answer still applies to this session if it cannot be stored.
+        }
+    }
+
+    // False when no gesture could whistle the end of a period: two-button watches use the screen for it,
+    // and "Disable touchscreen" turns it off. The periods then end on their own and the question is skipped.
+    function canUseMatchAddedTime() {
+        var buttons = System.getDeviceSettings().inputButtons;
+        return !_touchscreenDisabled
+            || (((buttons & System.BUTTON_INPUT_UP) != 0) && ((buttons & System.BUTTON_INPUT_DOWN) != 0));
+    }
+
+    function openMatchAddedTimeView() as Void {
+        var view = new UrbanFootballAddedTimeView(_matchAddedTimeEnabled);
+        var delegate = new UrbanFootballAddedTimeDelegate(self, view);
+        WatchUi.switchToView(view, delegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
     function setMatchDurationMinutes(minutes) as Void {
@@ -857,10 +900,11 @@ class UrbanFootballApp extends Application.AppBase {
         WatchUi.switchToView(_mainView, _mainDelegate, WatchUi.SLIDE_IMMEDIATE);
     }
 
-    // With winner stays, a pause once the match is over (full time or goal limit) opens on Matches,
-    // where the next match starts: START, START, START instead of going up the menu first.
+    // With winner stays, a pause once the match is over (full time or goal limit), or during the added
+    // time of its last period (a pause there ends it as well as the whistle), opens on Matches, where the
+    // next match starts: START, START, START instead of going up the menu first.
     function openPauseMenuView() as Void {
-        if (_mainView != null && _mainView.isWinnerStaysOn() && _mainView.isMatchFinished()) {
+        if (_mainView != null && _mainView.isWinnerStaysOn() && (_mainView.isMatchFinished() || _mainView.isInFinalAddedTime())) {
             openPauseMenuViewWithSelection(PAUSE_MENU_MATCHES_INDEX);
             return;
         }

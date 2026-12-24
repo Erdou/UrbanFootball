@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Final de meci</string>
     <string id="matchStoppedLabel">Oprit</string>
     <string id="matchModeTitle">Cronometru meci</string>
+    <string id="addedTimeTitle">Timp adițional?</string>
+    <string id="addedTimeHintStart">Ține START: pauză</string>
+    <string id="addedTimeHintTouch">Atinge fluierul: pauză</string>
     <string id="matchDurationTitle">Durata meciului</string>
     <string id="matchHalfTimeTitle">Două reprize</string>
     <string id="matchBreakDurationTitle">Durata pauzei</string>

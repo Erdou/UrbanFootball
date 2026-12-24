@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Koniec zápasu</string>
     <string id="matchStoppedLabel">Zastavené</string>
     <string id="matchModeTitle">Časovač zápasu</string>
+    <string id="addedTimeTitle">Nadstavený čas?</string>
+    <string id="addedTimeHintStart">Podržať START: polčas</string>
+    <string id="addedTimeHintTouch">Ťuknúť na píšťalku: polčas</string>
     <string id="matchDurationTitle">Dĺžka zápasu</string>
     <string id="matchHalfTimeTitle">Dva polčasy</string>
     <string id="matchBreakDurationTitle">Dĺžka prestávky</string>
