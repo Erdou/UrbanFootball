@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Kampslutt</string>
     <string id="matchStoppedLabel">Stoppet</string>
     <string id="matchModeTitle">Kamp-timer</string>
+    <string id="addedTimeTitle">Tilleggstid?</string>
+    <string id="addedTimeHintStart">Hold START: pause</string>
+    <string id="addedTimeHintTouch">Trykk på fløyten: pause</string>
     <string id="matchDurationTitle">Kamplengde</string>
     <string id="matchHalfTimeTitle">To omganger</string>
     <string id="matchBreakDurationTitle">Pauselengde</string>

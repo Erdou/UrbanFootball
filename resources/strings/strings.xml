@@ -95,6 +95,9 @@
     <string id="matchFullTimeLabel">Full time</string>
     <string id="matchStoppedLabel">Stopped</string>
     <string id="matchModeTitle">Match timer</string>
+    <string id="addedTimeTitle">Added time?</string>
+    <string id="addedTimeHintStart">Hold START: half-time</string>
+    <string id="addedTimeHintTouch">Tap whistle: half-time</string>
     <string id="matchDurationTitle">Match duration</string>
     <string id="matchHalfTimeTitle">Half-time</string>
     <string id="matchBreakDurationTitle">Break duration</string>

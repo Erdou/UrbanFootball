@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Laga selesai</string>
     <string id="matchStoppedLabel">Berhenti</string>
     <string id="matchModeTitle">Timer pertandingan</string>
+    <string id="addedTimeTitle">Waktu tambahan?</string>
+    <string id="addedTimeHintStart">Tahan START: turun minum</string>
+    <string id="addedTimeHintTouch">Ketuk peluit: turun minum</string>
     <string id="matchDurationTitle">Durasi pertandingan</string>
     <string id="matchHalfTimeTitle">Dua babak</string>
     <string id="matchBreakDurationTitle">Durasi jeda</string>

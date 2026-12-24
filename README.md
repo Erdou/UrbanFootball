@@ -19,7 +19,7 @@ Urban Football is a Garmin Connect IQ watch app for football sessions. It combin
 - Score for both teams with the buttons or by tapping each half of the screen; 3-second undo and Score Adjust Mode for corrections
 - Soccer activity recording (GPS outdoor, or indoor), with the final score saved in Garmin Connect
 - Goalie rotation timer with overtime vibration, optional early warning and optional reset when your team concedes
-- Optional match timer: countdown with halves and a break, alerts, clock stoppage, a lap per half
+- Optional match timer: countdown with halves and a break, optional added time until you whistle, alerts, clock stoppage, a lap per half
 - Optional goal limit ("first to N goals") and optional warm-up recorded as its own lap
 - Optional referee tools: temporary exclusions and a foul counter
 - Several matches in one activity, each with its own lap, and an optional winner-stays rotation for 3 to 6 teams
@@ -57,7 +57,7 @@ The [user guide](docs/usage-guide.md) has the full [button](docs/usage-guide.md#
 
 - `UP` / `DOWN`: +1 for the left / right team (or tap the left / right half); the same press again within 3 s undoes it
 - `UP` held: Score Adjust Mode (`UP` selects a score, `DOWN` takes a goal off, `START` opens the referee picker when exclusions or fouls are on)
-- `START`: start, then pause (pause menu: Resume, Save, Discard, Goals, Matches, Settings); held during a half with the match timer: stop / restart the match clock (watches without UP/DOWN buttons: hold the lower half of the screen)
+- `START`: start, then pause (pause menu: Resume, Save, Discard, Goals, Matches, Settings); held during a half with the match timer: stop / restart the match clock, or whistle the end of the period in added time (watches without UP/DOWN buttons: hold the lower half of the screen; the whistle on the screen can be tapped too)
 - `ESC` (BACK) short press: reset the goalie timer (pre-start screen: back to the setup questions; warm-up: kick off); tap the bottom of the screen also resets it
 - `ESC` and `DOWN` holds are never used: many watches keep them for themselves
 

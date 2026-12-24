@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Konec tekme</string>
     <string id="matchStoppedLabel">Ustavljeno</string>
     <string id="matchModeTitle">Časovnik tekme</string>
+    <string id="addedTimeTitle">Sodnikov dodatek?</string>
+    <string id="addedTimeHintStart">Drži START: polčas</string>
+    <string id="addedTimeHintTouch">Tapni piščalko: polčas</string>
     <string id="matchDurationTitle">Trajanje tekme</string>
     <string id="matchHalfTimeTitle">Dva polčasa</string>
     <string id="matchBreakDurationTitle">Trajanje odmora</string>

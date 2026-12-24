@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">نهاية المباراة</string>
     <string id="matchStoppedLabel">توقف</string>
     <string id="matchModeTitle">مؤقت المباراة</string>
+    <string id="addedTimeTitle">الوقت بدل الضائع؟</string>
+    <string id="addedTimeHintStart">START مطولاً: نهاية الشوط</string>
+    <string id="addedTimeHintTouch">المس الصافرة: نهاية الشوط</string>
     <string id="matchDurationTitle">مدة المباراة</string>
     <string id="matchHalfTimeTitle">شوطان</string>
     <string id="matchBreakDurationTitle">مدة الاستراحة</string>

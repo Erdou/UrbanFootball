@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">試合終了</string>
     <string id="matchStoppedLabel">停止</string>
     <string id="matchModeTitle">試合タイマー</string>
+    <string id="addedTimeTitle">アディショナルタイム？</string>
+    <string id="addedTimeHintStart">START長押し: ハーフタイム</string>
+    <string id="addedTimeHintTouch">笛をタップ: ハーフタイム</string>
     <string id="matchDurationTitle">試合時間</string>
     <string id="matchHalfTimeTitle">ハーフタイム</string>
     <string id="matchBreakDurationTitle">休憩時間</string>

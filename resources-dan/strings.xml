@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Slutfløjt</string>
     <string id="matchStoppedLabel">Stoppet</string>
     <string id="matchModeTitle">Kamptimer</string>
+    <string id="addedTimeTitle">Tillægstid?</string>
+    <string id="addedTimeHintStart">Hold START: pause</string>
+    <string id="addedTimeHintTouch">Tryk på fløjten: pause</string>
     <string id="matchDurationTitle">Kampens længde</string>
     <string id="matchHalfTimeTitle">Halvleg</string>
     <string id="matchBreakDurationTitle">Pausens længde</string>

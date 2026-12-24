@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Кінець матчу</string>
     <string id="matchStoppedLabel">Зупинено</string>
     <string id="matchModeTitle">Таймер матчу</string>
+    <string id="addedTimeTitle">Доданий час?</string>
+    <string id="addedTimeHintStart">Утрим. START: перерва</string>
+    <string id="addedTimeHintTouch">Торкніться свистка: перерва</string>
     <string id="matchDurationTitle">Тривалість матчу</string>
     <string id="matchHalfTimeTitle">Два тайми</string>
     <string id="matchBreakDurationTitle">Тривалість перерви</string>

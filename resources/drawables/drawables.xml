@@ -1,4 +1,6 @@
 <drawables xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none" />
     <bitmap id="FootIconScore" filename="foot-icon-score.png" dithering="none" />
+    <!-- Takes the ball's place near the end of a period and through its added time (same size). -->
+    <bitmap id="WhistleIconScore" filename="whistle-icon-score.png" dithering="none" />
 </drawables>

@@ -64,7 +64,7 @@ On a five-button watch (fēnix, epix, Forerunner, Instinct…), Urban Football u
 
     ![The Save? confirmation with the summary of a two-half match: 2 – 1, Game: 02:00, the score of each period](images/guide/save-confirm.png)
 
-> **Never hold BACK or DOWN.** Many watches use those holds themselves (glances, music controls), so Urban Football gives them no job: press and release **BACK** briskly. The only button holds the app uses are **UP** ([Score Adjust Mode](#score-adjust-mode)) and, with the match timer, **START** ([stopping the clock](#stopping-the-clock)).
+> **Never hold BACK or DOWN.** Many watches use those holds themselves (glances, music controls), so Urban Football gives them no job: press and release **BACK** briskly. The only button holds the app uses are **UP** ([Score Adjust Mode](#score-adjust-mode)) and, with the match timer, **START** ([stopping the clock](#stopping-the-clock), whistling in [added time](#added-time)).
 
 ---
 
@@ -78,6 +78,7 @@ Each time you start Urban Football, a few questions come before the match. Move 
 |---|---|---|
 | **Type** | **Outdoor** (GPS on) or **Indoor** (GPS off) | Outdoor |
 | **Match timer** | **Yes** (the match counts down) or **No** (the game time counts up) | No |
+| **Added time?** (Match timer **Yes**) | **Yes**: each period goes on past zero until you whistle its end; **No**: it ends on its own at zero (see [Added time](#added-time)) | Yes the first time, then your last answer |
 | **Match duration** (Match timer **Yes**) | Total length of the match, 1–120 min: 1-minute steps up to 10, then 5-minute steps | 90, or the **Default match length** app setting |
 | **Half-time** (Match timer **Yes**) | **Yes**: two equal halves and a break; **No**: one period | Yes |
 | **Break duration** (Half-time **Yes**) | 1–30 min | Match length ÷ 6, rounded to the nearest minute (90 → 15) |
@@ -89,7 +90,7 @@ On the duration screens, **UP**/**DOWN** (or a tap on **+** / **−**) change th
 
 ![The Match duration screen: 90 min between minus and plus](images/guide/setup-match-duration.png)
 
-- Your answers are kept while the app stays open (going back through the questions, from the pre-start screen too, shows them again) and go back to the defaults the next time the app starts.
+- Your answers are kept while the app stays open (going back through the questions, from the pre-start screen too, shows them again) and go back to the defaults the next time the app starts. Only **Added time?** is remembered from one session to the next.
 - If you go back and change the match duration, the proposed break follows it, unless you had set a different break yourself.
 - Outdoor turns the GPS on for the activity's distance and track; Indoor keeps it off.
 
@@ -105,7 +106,7 @@ Until you press **START**, nothing is recorded and you can still change any answ
 
 1. Short-press **BACK** (or swipe right) on the pre-start screen: the **Warm-up?** question comes back, with your answer selected.
 2. Press **BACK** again to go further back, one question at a time, up to **Type**. Every question shows the answer you gave.
-3. Change what you need and confirm each question with **START** (or a tap) to reach the pre-start screen again. The match uses the answers you confirmed last: type (GPS on or off), match timer, duration, half-time and break, goalie timer and its duration, warm-up.
+3. Change what you need and confirm each question with **START** (or a tap) to reach the pre-start screen again. The match uses the answers you confirmed last: type (GPS on or off), match timer, added time, duration, half-time and break, goalie timer and its duration, warm-up.
 
 Holding **BACK** on the pre-start screen does nothing, as on the match screen: press and release it briskly (within 0.7 s). Once you have pressed **START**, **BACK** goes back to its usual job: it kicks off the match after a [warm-up](#warm-up) and resets the [goalie timer](#goalie-timer) during the match.
 
@@ -221,6 +222,7 @@ With the match timer on, the game line counts down:
 |---|---|
 | Before kick-off (pre-start screen) | **Period 1/2: 45:00** (just **Game: 90:00** without half-time) |
 | During a half | **Period 1/2: 44:12**, then **Period 2/2** (**Game** without half-time) |
+| [Added time](#added-time) | **Period 1/2: +01:12**: the time played since the half reached zero |
 | Half-time break | **Break** and the time left; the second half starts on its own when the break ends |
 | After the last period | **Full time**: the activity keeps recording and scores can still be changed until you pause and save |
 
@@ -234,14 +236,37 @@ With the match timer on, the game line counts down:
 - Settings changed during a match apply to the next match.
 - With half-time, every half, the break and the time after the match are separate laps in Garmin Connect (see [Laps](#laps)).
 
+#### The whistle
+
+Near the end of each period, the ball between the scores turns into a whistle: 5 minutes before the end in a 90-minute match, in proportion otherwise (match length ÷ 18: 3 min 20 s for 60 minutes, 33 s for 10). It stays until the period ends, added time included. It shows with or without added time, and there is no setting for it. When the **Large timer** layout replaces the ball with a dash (small round screens), the dash stays.
+
+#### Added time
+
+With **Added time?** on **Yes**, a period does not stop at zero: the watch vibrates as usual, then the game line counts the time played past the end (**Period 1/2: +01:12**, up to **+99:59**). Play goes on, and so do the goalie timer and the exclusions. You are the one who whistles the end:
+
+| To whistle | Do |
+|---|---|
+| Half-time | Hold **START** until the watch vibrates (0.7 s), or tap the whistle on the screen. The break then starts, with its full length |
+| The end of the match | Press **START**, or tap the whistle: the activity pauses and its menu opens, for **Save** or **Matches** |
+
+- During the first half's added time, the game line shows for a moment, every few seconds, how to whistle: **Hold START: half-time** (**Tap whistle: half-time** on watches without UP/DOWN buttons). Where it is too long for the screen, it shows in two parts.
+- The whistle on the screen only acts from zero on. Before that, a tap on it does nothing (double short vibration), so it never ends a half early.
+- On watches without UP/DOWN buttons, holding the lower half of the screen whistles too.
+- At the end of the match, holding **START** whistles without pausing: **Full time** shows and the activity keeps recording, for a cool-down for example.
+- A short **START** during the first half's added time pauses the activity, as always; it does not whistle half-time.
+- A goal in added time reads **45+2'** in the [goal timeline](#goal-timeline), and the second half still starts at **46'**.
+- The [clock cannot be stopped](#stopping-the-clock) in added time.
+- With **Disable touchscreen** on, watches without UP/DOWN buttons have no way to whistle: the question is not asked and periods end on their own at zero.
+
 #### Match alerts
 
 | Moment | Vibration |
 |---|---|
 | Warning before the end of a period (**Warning before period end**, 2 min by default, 0 = off) | 2 short pulses |
-| End of the first half (break starts) | 3 pulses |
+| First half at zero (the break starts, or [added time](#added-time)) | 3 pulses |
 | Second half starts (end of break) | 1 long pulse |
-| Full time | 5 pulses |
+| Last period at zero (full time, or [added time](#added-time)) | 5 pulses |
+| You whistle the end of a period in added time | 1 long vibration |
 
 Match alerts take priority over goalie overtime pulses: the goalie pulses pause while a match alert plays, then carry on.
 
@@ -268,7 +293,7 @@ For an injury, a lost ball or a discussion, stop the match clock without pausing
 - Goals still count during a stoppage, with the minute at which the clock stopped, and do not restart it. Score Adjust Mode, the referee picker and a goalie reset (**BACK**) work as usual; a goalie timer reset during the stoppage shows the full duration and starts when the clock restarts. An exclusion started during the stoppage keeps its full length until the clock restarts.
 - Stopping or restarting the clock keeps the 3-second [undo](#undo) of the last goal, exclusion or goalie reset: undoing a reset made just before the stop puts back the countdown where it would have stopped, and undoing one made during the stoppage puts back the stopped value.
 - Pausing during a stoppage keeps it: after **Resume** the clock is still stopped until you hold **START** again. Starting a new match, saving or discarding ends it, and so does the [goal limit](#goal-limit) when it ends the match during the stoppage.
-- The clock can only be stopped during a half: not during the half-time break, after full time, before kick-off, or without the match timer (the count-up game time is the activity's own time). If the half ends while you are holding **START**, nothing happens (double short vibration).
+- The clock can only be stopped during a half: not in [added time](#added-time), during the half-time break, after full time, before kick-off, or without the match timer (the count-up game time is the activity's own time). If the half ends while you are holding **START**, nothing happens (double short vibration).
 - Watches without UP/DOWN buttons (Venu, vívoactive, Approach S50/S70/S72, D2 Air X10) use a hold of the top button themselves (controls menu), so **START** works as usual there. To stop the clock, **keep a finger on the lower half of the screen**, on the match time for example, until the watch vibrates (about 1.5 s); do the same to restart it. That hold never resets the goalie timer, even when you let go too early or start on the goalie line: only a tap there resets it. It is not available when the touchscreen is disabled.
 
 ### Goal limit
@@ -529,7 +554,7 @@ The rotation happens when you start a new match (see [Starting a new match](#sta
 
 ![New match? with winner stays: the summary of A against B and the next match, Next: A - C](images/guide/winner-stays-new-match.png)
 
-- Once the match is over (**Full time** on the clock or at the goal limit), **START** opens the pause menu on **Matches**: press **START** to open the list, **START** again for the **New match?** confirmation, and **START** to confirm. During play, the pause menu still opens on **Resume**.
+- Once the match is over (**Full time** on the clock or at the goal limit, or during the [added time](#added-time) of its last period), **START** opens the pause menu on **Matches**: press **START** to open the list, **START** again for the **New match?** confirmation, and **START** to confirm. During play, the pause menu still opens on **Resume**.
 - **New match?** shows, under the summary of the match it closes, the next match: **Next: A - C** (left team first).
 - The loser goes off. After a draw, the team that has been on the pitch the longest (the one that stayed from the match before) goes off; at the first match, **A** goes off.
 - To make the other team go off (penalties, another house rule), press **UP** on **New match?**, or tap the **Next** line: it changes to the other pairing. Press it again to come back.
@@ -582,6 +607,7 @@ Every goal is stamped with the **game time** (the clock of the **Game** line, pa
 - One row per goal, oldest first. The centre column is the score after that goal; the minute sits on the side that scored (left team on the left, as on the match screen), and the scorer's number is brighter.
 - Minutes follow the football convention: the minute being played, so a goal at **12:03** on the game clock is shown as **13'**.
 - With the [match timer](#match-timer) on, minutes count the time played in the match, half-time break excluded: a goal 1:30 into the second half of a 2 × 45 match is **47'**. A goal entered during the break or after full time gets the last minute of the half or of the match (**45'**, **90'**), and one entered while the [clock is stopped](#stopping-the-clock) gets the minute at which it stopped.
+- In [added time](#added-time), the minutes past the end of the period are added to its last minute: a goal 1:30 into the added time of a 45-minute first half is **45+2'**, and in the second half **90+2'**. A goal entered after the whistle gets the last minute played.
 - After the [goal limit](#goal-limit) has ended the match, with or without the match timer, a goal entered gets the minute in which the match ended.
 - Scroll with **UP**/**DOWN** or by swiping up/down: each step moves one page and keeps the last row of the previous page on screen. A bar on the right edge shows where you are in a long list.
 - Press **BACK** or **START** (or swipe right) to go back to the pause menu.
@@ -699,7 +725,7 @@ The **Save?** confirmation shows, under its question, the summary of the match y
 ![The Save? confirmation: 2 – 1, Game: 02:00, Period 1 1 - 1 and Period 2 1 - 0](images/guide/save-confirm.png)
 
 - **Score**: the score on the match screen, left team on the left. With [team colors](#team-colors), a bar of each team's color sits under its score (black and blue get a light gray edge so they show on the black background; no bars on monochrome Instinct watches).
-- **Time played**: the game time of the match, pauses excluded. With the [match timer](#match-timer), the half-time break is not counted: a full 2 × 45 match reads **90:00**; saved during the second half, it shows the time played so far.
+- **Time played**: the game time of the match, pauses excluded. With the [match timer](#match-timer), the half-time break is not counted: a full 2 × 45 match reads **90:00**, plus the [added time](#added-time) of each half (**96:15**, for example); saved during the second half, it shows the time played so far.
 - **Goals per half**: with a two-half match timer, one row per half played, with the goals each team scored in it. A goal entered during the break counts in the first half, one entered after full time in the second, as on the [goal timeline](#goal-timeline). During the break only the first half is listed. Without the match timer, or with a single period, there are no rows.
 - **Several matches**: when the activity holds more than one match, the time line names the match, for example **Match 3 · 52:13**: the summary covers the match being played, which is the last lap. The other matches are in **Matches**. On some watches (fēnix 7 Pro) the time line and the period rows then use a smaller font, so the match name fits next to the save icon; the question and the score stay where they are.
 
@@ -737,7 +763,7 @@ The activity is saved as a soccer activity, named **Urban Football Ext** (Outdoo
 
 - Each lap carries the score of the match at the end of the lap: the half-time score on the first half, the final score on the second half and on the time after the match. A goal entered during the break counts in the break lap.
 - The watch closes each lap within a second of the whistle. Pausing the activity pauses the match timer, so a pause never ends a half, and the lap **Time** in Garmin Connect leaves the paused time out.
-- A [clock stoppage](#stopping-the-clock) starts no lap: the activity keeps recording, so the half's lap also covers the stoppage, and its **Time** in Garmin Connect is the half's length plus the stoppages.
+- A [clock stoppage](#stopping-the-clock) starts no lap: the activity keeps recording, so the half's lap also covers the stoppage, and its **Time** in Garmin Connect is the half's length plus the stoppages. The [added time](#added-time) of a half belongs to its lap too: the lap closes at your whistle.
 - Starting a new match closes the lap in progress (a half, the break or the time after the match) with the score of the match just finished; the new match gets its own laps.
 - If you undo or remove a goal right after the end of a half, the lap of that half keeps it; the following laps and the activity summary do not.
 - A [goal limit](#goal-limit) end closes the lap of the half (or of the break) like full time; if a correction then puts the match back on, no lap is added and the half goes on in the lap that started at the end.
@@ -814,7 +840,7 @@ Turn on **Disable touchscreen** if you prefer buttons only, for example in the r
 
 | Button | Press | Hold |
 |---|---|---|
-| **START** | Start the recording (pre-start screen), pause it (match, warm-up) | During a half with the match timer: stop / restart the match clock (0.7 s) |
+| **START** | Start the recording (pre-start screen), pause it (match, warm-up) | During a half with the match timer: stop / restart the match clock (0.7 s); in [added time](#added-time): whistle the end of the period |
 | **UP** | +1 left score (within 3 s of a left goal, exclusion or foul: undo it) | Score Adjust Mode (hold again: leave it) |
 | **DOWN** | +1 right score (within 3 s of a right goal, exclusion or foul: undo it) | Do not use (the watch's music controls on many models) |
 | **BACK** | Reset the goalie timer (within 3 s of a reset: undo it) | Nothing (the watch's glances on some models) |
@@ -859,8 +885,9 @@ Turn on **Disable touchscreen** if you prefer buttons only, for example in the r
 | Left half of the match screen | Tap | +1 left score (within 3 s of a left goal, exclusion or foul: undo it); in the referee picker, the action for the left team |
 | Right half of the match screen | Tap | +1 right score (same rules); in the referee picker, the action for the right team |
 | Bottom 30 % of the match screen | Tap | Reset the goalie timer (within 3 s: undo the reset) |
+| The whistle between the scores, in [added time](#added-time) | Tap | Whistle half-time; at the end of the match, pause and open the menu |
 | Anywhere on the match screen | Hold | Open the referee picker (exclusions or foul counter on) |
-| Lower half of the match screen, watches without UP/DOWN buttons | Hold until it vibrates (about 1.5 s) | During a half with the match timer: [stop or restart the match clock](#stopping-the-clock), instead of opening the picker |
+| Lower half of the match screen, watches without UP/DOWN buttons | Hold until it vibrates (about 1.5 s) | During a half with the match timer: [stop or restart the match clock](#stopping-the-clock), or whistle the end of the period in [added time](#added-time), instead of opening the picker |
 | Anywhere on the match screen | Swipe right | Like a short **BACK**: goalie reset (back to the setup questions on the pre-start screen; nothing during the warm-up) |
 | Setup questions, menus, **Settings** rows | Tap | Select and open; swipe right goes back |
 | Duration and limit screens | Tap **+** / **−**, the value or the check mark | Change, or confirm |
@@ -901,6 +928,7 @@ Settings changed on the watch are written to these same settings and kept from o
 |---|---|
 | **Type** | Outdoor |
 | **Match timer** | No |
+| **Added time?** | Yes the first time, then your last answer |
 | **Match duration** | 90 min (the **Default match length** setting) |
 | **Half-time** | Yes |
 | **Break duration** | Match length ÷ 6 (15 min for 90) |

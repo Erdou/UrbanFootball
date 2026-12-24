@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Ottelu päättyi</string>
     <string id="matchStoppedLabel">Pysäytetty</string>
     <string id="matchModeTitle">Otteluajastin</string>
+    <string id="addedTimeTitle">Lisäaika?</string>
+    <string id="addedTimeHintStart">Pidä START: puoliaika</string>
+    <string id="addedTimeHintTouch">Napauta pilliä: puoliaika</string>
     <string id="matchDurationTitle">Ottelun kesto</string>
     <string id="matchHalfTimeTitle">Puoliaika</string>
     <string id="matchBreakDurationTitle">Tauon kesto</string>

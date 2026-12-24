@@ -49,6 +49,8 @@ class UrbanFootballMainScreenRenderer {
     // Score digits leave about this share of their advance empty on each side (side bearing): text
     // widths overstate where the visible digits end.
     const FOUL_DIGIT_BEARING_DIVISOR = 8;
+    // Side of the touch zone of the icon between the scores (the whistle), as a share of the screen width.
+    const ICON_TOUCH_PERCENT = 20;
     // Ring around the subscreen, as a share of its height (1/5).
     const SUBSCREEN_RING_DIVISOR = 5;
 
@@ -92,9 +94,25 @@ class UrbanFootballMainScreenRenderer {
     var _foulRenderer;
     // Subscreen of the watch as [x, y, width, height] (Instinct), [] when there is none; read once.
     var _hiddenBox = null;
+    // Centre of the icon between the scores as last drawn, or null when the layout shows a dash instead.
+    var _iconCenter as Array<Number> or Null = null;
 
     function initialize() {
         _exclusionRenderer = new UrbanFootballExclusionRenderer();
+    }
+
+    // True when a touch at (x, y) lands on the icon between the scores: the icon itself, or a square of
+    // ICON_TOUCH_PERCENT of the screen width where that is larger (dense AMOLED screens).
+    function isIconTouched(x, y, width, icon) {
+        var center = _iconCenter;
+        if (center == null || icon == null) {
+            return false;
+        }
+        var half = width * ICON_TOUCH_PERCENT / 200;
+        if (half < icon.getWidth() / 2) {
+            half = icon.getWidth() / 2;
+        }
+        return (x - center[0]).abs() <= half && (y - center[1]).abs() <= half;
     }
 
     // Team color panels under the score band. gameTimeY and lineFont place the line drawn under the score
@@ -432,7 +450,7 @@ class UrbanFootballMainScreenRenderer {
             // The time must also fit across the screen at its own rows (round screens narrow off centre).
             var timeTop = start + scoreDigits + scoreGap + labelInk + labelGap;
             var halfWidth = _exclusionRenderer.getVisibleHalfWidth(width, height, timeTop, timeTop + timeDigits);
-            if (dc.getTextWidthInPixels(timeText, timeFont) <= (2 * (halfWidth - edgeMargin))) {
+            if (UrbanFootballLayout.getNumberTextWidth(dc, timeText, timeFont) <= (2 * (halfWidth - edgeMargin))) {
                 break;
             }
         }
@@ -498,7 +516,8 @@ class UrbanFootballMainScreenRenderer {
             }
         }
         dc.setColor(palette.primaryText, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, timeY, timeFont, timeText, Graphics.TEXT_JUSTIFY_CENTER);
+        // An added time ("+01:12") gets a drawn "+": the number fonts may not have one.
+        UrbanFootballLayout.drawNumberText(dc, centerX, timeY, timeFont, timeText);
     }
 
     function drawScreen(
@@ -527,7 +546,8 @@ class UrbanFootballMainScreenRenderer {
         clockStopped as Boolean,
         timerClock as Array<String or Null> or Null,
         foulMarks as Array or Null,
-        teamLetters as Array<String> or Null
+        teamLetters as Array<String> or Null,
+        gameLinePrompt as Boolean
     ) as Void {
         var centerX = width / 2;
         var centerY = height / 2;
@@ -558,7 +578,9 @@ class UrbanFootballMainScreenRenderer {
         var centerGapWidth = iconWidth;
         var showIcon = true;
         if (timerClock != null) {
-            // Timer layout: [label or prompt, time]; the time is drawn large and the score shrinks.
+            // Timer layout: [label or prompt, time] and, with added time, the widest time of the period
+            // ("+" and the time), so the sizes do not change when the time is up. The time is drawn
+            // large and the score shrinks.
             var timerLayout = getTimerLayout(
                 dc,
                 width,
@@ -567,7 +589,8 @@ class UrbanFootballMainScreenRenderer {
                 goalieTimerEnabled,
                 clockTop,
                 exclusionRows != null,
-                timerClock[1],
+                // The widest time the clock can show in this period sizes the layout, when given.
+                (timerClock.size() > 2) ? timerClock[2] : timerClock[1],
                 minGap,
                 hasTwoDigitScore,
                 iconWidth,
@@ -744,6 +767,7 @@ class UrbanFootballMainScreenRenderer {
             iconY = scoreY + Graphics.getFontAscent(scoreFont) - digitHeight + ((digitHeight - iconHeight) / 2);
         }
 
+        _iconCenter = showIcon ? [centerX, iconY + (iconHeight / 2)] : null;
         if (!showIcon) {
             // Timer layout on small screens: a dash between the scores instead of a ball icon taller than them.
             var dashHeight = UrbanFootballLayout.scaleY(TIMER_SEPARATOR_HEIGHT, height);
@@ -786,8 +810,9 @@ class UrbanFootballMainScreenRenderer {
             drawTimerClock(dc, width, height, palette, gameTimeY, timeFont, timeY, timerClock[0], timerClock[1], clockStopped);
         } else if (clockStopped) {
             drawStoppedClockLine(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height, palette);
-        } else if ((exclusionRows != null || foulMarks != null) && !UrbanFootballLayout.isScaled(height)) {
-            // The referee picker prompt and reminder can be wider than a game time, and fixed layouts never shrink text.
+        } else if ((exclusionRows != null || foulMarks != null || gameLinePrompt) && !UrbanFootballLayout.isScaled(height)) {
+            // The referee picker prompt and reminder, and the added time reminder (gameLinePrompt), can be
+            // wider than a game time, and fixed layouts never shrink text.
             _exclusionRenderer.drawFittedLine(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);
         } else {
             UrbanFootballLayout.drawFittedText(dc, centerX, gameTimeY, Graphics.FONT_TINY, gameTimeText, width, height);

@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Slutsignal</string>
     <string id="matchStoppedLabel">Stoppad</string>
     <string id="matchModeTitle">Matchtimer</string>
+    <string id="addedTimeTitle">Tilläggstid?</string>
+    <string id="addedTimeHintStart">Håll START: halvtid</string>
+    <string id="addedTimeHintTouch">Tryck på visselpipan: halvtid</string>
     <string id="matchDurationTitle">Matchlängd</string>
     <string id="matchHalfTimeTitle">Två halvlekar</string>
     <string id="matchBreakDurationTitle">Pausens längd</string>

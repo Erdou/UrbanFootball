@@ -11,6 +11,10 @@ class UrbanFootballMatchDurationDelegate extends UrbanFootballGoalieDurationDele
     }
 
     function handleBackAction() as Void {
-        _app.openMatchModeView();
+        if (_app.canUseMatchAddedTime()) {
+            _app.openMatchAddedTimeView();
+        } else {
+            _app.openMatchModeView();
+        }
     }
 }

@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Koniec meczu</string>
     <string id="matchStoppedLabel">Zatrzymany</string>
     <string id="matchModeTitle">Stoper meczu</string>
+    <string id="addedTimeTitle">Doliczony czas?</string>
+    <string id="addedTimeHintStart">Przytrzymaj START: przerwa</string>
+    <string id="addedTimeHintTouch">Dotknij gwizdka: przerwa</string>
     <string id="matchDurationTitle">Czas meczu</string>
     <string id="matchHalfTimeTitle">Dwie połowy</string>
     <string id="matchBreakDurationTitle">Czas przerwy</string>

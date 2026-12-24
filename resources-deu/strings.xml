@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Spielende</string>
     <string id="matchStoppedLabel">Gestoppt</string>
     <string id="matchModeTitle">Spiel-Timer</string>
+    <string id="addedTimeTitle">Nachspielzeit?</string>
+    <string id="addedTimeHintStart">START halten: Halbzeit</string>
+    <string id="addedTimeHintTouch">Pfeife antippen: Halbzeit</string>
     <string id="matchDurationTitle">Spieldauer</string>
     <string id="matchHalfTimeTitle">Halbzeit</string>
     <string id="matchBreakDurationTitle">Pausendauer</string>

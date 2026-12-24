@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Hết giờ</string>
     <string id="matchStoppedLabel">Dừng giờ</string>
     <string id="matchModeTitle">Hẹn giờ trận đấu</string>
+    <string id="addedTimeTitle">Bù giờ?</string>
+    <string id="addedTimeHintStart">Giữ START: nghỉ giữa hiệp</string>
+    <string id="addedTimeHintTouch">Chạm còi: nghỉ giữa hiệp</string>
     <string id="matchDurationTitle">Thời lượng trận đấu</string>
     <string id="matchHalfTimeTitle">Hai hiệp</string>
     <string id="matchBreakDurationTitle">Thời gian nghỉ</string>

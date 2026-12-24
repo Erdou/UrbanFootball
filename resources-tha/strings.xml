@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">จบการแข่งขัน</string>
     <string id="matchStoppedLabel">หยุดเวลา</string>
     <string id="matchModeTitle">ตัวจับเวลาการแข่งขัน</string>
+    <string id="addedTimeTitle">ทดเวลาบาดเจ็บ?</string>
+    <string id="addedTimeHintStart">กด START ค้าง: พักครึ่ง</string>
+    <string id="addedTimeHintTouch">แตะนกหวีด: พักครึ่ง</string>
     <string id="matchDurationTitle">ระยะเวลาการแข่งขัน</string>
     <string id="matchHalfTimeTitle">แบ่งสองครึ่ง</string>
     <string id="matchBreakDurationTitle">ระยะเวลาพัก</string>

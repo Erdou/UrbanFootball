@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+- **Added time** — with the match timer, a new question, **Added time?**, comes right after **Match timer**. With **Yes**, a period no longer stops at zero: the watch vibrates, then counts the time past the end (**Period 1/2: +01:12**) while the goalie timer and the exclusions go on, until you whistle. Hold **START**, or tap the whistle on the screen, for half-time; press **START**, or tap the whistle, at the end of the match. Goals in added time read **45+2'**, and the time played in the summary includes it. **Yes** the first time, then the last answer is remembered. With **No**, periods end on their own at zero, as before.
+- **Whistle near the end of a period** — the ball between the scores turns into a whistle 5 minutes before the end of each half of a 90-minute match, in proportion for other lengths.
+
 ## [1.1.2] - 2026-12-22
 
 ### Added

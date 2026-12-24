@@ -92,6 +92,9 @@
     <string id="matchFullTimeLabel">Kraj utakmice</string>
     <string id="matchStoppedLabel">Zaustavljeno</string>
     <string id="matchModeTitle">Mjerač utakmice</string>
+    <string id="addedTimeTitle">Sudačka nadoknada?</string>
+    <string id="addedTimeHintStart">Drži START: poluvrijeme</string>
+    <string id="addedTimeHintTouch">Dodirni zviždaljku: poluvrijeme</string>
     <string id="matchDurationTitle">Trajanje utakmice</string>
     <string id="matchHalfTimeTitle">Poluvrijeme</string>
     <string id="matchBreakDurationTitle">Trajanje odmora</string>
