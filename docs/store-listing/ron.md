@@ -6,7 +6,7 @@ CARACTERISTICI
 
 - Tabelă de scor: Atinge o jumătate a ecranului sau apasă UP / DOWN pentru a adăuga un gol. Repetă aceeași apăsare în 3 s pentru a anula ultimul gol, eliminare, fault sau resetare a portarului.
 - Cronometru portar: Numărătoare inversă (1–99 min) cu vibrație la depășire, resetată cu BACK sau o atingere în partea de jos. Opțional: avertizare înainte de final și resetare automată când echipa ta primește gol.
-- Cronometru meci (opțional): Două reprize cu pauză sau o singură perioadă, cu alerte prin vibrație. Ține apăsat START pentru a opri cronometrul (accidentare, minge pierdută) fără a opri înregistrarea.
+- Cronometru meci (opțional): Două reprize cu pauză sau o singură perioadă, cu alerte prin vibrație. Ține apăsat START pentru a opri cronometrul (accidentare, minge pierdută) fără a opri înregistrarea. Timp adițional opțional: timpul curge până fluieri (START sau o atingere pe fluier).
 - Mai multe meciuri: Începe un meci nou din meniul de pauză (Meciuri) fără a opri înregistrarea. Modul Câștigătorul rămâne (3–6 echipe) cu coada de așteptare și victoriile.
 - Arbitraj (opțional): Eliminări temporare cu numărătoare inversă, contor de faulturi pe repriză cu alertă la limită și limită de goluri (primul la N goluri).
 - Rezumatul meciului: Minutul fiecărui gol (Goluri) și un rezumat înainte de salvare: scor, timp jucat, goluri pe repriză.
@@ -16,7 +16,7 @@ CARACTERISTICI
 
 CONFIGURARE ȘI SETĂRI
 
-Înainte de lovitura de începere, ceasul întreabă Tip (Exterior / Interior), Cronometru meci, Cronometru portar și Încălzire?; BACK pe ecranul dinainte de start te întoarce ca să schimbi un răspuns.
+Înainte de lovitura de începere, ceasul întreabă Tip (Exterior / Interior), Cronometru meci, Timp adițional?, Cronometru portar și Încălzire?; BACK pe ecranul dinainte de start te întoarce ca să schimbi un răspuns.
 
 Meniu de pauză → Setări: Culori, Cronometru portar, Aspect, Limită de goluri, Faulturi, Câștigătorul rămâne. Celelalte opțiuni sunt în setările aplicației. Instinct monocrom: Setări deschide cronometrul portarului; fără culori de echipă și fără Câștigătorul rămâne.
 
@@ -45,6 +45,12 @@ Pentru raportarea erorilor și abonarea la newsletter pentru actualizări, vizit
 Ghid complet de utilizare (în engleză): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Timp adițional: cu cronometrul de meci, o repriză nu se mai oprește la zero. Timpul curge până fluieri: ține apăsat START pentru pauză, apasă START la finalul meciului sau atinge fluierul de pe ecran.
+- „Timp adițional?” se întreabă înainte de lovitura de începere: Da prima dată, apoi ultimul tău răspuns. Alege Nu pentru ca reprizele să se termine la zero, ca înainte.
+- Mingea devine fluier aproape de finalul fiecărei reprize (cu 5 min înainte la un meci de 90 de minute). Golurile din timpul adițional apar ca 45+2'.
 
 v1.1.2
 

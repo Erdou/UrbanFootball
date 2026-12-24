@@ -6,7 +6,7 @@ OMINAISUUDET
 
 - Tulostaulu: Napauta näytön puoliskoa tai paina UP / DOWN lisätäksesi maalin. Toista sama painallus 3 s:n sisällä peruaksesi viimeisimmän maalin, jäähyn, virheen tai maalivahtiajastimen nollauksen.
 - Maalivahtiajastin: Lähtölaskenta (1–99 min) ja värinä ajan ylittyessä, nollaus BACK-painikkeella tai napautuksella näytön alaosaan. Valinnaisesti ennakkovaroitus ja automaattinen nollaus, kun joukkueesi päästää maalin.
-- Otteluajastin (valinnainen): Kaksi puoliaikaa ja tauko tai yksi jakso, värinähälytyksin. Pidä START painettuna pysäyttääksesi kellon (loukkaantuminen, kadonnut pallo), tallennus jatkuu.
+- Otteluajastin (valinnainen): Kaksi puoliaikaa ja tauko tai yksi jakso, värinähälytyksin. Pidä START painettuna pysäyttääksesi kellon (loukkaantuminen, kadonnut pallo), tallennus jatkuu. Valinnainen lisäaika: kello käy, kunnes vihellät (START tai pillin napautus).
 - Useita otteluita: Aloita uusi ottelu taukovalikosta (Ottelut) keskeyttämättä tallennusta. Voittaja jää -tila (3–6 joukkuetta) jonoineen ja voittoineen.
 - Tuomarin työkalut (valinnainen): Jäähyt lähtölaskennalla, virhelaskuri jaksoittain ja hälytys rajalla sekä maaliraja (ensimmäinen N maaliin).
 - Otteluyhteenveto: Jokaisen maalin minuutti (Maalit) ja yhteenveto ennen tallennusta: tulos, peliaika, maalit puoliajoittain.
@@ -16,7 +16,7 @@ OMINAISUUDET
 
 KÄYTTÖÖNOTTO JA ASETUKSET
 
-Ennen aloituspotkua kello kysyy Tyyppi (Ulkona / Sisätila), Otteluajastin, Maalivahtiajastin ja Lämmitelläänkö?; BACK aloitusnäytössä palaa kysymyksiin, jos haluat muuttaa vastausta.
+Ennen aloituspotkua kello kysyy Tyyppi (Ulkona / Sisätila), Otteluajastin, Lisäaika?, Maalivahtiajastin ja Lämmitelläänkö?; BACK aloitusnäytössä palaa kysymyksiin, jos haluat muuttaa vastausta.
 
 Taukovalikko → Asetukset: Värit, Maalivahtiajastin, Asettelu, Maaliraja, Virheet, Voittaja jää. Muut valinnat löytyvät sovelluksen asetuksista. Mustavalkoinen Instinct: Asetukset avaa maalivahtiajastimen; ei joukkuevärejä eikä Voittaja jää -tilaa.
 
@@ -45,6 +45,12 @@ Virheraportteja ja päivitysten uutiskirjeen tilaamista varten vieraile osoittee
 Täydellinen käyttöopas (englanniksi): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Lisäaika: otteluajastimella jakso ei enää pysähdy nollaan. Kello käy, kunnes vihellät: pidä START painettuna puoliajalla, paina START ottelun lopussa tai napauta pilliä näytöllä.
+- "Lisäaika?" kysytään ennen aloituspotkua: ensimmäisellä kerralla Kyllä, sen jälkeen viimeisin vastauksesi. Valitse Ei, jos haluat jaksojen päättyvän nollaan kuten ennen.
+- Pallo muuttuu pilliksi jokaisen jakson lopun lähestyessä (5 min ennen 90 minuutin ottelussa). Lisäajan maalit näkyvät muodossa 45+2'.
 
 v1.1.2
 

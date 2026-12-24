@@ -6,7 +6,7 @@ FUNCTIES
 
 - Scorebord: Tik op een helft van het scherm of druk op UP / DOWN om een doelpunt toe te voegen. Herhaal dezelfde actie binnen 3 s om het laatste doelpunt, de laatste tijdstraf, fout of keeperreset ongedaan te maken.
 - Keepertimer: Aftelling (1–99 min) met trilling bij overschrijding, reset met BACK of een tik onderaan het scherm. Optioneel: vroege waarschuwing en automatische reset als je team een tegendoelpunt krijgt.
-- Wedstrijdtimer (optioneel): Twee helften met rust, of één periode, met trilalarmen. Houd START ingedrukt om de klok stil te zetten (blessure, bal kwijt) terwijl de opname doorloopt.
+- Wedstrijdtimer (optioneel): Twee helften met rust, of één periode, met trilalarmen. Houd START ingedrukt om de klok stil te zetten (blessure, bal kwijt) terwijl de opname doorloopt. Optionele blessuretijd: de klok loopt door tot je fluit (START of een tik op het fluitje).
 - Meerdere wedstrijden: Start een nieuwe wedstrijd vanuit het pauzemenu (Wedstrijden) zonder de opname te stoppen. Modus Winnaar blijft (3 tot 6 teams) met wachtrij en overwinningen.
 - Scheidsrechterstools (optioneel): Tijdstraffen met aftelling, een foutenteller per periode met alarm bij de limiet, en een doelpuntenlimiet (wie het eerst N doelpunten maakt).
 - Wedstrijdoverzicht: De minuut van elk doelpunt (Doelpunten) en een samenvatting vóór het opslaan: score, gespeelde tijd, doelpunten per helft.
@@ -16,7 +16,7 @@ FUNCTIES
 
 VOORBEREIDING EN INSTELLINGEN
 
-Voor de aftrap vraagt het horloge Type (Buiten / Binnen), Wedstrijdtimer, Keepertimer en Warming-up?; BACK op het startscherm gaat terug om een antwoord te wijzigen.
+Voor de aftrap vraagt het horloge Type (Buiten / Binnen), Wedstrijdtimer, Blessuretijd?, Keepertimer en Warming-up?; BACK op het startscherm gaat terug om een antwoord te wijzigen.
 
 Pauzemenu → Instellingen: Kleuren, Keepertimer, Indeling, Doelpuntenlimiet, Fouten, Winnaar blijft. Andere opties staan in de app-instellingen. Monochrome Instinct: Instellingen opent de keepertimer; geen teamkleuren en geen Winnaar blijft.
 
@@ -45,6 +45,12 @@ Voor bugrapporten en om je te abonneren op de nieuwsbrief voor updates, bezoek: 
 Volledige handleiding (in het Engels): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Blessuretijd: met de wedstrijdtimer stopt een periode niet meer op nul. De klok loopt door tot je fluit: houd START ingedrukt voor de rust, druk op START aan het einde van de wedstrijd, of tik op het fluitje op het scherm.
+- "Blessuretijd?" wordt voor de aftrap gevraagd: de eerste keer Ja, daarna je laatste antwoord. Kies Nee om periodes op nul te laten eindigen, zoals voorheen.
+- De bal verandert in een fluitje tegen het einde van elke periode (5 min ervoor bij een wedstrijd van 90 minuten). Doelpunten in blessuretijd verschijnen als 45+2'.
 
 v1.1.2
 

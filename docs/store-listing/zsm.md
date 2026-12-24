@@ -6,7 +6,7 @@ CIRI-CIRI
 
 - Papan Skor: Ketik separuh skrin atau tekan UP / DOWN untuk menambah gol. Ulang tekanan yang sama dalam 3 saat untuk membatalkan gol, penyingkiran, kekasaran atau set semula penjaga gol yang terakhir.
 - Pemasa Penjaga Gol: Kiraan detik (1–99 min) dengan getaran apabila masa tamat, set semula dengan BACK atau ketikan di bahagian bawah. Pilihan: amaran awal dan set semula automatik apabila pasukan anda dibolosi.
-- Pemasa Perlawanan (pilihan): Dua separuh masa dengan rehat, atau satu tempoh, dengan amaran getaran. Tahan START untuk menghentikan masa (kecederaan, bola hilang) tanpa menghentikan rakaman.
+- Pemasa Perlawanan (pilihan): Dua separuh masa dengan rehat, atau satu tempoh, dengan amaran getaran. Tahan START untuk menghentikan masa (kecederaan, bola hilang) tanpa menghentikan rakaman. Masa tambahan pilihan: masa terus berjalan sehingga anda meniup wisel (START atau ketik wisel).
 - Beberapa Perlawanan: Mulakan perlawanan baharu dari menu jeda (Perlawanan) tanpa menghentikan rakaman. Mod Pemenang kekal (3–6 pasukan) dengan giliran menunggu dan jumlah kemenangan.
 - Alat Pengadil (pilihan): Penyingkiran sementara dengan kiraan detik, pengira kekasaran setiap tempoh dengan amaran had, dan had gol (yang pertama mencapai N gol).
 - Ringkasan Perlawanan: Minit setiap gol (Gol) dan ringkasan sebelum menyimpan: skor, masa bermain, gol setiap separuh masa.
@@ -16,7 +16,7 @@ CIRI-CIRI
 
 PERSEDIAAN DAN TETAPAN
 
-Sebelum sepak mula, jam bertanya Jenis (Luar bangunan / Dalam bangunan), Pemasa perlawanan, Pemasa penjaga gol dan Pemanasan?; BACK pada skrin sebelum mula kembali untuk menukar jawapan.
+Sebelum sepak mula, jam bertanya Jenis (Luar bangunan / Dalam bangunan), Pemasa perlawanan, Masa tambahan?, Pemasa penjaga gol dan Pemanasan?; BACK pada skrin sebelum mula kembali untuk menukar jawapan.
 
 Menu jeda → Tetapan: Warna, Pemasa penjaga gol, Susun atur, Had gol, Kekasaran, Pemenang kekal. Pilihan lain ada dalam tetapan aplikasi. Instinct monokrom: Tetapan membuka pemasa penjaga gol; tiada warna pasukan atau Pemenang kekal.
 
@@ -45,6 +45,12 @@ Untuk laporan pepijat dan melanggan surat berita untuk kemas kini, layari: https
 Panduan pengguna penuh (dalam bahasa Inggeris): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Masa tambahan: dengan pemasa perlawanan, satu tempoh tidak lagi berhenti pada sifar. Masa terus berjalan sehingga anda meniup wisel: tahan START untuk rehat, tekan START pada akhir perlawanan, atau ketik wisel pada skrin.
+- "Masa tambahan?" ditanya sebelum sepak mula: Ya pada kali pertama, kemudian jawapan terakhir anda. Pilih Tidak supaya tempoh tamat pada sifar seperti sebelum ini.
+- Bola bertukar menjadi wisel menjelang akhir setiap tempoh (5 min sebelumnya dalam perlawanan 90 minit). Gol dalam masa tambahan dipaparkan sebagai 45+2'.
 
 v1.1.2
 

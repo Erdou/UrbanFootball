@@ -6,7 +6,7 @@ RECURSOS
 
 - Placar: Toque em uma metade da tela ou pressione UP / DOWN para marcar um gol. Repita o mesmo gesto em até 3 s para desfazer o último gol, exclusão, falta ou reinício do goleiro.
 - Cronômetro do goleiro: Contagem regressiva (1–99 min) com vibração quando o tempo estoura, reiniciada com BACK ou um toque na parte de baixo da tela. Opcionais: aviso antes do fim e reinício automático quando seu time leva gol.
-- Cronômetro da partida (opcional): Dois tempos com intervalo, ou um período único, com alertas por vibração. Segure START para parar o cronômetro (lesão, bola perdida) sem parar a gravação.
+- Cronômetro da partida (opcional): Dois tempos com intervalo, ou um período único, com alertas por vibração. Segure START para parar o cronômetro (lesão, bola perdida) sem parar a gravação. Acréscimos opcionais: o tempo continua até você apitar (START ou um toque no apito).
 - Várias partidas: Comece uma nova partida pelo menu de pausa (Partidas) sem parar a gravação. Modo Quem ganha fica (3 a 6 times) com a fila e as vitórias.
 - Arbitragem (opcional): Exclusões temporárias com contagem regressiva, contador de faltas por período com alerta no limite e limite de gols (quem fizer N gols primeiro).
 - Resumo da partida: O minuto de cada gol (Gols) e um resumo antes de salvar: placar, tempo jogado, gols por tempo.
@@ -16,7 +16,7 @@ RECURSOS
 
 CONFIGURAÇÃO E AJUSTES
 
-Antes do pontapé inicial, o relógio pergunta Tipo (Exterior / Interior), Cronômetro da partida, Cronômetro do goleiro e Aquecimento?; BACK na tela de pré-início volta para mudar uma resposta.
+Antes do pontapé inicial, o relógio pergunta Tipo (Exterior / Interior), Cronômetro da partida, Acréscimos?, Cronômetro do goleiro e Aquecimento?; BACK na tela de pré-início volta para mudar uma resposta.
 
 Menu de pausa → Configurações: Cores, Cronômetro do goleiro, Disposição, Limite de gols, Faltas, Quem ganha fica. As outras opções ficam nas configurações do app. Instinct monocromáticos: Configurações abre o cronômetro do goleiro; sem cores dos times nem Quem ganha fica.
 
@@ -45,6 +45,12 @@ Para relatar erros e assinar a newsletter de atualizações, visite: https://lin
 Guia de uso completo (em inglês): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Acréscimos: com o cronômetro da partida, um período não para mais no zero. O tempo continua até você apitar: segure START para o intervalo, pressione START no fim da partida ou toque no apito na tela.
+- "Acréscimos?" é perguntado antes do pontapé inicial: Sim na primeira vez, depois sua última resposta. Escolha Não para encerrar os períodos no zero, como antes.
+- A bola vira um apito perto do fim de cada período (5 min antes em uma partida de 90 minutos). Os gols nos acréscimos aparecem como 45+2'.
 
 v1.1.2
 

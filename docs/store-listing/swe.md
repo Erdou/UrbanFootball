@@ -6,7 +6,7 @@ FUNKTIONER
 
 - Resultattavla: Tryck på en halva av skärmen eller på UP / DOWN för att lägga till ett mål. Upprepa samma tryck inom 3 s för att ångra senaste mål, utvisning, regelbrott eller nollställning av målvaktstimern.
 - Målvaktstimer: Nedräkning (1–99 min) med vibration vid övertid, nollställs med BACK eller ett tryck längst ned på skärmen. Valfritt: förvarning och automatisk nollställning när ditt lag släpper in ett mål.
-- Matchtimer (valfri): Två halvlekar med paus, eller en period, med vibrationslarm. Håll in START för att stoppa klockan (skada, borta boll) medan inspelningen fortsätter.
+- Matchtimer (valfri): Två halvlekar med paus, eller en period, med vibrationslarm. Håll in START för att stoppa klockan (skada, borta boll) medan inspelningen fortsätter. Valfri tilläggstid: klockan går tills du blåser (START eller ett tryck på visselpipan).
 - Flera matcher: Starta en ny match från pausmenyn (Matcher) utan att stoppa inspelningen. Läget Vinnaren stannar (3 till 6 lag) med kö och vinster.
 - Domarverktyg (valfria): Tillfälliga utvisningar med nedräkning, en räknare för regelbrott per period med larm vid gränsen och en målgräns (först till N mål).
 - Matchöversikt: Minuten för varje mål (Mål) och en sammanfattning innan du sparar: resultat, spelad tid, mål per halvlek.
@@ -16,7 +16,7 @@ FUNKTIONER
 
 FÖRBEREDELSER OCH INSTÄLLNINGAR
 
-Före avspark frågar klockan Typ (Utomhus / Inomhus), Matchtimer, Målvaktstimer och Uppvärmning?; BACK på startskärmen går tillbaka så att du kan ändra ett svar.
+Före avspark frågar klockan Typ (Utomhus / Inomhus), Matchtimer, Tilläggstid?, Målvaktstimer och Uppvärmning?; BACK på startskärmen går tillbaka så att du kan ändra ett svar.
 
 Pausmeny → Inställningar: Färger, Målvaktstimer, Layout, Målgräns, Regelbrott, Vinnaren stannar. Övriga alternativ finns i appens inställningar. Monokrom Instinct: Inställningar öppnar målvaktstimern; inga lagfärger och ingen Vinnaren stannar.
 
@@ -45,6 +45,12 @@ För felrapporter och för att prenumerera på nyhetsbrevet med uppdateringar, b
 Fullständig användarguide (på engelska): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Tilläggstid: med matchtimern stannar en period inte längre på noll. Klockan går tills du blåser: håll in START för halvtid, tryck på START vid matchens slut, eller tryck på visselpipan på skärmen.
+- "Tilläggstid?" frågas före avspark: Ja första gången, sedan ditt senaste svar. Välj Nej för att låta perioder sluta på noll som förut.
+- Bollen blir en visselpipa nära slutet av varje period (5 min före i en match på 90 minuter). Mål på tilläggstid visas som 45+2'.
 
 v1.1.2
 

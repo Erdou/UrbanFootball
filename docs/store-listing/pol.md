@@ -6,7 +6,7 @@ FUNKCJE
 
 - Tablica wyników: Dotknij połowy ekranu lub naciśnij UP / DOWN, aby dodać gola. Powtórz ten sam ruch w ciągu 3 s, aby cofnąć ostatniego gola, wykluczenie, faul lub reset stopera bramkarza.
 - Stoper bramkarza: Odliczanie (1–99 min) z wibracją po upływie czasu, reset przyciskiem BACK lub dotknięciem dołu ekranu. Opcjonalnie: wcześniejsze ostrzeżenie i automatyczny reset, gdy twoja drużyna straci gola.
-- Stoper meczu (opcja): Dwie połowy z przerwą albo jeden okres, z alertami wibracyjnymi. Przytrzymaj START, aby zatrzymać czas (kontuzja, zgubiona piłka), a nagrywanie trwa dalej.
+- Stoper meczu (opcja): Dwie połowy z przerwą albo jeden okres, z alertami wibracyjnymi. Przytrzymaj START, aby zatrzymać czas (kontuzja, zgubiona piłka), a nagrywanie trwa dalej. Opcjonalny doliczony czas: zegar biegnie, aż zagwiżdżesz (START lub dotknięcie gwizdka).
 - Kilka meczów: Rozpocznij nowy mecz z menu pauzy (Mecze) bez zatrzymywania nagrywania. Tryb Zwycięzca zostaje (od 3 do 6 drużyn) z kolejką i zwycięstwami.
 - Narzędzia sędziego (opcja): Wykluczenia czasowe z odliczaniem, licznik fauli na okres z alertem po osiągnięciu limitu oraz limit goli (gra do N goli).
 - Podsumowanie meczu: Minuta każdego gola (Gole) i podsumowanie przed zapisaniem: wynik, czas gry, gole w każdej połowie.
@@ -16,7 +16,7 @@ FUNKCJE
 
 PRZYGOTOWANIE I USTAWIENIA
 
-Przed rozpoczęciem meczu zegarek pyta o: Typ (Na zewnątrz / W hali), Stoper meczu, Stoper bramkarza i Rozgrzewka?; BACK na ekranie przed startem pozwala wrócić i zmienić odpowiedź.
+Przed rozpoczęciem meczu zegarek pyta o: Typ (Na zewnątrz / W hali), Stoper meczu, Doliczony czas?, Stoper bramkarza i Rozgrzewka?; BACK na ekranie przed startem pozwala wrócić i zmienić odpowiedź.
 
 Menu pauzy → Ustawienia: Kolory, Stoper bramkarza, Układ, Limit goli, Faule, Zwycięzca zostaje. Pozostałe opcje są w ustawieniach aplikacji. Monochromatyczne Instinct: Ustawienia otwierają stoper bramkarza; brak kolorów drużyn i trybu Zwycięzca zostaje.
 
@@ -45,6 +45,12 @@ Aby zgłosić błąd lub zapisać się do newslettera z aktualizacjami, odwiedź
 Pełna instrukcja obsługi (po angielsku): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Doliczony czas: ze stoperem meczu okres nie kończy się już na zerze. Czas biegnie dalej, aż zagwiżdżesz: przytrzymaj START na przerwę, naciśnij START na koniec meczu albo dotknij gwizdka na ekranie.
+- Pytanie „Doliczony czas?” pojawia się przed rozpoczęciem meczu: za pierwszym razem Tak, potem twoja ostatnia odpowiedź. Wybierz Nie, aby okresy kończyły się na zerze, jak dotąd.
+- Pod koniec każdego okresu piłka zmienia się w gwizdek (5 min przed końcem w meczu 90-minutowym). Gole w doliczonym czasie są pokazywane jako 45+2'.
 
 v1.1.2
 

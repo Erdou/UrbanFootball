@@ -6,7 +6,7 @@ FUNKCIE
 
 - Tabuľa skóre: Klepnite na polovicu displeja alebo stlačte UP / DOWN a pridáte gól. Zopakujte rovnaký úkon do 3 s a zrušíte posledný gól, vylúčenie, faul alebo vynulovanie časovača brankára.
 - Časovač brankára: Odpočítavanie (1–99 min) s vibráciou po uplynutí času, vynulovanie tlačidlom BACK alebo klepnutím do spodnej časti displeja. Voliteľne: včasné upozornenie a automatické vynulovanie, keď váš tím inkasuje gól.
-- Časovač zápasu (voliteľný): Dva polčasy s prestávkou alebo jedna časť, s vibračnými upozorneniami. Podržaním START zastavíte čas (zranenie, stratená lopta), záznam pritom pokračuje.
+- Časovač zápasu (voliteľný): Dva polčasy s prestávkou alebo jedna časť, s vibračnými upozorneniami. Podržaním START zastavíte čas (zranenie, stratená lopta), záznam pritom pokračuje. Voliteľný nadstavený čas: hodiny bežia, kým nezapískate (START alebo ťuknutie na píšťalku).
 - Viac zápasov: Nový zápas spustíte z menu pauzy (Zápasy) bez zastavenia záznamu. Režim Víťaz zostáva (3 až 6 tímov) s poradím čakajúcich a výhrami.
 - Nástroje rozhodcu (voliteľné): Dočasné vylúčenia s odpočítavaním, počítadlo faulov za časť hry s upozornením na limit a limit gólov (hra do N gólov).
 - Prehľad zápasu: Minúta každého gólu (Góly) a súhrn pred uložením: skóre, odohraný čas, góly v jednotlivých polčasoch.
@@ -16,7 +16,7 @@ FUNKCIE
 
 PRÍPRAVA A NASTAVENIA
 
-Pred výkopom sa hodinky opýtajú na Typ (Vonku / Vnútri), Časovač zápasu, Časovač brankára a Rozcvička?; tlačidlo BACK na obrazovke pred štartom vráti otázky, aby ste mohli odpoveď zmeniť.
+Pred výkopom sa hodinky opýtajú na Typ (Vonku / Vnútri), Časovač zápasu, Nadstavený čas?, Časovač brankára a Rozcvička?; tlačidlo BACK na obrazovke pred štartom vráti otázky, aby ste mohli odpoveď zmeniť.
 
 Menu pauzy → Nastavenia: Farby, Časovač brankára, Rozloženie, Limit gólov, Fauly, Víťaz zostáva. Ostatné voľby sú v nastaveniach aplikácie. Monochromatické Instinct: Nastavenia otvoria časovač brankára; bez farieb tímov a režimu Víťaz zostáva.
 
@@ -45,6 +45,12 @@ Pre hlásenie chýb a prihlásenie na odber noviniek navštívte: https://linktr
 Úplná používateľská príručka (v angličtine): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Nadstavený čas: s časovačom zápasu sa časť hry už nezastaví na nule. Čas beží ďalej, kým nezapískate: podržte START na polčasovú prestávku, stlačte START na konci zápasu alebo ťuknite na píšťalku na displeji.
+- Otázka „Nadstavený čas?“ príde pred výkopom: prvýkrát Áno, potom vaša posledná odpoveď. Zvoľte Nie, aby sa časti končili na nule ako predtým.
+- Ku koncu každej časti sa lopta zmení na píšťalku (5 min vopred pri zápase na 90 minút). Góly v nadstavenom čase sa zobrazujú ako 45+2'.
 
 v1.1.2
 

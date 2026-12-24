@@ -6,7 +6,7 @@ FUNCIONALIDADES
 
 - Resultado: Toque numa metade do ecrã ou prima UP / DOWN para marcar um golo. Repita o mesmo gesto em 3 s para anular o último golo, exclusão, falta ou reinício do guarda-redes.
 - Cronómetro do guarda-redes: Contagem decrescente (1–99 min) com vibração quando o tempo é ultrapassado, reiniciada com BACK ou com um toque na parte de baixo do ecrã. Opcionais: aviso antes do fim e reinício automático quando a sua equipa sofre um golo.
-- Cronómetro do jogo (opcional): Duas partes com intervalo, ou uma só parte, com alertas por vibração. Mantenha START premido para parar o cronómetro (lesão, bola perdida) sem parar a gravação.
+- Cronómetro do jogo (opcional): Duas partes com intervalo, ou uma só parte, com alertas por vibração. Mantenha START premido para parar o cronómetro (lesão, bola perdida) sem parar a gravação. Compensação opcional: o tempo continua até apitar (START ou um toque no apito).
 - Vários jogos: Comece um novo jogo no menu de pausa (Partidas) sem parar a gravação. Modo Quem ganha fica (3 a 6 equipas) com a fila e as vitórias.
 - Arbitragem (opcional): Exclusões temporárias com contagem decrescente, contador de faltas por parte com alerta no limite e limite de golos (a primeira equipa a marcar N golos).
 - Resumo do jogo: O minuto de cada golo (Gols) e um resumo antes de guardar: resultado, tempo jogado, golos por parte.
@@ -16,7 +16,7 @@ FUNCIONALIDADES
 
 PREPARAÇÃO E DEFINIÇÕES
 
-Antes do pontapé de saída, o relógio pergunta Tipo (Exterior / Interior), Cronômetro da partida, Cronômetro do goleiro e Aquecimento?; BACK no ecrã antes do início volta atrás para mudar uma resposta.
+Antes do pontapé de saída, o relógio pergunta Tipo (Exterior / Interior), Cronômetro da partida, Acréscimos?, Cronômetro do goleiro e Aquecimento?; BACK no ecrã antes do início volta atrás para mudar uma resposta.
 
 Menu de pausa → Configurações: Cores, Cronômetro do goleiro, Disposição, Limite de gols, Faltas, Quem ganha fica. As outras opções estão nas definições da aplicação. Instinct monocromáticos: Configurações abre o cronómetro do guarda-redes; sem cores das equipas nem Quem ganha fica.
 
@@ -47,6 +47,12 @@ Para comunicar erros e subscrever a newsletter de atualizações, visite: https:
 Guia de utilização completo (em inglês): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Tempo de compensação: com o cronómetro do jogo, uma parte já não para no zero. O tempo continua até apitar: mantenha START premido para o intervalo, prima START no fim do jogo ou toque no apito no ecrã.
+- "Acréscimos?" é perguntado antes do pontapé de saída: Sim na primeira vez, depois a sua última resposta. Escolha Não para terminar as partes no zero, como antes.
+- A bola transforma-se num apito perto do fim de cada parte (5 min antes num jogo de 90 minutos). Os golos na compensação aparecem como 45+2'.
 
 v1.1.2
 

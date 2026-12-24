@@ -6,7 +6,7 @@ Halı saha maçlarınız ve 5'e 5 karşılaşmalarınız için mükemmel kontrol
 
 - Skor tablosu: Gol eklemek için ekranın bir yarısına dokunun veya UP / DOWN düğmesine basın. Son golü, ihracı, faulü veya kaleci sıfırlamasını geri almak için aynı hareketi 3 sn içinde tekrarlayın.
 - Kaleci zamanlayıcısı: Süre aşımında titreşen geri sayım (1–99 dk); BACK ile veya ekranın altına dokunarak sıfırlanır. İsteğe bağlı: süre bitmeden uyarı ve takımınız gol yediğinde otomatik sıfırlama.
-- Maç zamanlayıcısı (isteğe bağlı): Devre arasıyla iki devre veya tek periyot, titreşimli uyarılarla. Süreyi durdurmak için (sakatlık, kaçan top) START'ı basılı tutun; kayıt devam eder.
+- Maç zamanlayıcısı (isteğe bağlı): Devre arasıyla iki devre veya tek periyot, titreşimli uyarılarla. Süreyi durdurmak için (sakatlık, kaçan top) START'ı basılı tutun; kayıt devam eder. İsteğe bağlı uzatma dakikaları: siz düdüğü çalana kadar süre işler (START veya düdüğe dokunma).
 - Birden çok maç: Kaydı durdurmadan duraklatma menüsünden (Maçlar) yeni maç başlatın. Kazanan kalır modu (3–6 takım): sıra ve galibiyetlerle.
 - Hakem araçları (isteğe bağlı): Geri sayımlı geçici ihraçlar, sınır uyarılı periyot başına faul sayacı ve gol sınırı (N gole ilk ulaşan kazanır).
 - Maç özeti: Her golün dakikası (Goller) ve kaydetmeden önce özet: skor, oynanan süre, devre başına goller.
@@ -16,7 +16,7 @@ Halı saha maçlarınız ve 5'e 5 karşılaşmalarınız için mükemmel kontrol
 
 KURULUM VE AYARLAR
 
-Başlama vuruşundan önce saat şunları sorar: Tür (Dış mekan / İç mekan), Maç zamanlayıcısı, Kaleci zamanlayıcısı ve Isınma yapılsın mı? Başlangıç öncesi ekranda BACK, bir cevabı değiştirmek için geri döner.
+Başlama vuruşundan önce saat şunları sorar: Tür (Dış mekan / İç mekan), Maç zamanlayıcısı, Uzatma dakikaları?, Kaleci zamanlayıcısı ve Isınma yapılsın mı? Başlangıç öncesi ekranda BACK, bir cevabı değiştirmek için geri döner.
 
 Duraklatma menüsü → Ayarlar: Renkler, Kaleci zamanlayıcısı, Düzen, Gol sınırı, Fauller, Kazanan kalır. Diğer seçenekler uygulama ayarlarındadır. Tek renkli Instinct: Ayarlar kaleci zamanlayıcısını açar; takım renkleri ve Kazanan kalır yoktur.
 
@@ -45,6 +45,12 @@ Hata bildirimleri ve güncellemeler için bültene abone olmak için şu adresi 
 Ayrıntılı kullanım kılavuzu (İngilizce): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Uzatma dakikaları: maç zamanlayıcısıyla bir devre artık sıfırda durmuyor. Siz düdüğü çalana kadar süre işler: devre arası için START'ı basılı tutun, maç sonunda START'a basın veya ekrandaki düdüğe dokunun.
+- "Uzatma dakikaları?" başlama vuruşundan önce sorulur: ilk seferde Evet, sonra son cevabınız. Devrelerin eskisi gibi sıfırda bitmesi için Hayır'ı seçin.
+- Her devrenin sonuna doğru top düdüğe dönüşür (90 dakikalık maçta 5 dk önce). Uzatma dakikalarındaki goller 45+2' olarak gösterilir.
 
 v1.1.2
 

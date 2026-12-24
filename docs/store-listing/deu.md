@@ -6,7 +6,7 @@ FUNKTIONEN
 
 - Anzeigetafel: Tippe auf eine Bildschirmhälfte oder drücke UP / DOWN, um ein Tor zu zählen. Dieselbe Eingabe innerhalb von 3 s macht das letzte Tor, die letzte Zeitstrafe, das letzte Foul oder den letzten Torwart-Reset rückgängig.
 - Torwart-Timer: Countdown (1–99 min) mit Vibration bei Zeitüberschreitung, Reset mit BACK oder einem Tippen unten auf den Bildschirm. Optional: Vorwarnung und automatischer Reset, wenn dein Team ein Gegentor kassiert.
-- Spiel-Timer (optional): Zwei Halbzeiten mit Pause oder eine Spielzeit am Stück, mit Vibrationsalarmen. Halte START gedrückt, um die Uhr anzuhalten (Verletzung, Ball weg), während die Aufzeichnung weiterläuft.
+- Spiel-Timer (optional): Zwei Halbzeiten mit Pause oder eine Spielzeit am Stück, mit Vibrationsalarmen. Halte START gedrückt, um die Uhr anzuhalten (Verletzung, Ball weg), während die Aufzeichnung weiterläuft. Nachspielzeit (optional): Die Uhr läuft weiter, bis du abpfeifst (START oder Tippen auf die Pfeife).
 - Mehrere Spiele: Starte im Pausenmenü (Spiele) ein neues Spiel, ohne die Aufzeichnung zu stoppen. Modus „Sieger bleibt“ (3 bis 6 Teams) mit Warteschlange und Siegen.
 - Schiri-Werkzeuge (optional): Zeitstrafen mit Countdown, ein Foulzähler pro Spielabschnitt mit Alarm beim Limit und ein Torlimit (wer zuerst N Tore schießt).
 - Spielrückblick: Die Minute jedes Tores (Tore) und eine Zusammenfassung vor dem Speichern: Spielstand, gespielte Zeit, Tore pro Halbzeit.
@@ -16,7 +16,7 @@ FUNKTIONEN
 
 EINRICHTUNG UND EINSTELLUNGEN
 
-Vor dem Anstoß fragt die Uhr Typ (Draußen / Halle), Spiel-Timer, Torwart-Timer und Aufwärmen?; BACK auf dem Startbildschirm führt zurück, um eine Antwort zu ändern.
+Vor dem Anstoß fragt die Uhr Typ (Draußen / Halle), Spiel-Timer, Nachspielzeit?, Torwart-Timer und Aufwärmen?; BACK auf dem Startbildschirm führt zurück, um eine Antwort zu ändern.
 
 Pausenmenü → Einstellungen: Farben, Torwart-Timer, Layout, Torlimit, Fouls, Sieger bleibt. Weitere Optionen findest du in den App-Einstellungen. Monochrome Instinct: Einstellungen öffnet den Torwart-Timer; keine Teamfarben und kein „Sieger bleibt“.
 
@@ -45,6 +45,12 @@ Für Fehlerberichte und um den Newsletter für Updates zu abonnieren, besuche: h
 Vollständige Anleitung (auf Englisch): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Nachspielzeit: Mit dem Spiel-Timer endet eine Spielzeit nicht mehr bei null. Die Uhr läuft weiter, bis du abpfeifst: START gedrückt halten für die Halbzeit, START drücken am Spielende, oder auf die Pfeife auf dem Bildschirm tippen.
+- „Nachspielzeit?“ wird vor dem Anstoß gefragt: beim ersten Mal Ja, danach deine letzte Antwort. Mit Nein enden die Spielzeiten wie bisher bei null.
+- Kurz vor dem Ende jeder Spielzeit wird der Ball zur Pfeife (5 min vorher bei einem 90-Minuten-Spiel). Tore in der Nachspielzeit erscheinen als 45+2'.
 
 v1.1.2
 

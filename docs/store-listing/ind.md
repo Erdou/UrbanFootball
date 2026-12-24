@@ -6,7 +6,7 @@ FITUR
 
 - Papan Skor: Ketuk salah satu sisi layar atau tekan UP / DOWN untuk menambah gol. Ulangi tekanan yang sama dalam 3 dtk untuk membatalkan gol, pengusiran, pelanggaran, atau reset kiper terakhir.
 - Timer Kiper: Hitung mundur (1–99 mnt) dengan getaran saat waktu habis, direset dengan BACK atau ketukan di bagian bawah. Opsional: peringatan dini dan reset otomatis saat tim Anda kebobolan.
-- Timer Pertandingan (opsional): Dua babak dengan jeda, atau satu periode, dengan peringatan getar. Tahan START untuk menghentikan waktu (cedera, bola hilang) tanpa menghentikan perekaman.
+- Timer Pertandingan (opsional): Dua babak dengan jeda, atau satu periode, dengan peringatan getar. Tahan START untuk menghentikan waktu (cedera, bola hilang) tanpa menghentikan perekaman. Waktu tambahan opsional: waktu terus berjalan sampai Anda meniup peluit (START atau ketuk peluit).
 - Beberapa Pertandingan: Mulai pertandingan baru dari menu jeda (Pertandingan) tanpa menghentikan perekaman. Mode Pemenang tetap (3–6 tim) dengan antrean dan jumlah kemenangan.
 - Alat Wasit (opsional): Pengusiran sementara dengan hitung mundur, penghitung pelanggaran per periode dengan peringatan batas, dan batas gol (yang pertama mencapai N gol).
 - Ringkasan Pertandingan: Menit setiap gol (Gol) dan ringkasan sebelum menyimpan: skor, waktu bermain, gol per babak.
@@ -16,7 +16,7 @@ FITUR
 
 PERSIAPAN DAN PENGATURAN
 
-Sebelum kick-off, jam menanyakan Tipe (Luar ruangan / Dalam ruangan), Timer pertandingan, Timer kiper, dan Pemanasan?; BACK di layar sebelum mulai kembali untuk mengubah jawaban.
+Sebelum kick-off, jam menanyakan Tipe (Luar ruangan / Dalam ruangan), Timer pertandingan, Waktu tambahan?, Timer kiper, dan Pemanasan?; BACK di layar sebelum mulai kembali untuk mengubah jawaban.
 
 Menu jeda → Pengaturan: Warna, Timer kiper, Tata letak, Batas gol, Pelanggaran, Pemenang tetap. Opsi lainnya ada di pengaturan aplikasi. Instinct monokrom: Pengaturan membuka timer kiper; tanpa warna tim dan Pemenang tetap.
 
@@ -45,6 +45,12 @@ Untuk laporan bug dan berlangganan buletin pembaruan, kunjungi: https://linktr.e
 Panduan pengguna lengkap (dalam bahasa Inggris): https://github.com/Erdou/UrbanFootball/blob/master/docs/usage-guide.md
 
 ===== WHAT'S NEW =====
+
+v1.2.0
+
+- Waktu tambahan: dengan timer pertandingan, satu periode tidak lagi berhenti di nol. Waktu terus berjalan sampai Anda meniup peluit: tahan START untuk turun minum, tekan START di akhir pertandingan, atau ketuk peluit di layar.
+- "Waktu tambahan?" ditanyakan sebelum kick-off: Ya untuk pertama kali, lalu jawaban terakhir Anda. Pilih Tidak agar periode berakhir di nol seperti sebelumnya.
+- Bola berubah menjadi peluit menjelang akhir setiap periode (5 mnt sebelumnya dalam pertandingan 90 menit). Gol di waktu tambahan ditampilkan sebagai 45+2'.
 
 v1.1.2
 
