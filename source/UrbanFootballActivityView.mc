@@ -65,6 +65,13 @@ class UrbanFootballActivityView extends WatchUi.View {
     const MATCH_PERIOD_END_PULSE_MS = 600;
     const MATCH_END_PULSES = 5;
     const MATCH_END_PULSE_MS = 600;
+    // Added time shown at most as +99:59, so the line never grows; the time played keeps counting.
+    const ADDED_TIME_DISPLAY_MAX_SECONDS = 5999;
+    // During the added time of a period that is not the last, the game line (or the timer layout's
+    // label) shows how to whistle its end for ADDED_TIME_HINT_SECONDS of every ADDED_TIME_HINT_CYCLE_SECONDS,
+    // starting when the time is up.
+    const ADDED_TIME_HINT_CYCLE_SECONDS = 6;
+    const ADDED_TIME_HINT_SECONDS = 2;
 
     var scoreA = 0;
     var scoreB = 0;
@@ -92,6 +99,10 @@ class UrbanFootballActivityView extends WatchUi.View {
     var lastHiddenAt = null;
 
     var _footIcon = null;
+    // Takes the ball's place near the end of a period and through its added time (match timer on).
+    var _whistleIcon = null;
+    // "Hold START: half-time", or its touch version on watches without UP and DOWN buttons.
+    var _addedTimeHint = null;
     var _gameTimeLabel = null;
     var _gameTimeSeparator = null;
     var _goalieTimePrefix = null;
@@ -137,6 +148,9 @@ class UrbanFootballActivityView extends WatchUi.View {
     var _requestedMatchAlert = MATCH_ALERT_NONE;
     // Set by the match hooks when the current batch of transitions closes a period lap.
     var _periodLapRequested = false;
+    // True while the events of a whistled period end are dispatched: the hold that whistled already
+    // gave its own vibration, and the end alert was felt when the time was up.
+    var _whistleEnd = false;
     // A period lap that could not close because the activity was paused (a goal-limit end during a
     // pause): it closes at the resume, which gives the lap the same timer time.
     var _periodLapPending = false;
@@ -177,6 +191,13 @@ class UrbanFootballActivityView extends WatchUi.View {
         goalTimeline = new UrbanFootballGoalTimelineModel();
         matchHistory = new UrbanFootballMatchHistoryModel();
         _footIcon = WatchUi.loadResource(Rez.Drawables.FootIconScore) as Graphics.BitmapType;
+        _whistleIcon = WatchUi.loadResource(Rez.Drawables.WhistleIconScore) as Graphics.BitmapType;
+        var buttons = System.getDeviceSettings().inputButtons;
+        if (((buttons & System.BUTTON_INPUT_UP) != 0) && ((buttons & System.BUTTON_INPUT_DOWN) != 0)) {
+            _addedTimeHint = WatchUi.loadResource(Rez.Strings.addedTimeHintStart);
+        } else {
+            _addedTimeHint = WatchUi.loadResource(Rez.Strings.addedTimeHintTouch);
+        }
         _gameTimeLabel = WatchUi.loadResource(Rez.Strings.gameTimeLabel);
         _gameTimeSeparator = WatchUi.loadResource(Rez.Strings.gameTimeSeparator);
         _goalieTimePrefix = WatchUi.loadResource(Rez.Strings.goalieTimePrefix);
@@ -240,14 +261,15 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     // matchMinutes is the total length, split equally between the periods (45 min in halves = 2 x 22:30).
+    // addedTime: a period goes on past its length until its end is whistled (hold START).
     // Takes effect before kick-off only; a running match keeps the format it started with.
-    function configureMatchTimer(periodCount, matchMinutes, breakMinutes, preAlertMinutes) as Void {
+    function configureMatchTimer(periodCount, matchMinutes, breakMinutes, preAlertMinutes, addedTime) as Void {
         var periodSeconds = 0;
         if (periodCount > 0) {
             periodSeconds = (matchMinutes * 60) / periodCount;
         }
-        _matchFormat = [periodCount, periodSeconds, breakMinutes * 60, preAlertMinutes * 60];
-        _matchTimer.configure(periodCount, periodSeconds, breakMinutes * 60, preAlertMinutes * 60);
+        _matchFormat = [periodCount, periodSeconds, breakMinutes * 60, preAlertMinutes * 60, addedTime ? 1 : 0];
+        _matchTimer.configure(periodCount, periodSeconds, breakMinutes * 60, preAlertMinutes * 60, addedTime);
     }
 
     function isMatchPeriodMode() {
@@ -374,6 +396,36 @@ class UrbanFootballActivityView extends WatchUi.View {
         return true;
     }
 
+    // True while a period is played past its length (added time) and the activity records: a hold of
+    // START (or of the match clock on watches without UP and DOWN buttons) whistles its end.
+    function canWhistlePeriodEnd() {
+        return activityStarted && isRecording && _matchTimer.canEndPeriod(System.getTimer());
+    }
+
+    // True during the added time of the last period: once paused, Save or a new match closes the
+    // match as full time would.
+    function isInFinalAddedTime() {
+        return _matchTimer.isFinalPeriod() && _matchTimer.isInAddedTime(System.getTimer());
+    }
+
+    // The referee whistles the end of a period played in added time: the break starts now, with its
+    // full length, or full time after the last period. A transition already due is settled first.
+    // The goalie timer and the exclusions stop at that instant, and the period's lap closes. The hold
+    // gives its own vibration: the end alert was felt when the time was up. Returns false (nothing
+    // changed) outside added time.
+    function whistlePeriodEnd() {
+        var now = System.getTimer();
+        dispatchMatchEvents(_matchTimer.update(now));
+        if (!activityStarted || !isRecording || !_matchTimer.canEndPeriod(now)) {
+            return false;
+        }
+        _whistleEnd = true;
+        dispatchMatchEvents(_matchTimer.endPeriod(now));
+        _whistleEnd = false;
+        syncExclusionClockAt(now);
+        return true;
+    }
+
     // Ends the stoppage: everything it stopped goes on from the same instant. Returns false when none is on.
     function restartMatchClock() {
         var now = System.getTimer();
@@ -397,7 +449,7 @@ class UrbanFootballActivityView extends WatchUi.View {
         resetMatchTimer();
         if (_matchFormat != null) {
             var format = _matchFormat as Lang.Array<Lang.Number>;
-            _matchTimer.configure(format[0], format[1], format[2], format[3]);
+            _matchTimer.configure(format[0], format[1], format[2], format[3], format[4] == 1);
         }
         dispatchMatchEvents(_matchTimer.kickOff(now));
         if (!isRecording) {
@@ -425,6 +477,8 @@ class UrbanFootballActivityView extends WatchUi.View {
                 onMatchFinished();
             } else if (eventType == UrbanFootballMatch.EVENT_MATCH_REOPEN) {
                 onMatchReopened(periodIndex);
+            } else if (eventType == UrbanFootballMatch.EVENT_PERIOD_TIME_UP) {
+                onMatchPeriodTimeUp(periodIndex);
             }
         }
 
@@ -460,18 +514,27 @@ class UrbanFootballActivityView extends WatchUi.View {
         requestMatchAlert(MATCH_ALERT_PRE);
     }
 
+    // Added time: the period's time is up and play goes on until its end is whistled. Same alert as
+    // the end of the period without added time; nothing else stops (goalie timer, exclusions, lap).
+    function onMatchPeriodTimeUp(periodIndex) as Void {
+        requestMatchAlert(periodIndex >= _matchTimer.getPeriodCount() ? MATCH_ALERT_FULL_TIME : MATCH_ALERT_PERIOD_END);
+    }
+
     function onMatchPeriodEnded(periodIndex, isFinalPeriod) as Void {
         freezeGoalieTimerForMatch();
         // Every period keeps its own lap; after the last one, the time until Save or New match does too.
         requestPeriodLap();
-        if (!isFinalPeriod) {
+        if (!isFinalPeriod && !_whistleEnd) {
             requestMatchAlert(MATCH_ALERT_PERIOD_END);
         }
     }
 
-    // Full time, on the clock or at the goal limit (getMatchEndReason() tells which).
+    // Full time, on the clock (or whistled after the added time) or at the goal limit
+    // (getMatchEndReason() tells which).
     function onMatchFinished() as Void {
-        requestMatchAlert(MATCH_ALERT_FULL_TIME);
+        if (!_whistleEnd) {
+            requestMatchAlert(MATCH_ALERT_FULL_TIME);
+        }
         // The time after the match gets its own lap: the period end already asked for it in the same
         // batch, except after a goal-limit end during the half-time break, where it closes the break lap.
         requestPeriodLap();
@@ -562,7 +625,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     }
 
     // The match timer's clock as [label, time or null]: "Period 1/2" or "Game" with the period countdown,
-    // "Break" with the break countdown, or "Full time" with no time.
+    // or with the time played past its length in added time ("+01:12"), "Break" with the break
+    // countdown, or "Full time" with no time.
     function getMatchLineParts(nowMs) as Array<String or Null> {
         var phase = _matchTimer.getPhase();
         if (phase == UrbanFootballMatch.PHASE_FINISHED) {
@@ -583,7 +647,50 @@ class UrbanFootballActivityView extends WatchUi.View {
             label = _matchPeriodLabel + " " + periodIndex.toString() + "/" + _matchTimer.getPeriodCount().toString();
         }
 
+        if (_matchTimer.isInAddedTime(nowMs)) {
+            return [label, formatAddedTime(_matchTimer.getAddedTimeMs(nowMs))] as Array<String or Null>;
+        }
         return [label, formatGoalieTime(_matchTimer.getRemainingSeconds(nowMs))] as Array<String or Null>;
+    }
+
+    // Added time as "+01:12", counted in whole seconds from the moment the time is up, held at +99:59.
+    function formatAddedTime(addedMs) {
+        var seconds = addedMs / 1000;
+        if (seconds > ADDED_TIME_DISPLAY_MAX_SECONDS) {
+            seconds = ADDED_TIME_DISPLAY_MAX_SECONDS;
+        }
+        return "+" + (seconds / 60).format("%02d") + ":" + (seconds % 60).format("%02d");
+    }
+
+    // The reminder of how to whistle the end of a period in added time, when the game line shows it
+    // now: during the added time of a period that is not the last, for a moment every few seconds, and
+    // never while Score Adjust Mode or the referee picker gives START another job. Null otherwise.
+    function getAddedTimeHint(nowMs) {
+        if (!activityStarted || !isRecording || _matchTimer.isFinalPeriod() || !_matchTimer.isInAddedTime(nowMs)
+            || isScoreAdjustModeActive() || isExclusionPickerActive()) {
+            return null;
+        }
+        var addedSeconds = _matchTimer.getAddedTimeMs(nowMs) / 1000;
+        if ((addedSeconds % ADDED_TIME_HINT_CYCLE_SECONDS) >= ADDED_TIME_HINT_SECONDS) {
+            return null;
+        }
+        return _addedTimeHint;
+    }
+
+    // Widest time the timer layout can show in the period being played: with added time, the time
+    // with its "+", so the large time keeps its size when the time is up. Null without added time.
+    function getTimerClockMeasureText(timeText) {
+        if (timeText == null || !_matchTimer.isAddedTimeEnabled()
+            || _matchTimer.getPhase() != UrbanFootballMatch.PHASE_PLAYING
+            || UrbanFootballLayout.hasPlusSign(timeText)) {
+            return null;
+        }
+        return "+" + timeText;
+    }
+
+    // The ball icon of the match screen, or the whistle near the end of a period and through its added time.
+    function getScoreIcon(nowMs) {
+        return _matchTimer.isPeriodEndNear(nowMs) ? _whistleIcon : _footIcon;
     }
 
     function configureGoalieTimer(enabled, durationMinutes, resetTimer) as Void {
@@ -1048,8 +1155,9 @@ class UrbanFootballActivityView extends WatchUi.View {
     function recordScoreChange(isLeft, change) as Void {
         if (change > 0) {
             var gameTimeMs = getGoalGameTimeMs(Activity.getActivityInfo());
+            var addedTimeMs = _matchTimer.getGoalAddedMs(System.getTimer());
             for (var i = 0; i < change; i += 1) {
-                goalTimeline.addGoal(isLeft, gameTimeMs);
+                goalTimeline.addGoal(isLeft, gameTimeMs, addedTimeMs);
             }
         } else {
             for (var i = 0; i < -change; i += 1) {
@@ -1062,6 +1170,8 @@ class UrbanFootballActivityView extends WatchUi.View {
     // Game time stamped on a goal. With the match timer it is the time played in the match,
     // half-time break excluded, so a goal 1:30 into the second half of 2 x 45 reads 47'.
     // A goal entered during the break or after full time takes the last minute of that period.
+    // With added time, a goal past the period's length gets its last second here and the time into
+    // the added time beside it (UrbanFootballMatchTimer.getGoalAddedMs), so it reads 45+2'.
     function getGoalGameTimeMs(activityInfo) {
         return getPlayedGameTimeMs(activityInfo);
     }
@@ -2094,11 +2204,18 @@ class UrbanFootballActivityView extends WatchUi.View {
         } else {
             var activityInfo = Activity.getActivityInfo();
             var hrValue = _heartRateRenderer.getHeartRateValue(activityInfo);
+            var nowMs = System.getTimer();
             // Period mode replaces the count-up game time with the match countdown, in the same slot.
             var clockParts = getMatchClockParts(activityInfo);
             var gameTimeText = formatTimeLine(clockParts[0], clockParts[1]);
-            // Prompt shown instead of the clock label in the timer layout (exclusion picker, Score Adjust).
+            // Prompt shown instead of the clock label in the timer layout (exclusion picker, Score Adjust,
+            // the added time reminder).
             var clockPrompt = null;
+            var addedTimeHint = getAddedTimeHint(nowMs);
+            if (addedTimeHint != null) {
+                gameTimeText = addedTimeHint;
+                clockPrompt = addedTimeHint;
+            }
             // A stopped match clock is drawn on a band (the game line, or the timer layout's label); a
             // prompt in its place (exclusions) is not.
             var gameLineStopped = isMatchClockStopped();
@@ -2150,6 +2267,10 @@ class UrbanFootballActivityView extends WatchUi.View {
             var timerClock = null;
             if (app.getMatchLayout() == MATCH_LAYOUT_TIMER) {
                 timerClock = [(clockPrompt != null) ? clockPrompt : clockParts[0], clockParts[1]] as Array<String or Null>;
+                var measureText = getTimerClockMeasureText(clockParts[1]);
+                if (measureText != null) {
+                    timerClock.add(measureText);
+                }
             }
             if (timerClock != null && exclusionRows != null && goalieTimerEnabled && showTimeOfDay && _mainScreenRenderer.lacksRoomForExclusionsAndClock()) {
                 if (exclusionRows[0].size() == 0 && exclusionRows[1].size() == 0) {
@@ -2168,7 +2289,7 @@ class UrbanFootballActivityView extends WatchUi.View {
                 palette,
                 _heartRateRenderer,
                 hrValue,
-                _footIcon,
+                getScoreIcon(nowMs),
                 scoreA,
                 scoreB,
                 shouldHighlightLeftScore(),
@@ -2187,7 +2308,8 @@ class UrbanFootballActivityView extends WatchUi.View {
                 gameLineStopped,
                 timerClock,
                 foulsEnabled ? getFoulMarks(app) : null,
-                getSideTeamLetters()
+                getSideTeamLetters(),
+                addedTimeHint != null
             );
         }
 

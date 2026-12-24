@@ -71,6 +71,9 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     // Whether or not it lasted long enough to act, that contact never scores nor resets the goalie timer.
     var _clockTouchHeld = false;
     var _clockTouchHoldAt = null;
+    // The START press or clock touch hold in progress began during added time: its hold whistles the end
+    // of the period. One that began before the time was up stays a stoppage hold, so it never whistles.
+    var _holdWhistles = false;
     var _sessionNameGeneric = null;
     var _sessionNameIndoor = null;
     var _sessionNameOutdoor = null;
@@ -333,7 +336,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     // True when a START press now waits for its release: a period of the match timer is being played
-    // or stopped, so a hold can stop or restart its clock.
+    // or stopped, so a hold can stop or restart its clock, or whistle its end in added time.
     // Too Many Timers is a fatal error that cannot be caught: the hold timer may only start when at most
     // the refresh tick and the undo timer run. Hence the pending checks, which also cover the few
     // milliseconds between the end of Score Adjust Mode or of the start overlay and their timer firing.
@@ -342,7 +345,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function canHoldMatchClock() {
-        return (_view.canStopMatchClock() || (_view.isMatchClockStopped() && _view.isRecording))
+        return (_view.canStopMatchClock() || (_view.isMatchClockStopped() && _view.isRecording) || _view.canWhistlePeriodEnd())
             && !_view.isScoreAdjustModePending()
             && !_view.isExclusionPickerActive()
             && !_view.isPauseAnimationActive()
@@ -406,12 +409,19 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
         _replayingStartAction = false;
     }
 
-    // A START hold during a period: stops the match clock, or restarts it during a stoppage. The activity
-    // keeps recording either way. If the period ended while START was held, nothing happens.
+    // A START hold during a period: stops the match clock, or restarts it during a stoppage; in added
+    // time, whistles the end of the period (one long buzz, like a stop). The activity keeps recording
+    // either way. If the period ended, or its time ran out, while START was held, nothing happens.
     function handleStartHold() as Void {
         if (_view.isMatchClockStopped()) {
             if (_view.restartMatchClock()) {
                 vibrateProfiles([new Attention.VibeProfile(100, CLOCK_RESTART_BUZZ_MS)]);
+            }
+        } else if (_holdWhistles) {
+            if (_view.whistlePeriodEnd()) {
+                vibrateProfiles([new Attention.VibeProfile(100, CLOCK_STOP_BUZZ_MS)]);
+            } else {
+                playCommandRefusedFeedback();
             }
         } else if (_view.stopMatchClock()) {
             vibrateProfiles([new Attention.VibeProfile(100, CLOCK_STOP_BUZZ_MS)]);
@@ -665,6 +675,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             && canHoldMatchClock()) {
             _clockTouchHeld = true;
             _clockTouchHoldAt = System.getTimer();
+            _holdWhistles = _view.canWhistlePeriodEnd();
             _startHoldTimer.stop();
             _startHoldTimer.start(method(:onClockTouchHoldThreshold), CLOCK_TOUCH_HOLD_EXTRA_MS, false);
             return true;
@@ -721,6 +732,7 @@ class UrbanFootballActivityDelegate extends WatchUi.BehaviorDelegate {
             _startButtonDownAt = now;
             _startActionSeen = false;
             _startHoldActed = false;
+            _holdWhistles = _view.canWhistlePeriodEnd();
             _startHoldTimer.stop();
             _startHoldTimer.start(method(:onStartHoldThreshold), START_SHORT_PRESS_MAX_MS, false);
             return true;

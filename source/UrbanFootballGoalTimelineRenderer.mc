@@ -100,9 +100,38 @@ class UrbanFootballGoalTimelineRenderer {
         return Math.sqrt((radius * radius) - (offset * offset)).toNumber();
     }
 
-    // Football convention: the minute being played, so a goal at 12:03 of game time is 13'.
-    function formatGoalMinute(gameSeconds) {
-        return ((gameSeconds / 60) + 1).toString() + "'";
+    // Football convention: the minute being played, so a goal at 12:03 of game time is 13'. A goal in
+    // the added time of a period adds the added minute being played to the period's last minute:
+    // 1:30 into the added time of a 45-minute first half is 45+2'.
+    function formatGoalMinute(gameSeconds, addedSeconds) {
+        var text = ((gameSeconds / 60) + 1).toString();
+        if (addedSeconds != null) {
+            text = text + "+" + ((addedSeconds / 60) + 1).toString();
+        }
+        return text + "'";
+    }
+
+    function formatGoalMinuteAt(model, index) {
+        return formatGoalMinute(model.getGameSeconds(index), model.getAddedSeconds(index));
+    }
+
+    // Width of the widest minute: the latest goal's, unless an earlier goal in added time (45+2')
+    // is wider than it.
+    function getWidestMinuteWidth(dc, model, font) {
+        var count = model.getCount();
+        if (count == 0) {
+            return dc.getTextWidthInPixels(formatGoalMinute(0, null), font);
+        }
+        var widest = dc.getTextWidthInPixels(formatGoalMinuteAt(model, count - 1), font);
+        for (var i = 0; i < count - 1; i += 1) {
+            if (model.getAddedSeconds(i) != null) {
+                var width = dc.getTextWidthInPixels(formatGoalMinuteAt(model, i), font);
+                if (width > widest) {
+                    widest = width;
+                }
+            }
+        }
+        return widest;
     }
 
     // [x, top] for a title: centred, low enough to fit inside a round edge and, when a
@@ -152,7 +181,7 @@ class UrbanFootballGoalTimelineRenderer {
         }
 
         // Running scores never exceed the current totals, and entries are chronological,
-        // so the latest goal has the widest minute.
+        // so the latest goal has the widest minute, unless an earlier one is in added time.
         var leftTotal = model.countLeftGoalsThrough(model.getCount() - 1);
         var rightTotal = model.getCount() - leftTotal;
         var numberWidth = dc.getTextWidthInPixels(leftTotal.toString(), font);
@@ -160,7 +189,7 @@ class UrbanFootballGoalTimelineRenderer {
         if (rightNumberWidth > numberWidth) {
             numberWidth = rightNumberWidth;
         }
-        var timeWidth = dc.getTextWidthInPixels(formatGoalMinute(model.getLatestGameSeconds()), font);
+        var timeWidth = getWidestMinuteWidth(dc, model, font);
 
         var numberOffset = (dashWidth / 2) + spaceWidth;
         var timeOffset = numberOffset + numberWidth + (rowHeight / 3);
@@ -288,7 +317,7 @@ class UrbanFootballGoalTimelineRenderer {
             dc.setColor(isLeft ? OTHER_COLOR : SCORER_COLOR, Graphics.COLOR_TRANSPARENT);
             dc.drawText(centerX + numberOffset, rowY, font, rightScore.toString(), Graphics.TEXT_JUSTIFY_LEFT);
 
-            var timeText = formatGoalMinute(model.getGameSeconds(index));
+            var timeText = formatGoalMinuteAt(model, index);
             dc.setColor(SCORER_COLOR, Graphics.COLOR_TRANSPARENT);
             if (isLeft) {
                 dc.drawText(centerX - timeOffset, rowY, font, timeText, Graphics.TEXT_JUSTIFY_RIGHT);
