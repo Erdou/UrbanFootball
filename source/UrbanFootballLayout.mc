@@ -22,9 +22,9 @@ module UrbanFootballLayout {
     // Added time drawn large ("+01:12"): the number fonts lack "+" on some watches, so the sign is two
     // bars sized on the digits (whose height is about 80 % of the font ascent).
     const PLUS_DIGIT_HEIGHT_PERCENT = 80;
-    const PLUS_ARM_PERCENT = 60;
-    const PLUS_BAR_PERCENT = 14;
-    const PLUS_GAP_PERCENT = 12;
+    const PLUS_ARM_PERCENT = 42;
+    const PLUS_BAR_PERCENT = 13;
+    const PLUS_GAP_PERCENT = 8;
 
     function isScaled(height) {
         return height > FIXED_LAYOUT_MAX_HEIGHT;
